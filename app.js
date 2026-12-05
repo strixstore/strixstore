@@ -1,0 +1,164 @@
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'strix.catalog.v1';
+  const DEFAULT_PRODUCTS = [
+    // Recargas de juegos
+    { id: 'free-fire', name: 'Free Fire', category: 'games', rating: '4.9', sales: '39K vendidos', price: null, image: 'images/games/free-fire.webp', popular: true, maintenance: false, active: true, coverLabel: 'FREE FIRE', coverAlt: 'Free Fire' },
+    { id: 'roblox', name: 'Roblox', category: 'games', rating: '4.8', sales: '7K vendidos', price: null, image: 'images/games/roblox.png', popular: false, maintenance: false, active: true, coverLabel: 'ROBLOX', coverAlt: 'Roblox' },
+    { id: 'bloodstrike', name: 'BloodStrike', category: 'games', rating: '4.8', sales: '4K vendidos', price: null, image: 'images/games/bloodstrike.png', popular: false, maintenance: false, active: true, coverLabel: 'BLOODSTRIKE', coverAlt: 'BloodStrike' },
+    { id: 'mobile-legends', name: 'Mobile Legends', category: 'games', rating: '', sales: '0 vendidos', price: null, image: 'images/games/mobile-legends.webp', popular: false, maintenance: false, active: true, coverLabel: 'MOBILE LEGENDS', coverAlt: 'Mobile Legends' },
+    { id: 'arena-breakout', name: 'Arena Breakout', category: 'games', rating: '', sales: '0 vendidos', price: null, image: 'images/games/arena-breakout.webp', popular: false, maintenance: false, active: true, coverLabel: 'ARENA BREAKOUT', coverAlt: 'Arena Breakout' },
+    { id: 'valorant-points', name: 'Valorant Points', category: 'games', rating: '4.9', sales: '860 vendidos', price: null, image: 'images/games/valorant-points.webp', popular: false, maintenance: false, active: true, coverLabel: 'VALORANT POINTS', coverAlt: 'Valorant Points' },
+    { id: 'genshin-impact', name: 'Genshin Impact', category: 'games', rating: '', sales: '0 vendidos', price: null, image: 'images/games/genshin-impact.webp', popular: false, maintenance: false, active: true, coverLabel: 'GENSHIN IMPACT', coverAlt: 'Genshin Impact' },
+    { id: 'pubg-mobile', name: 'PUBG Mobile', category: 'games', rating: '', sales: '0 vendidos', price: null, image: 'images/games/pubg-mobile.webp', popular: false, maintenance: false, active: true, coverLabel: 'PUBG MOBILE', coverAlt: 'PUBG Mobile' },
+    { id: 'clash-of-clans', name: 'Clash of Clans', category: 'games', rating: '4.9', sales: '1.8K vendidos', price: null, image: 'images/games/clash-of-clans.png', popular: false, maintenance: false, active: true, coverLabel: 'CLASH OF CLANS', coverAlt: 'Clash of Clans' },
+    { id: 'clash-royale', name: 'Clash Royale', category: 'games', rating: '4.8', sales: '1.2K vendidos', price: null, image: 'images/games/clash-royale.png', popular: false, maintenance: false, active: true, coverLabel: 'CLASH ROYALE', coverAlt: 'Clash Royale' },
+    { id: 'minecraft-pc', name: 'Minecraft (PC)', category: 'games', rating: '4.8', sales: '2.6K vendidos', price: null, image: 'images/games/minecraft-pc.webp', popular: false, maintenance: false, active: true, coverLabel: 'MINECRAFT (PC)', coverAlt: 'Minecraft PC' },
+    { id: 'brawl-stars', name: 'Brawl Stars', category: 'games', rating: '', sales: '0 vendidos', price: null, image: 'images/games/brawl-stars.webp', popular: false, maintenance: false, active: true, coverLabel: 'BRAWL STARS', coverAlt: 'Brawl Stars' },
+    // Gift cards
+    { id: 'playstation', name: 'PlayStation', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/giftcards/playstation.png', popular: false, maintenance: false, active: true, coverLabel: 'PLAYSTATION', coverAlt: 'PlayStation' },
+    { id: 'xbox', name: 'Xbox', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/giftcards/xbox.png', popular: false, maintenance: false, active: true, coverLabel: 'XBOX', coverAlt: 'Xbox' },
+    { id: 'nintendo', name: 'Nintendo', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/giftcards/nintendo.png', popular: false, maintenance: false, active: true, coverLabel: 'NINTENDO', coverAlt: 'Nintendo' },
+    { id: 'steam', name: 'Steam', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/giftcards/steam.png', popular: false, maintenance: false, active: true, coverLabel: 'STEAM', coverAlt: 'Steam' },
+    { id: 'eneba', name: 'Eneba', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/giftcards/eneba.png', popular: false, maintenance: false, active: true, coverLabel: 'ENEBA', coverAlt: 'Eneba' },
+    { id: 'discord-nitro', name: 'Discord Nitro', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/giftcards/discord-nitro.webp', popular: false, maintenance: false, active: true, coverLabel: 'DISCORD NITRO', coverAlt: 'Discord Nitro' },
+    // Suscripciones
+    { id: 'spotify', name: 'Spotify', category: 'subscriptions', rating: '', sales: '0 vendidos', price: null, image: 'images/subscriptions/spotify.png', popular: false, maintenance: false, active: true, coverLabel: 'SPOTIFY', coverAlt: 'Spotify' },
+    { id: 'canva', name: 'Canva', category: 'subscriptions', rating: '', sales: '0 vendidos', price: null, image: 'images/subscriptions/canva.webp', popular: false, maintenance: false, active: true, coverLabel: 'CANVA', coverAlt: 'Canva' },
+    { id: 'duolingo', name: 'Duolingo', category: 'subscriptions', rating: '', sales: '0 vendidos', price: null, image: 'images/subscriptions/duolingo.webp', popular: false, maintenance: false, active: true, coverLabel: 'DUOLINGO', coverAlt: 'Duolingo' },
+    { id: 'netflix', name: 'Netflix', category: 'subscriptions', rating: '', sales: '0 vendidos', price: null, image: 'images/subscriptions/netflix.png', popular: false, maintenance: false, active: true, coverLabel: 'NETFLIX', coverAlt: 'Netflix' },
+    { id: 'hbo-max', name: 'HBO Max', category: 'subscriptions', rating: '', sales: '0 vendidos', price: null, image: 'images/subscriptions/hbomax.png', popular: false, maintenance: false, active: true, coverLabel: 'HBO MAX', coverAlt: 'HBO Max' },
+    { id: 'disney-plus', name: 'Disney+', category: 'subscriptions', rating: '', sales: '0 vendidos', price: null, image: 'images/subscriptions/disney+.png', popular: false, maintenance: false, active: true, coverLabel: 'DISNEY+', coverAlt: 'Disney+' }
+  ];
+
+  function readProducts() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!Array.isArray(saved)) return structuredClone(DEFAULT_PRODUCTS);
+      // Migra el identificador anterior de Minecraft para evitar una tarjeta duplicada.
+      const normalizedSaved = saved.map(product => product.id === 'minecraft'
+        ? { ...product, id: 'minecraft-pc', name: 'Minecraft (PC)', category: 'games' }
+        : product);
+      const byId = new Map(normalizedSaved.map(product => [product.id, product]));
+      return [
+        ...DEFAULT_PRODUCTS.map(base => ({ ...base, ...(byId.get(base.id) || {}) })),
+        ...normalizedSaved.filter(product => !DEFAULT_PRODUCTS.some(base => base.id === product.id))
+      ];
+    } catch (_) {
+      return structuredClone(DEFAULT_PRODUCTS);
+    }
+  }
+
+  let products = readProducts();
+  const grids = {
+    games: document.getElementById('games-grid') || document.getElementById('product-grid'),
+    giftcards: document.getElementById('giftcards-grid'),
+    subscriptions: document.getElementById('subscriptions-grid')
+  };
+
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+  }
+
+  function productMarkup(product) {
+    const id = escapeHTML(product.id);
+    const name = escapeHTML(product.name);
+    const image = product.image ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.coverAlt || product.name)}" loading="lazy">` : '';
+    const popular = product.popular ? '<span class="popular-badge">POPULAR</span>' : '';
+    const maintenance = product.maintenance ? '<div class="maintenance-overlay">En mantenimiento</div>' : '';
+    const price = product.price !== null && product.price !== undefined && product.price !== ''
+      ? `<div class="product-price">Desde ${escapeHTML(product.currency || '$')}${escapeHTML(product.price)}</div>` : '';
+    return `<article class="product-card${product.maintenance ? ' is-maintenance' : ''}" data-product-id="${id}" tabindex="0" aria-label="${name}${product.maintenance ? ', en mantenimiento' : ''}">
+      <div class="product-cover">${image}${!image ? `<span class="cover-wordmark">${escapeHTML(product.coverLabel || product.name)}</span>` : ''}${popular}</div>
+      <div class="product-info"><h2 class="product-name">${name}</h2><div class="product-meta"><span class="product-rating"><i class="fa-solid fa-star" aria-hidden="true"></i>${escapeHTML(product.rating || '—')}</span><span class="meta-divider" aria-hidden="true"></span><span class="product-sales">${escapeHTML(product.sales || '0 vendidos')}</span></div>${price}</div>
+      ${maintenance}</article>`;
+  }
+
+  function renderProducts() {
+    Object.entries(grids).forEach(([category, grid]) => {
+      if (!grid) return;
+      grid.innerHTML = products.filter(product => product.active !== false && (product.category || 'games') === category).map(productMarkup).join('');
+      grid.querySelectorAll('.product-card').forEach(card => {
+        const open = () => {
+          const product = products.find(item => item.id === card.dataset.productId);
+          if (!product || product.maintenance) return;
+          window.dispatchEvent(new CustomEvent('strix:product-select', { detail: { ...product } }));
+        };
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
+        });
+      });
+    });
+  }
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+    renderProducts();
+  }
+
+  window.STRIXAdmin = {
+    getProducts() { return products.map(product => ({ ...product })); },
+    updateProduct(id, changes) {
+      const index = products.findIndex(product => product.id === id);
+      if (index < 0) throw new Error(`Producto no encontrado: ${id}`);
+      products[index] = { ...products[index], ...changes, id };
+      save();
+      return { ...products[index] };
+    },
+    setMaintenance(id, enabled) { return this.updateProduct(id, { maintenance: Boolean(enabled) }); },
+    setPrice(id, price, currency = '$') { return this.updateProduct(id, { price, currency }); },
+    updateStats(id, { rating, sales }) {
+      return this.updateProduct(id, { ...(rating !== undefined ? { rating } : {}), ...(sales !== undefined ? { sales } : {}) });
+    },
+    setPopular(id, enabled) { return this.updateProduct(id, { popular: Boolean(enabled) }); },
+    addProduct(product) {
+      if (!product || !product.id || products.some(item => item.id === product.id)) throw new Error('El producto necesita un ID único.');
+      products.push({ category: 'games', rating: '', sales: '0 vendidos', price: null, image: '', popular: false, maintenance: false, active: true, ...product });
+      save();
+      return { ...products[products.length - 1] };
+    },
+    removeProduct(id) { products = products.filter(product => product.id !== id); save(); },
+    reset() { products = structuredClone(DEFAULT_PRODUCTS); localStorage.removeItem(STORAGE_KEY); renderProducts(); }
+  };
+
+  const searchInput = document.querySelector('.search-box input');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      Object.values(grids).forEach(grid => grid?.querySelectorAll('.product-card').forEach(card => {
+        card.hidden = !card.querySelector('.product-name')?.textContent.toLocaleLowerCase().includes(query);
+      }));
+    });
+  }
+
+  renderProducts();
+
+  // Solo anima la franja verde inferior del header; no aplica brillo al logo.
+  function initHeaderLight() {
+    const track = document.querySelector('.header-light-track');
+    const light = document.querySelector('.header-light');
+    if (!track || !light || typeof light.animate !== 'function') return;
+    let animation;
+    let resizeTimer;
+    const start = () => {
+      if (animation) animation.cancel();
+      const trackWidth = track.getBoundingClientRect().width;
+      const beamWidth = light.getBoundingClientRect().width || 320;
+      if (!trackWidth) return;
+      animation = light.animate([
+        { transform: `translate3d(${-beamWidth}px,0,0)`, opacity: 0, offset: 0 },
+        { transform: `translate3d(${-beamWidth * .62}px,0,0)`, opacity: .95, offset: .075 },
+        { transform: `translate3d(${trackWidth - beamWidth * .38}px,0,0)`, opacity: 1, offset: .91 },
+        { transform: `translate3d(${trackWidth}px,0,0)`, opacity: 0, offset: 1 }
+      ], { duration: 4600, iterations: Infinity, easing: 'linear' });
+    };
+    start();
+    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(start, 140); }, { passive: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHeaderLight, { once: true });
+  else initHeaderLight();
+})();
