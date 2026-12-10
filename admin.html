@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STRIX | Administración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080a08;--panel:#101410;--panel2:#151b15;--line:#252d25;--green:#c6ff00;--muted:#899187;--white:#f5f7f2;--red:#ff5555;--blue:#4d9cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+#loginScreen{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#1b2910 0%,transparent 48%),var(--bg)}
+.login-card{width:min(420px,100%);padding:36px;background:#101410;border:1px solid var(--line);border-radius:20px}
+.logo{width:145px;max-height:55px;object-fit:contain;display:block;margin:0 auto 30px}
+.login-card h1{text-align:center;font-size:23px;margin:0 0 8px}
+.login-card p{text-align:center;color:var(--muted);margin:0 0 28px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.field label{font-size:12px;color:#b6beb2;font-weight:600}
+input,select,textarea{width:100%;background:#090c09;color:var(--white);border:1px solid #303a30;border-radius:10px;padding:12px 13px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+textarea{min-height:90px;resize:vertical}
+.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;background:var(--green);color:#11170a;transition:.2s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.secondary{background:#202820;color:#e8eee4;border:1px solid #354035}
+.btn.danger{background:#351a1a;color:#ff7777;border:1px solid #653030}
+.btn.small{padding:7px 10px;font-size:11px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.login-card .btn{width:100%;padding:14px}
+.login-error{color:#ff7777;font-size:12px;min-height:18px;margin-top:12px;text-align:center}
+#app{min-height:100vh}
+.sidebar{position:fixed;z-index:30;inset:0 auto 0 0;width:250px;background:#0d110d;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 15px}
+.brand{padding:5px 12px 24px;border-bottom:1px solid var(--line)}
+.brand img{width:125px;max-height:48px;object-fit:contain}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:10px}
+.nav-label{color:#677064;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:22px 12px 9px}
+.nav{display:flex;flex-direction:column;gap:4px;overflow:auto}
+.nav button{border:0;background:transparent;color:#aab2a6;text-align:left;padding:11px 12px;border-radius:9px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:12px}
+.nav button:hover{background:#182018;color:white}
+.nav button.active{background:#202b16;color:var(--green)}
+.nav button span:first-child{width:18px;text-align:center;font-size:15px}
+.sidebar-bottom{margin-top:auto;padding-top:15px;border-top:1px solid var(--line)}
+.admin-user{font-size:11px;color:var(--muted);padding:8px 10px;overflow-wrap:anywhere}
+.main{margin-left:250px;min-height:100vh}
+.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;background:#080a08ed;backdrop-filter:blur(14px);z-index:20}
+.topbar-title{font-size:14px;font-weight:800;letter-spacing:.2px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 10px #c6ff0080}
+.content{padding:30px 32px;max-width:1600px;margin:auto}
+.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:24px}
+.page-head h1{font-size:25px;margin:0 0 7px;letter-spacing:-.7px}
+.page-head p{margin:0;color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:19px}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:27px;margin-top:12px;letter-spacing:-1px}
+.stat em{font-style:normal;color:var(--green);font-size:11px;display:block;margin-top:5px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:19px;margin-bottom:18px;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.panel-head h3{margin:0;font-size:14px}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+.toolbar input{max-width:300px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #222a22;font-size:11px;vertical-align:middle}
+th{color:#849080;font-size:10px;text-transform:uppercase;letter-spacing:.7px;background:#121812;position:sticky;top:0}
+td{color:#dce2d8}
+tr:last-child td{border-bottom:0}
+.muted{color:var(--muted)}
+.pill{display:inline-flex;padding:5px 8px;border-radius:30px;font-size:10px;font-weight:700;background:#252d25;color:#bfc8bb;white-space:nowrap}
+.pill.green{background:#26330f;color:var(--green)}
+.pill.red{background:#351b1b;color:#ff7777}
+.pill.blue{background:#17283d;color:#82baff}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.empty{padding:35px;text-align:center;color:var(--muted);font-size:12px}
+.loading{padding:28px;text-align:center;color:var(--muted)}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .field{margin:0}
+.form-grid .full{grid-column:1/-1}
+.modal-backdrop{position:fixed;inset:0;background:#000b;z-index:100;display:grid;place-items:center;padding:18px}
+.modal{width:min(680px,100%);max-height:90vh;overflow:auto;background:#111611;border:1px solid #354035;border-radius:16px;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-head h2{font-size:17px;margin:0}
+.close{background:#202820;color:white;border:0;border-radius:8px;padding:7px 11px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.notice{padding:12px 14px;background:#192019;border:1px solid #303c30;border-radius:10px;color:#b7c2b2;font-size:11px;line-height:1.6;margin-bottom:15px}
+.mobile-menu{display:none;background:#182018;color:white;border:1px solid var(--line);padding:8px 10px;border-radius:8px}
+.search{max-width:280px}
+.product-cell{display:flex;align-items:center;gap:10px}
+.product-cell img{width:34px;height:34px;border-radius:8px;object-fit:cover;background:#222}
+.support-layout{display:grid;grid-template-columns:300px 1fr;gap:14px;min-height:480px}
+.chat-list{border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:600px}
+.chat-item{padding:13px;border-bottom:1px solid var(--line);cursor:pointer}
+.chat-item:hover,.chat-item.selected{background:#1b2418}
+.chat-item strong{font-size:12px}
+.chat-item small{display:block;color:var(--muted);margin-top:5px}
+.chat-box{border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:450px}
+.chat-messages{padding:15px;flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;max-height:480px}
+.message{max-width:82%;padding:10px 12px;border-radius:12px;background:#202820;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.message.admin{align-self:flex-end;background:#26330f}
+.message.system{align-self:center;background:transparent;color:var(--muted);font-size:10px}
+.chat-send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-send input{flex:1}
+.mobile-overlay{display:none}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:24px 20px}}
+@media(max-width:760px){
+ .sidebar{transform:translateX(-100%);transition:.25s;width:270px}
+ .sidebar.open{transform:translateX(0)}
+ .mobile-overlay.show{display:block;position:fixed;inset:0;background:#0009;z-index:25}
+ .main{margin-left:0}.topbar{height:62px;padding:0 15px}
+ .mobile-menu{display:block}.topbar-title{margin-right:auto;margin-left:12px}
+ .content{padding:22px 14px}.page-head h1{font-size:21px}
+ .cards{gap:9px}.stat{padding:14px}.stat strong{font-size:22px}
+ .grid-two,.form-grid{grid-template-columns:1fr}
+ .form-grid .full{grid-column:auto}
+ .support-layout{grid-template-columns:1fr}
+ .chat-list{max-height:210px}
+ .page-head{align-items:center}
+}
+</style>
+</head>
+<body>
+
+<section id="loginScreen">
+ <form class="login-card" id="loginForm">
+  <img class="logo" src="images/logos/strix.png" alt="STRIX" onerror="this.style.display='none'">
+  <h1>Panel de administración</h1>
+  <p>Acceso exclusivo para administradores</p>
+  <div class="field"><label>Correo electrónico</label><input id="loginEmail" type="email" placeholder="admin@strixstore.com" required autocomplete="username"></div>
+  <div class="field"><label>Contraseña</label><input id="loginPassword" type="password" placeholder="Tu contraseña" required autocomplete="current-password"></div>
+  <button class="btn" id="loginButton">Iniciar sesión</button>
+  <div class="login-error" id="loginError"></div>
+ </form>
+</section>
+
+<div id="app" class="hidden">
+ <div class="mobile-overlay" id="overlay" onclick="toggleSidebar()"></div>
+ <aside class="sidebar" id="sidebar">
+  <div class="brand">
+   <img src="images/logos/strix.png" alt="STRIX" onerror="this.style.display='none'">
+   <small>ADMINISTRATION PANEL</small>
+  </div>
+  <div class="nav">
+   <div class="nav-label">GENERAL</div>
+   <button class="active" data-page="dashboard"><span>◫</span> Inicio</button>
+   <button data-page="orders"><span>▤</span> Pedidos</button>
+   <button data-page="payments"><span>▣</span> Pagos</button>
+   <div class="nav-label">TIENDA</div>
+   <button data-page="catalog"><span>▦</span> Catálogo</button>
+   <button data-page="games"><span>◉</span> Mantenimiento</button>
+   <button data-page="coupons"><span>％</span> Cupones</button>
+   <button data-page="redeem"><span>⌁</span> Códigos de canje</button>
+   <div class="nav-label">CLIENTES</div>
+   <button data-page="users"><span>♙</span> Usuarios</button>
+   <button data-page="points"><span>✦</span> Strix Points</button>
+   <button data-page="comments"><span>☆</span> Comentarios</button>
+   <button data-page="support"><span>◌</span> Soporte</button>
+   <div class="nav-label">SISTEMA</div>
+   <button data-page="emails"><span>✉</span> Correos</button>
+   <button data-page="verifications"><span>⌕</span> Verificaciones UID</button>
+   <button data-page="security"><span>⬡</span> Seguridad IP</button>
+  </div>
+  <div class="sidebar-bottom">
+   <div class="admin-user" id="adminEmail">Administrador</div>
+   <button class="nav-button btn secondary" style="width:100%" onclick="logout()">↪ Cerrar sesión</button>
+  </div>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+   <div class="topbar-title" id="topTitle">Resumen general</div>
+   <div class="topbar-right"><span class="status-dot"></span><span class="muted" style="font-size:11px">STRIX API</span><button class="btn secondary small" onclick="refreshPage()">↻ Actualizar</button></div>
+  </header>
+  <div class="content" id="content"><div class="loading">Cargando panel...</div></div>
+ </main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" style="position:fixed;right:18px;bottom:18px;z-index:200"></div>
+
+<script>
+const API='https://jxseph-backend.onrender.com';
+const TOKEN_KEY='strix.admin.token';
+let token=sessionStorage.getItem(TOKEN_KEY)||localStorage.getItem(TOKEN_KEY)||'';
+let currentPage='dashboard';
+let cache={};
+let activeChat=null;
+let chatTimer=null;
+
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=value=>'Bs '+Number(value||0).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const date=value=>value?new Date(value).toLocaleString('es-VE'):'—';
+const idOf=x=>x?String(x._id||x.id||''):'';
+const pick=(obj,...keys)=>{for(const k of keys)if(obj?.[k]!==undefined&&obj[k]!==null)return obj[k];return ''};
+const arrayFrom=(data,...keys)=>{if(Array.isArray(data))return data;for(const k of keys)if(Array.isArray(data?.[k]))return data[k];return []};
+
+function toast(message,type='ok'){
+ const el=document.createElement('div');
+ el.textContent=message;
+ el.style.cssText=`background:${type==='error'?'#401c1c':'#1c2b14'};color:${type==='error'?'#ff9292':'#d9ff9a'};border:1px solid ${type==='error'?'#713333':'#3e5425'};padding:12px 16px;border-radius:10px;margin-top:8px;font-size:12px;box-shadow:0 8px 30px #0008;max-width:340px`;
+ $('toastRoot').appendChild(el);setTimeout(()=>el.remove(),4000);
+}
+async function api(path,method='GET',body){
+ const opts={method,headers:{Authorization:'Bearer '+token}};
+ if(body!==undefined){
+  if(body instanceof FormData)opts.body=body;
+  else{opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(body)}
+ }
+ let response;
+ try{response=await fetch(API+path,opts)}catch(e){throw new Error('No se pudo conectar con STRIX API. Comprueba la conexión y el CORS del servidor.')}
+ let data={};try{data=await response.json()}catch(e){}
+ if(response.status===401){logout();throw new Error('Tu sesión expiró. Inicia sesión nuevamente.')}
+ if(!response.ok)throw new Error(data.error||data.message||data.mensaje||`Error HTTP ${response.status}`);
+ return data;
+}
+function logout(){
+ token='';sessionStorage.removeItem(TOKEN_KEY);localStorage.removeItem(TOKEN_KEY);
+ if(chatTimer)clearInterval(chatTimer);
+ $('app').classList.add('hidden');$('loginScreen').classList.remove('hidden');
+}
+async function login(email,password){
+ const response=await fetch(API+'/api/admin/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok||!data.token)throw new Error(data.message||data.error||'No se pudo iniciar sesión.');
+ if(data.user?.role!=='admin')throw new Error('Esta cuenta no tiene permisos de administrador.');
+ token=data.token;sessionStorage.setItem(TOKEN_KEY,token);
+ return data.user;
+}
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();$('loginButton').disabled=true;$('loginButton').textContent='Verificando...';$('loginError').textContent='';
+ try{const user=await login($('loginEmail').value.trim(),$('loginPassword').value);openApp(user)}
+ catch(err){$('loginError').textContent=err.message}
+ finally{$('loginButton').disabled=false;$('loginButton').textContent='Iniciar sesión'}
+});
+async function validateSession(){
+ if(!token)return;
+ try{const d=await api('/api/auth/me');if(d.user?.role!=='admin')throw new Error('No autorizado');openApp(d.user)}
+ catch(e){logout()}
+}
+function openApp(user){
+ $('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');
+ $('adminEmail').textContent=user?.email||'Administrador';
+ navigate('dashboard');
+}
+function toggleSidebar(){
+ $('sidebar').classList.toggle('open');$('overlay').classList.toggle('show');
+}
+document.querySelectorAll('.nav button[data-page]').forEach(btn=>btn.addEventListener('click',()=>navigate(btn.dataset.page)));
+const pageNames={dashboard:'Resumen general',orders:'Pedidos',payments:'Pagos',catalog:'Catálogo',games:'Mantenimiento',coupons:'Cupones',redeem:'Códigos de canje',users:'Usuarios',points:'Strix Points',comments:'Comentarios',support:'Soporte',emails:'Correos',verifications:'Verificaciones UID',security:'Seguridad IP'};
+function navigate(page){
+ currentPage=page;
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ $('topTitle').textContent=pageNames[page]||'STRIX';
+ $('sidebar').classList.remove('open');$('overlay').classList.remove('show');
+ if(chatTimer){clearInterval(chatTimer);chatTimer=null}
+ renderPage();
+}
+function refreshPage(){cache={};renderPage()}
+async function load(path,key){
+ if(cache[key])return cache[key];
+ const d=await api(path);cache[key]=d;return d;
+}
+function pageHead(title,desc,button=''){
+ return `<div class="page-head"><div><h1>${title}</h1><p>${desc}</p></div>${button}</div>`;
+}
+function table(headers,rows){
+ if(!rows.length)return `<div class="empty">No hay registros para mostrar.</div>`;
+ return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+}
+function pill(text){
+ const t=String(text||'').toLowerCase();
+ const cls=['completado','entregado','disponible','true','sent','success'].some(x=>t.includes(x))?'green':['cancelado','error','false','bloqueado'].some(x=>t.includes(x))?'red':['pendiente','processing'].some(x=>t.includes(x))?'blue':'';
+ return `<span class="pill ${cls}">${esc(text||'—')}</span>`;
+}
+function modal(title,body,actions=''){
+ $('modalRoot').innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2>${title}</h2><button class="close" onclick="closeModal()">✕</button></div>${body}${actions}</div></div>`;
+}
+function closeModal(){$('modalRoot').innerHTML=''}
+function field(label,name,value='',type='text',placeholder=''){
+ return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" placeholder="${esc(placeholder)}"></div>`;
+}
+function selectField(label,name,options,value=''){
+ return `<div class="field"><label>${label}</label><select name="${name}">${options.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(value)?'selected':''}>${esc(o[1])}</option>`).join('')}</select></div>`;
+}
+function formData(form){return Object.fromEntries(new FormData(form).entries())}
+async function renderPage(){
+ $('content').innerHTML='<div class="loading">Cargando información...</div>';
+ try{
+  const renderers={dashboard:dashboard,orders:orders,payments:payments,catalog:catalog,games:games,coupons:coupons,redeem:redeem,users:users,points:points,comments:comments,support:support,emails:emails,verifications:verifications,security:security};
+  await (renderers[currentPage]||dashboard)();
+ }catch(e){$('content').innerHTML=`<div class="panel"><h3>No se pudo cargar este apartado</h3><p class="muted">${esc(e.message)}</p><button class="btn" onclick="refreshPage()">Reintentar</button></div>`}
+}
+
+/* INICIO */
+async function dashboard(){
+ const d=await load('/api/admin/stats','stats'),s=d.stats||{};
+ $('content').innerHTML=pageHead('Resumen general','Actividad y rendimiento de tu tienda STRIX')+
+ `<div class="cards">
+ ${stat('Usuarios',s.users,'Cuentas registradas')}
+ ${stat('Pedidos',s.orders,'Pedidos recibidos')}
+ ${stat('Completados',s.completed,'Pedidos procesados')}
+ ${stat('Pendientes',s.pending,'Por revisar')}
+ ${stat('Ingresos',money(s.revenueBs),'Ventas completadas')}
+ ${stat('Conversaciones',s.chats,'Chats de soporte')}
+ ${stat('Comentarios',s.reviews,'Valoraciones publicadas')}
+ </div>
+ <div class="grid-two"><div class="panel"><div class="panel-head"><h3>Accesos rápidos</h3></div>
+ <div class="actions">${quick('Pedidos','orders')}${quick('Catálogo','catalog')}${quick('Usuarios','users')}${quick('Soporte','support')}</div></div>
+ <div class="panel"><div class="panel-head"><h3>Conexión</h3>${pill('API conectada')}</div><p class="muted">Servidor: jxseph-backend.onrender.com</p><p class="muted">Base de datos: estadísticas recibidas del backend.</p></div></div>`;
+}
+function stat(label,value,sub){return `<div class="stat"><small>${label}</small><strong>${value??'—'}</strong><em>${sub}</em></div>`}
+function quick(label,page){return `<button class="btn secondary" onclick="navigate('${page}')">${label} ↗</button>`}
+
+/* PEDIDOS */
+async function orders(){
+ const data=await load('/api/admin/pedidos','orders');
+ const list=arrayFrom(data,'orders');
+ const rows=list.map(o=>`<tr>
+ <td><strong>${esc(o.orderId)}</strong><br><span class="muted">${date(o.createdAt)}</span></td>
+ <td>${esc(o.productName||o.category||o.productId)}<br><span class="muted">${esc(o.packageType)}</span></td>
+ <td>${esc(o.email||o.identifier)}<br><span class="muted">${esc(o.phone)}</span></td>
+ <td>${esc(o.uidFreeFire||'—')}<br><span class="muted">${esc(o.playerName)}</span></td>
+ <td><strong>${money(o.amountBs)}</strong></td><td>${pill(o.status)}</td>
+ <td><div class="actions">
+ <button class="btn small secondary" onclick="orderDetail('${o._id}')">Ver</button>
+ <button class="btn small" onclick="changeOrder('${o._id}','Completado')">Completar</button>
+ <button class="btn small secondary" onclick="changeOrder('${o._id}','Pendiente')">Pendiente</button>
+ <button class="btn small danger" onclick="changeOrder('${o._id}','Cancelado')">Cancelar</button>
+ </div></td></tr>`).reverse();
+ $('content').innerHTML=pageHead('Pedidos','Gestiona compras, estados y entregas')+
+ `<div class="panel"><div class="toolbar"><input class="search" id="orderSearch" placeholder="Buscar pedido, correo o producto..." oninput="filterTable(this,'ordersTable')"><span class="muted">${list.length} pedidos</span></div><div id="ordersTable">${table(['Pedido / fecha','Producto / paquete','Cliente','Jugador','Total','Estado','Acciones'],rows)}</div></div>`;
+}
+function filterTable(input,id){
+ const q=input.value.toLowerCase();
+ document.querySelectorAll('#'+id+' tbody tr').forEach(tr=>tr.style.display=tr.innerText.toLowerCase().includes(q)?'':'none');
+}
+async function changeOrder(id,status){
+ if(!confirm(`¿Cambiar el pedido a "${status}"?`))return;
+ try{await api('/api/admin/pedidos/'+id,'PUT',{status});toast('Pedido actualizado.');cache={};orders()}
+ catch(e){toast(e.message,'error')}
+}
+async function orderDetail(id){
+ try{
+  const list=arrayFrom(await api('/api/admin/pedidos'),'orders'),o=list.find(x=>String(x._id)===String(id));
+  if(!o)return toast('Pedido no encontrado.','error');
+  const body=`<div class="grid-two">
+  ${[['Número',o.orderId],['Estado',o.status],['Producto',o.productName],['ID producto',o.productId],['Paquete',o.packageType],['Cantidad',o.quantity],['Correo',o.email||o.identifier],['Teléfono',o.phone],['UID Free Fire',o.uidFreeFire],['Jugador',o.playerName],['Referencia',o.reference],['Método',o.paymentMethod],['Pago verificado',o.paymentVerified?'Sí':'No'],['Descuento',money(o.discountBs)],['Total',money(o.amountBs)],['Puntos asignados',o.pointsAwarded?'Sí':'No'],['IP',o.ipAddress],['Fecha',date(o.createdAt)]].map(x=>`<div><small class="muted">${x[0]}</small><p>${esc(x[1]??'—')}</p></div>`).join('')}</div>
+  ${o.receiptImage?`<div class="field"><label>Comprobante</label><img src="${o.receiptImage}" style="max-width:100%;max-height:350px;object-fit:contain;border-radius:10px"></div>`:''}
+  <p class="muted">Correo: ${esc(o.emailDelivery?.status||'sin información')} ${esc(o.emailDelivery?.lastError||'')}</p>`;
+  modal('Detalle del pedido',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cerrar</button><button class="btn" onclick="retryEmail('${id}')">Reintentar correo</button></div>`);
+ }catch(e){toast(e.message,'error')}
+}
+async function retryEmail(id){
+ try{const d=await api('/api/admin/pedidos/'+id+'/reintentar-correo','POST',{});toast(d.success?'Correo enviado.':(d.error||'No se pudo enviar el correo.'),d.success?'ok':'error');closeModal();cache={};orders()}
+ catch(e){toast(e.message,'error')}
+}
+
+/* PAGOS */
+async function payments(){
+ const d=await load('/api/admin/pagos','payments'),list=arrayFrom(d,'payments');
+ const rows=list.map(p=>`<tr><td>${esc(p.reference)}</td><td>${money(p.amountBs)}</td><td>${esc(p.orderId)}</td><td>${esc(p.phone||'—')}</td><td>${date(p.verifiedAt)}</td><td>${pill('Verificado')}</td></tr>`);
+ $('content').innerHTML=pageHead('Pagos','Referencias de Pago Móvil registradas por el servidor')+
+ `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar referencia o pedido..." oninput="filterTable(this,'paymentsTable')"><span class="muted">${list.length} pagos</span></div><div id="paymentsTable">${table(['Referencia','Monto','Pedido','Teléfono','Fecha de verificación','Estado'],rows)}</div></div>`;
+}
+
+/* CATÁLOGO */
+async function catalog(){
+ const d=await load('/api/admin/catalogo','catalog'),list=arrayFrom(d,'products');
+ const rows=list.map(p=>`<tr><td><div class="product-cell">${p.image?`<img src="${esc(p.image)}" onerror="this.style.display='none'">`:''}<strong>${esc(p.name)}</strong></div><span class="muted">${esc(p.productId)}</span></td>
+ <td>${esc(p.category)}</td><td>${esc(p.rating)} ★</td><td>${esc(p.sales||'—')}</td><td>${pill(p.active?'Activo':'Inactivo')}</td><td>${pill(p.maintenance?'Mantenimiento':'Disponible')}</td>
+ <td><div class="actions"><button class="btn small secondary" onclick="editProduct('${esc(p.productId)}')">Editar</button><button class="btn small danger" onclick="deleteProduct('${esc(p.productId)}')">Eliminar</button></div></td></tr>`);
+ $('content').innerHTML=pageHead('Catálogo','Administra productos, imágenes, precios y paquetes',`<button class="btn" onclick="productModal()">＋ Nuevo producto</button>`)+
+ `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar producto..." oninput="filterTable(this,'catalogTable')"><span class="muted">${list.length} productos</span></div><div id="catalogTable">${table(['Producto','Categoría','Valoración','Ventas','Visibilidad','Estado','Acciones'],rows)}</div></div>`;
+}
+function productModal(p={}){
+ const packages=JSON.stringify(p.packages||[],null,2);
+ const body=`<form id="productForm"><div class="form-grid">
+ ${field('ID del producto','productId',p.productId||'')}
+ ${field('Nombre','name',p.name||'')}
+ ${field('Categoría','category',p.category||'games')}
+ ${field('Valoración','rating',p.rating||'5.0')}
+ ${field('Ventas','sales',p.sales||'')}
+ ${field('Imagen (URL o ruta)','image',p.image||'')}
+ ${field('Imagen de portada','coverImage',p.coverImage||'')}
+ ${field('Puntos por cada 100 Bs','pointsPer100Bs',p.pointsPer100Bs??'','number')}
+ ${`<div class="field full"><label>Descripción</label><textarea name="description">${esc(p.description||'')}</textarea></div>`}
+ ${`<div class="field full"><label>Paquetes (JSON)</label><textarea name="packages" style="min-height:180px;font-family:monospace">${esc(packages)}</textarea><small class="muted">Cada paquete usa packageId, name, description, priceBs y active.</small></div>`}
+ ${selectField('Producto visible','active', [['true','Sí'],['false','No']],String(p.active!==false))}
+ ${selectField('Popular','popular',[['true','Sí'],['false','No']],String(!!p.popular))}
+ ${selectField('En mantenimiento','maintenance',[['true','Sí'],['false','No']],String(!!p.maintenance))}
+ </div></form>`;
+ modal(p.productId?'Editar producto':'Crear producto',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveProduct('${esc(p.productId||'')}')">Guardar producto</button></div>`);
+}
+async function editProduct(id){const p=arrayFrom(await api('/api/admin/catalogo'),'products').find(x=>x.productId===id);if(p)productModal(p)}
+async function saveProduct(oldId){
+ const f=$('productForm');const v=formData(f);
+ try{
+  v.active=v.active==='true';v.popular=v.popular==='true';v.maintenance=v.maintenance==='true';
+  v.pointsPer100Bs=v.pointsPer100Bs===''?null:Number(v.pointsPer100Bs);
+  v.packages=JSON.parse(v.packages||'[]');
+  if(oldId){delete v.productId;await api('/api/admin/catalogo/'+encodeURIComponent(oldId),'PUT',v)}
+  else{v.productId=v.productId.trim().toLowerCase();await api('/api/admin/catalogo','POST',v)}
+  toast('Producto guardado.');closeModal();cache={};catalog();
+ }catch(e){toast(e instanceof SyntaxError?'El JSON de paquetes no es válido.':e.message,'error')}
+}
+async function deleteProduct(id){
+ if(!confirm('¿Eliminar este producto del catálogo?'))return;
+ try{await api('/api/admin/catalogo/'+encodeURIComponent(id),'DELETE');toast('Producto eliminado.');cache={};catalog()}
+ catch(e){toast(e.message,'error')}
+}
+
+/* MANTENIMIENTO */
+async function games(){
+ const d=await load('/api/admin/games-status','games'),list=arrayFrom(d,'games');
+ const rows=list.map(g=>`<tr><td><strong>${esc(g.name)}</strong></td><td>${esc(g.gameId)}</td><td>${pill(g.maintenance?'En mantenimiento':'Disponible')}</td><td><button class="btn small ${g.maintenance?'':'secondary'}" onclick="setMaintenance('${esc(g.gameId)}',${!g.maintenance})">${g.maintenance?'Desactivar mantenimiento':'Activar mantenimiento'}</button></td></tr>`);
+ $('content').innerHTML=pageHead('Mantenimiento','Controla la disponibilidad de cada juego y servicio')+
+ `<div class="panel"><div class="notice">Este apartado actualiza el estado de juegos en el backend. El servidor también sincroniza el estado de mantenimiento con el producto que tenga el mismo productId.</div>${table(['Juego','ID','Estado','Acción'],rows)}</div>`;
+}
+async function setMaintenance(id,value){
+ try{await api('/api/admin/games-status/'+encodeURIComponent(id),'PUT',{maintenance:value});toast('Estado actualizado.');cache={};games()}
+ catch(e){toast(e.message,'error')}
+}
+
+/* USUARIOS */
+async function users(){
+ const d=await load('/api/admin/usuarios','users'),list=arrayFrom(d,'users');
+ const rows=list.map(u=>`<tr><td><strong>${esc(u.nombre)}</strong><br><span class="muted">${esc(u.email)}</span></td><td>${esc(u.telefono||'—')}</td><td>${Number(u.points||0).toLocaleString()}</td><td>${u.totalCompras||0}</td><td>${pill(u.role)}</td><td>${pill(u.active?'Activo':'Deshabilitado')}</td><td><div class="actions"><button class="btn small secondary" onclick="toggleUser('${u._id}',${!u.active})">${u.active?'Deshabilitar':'Activar'}</button><button class="btn small secondary" onclick="changeRole('${u._id}','${u.role==='admin'?'user':'admin'}')">${u.role==='admin'?'Hacer usuario':'Hacer admin'}</button></div></td></tr>`);
+ $('content').innerHTML=pageHead('Usuarios','Cuentas registradas y permisos de acceso')+
+ `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar por nombre o correo..." oninput="filterTable(this,'usersTable')"><span class="muted">${list.length} usuarios</span></div><div id="usersTable">${table(['Usuario','Teléfono','Puntos','Compras','Rol','Estado','Acciones'],rows)}</div></div>`;
+}
+async function toggleUser(id,active){
+ if(!confirm(active?'¿Activar esta cuenta?':'¿Deshabilitar esta cuenta?'))return;
+ try{await api('/api/admin/usuarios/'+id,'PATCH',{active});toast('Usuario actualizado.');cache={};users()}
+ catch(e){toast(e.message,'error')}
+}
+async function changeRole(id,role){
+ if(!confirm('¿Cambiar los permisos de esta cuenta?'))return;
+ try{await api('/api/admin/usuarios/'+id,'PATCH',{role});toast('Rol actualizado.');cache={};users()}
+ catch(e){toast(e.message,'error')}
+}
+
+/* CUPONES */
+async function coupons(){
+ const d=await load('/api/admin/cupones','coupons'),list=arrayFrom(d,'coupons');
+ const rows=list.map(c=>`<tr><td><strong>${esc(c.code)}</strong></td><td>${c.discountPercent}%</td><td>${c.usedCount||0} / ${c.usageLimit||'∞'}</td><td>${date(c.expiresAt)}</td><td>${pill(c.active?'Activo':'Inactivo')}</td><td><div class="actions"><button class="btn small secondary" onclick="editCoupon('${c._id}')">Editar</button><button class="btn small danger" onclick="deleteCoupon('${c._id}')">Eliminar</button></div></td></tr>`);
+ $('content').innerHTML=pageHead('Cupones','Crea descuentos y limita su uso',`<button class="btn" onclick="couponModal()">＋ Crear cupón</button>`)+
+ `<div class="panel">${table(['Código','Descuento','Usos','Vencimiento','Estado','Acciones'],rows)}</div>`;
+}
+function couponModal(c={}){
+ const body=`<form id="couponForm"><div class="form-grid">
+ ${field('Código','code',c.code||'')}
+ ${field('Descuento (%)','discountPercent',c.discountPercent||'','number')}
+ ${field('Límite de usos (0 = ilimitado)','usageLimit',c.usageLimit??0,'number')}
+ ${field('Fecha de inicio','startsAt',c.startsAt?new Date(c.startsAt).toISOString().slice(0,16):'','datetime-local')}
+ ${field('Fecha de vencimiento','expiresAt',c.expiresAt?new Date(c.expiresAt).toISOString().slice(0,16):'','datetime-local')}
+ ${field('IDs de productos separados por coma','productIds',(c.productIds||[]).join(','))}
+ ${selectField('Estado','active',[['true','Activo'],['false','Inactivo']],String(c.active!==false))}
+ </div></form>`;
+ modal(c._id?'Editar cupón':'Crear cupón',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveCoupon('${c._id||''}')">Guardar</button></div>`);
+}
+async function editCoupon(id){const c=arrayFrom(await api('/api/admin/cupones'),'coupons').find(x=>x._id===id);if(c)couponModal(c)}
+async function saveCoupon(id){
+ const v=formData($('couponForm'));
+ v.code=v.code.trim().toUpperCase();v.discountPercent=Number(v.discountPercent);v.usageLimit=Number(v.usageLimit||0);v.active=v.active==='true';
+ v.productIds=v.productIds.split(',').map(x=>x.trim()).filter(Boolean);
+ v.startsAt=v.startsAt||null;v.expiresAt=v.expiresAt||null;
+ try{if(id){delete v.code;await api('/api/admin/cupones/'+id,'PUT',v)}else await api('/api/admin/cupones','POST',v);
+ toast('Cupón guardado.');closeModal();cache={};coupons()}
+ catch(e){toast(e.message,'error')}
+}
+async function deleteCoupon(id){
+ if(!confirm('¿Eliminar este cupón?'))return;
+ try{await api('/api/admin/cupones/'+id,'DELETE');toast('Cupón eliminado.');cache={};coupons()}
+ catch(e){toast(e.message,'error')}
+}
+
+/* CÓDIGOS DE CANJE */
+async function redeem(){
+ const d=await load('/api/admin/redeem/todos','redeem'),list=arrayFrom(d,'codigos');
+ const rows=list.map(c=>`<tr><td><strong style="letter-spacing:1px">${esc(c.code)}</strong><button class="btn small secondary" onclick="copyText('${esc(c.code)}')">Copiar</button></td><td>${esc(c.game)}</td><td>${esc(c.packageType)}</td><td>${pill(c.estado)}</td><td>${esc(c.canjeadoPor?.uid||'—')}<br><span class="muted">${esc(c.canjeadoPor?.playerName||'')}</span></td><td>${date(c.fechaCreacion)}</td><td><button class="btn small danger" onclick="deleteRedeem('${esc(c.id)}')">Eliminar</button></td></tr>`);
+ $('content').innerHTML=pageHead('Códigos de canje','Genera códigos únicos y consulta si ya fueron utilizados',`<button class="btn" onclick="redeemModal()">＋ Generar código</button>`)+
+ `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar código..." oninput="filterTable(this,'redeemTable')"><span class="muted">${list.length} códigos</span></div><div id="redeemTable">${table(['Código','Juego','Paquete','Estado','Canjeado por','Creación','Acciones'],rows)}</div></div>`;
+}
+function redeemModal(){
+ const body=`<form id="redeemForm"><div class="form-grid">
+ ${field('Juego','game','','text','Ej. Free Fire')}
+ ${field('Paquete','packageType','','text','Ej. 100 diamantes')}
+ </div></form><div class="notice">El código generado será único y quedará guardado en la base de datos.</div>`;
+ modal('Generar código de canje',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="generateRedeem()">Generar código</button></div>`);
+}
+async function generateRedeem(){
+ const v=formData($('redeemForm'));
+ try{const d=await api('/api/admin/redeem/generar','POST',v);closeModal();modal('Código generado',`<div class="notice">Tu código se ha creado correctamente.</div><h2 style="text-align:center;letter-spacing:2px">${esc(d.code)}</h2>`,`<div class="modal-actions"><button class="btn secondary" onclick="copyText('${esc(d.code)}')">Copiar código</button><button class="btn" onclick="closeModal();cache={};redeem()">Listo</button></div>`)}
+ catch(e){toast(e.message,'error')}
+}
+async function deleteRedeem(id){
+ if(!confirm('¿Eliminar este código?'))return;
+ try{await api('/api/admin/redeem/'+encodeURIComponent(id),'DELETE');toast('Código eliminado.');cache={};redeem()}
+ catch(e){toast(e.message,'error')}
+}
+function copyText(text){navigator.clipboard?.writeText(text).then(()=>toast('Copiado.')).catch(()=>toast('No se pudo copiar.','error'))}
+
+/* STRIX POINTS */
+async function points(){
+ const [rd,ud,red]=await Promise.all([
+  load('/api/admin/points/rewards','rewards'),
+  load('/api/admin/points/users','pointUsers'),
+  load('/api/admin/points/redemptions','redemptions')
+ ]);
+ const rewards=arrayFrom(rd,'rewards'),usersList=arrayFrom(ud,'users'),redemptions=arrayFrom(red,'redemptions');
+ const rewardRows=rewards.map(r=>`<tr><td><strong>${esc(r.name)}</strong><br><span class="muted">${esc(r.rewardId)}</span></td><td>${Number(r.pointsCost).toLocaleString()} pts</td><td>${esc(r.type)}</td><td>${r.stock===-1?'∞':r.stock}</td><td>${pill(r.active?'Activa':'Inactiva')}</td><td><div class="actions"><button class="btn small secondary" onclick="editReward('${esc(r.rewardId)}')">Editar</button><button class="btn small danger" onclick="deleteReward('${esc(r.rewardId)}')">Eliminar</button></div></td></tr>`);
+ const redemptionRows=redemptions.map(r=>`<tr><td>${esc(r.redemptionCode)}</td><td>${esc(r.email)}</td><td>${esc(r.rewardName)}</td><td>${r.pointsSpent} pts</td><td>${pill(r.status)}</td><td><select onchange="updateRedemption('${r._id}',this.value)"><option ${r.status==='Pendiente'?'selected':''}>Pendiente</option><option ${r.status==='Entregado'?'selected':''}>Entregado</option><option ${r.status==='Cancelado'?'selected':''}>Cancelado</option></select></td></tr>`);
+ const userRows=usersList.map(u=>`<tr><td>${esc(u.nombre)}</td><td>${esc(u.email)}</td><td><strong>${Number(u.points||0).toLocaleString()}</strong></td><td>${u.totalCompras||0}</td></tr>`);
+ $('content').innerHTML=pageHead('Strix Points','Recompensas, canjes y movimientos de puntos',`<button class="btn" onclick="rewardModal()">＋ Nueva recompensa</button>`)+
+ `<div class="panel"><div class="panel-head"><h3>Recompensas disponibles</h3></div>${table(['Recompensa','Coste','Tipo','Stock','Estado','Acciones'],rewardRows)}</div>
+ <div class="panel"><div class="panel-head"><h3>Canjes de clientes</h3></div>${table(['Código','Cliente','Recompensa','Puntos','Estado','Actualizar estado'],redemptionRows)}</div>
+ <div class="grid-two"><div class="panel"><div class="panel-head"><h3>Usuarios y saldo</h3></div>${table(['Nombre','Correo','Puntos','Compras'],userRows)}</div>
+ <div class="panel"><div class="panel-head"><h3>Ajustar puntos</h3></div><form id="adjustForm"><div class="field"><label>Correo del usuario</label><input name="email" type="email" required></div><div class="field"><label>Cantidad (+ suma / - resta)</label><input name="amount" type="number" required></div><div class="field"><label>Motivo</label><input name="description" required></div><button class="btn">Aplicar ajuste</button></form></div></div>`;
+ $('adjustForm').onsubmit=async e=>{
+  e.preventDefault();const v=formData(e.target);v.amount=Number(v.amount);
+  try{const d=await api('/api/admin/points/adjust','POST',v);toast('Saldo actualizado: '+d.points+' puntos');cache={};points()}
+  catch(err){toast(err.message,'error')}
+ };
+}
+function rewardModal(r={}){
+ const body=`<form id="rewardForm"><div class="form-grid">
+ ${field('ID (opcional al crear)','rewardId',r.rewardId||'')}
+ ${field('Nombre','name',r.name||'')}
+ ${field('Coste en puntos','pointsCost',r.pointsCost||'','number')}
+ ${selectField('Tipo',[ 'type' ][0],[['coupon','Cupón'],['digital','Digital'],['manual','Manual']],r.type||'coupon')}
+ ${field('Stock (-1 ilimitado)','stock',r.stock??-1,'number')}
+ ${selectField('Estado','active',[['true','Activa'],['false','Inactiva']],String(r.active!==false))}
+ <div class="field full"><label>Descripción</label><textarea name="description">${esc(r.description||'')}</textarea></div>
+ </div></form>`;
+ modal(r.rewardId?'Editar recompensa':'Crear recompensa',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveReward('${esc(r.rewardId||'')}')">Guardar</button></div>`);
+}
+async function editReward(id){const r=arrayFrom(await api('/api/admin/points/rewards'),'rewards').find(x=>x.rewardId===id);if(r)rewardModal(r)}
+async function saveReward(id){
+ const v=formData($('rewardForm'));v.pointsCost=Number(v.pointsCost);v.stock=Number(v.stock);v.active=v.active==='true';
+ try{if(id){delete v.rewardId;await api('/api/admin/points/rewards/'+encodeURIComponent(id),'PUT',v)}else await api('/api/admin/points/rewards','POST',v);
+ toast('Recompensa guardada.');closeModal();cache={};points()}
+ catch(e){toast(e.message,'error')}
+}
+async function deleteReward(id){
+ if(!confirm('¿Eliminar esta recompensa?'))return;
+ try{await api('/api/admin/points/rewards/'+encodeURIComponent(id),'DELETE');toast('Recompensa eliminada.');cache={};points()}
+ catch(e){toast(e.message,'error')}
+}
+async function updateRedemption(id,status){
+ try{await api('/api/admin/points/redemptions/'+id,'PATCH',{status});toast('Canje actualizado.');cache={}}
+ catch(e){toast(e.message,'error')}
+}
+
+/* COMENTARIOS */
+async function comments(){
+ const d=await load('/api/admin/comentarios','comments'),list=arrayFrom(d,'reviews');
+ const rows=list.map(r=>`<tr><td>${esc(r.userName)}</td><td>${esc(r.productId)}</td><td>${'★'.repeat(Number(r.rating||0))}</td><td style="max-width:360px">${esc(r.comment)}</td><td>${date(r.createdAt)}</td><td><button class="btn small danger" onclick="deleteComment('${r._id}')">Eliminar</button></td></tr>`);
+ $('content').innerHTML=pageHead('Comentarios','Valoraciones y opiniones de clientes')+`<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar comentario..." oninput="filterTable(this,'commentsTable')"></div><div id="commentsTable">${table(['Cliente','Producto','Valoración','Comentario','Fecha','Acción'],rows)}</div></div>`;
+}
+async function deleteComment(id){
+ if(!confirm('¿Eliminar este comentario?'))return;
+ try{await api('/api/admin/comentarios/'+id,'DELETE');toast('Comentario eliminado.');cache={};comments()}
+ catch(e){toast(e.message,'error')}
+}
+
+/* SOPORTE */
+async function support(){
+ const d=await load('/api/admin/support/chats','chats'),list=arrayFrom(d,'chats');
+ $('content').innerHTML=pageHead('Soporte','Conversaciones de clientes')+
+ `<div class="panel"><div class="support-layout"><div class="chat-list" id="chatList">${list.map(c=>`<div class="chat-item ${activeChat===c._id?'selected':''}" onclick="openChat('${c._id}')"><strong>${esc(c.userName||'Cliente')}</strong><small>${esc(c.userEmail||'Sin correo')} · Chat #${esc(c.chatNumber||'')}</small><small>${date(c.lastActivity)}</small></div>`).join('')||'<div class="empty">No hay conversaciones.</div>'}</div>
+ <div class="chat-box"><div class="panel-head" style="padding:12px 14px;margin:0;border-bottom:1px solid var(--line)"><h3 id="chatTitle">Selecciona una conversación</h3><button class="btn small danger" id="deleteChatBtn" onclick="deleteChat()" disabled>Eliminar chat</button></div><div class="chat-messages" id="chatMessages"><div class="empty">Selecciona un chat para ver los mensajes.</div></div><form class="chat-send" id="chatSend"><input id="chatText" placeholder="Escribe una respuesta..." autocomplete="off" disabled><button class="btn" id="chatSendBtn" disabled>Enviar</button></form></div></div></div>`;
+ $('chatSend').onsubmit=async e=>{
+  e.preventDefault();if(!activeChat)return;
+  const text=$('chatText').value.trim();if(!text)return;
+  try{await api('/api/support/chat/'+activeChat+'/send','POST',{text});$('chatText').value='';await loadChatMessages()}
+  catch(err){toast(err.message,'error')}
+ };
+}
+async function openChat(id){
+ activeChat=id;
+ $('chatTitle').textContent='Chat seleccionado';
+ $('chatText').disabled=false;$('chatSendBtn').disabled=false;$('deleteChatBtn').disabled=false;
+ try{await api('/api/support/chat/'+id+'/admin-action','POST',{action:'join'});await loadChatMessages();if(chatTimer)clearInterval(chatTimer);chatTimer=setInterval(loadChatMessages,5000)}
+ catch(e){toast(e.message,'error')}
+}
+async function loadChatMessages(){
+ if(!activeChat)return;
+ try{
+  const d=await api('/api/support/chat/'+activeChat);
+  $('chatMessages').innerHTML=(d.messages||[]).map(m=>`<div class="message ${m.sender==='admin'?'admin':m.sender==='system'?'system':''}">${m.image?`<img src="${esc(m.image)}" style="max-width:180px;display:block;border-radius:8px">`:''}${esc(m.text)}<small style="display:block;color:#879184;margin-top:5px">${date(m.timestamp)}</small></div>`).join('')||'<div class="empty">Todavía no hay mensajes.</div>';
+  $('chatMessages').scrollTop=$('chatMessages').scrollHeight;
+ }catch(e){if(!String(e.message).includes('Chat no encontrado'))toast(e.message,'error')}
+}
+async function deleteChat(){
+ if(!activeChat||!confirm('¿Eliminar esta conversación?'))return;
+ try{await api('/api/admin/support/chat/'+activeChat,'DELETE');activeChat=null;cache={};support();toast('Chat eliminado.')}
+ catch(e){toast(e.message,'error')}
+}
+
+/* CORREOS */
+async function emails(){
+ const d=await load('/api/admin/history','emails');
+ const list=arrayFrom(d,'emails','history','historyEmails','logs');
+ const rows=list.map(m=>`<tr><td>${esc(m.to||m.email||m.recipient||'—')}</td><td>${esc(m.subject||m.asunto||'—')}</td><td>${pill(m.status||m.estado||'Registrado')}</td><td>${date(m.createdAt||m.timestamp||m.date)}</td><td>${esc(m.error||m.message||'—')}</td></tr>`);
+ $('content').innerHTML=pageHead('Correos','Historial de envíos registrados por el backend')+
+ `<div class="panel"><div class="notice">El historial se consulta directamente desde el servidor. Los reintentos de correos de pedidos completados se realizan desde el apartado Pedidos.</div>${table(['Destinatario','Asunto','Estado','Fecha','Detalle'],rows)}</div>`;
+}
+
+/* VERIFICACIONES UID */
+async function verifications(){
+ const d=await load('/api/admin/verificaciones','verifications'),list=arrayFrom(d,'logs');
+ const rows=list.map(l=>`<tr><td>${esc(l.uid)}</td><td>${esc(l.playerName||'—')}</td><td>${pill(l.success?'Correcto':'Fallido')}</td><td>${esc(l.ip||'—')}</td><td>${esc(l.error||'—')}</td><td>${date(l.createdAt)}</td></tr>`);
+ $('content').innerHTML=pageHead('Verificaciones UID','Registros de validaciones de identificadores')+
+ `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar UID o IP..." oninput="filterTable(this,'verifyTable')"><button class="btn danger small" onclick="clearVerifications()">Borrar todos los registros</button></div><div id="verifyTable">${table(['UID','Jugador','Resultado','IP','Detalle','Fecha'],rows)}</div></div>`;
+}
+async function clearVerifications(){
+ if(!confirm('¿Eliminar todos los registros de verificación UID?'))return;
+ try{await api('/api/admin/verificaciones','DELETE',{clearAll:true});toast('Registros eliminados.');cache={};verifications()}
+ catch(e){toast(e.message,'error')}
+}
+
+/* SEGURIDAD IP */
+async function security(){
+ const d=await load('/api/admin/ips-bloqueadas','ips'),list=arrayFrom(d,'ips');
+ const rows=list.map(i=>`<tr><td><strong>${esc(i.ip)}</strong></td><td>${esc(i.reason||'—')}</td><td>${date(i.createdAt)}</td><td><button class="btn small secondary" onclick="unblockIp('${esc(i.ip)}')">Desbloquear</button></td></tr>`);
+ $('content').innerHTML=pageHead('Seguridad IP','Administra direcciones IP bloqueadas')+
+ `<div class="grid-two"><div class="panel"><div class="panel-head"><h3>Bloquear una IP</h3></div><form id="blockIpForm"><div class="field"><label>Dirección IP</label><input name="ip" required placeholder="Ej. 192.168.1.10"></div><div class="field"><label>Motivo</label><input name="reason" placeholder="Motivo del bloqueo"></div><button class="btn">Bloquear IP</button></form></div><div class="panel"><div class="panel-head"><h3>IPs bloqueadas</h3><span class="pill">${list.length}</span></div>${table(['Dirección IP','Motivo','Fecha','Acción'],rows)}</div></div>`;
+ $('blockIpForm').onsubmit=async e=>{
+  e.preventDefault();try{await api('/api/admin/bloquear-ip','POST',formData(e.target));toast('IP bloqueada.');cache={};security()}
+  catch(err){toast(err.message,'error')}
+ };
+}
+async function unblockIp(ip){
+ if(!confirm('¿Desbloquear '+ip+'?'))return;
+ try{await api('/api/admin/desbloquear-ip','DELETE',{ip});toast('IP desbloqueada.');cache={};security()}
+ catch(e){toast(e.message,'error')}
+}
+
+validateSession();
+</script>
+</body>
+</html>
