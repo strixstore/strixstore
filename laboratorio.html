@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a08">
+<title>STRIX | Laboratorio de pruebas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--bg:#080a08;--panel:#101410;--panel2:#151b15;--line:#252d25;--green:#c6ff00;--muted:#899187;--white:#f5f7f2;--red:#ff5555;--blue:#4d9cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;min-height:100vh;background-image:radial-gradient(ellipse at 15% 0%,#c6ff0010,transparent 35%)}
+button,input{font:inherit}
+button{cursor:pointer}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid var(--line);background:#080a08dd;backdrop-filter:blur(15px);position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:800;letter-spacing:3px;color:white}
+.logo span{color:var(--green)}
+.header-tag{font-size:10px;color:var(--green);border:1px solid #c6ff0040;padding:8px 12px;border-radius:30px;font-weight:800;letter-spacing:1px}
+.container{width:min(1150px,92%);margin:40px auto 80px}
+.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(28px,5vw,42px);margin:12px 0}
+.subtitle{font-size:13px;color:var(--muted);line-height:1.7;max-width:750px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.full{grid-column:1/-1}
+.card-title{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#c6ff0015;border:1px solid #c6ff0040;color:var(--green);font-weight:800;flex-shrink:0}
+h2{font-size:16px;margin:0 0 5px}
+.desc{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+label{display:block;font-size:11px;font-weight:700;color:#d5dbd0;margin:14px 0 8px}
+input{width:100%;background:#090c09;border:1px solid var(--line);border-radius:9px;padding:13px;color:white;outline:none}
+input:focus{border-color:#c6ff0080}
+input[type=file]{font-size:11px}
+button{border:0;border-radius:9px;padding:12px 15px;font-size:11px;font-weight:800}
+button:disabled{opacity:.5;cursor:not-allowed}
+.green{background:var(--green);color:#111}
+.dark{background:#202820;color:white;border:1px solid #303a30}
+.outline{background:transparent;color:white;border:1px solid var(--line)}
+.wide{width:100%;margin-top:12px}
+.row{display:flex;gap:9px;align-items:center}
+.row>*{min-width:0}
+.row input{flex:1}
+.result{display:none;margin-top:13px;padding:12px;border-radius:9px;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.result.show{display:block}
+.ok{background:#c6ff0010;border:1px solid #c6ff0040;color:#dfff9a}
+.error{background:#ff555510;border:1px solid #ff555540;color:#ff9999}
+.info{background:#4d9cff10;border:1px solid #4d9cff40;color:#acd0ff}
+.warning{background:#f6c85f10;border:1px solid #f6c85f40;color:#f6d98e}
+.google{background:white;border-radius:9px;padding:6px;display:flex;justify-content:center;min-height:46px}
+.package-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.package{border:1px solid var(--line);background:#0b0f0b;padding:14px;border-radius:10px;text-align:center;cursor:pointer}
+.package.active{border-color:var(--green);background:#c6ff0010}
+.package strong{display:block;font-size:13px;margin-bottom:5px}
+.package small{font-size:10px;color:var(--muted)}
+.log{background:#080b08;border:1px solid var(--line);border-radius:10px;padding:13px;max-height:250px;overflow:auto}
+.logline{padding:8px 0;border-bottom:1px solid #202720;font-size:11px;color:#cbd2c6;line-height:1.5}
+.logline:last-child{border:0}
+.hidden{display:none!important}
+.account{margin-top:15px;padding:13px;border:1px solid var(--line);border-radius:10px;background:#090c09}
+.account strong{font-size:12px}
+.account p{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.preview{max-width:100%;max-height:180px;object-fit:contain;border-radius:8px;margin-top:8px}
+@media(max-width:700px){header{height:64px;padding:0 4%}.container{margin-top:27px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.package-grid{grid-template-columns:repeat(2,1fr)}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">STRI<span>X</span></div>
+ <div class="header-tag">LABORATORIO</div>
+</header>
+<main class="container">
+ <div class="eyebrow">STRIX STORE / ENTORNO DE PRUEBAS</div>
+ <h1>Laboratorio de pruebas</h1>
+ <p class="subtitle">Entorno independiente para probar los procedimientos de clientes, UID, pedidos y pagos de STRIX. Las operaciones de compra y pago de esta página son simuladas y no afectan a clientes reales.</p>
+ <div class="grid">
+
+  <section class="card">
+   <div class="card-title"><div class="num">01</div><div><h2>Inicio de sesión</h2><p class="desc">Autenticación de clientes con Google.</p></div></div>
+   <div class="google"><div id="googleButton"></div></div>
+   <div id="loginResult" class="result"></div>
+   <div id="accountBox" class="account hidden">
+    <strong id="accountName">Cliente conectado</strong>
+    <p id="accountEmail"></p>
+    <button class="dark" id="logoutBtn">Cerrar sesión</button>
+   </div>
+  </section>
+
+  <section class="card">
+   <div class="card-title"><div class="num">02</div><div><h2>Verificador de UID</h2><p class="desc">Consulta el nombre del jugador en el backend.</p></div></div>
+   <label for="uid">UID del jugador</label>
+   <div class="row"><input id="uid" placeholder="Ingresa tu UID"><button class="green" id="verifyBtn">Verificar</button></div>
+   <div id="uidResult" class="result"></div>
+  </section>
+
+  <section class="card full">
+   <div class="card-title"><div class="num">03</div><div><h2>Simulador de compra</h2><p class="desc">Selecciona un paquete y genera un pedido ficticio.</p></div></div>
+   <label>Selecciona un paquete</label>
+   <div class="package-grid" id="packages">
+    <div class="package active" data-name="100 diamantes" data-price="5"><strong>100 diamantes</strong><small>Bs. 5</small></div>
+    <div class="package" data-name="310 diamantes" data-price="15"><strong>310 diamantes</strong><small>Bs. 15</small></div>
+    <div class="package" data-name="520 diamantes" data-price="24"><strong>520 diamantes</strong><small>Bs. 24</small></div>
+    <div class="package" data-name="1060 diamantes" data-price="48"><strong>1060 diamantes</strong><small>Bs. 48</small></div>
+    <div class="package" data-name="2180 diamantes" data-price="95"><strong>2180 diamantes</strong><small>Bs. 95</small></div>
+    <div class="package" data-name="5600 diamantes" data-price="235"><strong>5600 diamantes</strong><small>Bs. 235</small></div>
+   </div>
+   <label for="buyUid">UID del jugador</label><input id="buyUid" placeholder="UID del jugador">
+   <label for="buyEmail">Correo del comprador</label><input id="buyEmail" type="email" placeholder="correo@ejemplo.com">
+   <label for="quantity">Cantidad</label><input id="quantity" type="number" min="1" max="20" value="1">
+   <div id="purchaseSummary" class="result info show">Paquete: 100 diamantes · Cantidad: 1 · Total: Bs. 5 · SANDBOX</div>
+   <button class="green wide" id="createOrderBtn">Crear pedido de prueba</button>
+   <div id="orderResult" class="result"></div>
+  </section>
+
+  <section class="card">
+   <div class="card-title"><div class="num">04</div><div><h2>Pago móvil de prueba</h2><p class="desc">Formulario y carga de comprobante simulados.</p></div></div>
+   <label for="payPhone">Teléfono de pago</label><input id="payPhone" placeholder="Número de teléfono">
+   <label for="payEmail">Correo</label><input id="payEmail" type="email" placeholder="correo@ejemplo.com">
+   <label for="payReference">Últimos 6 dígitos de referencia</label><input id="payReference" inputmode="numeric" maxlength="6" placeholder="000000">
+   <label for="receipt">Comprobante (imagen)</label><input id="receipt" type="file" accept="image/*">
+   <div id="receiptPreview" class="result info"></div>
+   <button class="green wide" id="simulatePayBtn">Simular envío de pago</button>
+   <div id="paymentResult" class="result"></div>
+  </section>
+
+  <section class="card">
+   <div class="card-title"><div class="num">05</div><div><h2>Verificador de pago</h2><p class="desc">Simula estados de pago sin confirmar cobros reales.</p></div></div>
+   <label for="paymentCode">Código de referencia</label><input id="paymentCode" placeholder="Ej. 123456">
+   <button class="green wide" id="checkPaymentBtn">Verificar pago simulado</button>
+   <div id="checkPaymentResult" class="result"></div>
+  </section>
+
+  <section class="card">
+   <div class="card-title"><div class="num">06</div><div><h2>Conexión API</h2><p class="desc">Comprueba la disponibilidad de los endpoints.</p></div></div>
+   <p class="desc">https://jxseph-backend.onrender.com</p>
+   <button class="green wide" id="apiBtn">Comprobar API</button>
+   <div id="apiResult" class="result"></div>
+  </section>
+
+  <section class="card">
+   <div class="card-title"><div class="num">07</div><div><h2>Registro de actividad</h2><p class="desc">Resultados de las pruebas realizadas.</p></div></div>
+   <div id="log" class="log"><div class="logline">Laboratorio iniciado.</div></div>
+   <button class="dark wide" id="clearLog">Limpiar registro</button>
+  </section>
+ </div>
+</main>
+
+<script>
+(() => {
+'use strict';
+
+const API='https://jxseph-backend.onrender.com';
+const GOOGLE_CLIENT_ID='469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com';
+const TOKEN_KEY='strix.lab.customer.token';
+const USER_KEY='strix.lab.customer.user';
+
+const $=id=>document.getElementById(id);
+let token=localStorage.getItem(TOKEN_KEY)||'';
+let user=null;
+let selected={name:'100 diamantes',price:5};
+let currentOrder=null;
+
+try{user=JSON.parse(localStorage.getItem(USER_KEY)||'null')}catch(e){}
+
+function log(message){
+ const box=$('log');
+ const line=document.createElement('div');
+ line.className='logline';
+ line.textContent=new Date().toLocaleTimeString('es-ES')+' — '+message;
+ box.prepend(line);
+}
+
+function result(id,message,type='info'){
+ const el=$(id);
+ el.className='result show '+type;
+ el.textContent=message;
+}
+
+function saveSession(data){
+ if(!data?.token)throw new Error('El servidor no devolvió un token.');
+ token=data.token;
+ user=data.user||data.usuario||null;
+ localStorage.setItem(TOKEN_KEY,token);
+ localStorage.setItem(USER_KEY,JSON.stringify(user));
+ renderAccount();
+}
+
+function renderAccount(){
+ if(!token){$('accountBox').classList.add('hidden');return}
+ $('accountBox').classList.remove('hidden');
+ $('accountName').textContent=user?.name||user?.displayName||'Cliente STRIX';
+ $('accountEmail').textContent=user?.email||'Sesión autenticada';
+}
+
+async function googleCallback(response){
+ try{
+  if(!response?.credential)throw new Error('No se recibió credencial de Google.');
+  log('Enviando credencial de Google al backend.');
+  const r=await fetch(API+'/api/auth/google',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({credential:response.credential})
+  });
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(data.error||data.message||'Error HTTP '+r.status);
+  saveSession(data);
+  result('loginResult','Inicio de sesión correcto. Sesión de laboratorio guardada.','ok');
+  log('Inicio de sesión de cliente completado.');
+ }catch(e){
+  result('loginResult',e.message,'error');
+  log('Error de Google: '+e.message);
+ }
+}
+window.strixLabGoogleCallback=googleCallback;
+
+function renderGoogle(){
+ if(!window.google?.accounts?.id)return false;
+ try{
+  google.accounts.id.initialize({
+   client_id:GOOGLE_CLIENT_ID,
+   callback:window.strixLabGoogleCallback,
+   auto_select:false
+  });
+  $('googleButton').innerHTML='';
+  google.accounts.id.renderButton($('googleButton'),{
+   theme:'filled_white',size:'large',shape:'rectangular',
+   text:'continue_with',width:270
+  });
+  return true;
+ }catch(e){
+  result('loginResult','No se pudo cargar Google: '+e.message,'error');
+  return false;
+ }
+}
+
+function waitGoogle(n=0){
+ if(renderGoogle())return;
+ if(n<30)setTimeout(()=>waitGoogle(n+1),300);
+ else result('loginResult','No se pudo cargar Google. Comprueba la conexión y la configuración de dominios autorizados.','error');
+}
+
+$('logoutBtn').addEventListener('click',()=>{
+ token='';user=null;
+ localStorage.removeItem(TOKEN_KEY);
+ localStorage.removeItem(USER_KEY);
+ renderAccount();
+ result('loginResult','Sesión de laboratorio cerrada.','info');
+ log('Sesión cliente cerrada.');
+});
+
+async function verifyUID(){
+ const uid=$('uid').value.trim();
+ if(!uid){result('uidResult','Introduce un UID.','error');return}
+ const btn=$('verifyBtn');
+ btn.disabled=true;btn.textContent='Verificando...';
+ result('uidResult','Consultando al servidor...','info');
+ log('Verificando UID '+uid);
+ try{
+  const r=await fetch(API+'/api/verificar-id',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({uid})
+  });
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||d.message||'HTTP '+r.status);
+  if(d.success===true||d.valid===true){
+   const name=d.playerName||d.AccountName||d.accountName||'';
+   result('uidResult',name?'Jugador encontrado: '+name:'UID verificado correctamente.','ok');
+   log('UID validado correctamente'+(name?' — '+name:''));
+  }else{
+   result('uidResult',d.error||d.message||'No se pudo validar el UID.','error');
+   log('El servicio no pudo validar el UID.');
+  }
+ }catch(e){
+  result('uidResult','Error de verificación: '+e.message,'error');
+  log('Error UID: '+e.message);
+ }finally{btn.disabled=false;btn.textContent='Verificar'}
+}
+$('verifyBtn').addEventListener('click',verifyUID);
+$('uid').addEventListener('keydown',e=>{if(e.key==='Enter')verifyUID()});
+
+function updateSummary(){
+ const qty=Math.max(1,Math.min(20,Number($('quantity').value)||1));
+ $('quantity').value=qty;
+ const total=selected.price*qty;
+ $('purchaseSummary').textContent='Paquete: '+selected.name+' · Cantidad: '+qty+' · Total: Bs. '+total+' · SANDBOX';
+}
+document.querySelectorAll('.package').forEach(el=>{
+ el.addEventListener('click',()=>{
+  document.querySelectorAll('.package').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  selected={name:el.dataset.name,price:Number(el.dataset.price)};
+  updateSummary();
+ });
+});
+$('quantity').addEventListener('input',updateSummary);
+
+$('createOrderBtn').addEventListener('click',()=>{
+ const uid=$('buyUid').value.trim();
+ const email=$('buyEmail').value.trim();
+ if(!uid||!email){result('orderResult','Completa el UID y el correo.','error');return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){result('orderResult','El correo no parece válido.','error');return}
+ const qty=Math.max(1,Math.min(20,Number($('quantity').value)||1));
+ currentOrder={
+  id:'STRIX-TEST-'+Date.now(),
+  uid,email,product:selected.name,quantity:qty,
+  total:selected.price*qty,
+  status:'CREATED_SANDBOX',
+  createdAt:new Date().toISOString()
+ };
+ result('orderResult','Pedido de prueba creado: '+currentOrder.id+' · '+currentOrder.product+' · Total Bs. '+currentOrder.total+'. No se ha enviado al backend ni se ha creado una compra real.','ok');
+ $('payEmail').value=email;
+ log('Pedido sandbox creado: '+currentOrder.id);
+});
+
+$('receipt').addEventListener('change',()=>{
+ const file=$('receipt').files[0];
+ if(!file){$('receiptPreview').className='result';return}
+ if(!file.type.startsWith('image/')){result('receiptPreview','Selecciona un archivo de imagen.','error');return}
+ if(file.size>5*1024*1024){result('receiptPreview','La imagen supera el límite de 5 MB.','error');$('receipt').value='';return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  $('receiptPreview').className='result show info';
+  $('receiptPreview').innerHTML='';
+  const text=document.createElement('div');
+  text.textContent='Comprobante seleccionado: '+file.name;
+  const img=document.createElement('img');
+  img.className='preview';img.src=reader.result;img.alt='Vista previa del comprobante';
+  $('receiptPreview').append(text,img);
+ };
+ reader.readAsDataURL(file);
+});
+
+$('simulatePayBtn').addEventListener('click',()=>{
+ const phone=$('payPhone').value.trim();
+ const email=$('payEmail').value.trim();
+ const ref=$('payReference').value.trim();
+ const file=$('receipt').files[0];
+ if(!currentOrder){result('paymentResult','Primero crea un pedido de prueba.','error');return}
+ if(!phone||!email||!/^\d{6}$/.test(ref)||!file){
+  result('paymentResult','Completa teléfono, correo, referencia de 6 dígitos y selecciona un comprobante.','error');return
+ }
+ result('paymentResult','Comprobante recibido localmente. Iniciando simulación...','info');
+ log('Iniciando simulación del pago para '+currentOrder.id);
+ const steps=[
+  ['Buscando pago en el sistema...',900],
+  ['Comprobando paquete...',1200],
+  ['Pago de prueba revisado. No se consultó al proveedor bancario.',1000]
+ ];
+ let i=0;
+ function next(){
+  if(i>=steps.length){
+   currentOrder.status='PAYMENT_SIMULATED';
+   result('paymentResult','SIMULACIÓN COMPLETADA. Pedido: '+currentOrder.id+'. Estado: PAYMENT_SIMULATED. No se verificó una transferencia real y no se procesó ninguna recarga.','ok');
+   log('Simulación de pago terminada. No hubo movimiento de dinero.');
+   return
+  }
+  result('paymentResult','⏳ '+steps[i][0],'info');
+  log(steps[i][0]);
+  setTimeout(next,steps[i++][1]);
+ }
+ next();
+});
+
+$('checkPaymentBtn').addEventListener('click',()=>{
+ const code=$('paymentCode').value.trim();
+ if(!code){result('checkPaymentResult','Introduce un código de prueba.','error');return}
+ if(!/^\d{6}$/.test(code)){result('checkPaymentResult','Usa exactamente seis dígitos para esta prueba.','error');return}
+ result('checkPaymentResult','Código '+code+': respuesta simulada — pago pendiente de confirmación. Esta página no consulta al banco ni al proveedor de pagos.','warning');
+ log('Verificador sandbox ejecutado para referencia '+code+'.');
+});
+
+$('apiBtn').addEventListener('click',async()=>{
+ const btn=$('apiBtn');btn.disabled=true;btn.textContent='Comprobando...';
+ result('apiResult','Probando endpoint de autenticación...','info');
+ try{
+  if(!token)throw new Error('No hay sesión cliente. Inicia sesión con Google para comprobar /api/auth/me.');
+  const r=await fetch(API+'/api/auth/me',{headers:{Authorization:'Bearer '+token}});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||d.message||'HTTP '+r.status);
+  result('apiResult','Backend accesible. El endpoint /api/auth/me aceptó el token de cliente.','ok');
+  log('API y sesión cliente comprobadas correctamente.');
+ }catch(e){
+  result('apiResult',e.message,'error');
+  log('Prueba API: '+e.message);
+ }finally{btn.disabled=false;btn.textContent='Comprobar API'}
+});
+
+$('clearLog').addEventListener('click',()=>{
+ $('log').innerHTML='';
+ log('Registro limpiado.');
+});
+
+renderAccount();
+waitGoogle();
+log('Laboratorio listo. Compras y pagos funcionan en modo sandbox local.');
+})();
+</script>
+</body>
+</html>
