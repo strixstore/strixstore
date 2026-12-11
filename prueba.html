@@ -1,0 +1,864 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STRIX LABORATORY</title>
+<style>
+:root{
+ --bg:#080a08;--panel:#101410;--panel2:#151b15;--line:#273027;
+ --green:#c6ff00;--text:#f2f5ef;--muted:#8c9689;
+ --red:#ff5555;--blue:#66aaff;--orange:#ffb454;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;background:#080a08ee;backdrop-filter:blur(14px);z-index:5}
+.logo{font-weight:900;letter-spacing:4px;font-size:23px}.logo span{color:var(--green)}
+.top small{color:var(--muted)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:calc(100vh - 68px)}
+.sidebar{border-right:1px solid var(--line);padding:18px 12px;height:calc(100vh - 68px);position:sticky;top:68px;overflow:auto}
+.main{padding:25px;max-width:1500px;width:100%;margin:auto}
+.section-label{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:800;margin:20px 10px 8px}
+.nav{width:100%;border:0;background:transparent;color:#b6c0b2;text-align:left;padding:11px 12px;border-radius:8px;margin:2px 0;font-size:12px}
+.nav:hover,.nav.active{background:#1b2418;color:var(--green)}
+.nav.active{box-shadow:inset 2px 0 var(--green)}
+h1{font-size:27px;margin:0 0 7px;letter-spacing:-1px}
+h2{font-size:16px;margin:0 0 15px}
+p{color:var(--muted);font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}
+.stat{font-size:27px;font-weight:800;margin-top:9px}
+.muted{color:var(--muted);font-size:11px}
+.green{color:var(--green)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.space{justify-content:space-between}
+label{display:block;font-size:11px;color:#aab4a6;margin:13px 0 6px}
+input,select,textarea{
+ width:100%;background:#090d09;border:1px solid var(--line);color:white;
+ border-radius:8px;padding:11px 12px;outline:none;font-size:12px
+}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+textarea{min-height:220px;resize:vertical;font-family:Consolas,monospace;line-height:1.5}
+button.primary{background:var(--green);color:#10140a;border:0;padding:11px 17px;border-radius:8px;font-weight:900;font-size:12px}
+button.secondary{background:#1a2119;color:white;border:1px solid var(--line);padding:10px 13px;border-radius:8px;font-size:12px}
+button.danger{background:#301616;color:#ff8585;border:1px solid #592626;padding:10px 13px;border-radius:8px;font-size:12px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:15px}
+.pill{font-size:10px;padding:5px 8px;border-radius:5px;background:#202820;color:var(--muted)}
+.pill.get{color:#76b5ff}.pill.post{color:#c6ff00}.pill.put,.pill.patch{color:#ffbd65}.pill.delete{color:#ff7373}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080b08;border:1px solid var(--line);padding:15px;border-radius:9px;color:#dce7d6;font-size:11px;line-height:1.6;max-height:600px;overflow:auto}
+.endpoint{padding:10px;border:1px solid var(--line);border-radius:8px;margin:7px 0;background:#0c100c;cursor:pointer}
+.endpoint:hover,.endpoint.selected{border-color:#78952b;background:#141b11}
+.endpoint .path{font-family:Consolas,monospace;font-size:11px;overflow-wrap:anywhere;margin-top:7px}
+.endpoint .desc{font-size:10px;color:var(--muted);margin-top:5px}
+.endpoint-list{max-height:450px;overflow:auto}
+.result-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.status{font-weight:900;font-size:13px}
+.ok{color:var(--green)}.fail{color:#ff7777}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+.notice{border:1px solid #66502b;background:#211b10;color:#e9c78e;border-radius:9px;padding:12px;font-size:11px;line-height:1.6;margin:12px 0}
+.danger-notice{border-color:#633030;background:#241313;color:#ffb1a8}
+.smallbtn{padding:6px 9px;font-size:10px}
+table{width:100%;border-collapse:collapse;font-size:11px}
+td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{color:var(--muted)}
+#toast{position:fixed;bottom:20px;right:20px;background:#1b2418;border:1px solid #52672a;color:var(--green);padding:12px 16px;border-radius:9px;display:none;z-index:20;font-size:12px}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{height:auto;position:relative;top:0;border-right:0;border-bottom:1px solid var(--line);display:flex;gap:5px;overflow:auto;padding:9px}
+ .section-label{display:none}
+ .nav{white-space:nowrap;width:auto}
+ .main{padding:15px}
+ .grid{grid-template-columns:1fr 1fr}
+ .top{padding:0 15px}
+}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.top small{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="logo">STRI<span>X</span> <small style="font-size:10px;color:#899185;letter-spacing:2px">LAB</small></div>
+ <div class="row">
+  <span class="pill" id="connectionStatus">SIN COMPROBAR</span>
+  <small>API TESTING ENVIRONMENT</small>
+ </div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+ <div class="section-label">GENERAL</div>
+ <button class="nav active" data-view="dashboard">◈ Dashboard</button>
+ <button class="nav" data-view="explorer">⌘ Explorador de APIs</button>
+ <button class="nav" data-view="history">◷ Historial de pruebas</button>
+
+ <div class="section-label">SESIONES</div>
+ <button class="nav" data-view="auth">♙ Autenticación</button>
+ <button class="nav" data-view="tokens">⚿ Tokens y sesiones</button>
+
+ <div class="section-label">MÓDULOS</div>
+ <button class="nav" data-view="payments">▣ Pedidos y pagos</button>
+ <button class="nav" data-view="points">✦ STRIX Points</button>
+ <button class="nav" data-view="catalog">▦ Catálogo y juegos</button>
+ <button class="nav" data-view="coupons">％ Cupones</button>
+ <button class="nav" data-view="redeem">⌁ Códigos de canje</button>
+ <button class="nav" data-view="reviews">★ Reseñas</button>
+ <button class="nav" data-view="favorites">♡ Favoritos</button>
+ <button class="nav" data-view="support">☏ Soporte</button>
+ <button class="nav" data-view="emails">✉ Correos</button>
+ <button class="nav" data-view="security">⛨ Seguridad</button>
+ <button class="nav" data-view="admin">⚙ Administración</button>
+
+ <div class="section-label">CONFIGURACIÓN</div>
+ <button class="nav" data-view="settings">⚙ Conexión</button>
+</aside>
+
+<main class="main">
+
+<section id="view-dashboard">
+ <h1>STRIX Laboratory</h1>
+ <p>Centro de diagnóstico y pruebas de todas las funciones expuestas por el backend.</p>
+ <div class="notice danger-notice">
+  ATENCIÓN: este laboratorio trabaja con tu servidor real. Las operaciones pueden modificar MongoDB, enviar correos, consumir referencias de pago, canjear códigos o bloquear direcciones IP. Utiliza datos de prueba controlados y confirma cada operación delicada.
+ </div>
+ <div class="grid">
+  <div class="card"><div class="muted">URL DEL BACKEND</div><div class="stat" style="font-size:15px" id="dashUrl">Render</div><div class="muted">Servidor configurado</div></div>
+  <div class="card"><div class="muted">PRUEBAS REALIZADAS</div><div class="stat" id="testCount">0</div><div class="muted">En esta sesión del navegador</div></div>
+  <div class="card"><div class="muted">ÚLTIMO RESULTADO</div><div class="stat" id="lastStatus">—</div><div class="muted">Última petición HTTP</div></div>
+ </div>
+ <div class="panel">
+  <div class="row space"><h2>Diagnóstico del servidor</h2><button class="primary" onclick="healthCheck()">Comprobar conexión</button></div>
+  <div id="healthResult" class="muted">Todavía no se ha realizado ninguna comprobación.</div>
+ </div>
+ <div class="panel">
+  <h2>Estado de sesiones</h2>
+  <div class="row space"><span class="muted">Cliente</span><span id="customerState" class="pill">Sin token</span></div>
+  <hr>
+  <div class="row space"><span class="muted">Administrador</span><span id="adminState" class="pill">Sin token</span></div>
+ </div>
+ <div class="panel">
+  <h2>Alcance del laboratorio</h2>
+  <p id="routeCount">Cargando rutas...</p>
+  <p>El explorador incluye los endpoints definidos en el archivo server(8).js que has proporcionado. Las dependencias externas, como Google, Resend, MongoDB, Free Fire y Apps Script, deben estar configuradas en Render para que sus respectivas pruebas funcionen.</p>
+ </div>
+</section>
+
+<section id="view-explorer" class="hidden">
+ <h1>Explorador de APIs</h1>
+ <p>Selecciona una ruta, configura la petición y ejecútala contra el servidor.</p>
+ <div class="panel">
+  <label>Buscar endpoint</label>
+  <input id="routeSearch" placeholder="Buscar por nombre, método o ruta..." oninput="renderRoutes()">
+  <label>Filtrar por módulo</label>
+  <select id="routeCategory" onchange="renderRoutes()"><option value="">Todos los módulos</option></select>
+  <div id="routeList" class="endpoint-list"></div>
+ </div>
+ <div class="panel">
+  <div class="row space">
+   <h2>Configuración de petición</h2>
+   <span class="pill" id="authNeeded">Selecciona una ruta</span>
+  </div>
+  <label>Endpoint</label>
+  <div class="row">
+   <select id="method" style="width:110px">
+    <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option>
+   </select>
+   <input id="path" placeholder="/api/health">
+  </div>
+  <label>Token de autorización</label>
+  <select id="tokenMode">
+   <option value="none">Sin token</option>
+   <option value="customer">Token de cliente</option>
+   <option value="admin">Token de administrador</option>
+  </select>
+  <label>Query string (sin ?)</label>
+  <input id="query" placeholder="productId=freefire">
+  <label>Tipo de contenido</label>
+  <select id="contentType" onchange="toggleUpload()">
+   <option value="json">JSON</option>
+   <option value="multipart">Multipart / formulario</option>
+  </select>
+  <div id="jsonEditor">
+   <label>Body JSON</label>
+   <textarea id="body" spellcheck="false">{}</textarea>
+  </div>
+  <div id="multipartEditor" class="hidden">
+   <label>Campos del formulario (JSON)</label>
+   <textarea id="multipartBody">{"referencia":"","montoEsperado":"","email":"","productId":"","packageType":"","quantity":1}</textarea>
+   <label>Comprobante (JPG, PNG o WEBP, máximo 5 MB)</label>
+   <input type="file" id="receipt" accept="image/jpeg,image/png,image/webp">
+  </div>
+  <div class="notice" id="requestWarning">Comprueba los datos antes de ejecutar la petición.</div>
+  <div class="row">
+   <button class="primary" id="runBtn" onclick="runRequest()">▶ Ejecutar petición</button>
+   <button class="secondary" onclick="formatBody()">Formatear JSON</button>
+   <button class="secondary" onclick="clearResponse()">Limpiar respuesta</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="result-head">
+   <h2>Respuesta del servidor</h2>
+   <span id="responseStatus" class="status">Sin ejecutar</span>
+  </div>
+  <div class="muted" id="responseMeta">Método, tiempo y tamaño aparecerán aquí.</div>
+  <pre id="responseBody">La respuesta JSON aparecerá aquí.</pre>
+  <button class="secondary smallbtn" onclick="copyResponse()">Copiar respuesta</button>
+ </div>
+</section>
+
+<section id="view-history" class="hidden">
+ <h1>Historial de pruebas</h1>
+ <p>Registro local de las peticiones ejecutadas desde este navegador.</p>
+ <div class="panel">
+  <div class="row space"><h2>Últimas peticiones</h2><button class="danger" onclick="clearHistory()">Borrar historial</button></div>
+  <div style="overflow:auto"><table><thead><tr><th>Hora</th><th>Método</th><th>Ruta</th><th>HTTP</th><th>Tiempo</th></tr></thead><tbody id="historyTable"></tbody></table></div>
+ </div>
+</section>
+
+<section id="view-auth" class="hidden">
+ <h1>Autenticación</h1>
+ <p>Prueba registro, verificación de correo, inicio de sesión, Google y recuperación de contraseña.</p>
+ <div class="grid">
+  <div class="card">
+   <h2>Solicitar código</h2>
+   <label>Correo</label><input id="authEmail" type="email" placeholder="cliente@correo.com">
+   <button class="primary" onclick="quick('/api/auth/send-code','POST',{email:val('authEmail')})">Enviar código</button>
+  </div>
+  <div class="card">
+   <h2>Verificar código</h2>
+   <label>Correo</label><input id="verifyEmail" type="email">
+   <label>Código de seis dígitos</label><input id="verifyCode" maxlength="6">
+   <button class="primary" onclick="quick('/api/auth/verify-code','POST',{email:val('verifyEmail'),code:val('verifyCode')})">Verificar</button>
+  </div>
+  <div class="card">
+   <h2>Registrar usuario</h2>
+   <label>Nombre</label><input id="regName">
+   <label>Correo</label><input id="regEmail" type="email">
+   <label>Teléfono</label><input id="regPhone">
+   <label>Contraseña</label><input id="regPass" type="password">
+   <button class="primary" onclick="quick('/api/auth/register','POST',{nombre:val('regName'),email:val('regEmail'),telefono:val('regPhone'),password:val('regPass')})">Registrar</button>
+  </div>
+  <div class="card">
+   <h2>Login cliente</h2>
+   <label>Correo</label><input id="loginEmail" type="email">
+   <label>Contraseña</label><input id="loginPass" type="password">
+   <button class="primary" onclick="loginCustomer()">Iniciar sesión</button>
+  </div>
+  <div class="card">
+   <h2>Login administrador</h2>
+   <label>Correo administrador</label><input id="adminEmail" type="email">
+   <label>Contraseña</label><input id="adminPass" type="password">
+   <button class="primary" onclick="loginAdmin()">Iniciar sesión admin</button>
+  </div>
+  <div class="card">
+   <h2>Google</h2>
+   <label>Google ID token / credential</label>
+   <textarea id="googleCredential" style="min-height:100px" placeholder="Pega aquí el credential devuelto por Google Identity Services"></textarea>
+   <button class="primary" onclick="quick('/api/auth/google','POST',{credential:val('googleCredential')})">Verificar con Google</button>
+  </div>
+  <div class="card">
+   <h2>Recuperar contraseña</h2>
+   <label>Correo</label><input id="forgotEmail" type="email">
+   <button class="primary" onclick="quick('/api/auth/forgot-password','POST',{email:val('forgotEmail')})">Enviar recuperación</button>
+  </div>
+  <div class="card">
+   <h2>Restablecer contraseña</h2>
+   <label>Token del enlace</label><input id="resetToken">
+   <label>Nueva contraseña</label><input id="resetPass" type="password">
+   <button class="primary" onclick="quick('/api/auth/reset-password','POST',{token:val('resetToken'),password:val('resetPass')})">Restablecer</button>
+  </div>
+  <div class="card">
+   <h2>Consultar mi cuenta</h2>
+   <button class="primary" onclick="quick('/api/auth/me','GET',null,'customer')">Consultar sesión cliente</button>
+   <hr>
+   <button class="secondary" onclick="quick('/api/auth/usuario','GET',null,'customer')">Consultar /usuario</button>
+  </div>
+  <div class="card">
+   <h2>Editar mi perfil</h2>
+   <label>Nombre</label><input id="profileName">
+   <label>Teléfono</label><input id="profilePhone">
+   <label>Foto URL</label><input id="profilePhoto">
+   <button class="primary" onclick="quick('/api/auth/usuario','PUT',{nombre:val('profileName'),telefono:val('profilePhone'),foto:val('profilePhoto')},'customer')">Actualizar perfil</button>
+  </div>
+ </div>
+</section>
+
+<section id="view-tokens" class="hidden">
+ <h1>Tokens y sesiones</h1>
+ <p>Gestiona los tokens JWT devueltos por el servidor.</p>
+ <div class="panel">
+  <label>Token de cliente</label><textarea id="customerToken" style="min-height:110px"></textarea>
+  <div class="row"><button class="primary" onclick="saveToken('customer')">Guardar cliente</button><button class="secondary" onclick="clearToken('customer')">Eliminar</button></div>
+  <hr>
+  <label>Token de administrador</label><textarea id="adminToken" style="min-height:110px"></textarea>
+  <div class="row"><button class="primary" onclick="saveToken('admin')">Guardar administrador</button><button class="secondary" onclick="clearToken('admin')">Eliminar</button></div>
+  <div class="notice">Los tokens permiten actuar como la cuenta correspondiente. No compartas este archivo con los tokens guardados ni dejes sesiones activas en equipos públicos.</div>
+ </div>
+</section>
+
+<section id="view-payments" class="hidden">
+ <h1>Pedidos y pagos</h1>
+ <p>Pedidos, comprobantes, verificación de Pago Móvil y cambios de estado.</p>
+ <div class="grid">
+  <div class="card">
+   <h2>Crear pedido pendiente</h2>
+   <label>Correo</label><input id="orderEmail">
+   <label>Producto ID</label><input id="orderProduct" placeholder="freefire">
+   <label>Nombre del producto</label><input id="orderProductName">
+   <label>Paquete</label><input id="orderPackage">
+   <label>Monto Bs</label><input id="orderAmount" type="number">
+   <label>UID Free Fire (si aplica)</label><input id="orderUid">
+   <label>Nombre del jugador</label><input id="orderPlayer">
+   <button class="primary" onclick="quick('/api/pedidos','POST',{email:val('orderEmail'),productId:val('orderProduct'),productName:val('orderProductName'),packageType:val('orderPackage'),amountBs:Number(val('orderAmount')),uidFreeFire:val('orderUid'),playerName:val('orderPlayer')})">Crear pedido real</button>
+  </div>
+  <div class="card">
+   <h2>Verificar Pago Móvil</h2>
+   <label>Correo</label><input id="payEmail">
+   <label>Teléfono</label><input id="payPhone">
+   <label>Producto ID</label><input id="payProduct" placeholder="freefire">
+   <label>Package ID o nombre</label><input id="payPackage">
+   <label>Cantidad</label><input id="payQty" type="number" value="1">
+   <label>Últimos seis dígitos de referencia</label><input id="payRef" maxlength="6">
+   <label>Monto esperado Bs</label><input id="payAmount" type="number">
+   <label>UID (si aplica)</label><input id="payUid">
+   <label>Comprobante</label><input id="payReceipt" type="file" accept="image/jpeg,image/png,image/webp">
+   <button class="primary" onclick="verifyPayment()">Verificar pago real</button>
+   <div class="notice danger-notice">Una referencia bancaria válida puede quedar registrada como utilizada y generar un pedido real. Comprueba que el producto y su precio estén configurados en el catálogo.</div>
+  </div>
+  <div class="card">
+   <h2>Mis pedidos</h2>
+   <button class="primary" onclick="quick('/api/pedidos','GET',null,'customer')">Consultar pedidos</button>
+   <button class="secondary" onclick="quick('/api/compras','GET',null,'customer')">Consultar compras</button>
+  </div>
+  <div class="card">
+   <h2>Todos los pedidos</h2>
+   <button class="primary" onclick="quick('/api/admin/pedidos','GET',null,'admin')">Consultar como admin</button>
+  </div>
+  <div class="card">
+   <h2>Actualizar pedido</h2>
+   <label>MongoDB ID del pedido</label><input id="updateOrderId">
+   <label>Estado</label><select id="updateOrderStatus"><option>Pendiente</option><option>Completado</option><option>Cancelado</option></select>
+   <button class="primary" onclick="updateOrder()">Actualizar estado</button>
+   <div class="notice">Marcar como Completado puede otorgar puntos y enviar un correo real al cliente.</div>
+  </div>
+  <div class="card">
+   <h2>Eliminar pedido</h2>
+   <label>MongoDB ID</label><input id="deleteOrderId">
+   <button class="danger" onclick="deleteOrder()">Eliminar pedido</button>
+  </div>
+  <div class="card">
+   <h2>Reintentar correo de pedido</h2>
+   <label>MongoDB ID del pedido completado</label><input id="retryOrderId">
+   <button class="primary" onclick="quick('/api/admin/pedidos/'+encodeURIComponent(val('retryOrderId'))+'/reintentar-correo','POST',{},'admin')">Reintentar envío real</button>
+  </div>
+  <div class="card">
+   <h2>Pagos registrados</h2>
+   <button class="primary" onclick="quick('/api/admin/pagos','GET',null,'admin')">Consultar pagos</button>
+  </div>
+ </div>
+</section>
+
+<section id="view-points" class="hidden">
+ <h1>STRIX Points</h1>
+ <p>Saldo, movimientos, recompensas, canjes y reglas de acumulación.</p>
+ <div class="grid">
+  <div class="card"><h2>Mi saldo</h2><button class="primary" onclick="quick('/api/points/me','GET',null,'customer')">Consultar puntos</button></div>
+  <div class="card"><h2>Alias de saldo</h2><button class="primary" onclick="quick('/api/strix-points','GET',null,'customer')">Consultar /strix-points</button></div>
+  <div class="card"><h2>Recompensas disponibles</h2><button class="primary" onclick="quick('/api/points/rewards','GET')">Ver recompensas</button></div>
+  <div class="card"><h2>Mis canjes</h2><button class="primary" onclick="quick('/api/points/redemptions','GET',null,'customer')">Ver mis canjes</button></div>
+  <div class="card"><h2>Canjear recompensa</h2><label>Reward ID</label><input id="rewardId"><button class="primary" onclick="quick('/api/points/redeem/'+encodeURIComponent(val('rewardId')),'POST',{},'customer')">Canjear puntos</button></div>
+  <div class="card"><h2>Usuarios y puntos</h2><button class="primary" onclick="quick('/api/admin/points/users','GET',null,'admin')">Ver usuarios</button></div>
+  <div class="card"><h2>Ajustar puntos</h2><label>Correo del usuario</label><input id="adjustEmail"><label>Cantidad (+ o -)</label><input id="adjustAmount" type="number"><label>Descripción</label><input id="adjustDescription"><button class="primary" onclick="quick('/api/admin/points/adjust','POST',{email:val('adjustEmail'),amount:Number(val('adjustAmount')),description:val('adjustDescription')},'admin')">Aplicar ajuste</button></div>
+  <div class="card"><h2>Crear recompensa</h2><label>ID (opcional)</label><input id="newRewardId"><label>Nombre</label><input id="newRewardName"><label>Descripción</label><input id="newRewardDesc"><label>Coste en puntos</label><input id="newRewardCost" type="number"><label>Tipo</label><select id="newRewardType"><option>coupon</option><option>digital</option><option>manual</option></select><label>Stock (-1 ilimitado)</label><input id="newRewardStock" type="number" value="-1"><button class="primary" onclick="quick('/api/admin/points/rewards','POST',{rewardId:val('newRewardId'),name:val('newRewardName'),description:val('newRewardDesc'),pointsCost:Number(val('newRewardCost')),type:val('newRewardType'),stock:Number(val('newRewardStock')),active:true},'admin')">Crear recompensa</button></div>
+  <div class="card"><h2>Editar recompensa</h2><label>Reward ID</label><input id="editRewardId"><label>Nombre</label><input id="editRewardName"><label>Coste</label><input id="editRewardCost" type="number"><label>Stock</label><input id="editRewardStock" type="number"><label>Activa</label><select id="editRewardActive"><option value="true">Sí</option><option value="false">No</option></select><button class="primary" onclick="quick('/api/admin/points/rewards/'+encodeURIComponent(val('editRewardId')),'PUT',{name:val('editRewardName'),pointsCost:Number(val('editRewardCost')),stock:Number(val('editRewardStock')),active:val('editRewardActive')==='true'},'admin')">Guardar cambios</button></div>
+  <div class="card"><h2>Eliminar recompensa</h2><label>Reward ID</label><input id="removeRewardId"><button class="danger" onclick="if(confirm('¿Eliminar recompensa?'))quick('/api/admin/points/rewards/'+encodeURIComponent(val('removeRewardId')),'DELETE',{},'admin')">Eliminar</button></div>
+  <div class="card"><h2>Todos los canjes</h2><button class="primary" onclick="quick('/api/admin/points/redemptions','GET',null,'admin')">Consultar canjes</button></div>
+  <div class="card"><h2>Actualizar estado del canje</h2><label>MongoDB ID</label><input id="redemptionMongoId"><label>Estado</label><select id="redemptionStatus"><option>Pendiente</option><option>Entregado</option><option>Cancelado</option></select><button class="primary" onclick="quick('/api/admin/points/redemptions/'+encodeURIComponent(val('redemptionMongoId')),'PATCH',{status:val('redemptionStatus')},'admin')">Actualizar</button></div>
+  <div class="card"><h2>Regla por producto</h2><label>Product ID</label><input id="pointsProduct"><label>Puntos por cada 100 Bs</label><input id="pointsRate" type="number" value="1"><button class="primary" onclick="quick('/api/admin/points/rules/'+encodeURIComponent(val('pointsProduct')),'PUT',{pointsPer100Bs:Number(val('pointsRate'))},'admin')">Configurar regla</button></div>
+ </div>
+</section>
+
+<section id="view-catalog" class="hidden">
+ <h1>Catálogo y juegos</h1>
+ <p>Productos, paquetes, estados de mantenimiento y catálogo de juegos.</p>
+ <div class="grid">
+  <div class="card"><h2>Catálogo público</h2><button class="primary" onclick="quick('/api/catalogo','GET')">Consultar productos activos</button></div>
+  <div class="card"><h2>Catálogo administrador</h2><button class="primary" onclick="quick('/api/admin/catalogo','GET',null,'admin')">Consultar todos</button></div>
+  <div class="card"><h2>Crear producto</h2><label>Product ID</label><input id="createProductId"><label>Nombre</label><input id="createProductName"><label>Categoría</label><input id="createProductCategory" value="games"><label>Precio de ejemplo: paquete JSON</label><textarea id="createProductPackages" style="min-height:100px">[]</textarea><button class="primary" onclick="createProduct()">Crear producto</button></div>
+  <div class="card"><h2>Editar producto</h2><label>Product ID existente</label><input id="editProductId"><label>JSON de cambios</label><textarea id="editProductBody" style="min-height:140px">{"name":"Nuevo nombre","active":true}</textarea><button class="primary" onclick="quick('/api/admin/catalogo/'+encodeURIComponent(val('editProductId')),'PUT',parseJson('editProductBody'),'admin')">Guardar</button></div>
+  <div class="card"><h2>Eliminar producto</h2><label>Product ID</label><input id="deleteProductId"><button class="danger" onclick="if(confirm('¿Eliminar producto del catálogo?'))quick('/api/admin/catalogo/'+encodeURIComponent(val('deleteProductId')),'DELETE',{},'admin')">Eliminar</button></div>
+  <div class="card"><h2>Estado de juegos</h2><button class="primary" onclick="quick('/api/games-status','GET')">Estado público</button><button class="secondary" onclick="quick('/api/admin/games-status','GET',null,'admin')">Estado admin</button></div>
+  <div class="card"><h2>Cambiar mantenimiento</h2><label>Game ID</label><input id="maintenanceGame"><label>Mantenimiento</label><select id="maintenanceValue"><option value="true">Activado</option><option value="false">Desactivado</option></select><button class="primary" onclick="quick('/api/admin/games-status/'+encodeURIComponent(val('maintenanceGame')),'PUT',{maintenance:val('maintenanceValue')==='true'},'admin')">Actualizar estado</button></div>
+  <div class="card"><h2>Verificar UID Free Fire</h2><label>UID</label><input id="ffUid"><button class="primary" onclick="quick('/api/verificar-id','POST',{uid:val('ffUid')})">Verificar UID</button><button class="secondary" onclick="quick('/verificar?uid='+encodeURIComponent(val('ffUid')),'GET')">Probar ruta antigua</button></div>
+ </div>
+</section>
+
+<section id="view-coupons" class="hidden">
+ <h1>Cupones</h1>
+ <div class="grid">
+  <div class="card"><h2>Validar cupón</h2><label>Código</label><input id="couponValidateCode"><label>Monto Bs</label><input id="couponValidateAmount" type="number"><label>Product ID</label><input id="couponValidateProduct"><button class="primary" onclick="quick('/api/cupones/validar','POST',{code:val('couponValidateCode'),amountBs:Number(val('couponValidateAmount')),productId:val('couponValidateProduct')})">Validar</button></div>
+  <div class="card"><h2>Consultar cupones</h2><button class="primary" onclick="quick('/api/admin/cupones','GET',null,'admin')">Ver todos</button></div>
+  <div class="card"><h2>Crear cupón</h2><label>Código</label><input id="couponNewCode"><label>Descuento %</label><input id="couponNewPercent" type="number"><label>Límite de usos (0 ilimitado)</label><input id="couponNewLimit" type="number" value="0"><label>Product IDs (JSON array)</label><input id="couponNewProducts" value="[]"><button class="primary" onclick="createCoupon()">Crear cupón</button></div>
+  <div class="card"><h2>Editar cupón</h2><label>MongoDB ID</label><input id="couponEditId"><label>JSON de cambios</label><textarea id="couponEditBody" style="min-height:130px">{"active":false}</textarea><button class="primary" onclick="quick('/api/admin/cupones/'+encodeURIComponent(val('couponEditId')),'PUT',parseJson('couponEditBody'),'admin')">Actualizar</button></div>
+  <div class="card"><h2>Eliminar cupón</h2><label>MongoDB ID</label><input id="couponDeleteId"><button class="danger" onclick="if(confirm('¿Eliminar cupón?'))quick('/api/admin/cupones/'+encodeURIComponent(val('couponDeleteId')),'DELETE',{},'admin')">Eliminar</button></div>
+ </div>
+</section>
+
+<section id="view-redeem" class="hidden">
+ <h1>Códigos de canje</h1>
+ <div class="grid">
+  <div class="card"><h2>Verificar código</h2><label>Código</label><input id="redeemVerifyCode"><button class="primary" onclick="quick('/api/redeem/verificar','POST',{code:val('redeemVerifyCode')})">Verificar disponibilidad</button></div>
+  <div class="card"><h2>Canjear código</h2><label>Código</label><input id="redeemUseCode"><label>UID Free Fire si aplica</label><input id="redeemUseUid"><label>Nombre / contacto</label><input id="redeemUseName"><label>Correo</label><input id="redeemUseEmail"><button class="primary" onclick="quick('/api/redeem/canjear','POST',{code:val('redeemUseCode'),uid:val('redeemUseUid'),playerName:val('redeemUseName'),email:val('redeemUseEmail')},'customer')">Canjear</button><div class="notice danger-notice">El código se marcará como utilizado. En Free Fire también se aplica un enfriamiento por UID.</div></div>
+  <div class="card"><h2>Generar código</h2><label>Juego</label><input id="redeemGame" value="Free Fire"><label>Paquete</label><input id="redeemPackage"><button class="primary" onclick="quick('/api/admin/redeem/generar','POST',{game:val('redeemGame'),packageType:val('redeemPackage')},'admin')">Generar código real</button></div>
+  <div class="card"><h2>Todos los códigos</h2><button class="primary" onclick="quick('/api/admin/redeem/todos','GET',null,'admin')">Consultar</button></div>
+  <div class="card"><h2>Eliminar código</h2><label>ID MongoDB o código</label><input id="redeemDeleteId"><button class="danger" onclick="if(confirm('¿Eliminar código?'))quick('/api/admin/redeem/'+encodeURIComponent(val('redeemDeleteId')),'DELETE',{},'admin')">Eliminar</button></div>
+ </div>
+</section>
+
+<section id="view-reviews" class="hidden">
+ <h1>Reseñas y valoraciones</h1>
+ <div class="grid">
+  <div class="card"><h2>Consultar reseñas públicas</h2><label>Product ID</label><input id="reviewPublicProduct"><button class="primary" onclick="quick('/api/productos/'+encodeURIComponent(val('reviewPublicProduct'))+'/comentarios','GET')">Consultar</button></div>
+  <div class="card"><h2>Consultar comentarios</h2><label>Product ID</label><input id="reviewProduct"><button class="primary" onclick="quick('/api/comentarios?productId='+encodeURIComponent(val('reviewProduct')),'GET')">Consultar</button></div>
+  <div class="card"><h2>Publicar reseña</h2><label>Product ID</label><input id="reviewCreateProduct"><label>Estrellas</label><select id="reviewStars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><label>Comentario</label><textarea id="reviewComment" style="min-height:100px"></textarea><button class="primary" onclick="quick('/api/productos/'+encodeURIComponent(val('reviewCreateProduct'))+'/comentarios','POST',{rating:Number(val('reviewStars')),comment:val('reviewComment')},'customer')">Publicar</button><p>El backend exige una compra completada de ese producto.</p></div>
+  <div class="card"><h2>Todas las reseñas</h2><button class="primary" onclick="quick('/api/admin/comentarios','GET',null,'admin')">Consultar</button></div>
+  <div class="card"><h2>Eliminar reseña</h2><label>MongoDB ID</label><input id="reviewDeleteId"><button class="danger" onclick="if(confirm('¿Eliminar reseña?'))quick('/api/admin/comentarios/'+encodeURIComponent(val('reviewDeleteId')),'DELETE',{},'admin')">Eliminar</button></div>
+ </div>
+</section>
+
+<section id="view-favorites" class="hidden">
+ <h1>Favoritos</h1>
+ <div class="grid">
+  <div class="card"><h2>Consultar favoritos</h2><button class="primary" onclick="quick('/api/favoritos','GET',null,'customer')">Consultar</button></div>
+  <div class="card"><h2>Agregar favorito</h2><label>Product ID</label><input id="favoriteAdd"><button class="primary" onclick="quick('/api/favoritos/'+encodeURIComponent(val('favoriteAdd')),'POST',{},'customer')">Agregar</button></div>
+  <div class="card"><h2>Eliminar favorito</h2><label>Product ID</label><input id="favoriteRemove"><button class="danger" onclick="quick('/api/favoritos/'+encodeURIComponent(val('favoriteRemove')),'DELETE',{},'customer')">Eliminar</button></div>
+ </div>
+</section>
+
+<section id="view-support" class="hidden">
+ <h1>Soporte 24/7</h1>
+ <p>Prueba chats de invitados y usuarios, mensajes, imágenes, reacciones y acciones administrativas.</p>
+ <div class="grid">
+  <div class="card"><h2>Crear chat de invitado</h2><label>Nombre</label><input id="chatName" value="Cliente de prueba"><label>Correo</label><input id="chatEmail"><button class="primary" onclick="quick('/api/support/chat/init','POST',{userName:val('chatName'),userEmail:val('chatEmail')})">Crear chat</button></div>
+  <div class="card"><h2>Crear chat autenticado</h2><button class="primary" onclick="quick('/api/support/chat/init','POST',{},'customer')">Crear con sesión cliente</button></div>
+  <div class="card"><h2>Consultar todos los chats</h2><button class="primary" onclick="quick('/api/admin/support/chats','GET',null,'admin')">Consultar</button></div>
+  <div class="card"><h2>Consultar chat</h2><label>Chat ID</label><input id="chatReadId"><label>Access token de invitado (si aplica)</label><input id="chatReadToken"><button class="primary" onclick="quickChatRead()">Consultar mensajes</button></div>
+  <div class="card"><h2>Enviar mensaje</h2><label>Chat ID</label><input id="chatSendId"><label>Access token de invitado</label><input id="chatSendToken"><label>Mensaje</label><textarea id="chatMessage" style="min-height:100px"></textarea><label>Imagen como data URL (opcional)</label><textarea id="chatImage" style="min-height:70px"></textarea><button class="primary" onclick="sendChatMessage()">Enviar</button></div>
+  <div class="card"><h2>Reaccionar a mensaje</h2><label>Chat ID</label><input id="chatReactId"><label>ID del mensaje</label><input id="chatMsgId"><label>Emoji</label><input id="chatEmoji" value="👍"><label>Access token</label><input id="chatReactToken"><button class="primary" onclick="reactChat()">Reaccionar</button></div>
+  <div class="card"><h2>Acción de administrador</h2><label>Chat ID</label><input id="chatAdminId"><label>Acción</label><select id="chatAdminAction"><option value="join">Unirse</option><option value="leave">Salir</option></select><button class="primary" onclick="quick('/api/support/chat/'+encodeURIComponent(val('chatAdminId'))+'/admin-action','POST',{action:val('chatAdminAction')},'admin')">Ejecutar acción</button></div>
+  <div class="card"><h2>Eliminar chat</h2><label>Chat ID</label><input id="chatDeleteId"><button class="danger" onclick="if(confirm('¿Eliminar chat?'))quick('/api/admin/support/chat/'+encodeURIComponent(val('chatDeleteId')),'DELETE',{},'admin')">Eliminar</button></div>
+ </div>
+</section>
+
+<section id="view-emails" class="hidden">
+ <h1>Correos y entregas</h1>
+ <p>Envíos reales por Resend. Requiere RESEND_API_KEY y EMAIL_FROM en Render.</p>
+ <div class="grid">
+  <div class="card"><h2>Enviar correo manual</h2><label>Tipo</label><select id="emailType"><option value="freefire">Free Fire</option><option value="giftcard">Gift Card</option><option value="subscription">Suscripción</option><option value="generic">Genérico</option></select><label>Correo destino</label><input id="emailTo"><label>Datos de plantilla (JSON)</label><textarea id="emailData" style="min-height:170px">{"productName":"Free Fire","packageType":"Prueba","uid":"123456789","playerName":"Jugador de prueba","email":"cliente@correo.com"}</textarea><button class="primary" onclick="sendManualEmail()">Enviar correo real</button></div>
+  <div class="card"><h2>Enviar entrega digital</h2><label>Tipo</label><select id="deliverType"><option value="freefire">Free Fire</option><option value="giftcard">Gift Card</option><option value="subscription">Suscripción</option><option value="generic">Genérico</option></select><label>Correo destino</label><input id="deliverEmail"><label>Datos JSON</label><textarea id="deliverData" style="min-height:150px">{"productName":"Producto de prueba","code":"CODIGO-DE-PRUEBA","email":"cliente@correo.com"}</textarea><button class="primary" onclick="deliverEmail()">Enviar entrega</button></div>
+  <div class="card"><h2>Historial de correos</h2><button class="primary" onclick="quick('/api/admin/history','GET',null,'admin')">Consultar historial</button></div>
+ </div>
+ <div class="notice danger-notice">Estos botones envían mensajes reales a la dirección indicada. No pruebes con direcciones ajenas sin autorización.</div>
+</section>
+
+<section id="view-security" class="hidden">
+ <h1>Seguridad</h1>
+ <div class="grid">
+  <div class="card"><h2>Registros de UID</h2><button class="primary" onclick="quick('/api/admin/verificaciones','GET',null,'admin')">Consultar verificaciones</button></div>
+  <div class="card"><h2>Eliminar registros de UID</h2><label>IDs (JSON array)</label><input id="verificationIds" placeholder='["ID1","ID2"]'><button class="danger" onclick="quick('/api/admin/verificaciones','DELETE',{ids:parseJson('verificationIds')},'admin')">Eliminar seleccionados</button><button class="danger" onclick="if(confirm('¿Borrar TODOS los registros de UID?'))quick('/api/admin/verificaciones','DELETE',{clearAll:true},'admin')">Eliminar todos</button></div>
+  <div class="card"><h2>Bloquear IP</h2><label>IP</label><input id="blockIp"><label>Motivo</label><input id="blockReason"><button class="danger" onclick="if(confirm('¿Bloquear esta IP?'))quick('/api/admin/bloquear-ip','POST',{ip:val('blockIp'),reason:val('blockReason')},'admin')">Bloquear IP</button><p>Si bloqueas tu propia IP, podrías perder acceso al laboratorio.</p></div>
+  <div class="card"><h2>IPs bloqueadas</h2><button class="primary" onclick="quick('/api/admin/ips-bloqueadas','GET',null,'admin')">Consultar</button></div>
+  <div class="card"><h2>Desbloquear IP</h2><label>IP</label><input id="unblockIp"><button class="primary" onclick="quick('/api/admin/desbloquear-ip','DELETE',{ip:val('unblockIp')},'admin')">Desbloquear</button></div>
+ </div>
+</section>
+
+<section id="view-admin" class="hidden">
+ <h1>Administración general</h1>
+ <div class="grid">
+  <div class="card"><h2>Usuarios</h2><button class="primary" onclick="quick('/api/admin/usuarios','GET',null,'admin')">Listar usuarios</button></div>
+  <div class="card"><h2>Modificar usuario</h2><label>MongoDB ID</label><input id="userEditId"><label>Activo</label><select id="userActive"><option value="true">Sí</option><option value="false">No</option></select><label>Rol</label><select id="userRole"><option>user</option><option>admin</option></select><button class="primary" onclick="quick('/api/admin/usuarios/'+encodeURIComponent(val('userEditId')),'PATCH',{active:val('userActive')==='true',role:val('userRole')},'admin')">Actualizar usuario</button></div>
+  <div class="card"><h2>Estadísticas</h2><button class="primary" onclick="quick('/api/admin/stats','GET',null,'admin')">Consultar estadísticas</button></div>
+  <div class="card"><h2>Estado de salud</h2><button class="primary" onclick="healthCheck()">Consultar salud</button></div>
+ </div>
+</section>
+
+<section id="view-settings" class="hidden">
+ <h1>Configuración</h1>
+ <div class="panel">
+  <h2>Conexión del backend</h2>
+  <label>URL base de la API</label>
+  <input id="apiBase" value="https://jxseph-backend.onrender.com">
+  <button class="primary" onclick="saveBase()">Guardar URL</button>
+  <button class="secondary" onclick="healthCheck()">Probar conexión</button>
+  <div class="notice">La URL debe ser la raíz del backend, sin añadir /api al final. El backend debe permitir el origen desde el que abras este HTML mediante FRONTEND_ORIGINS. Si CORS no lo permite, el navegador bloqueará la respuesta.</div>
+ </div>
+ <div class="panel">
+  <h2>Información importante del backend</h2>
+  <p>MongoDB Atlas, Google OAuth, Resend, proveedor de UID Free Fire y Google Apps Script de Pago Móvil son dependencias externas. El HTML no puede habilitarlas ni sustituir sus credenciales.</p>
+  <p>El laboratorio no contiene claves secretas de Render y no intenta leerlas. Tampoco puede comprobar que el código desplegado en Render sea idéntico al archivo server(8).js inspeccionado.</p>
+ </div>
+</section>
+
+</main>
+</div>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const val=id=>$(id)?.value?.trim()??'';
+const getBase=()=>localStorage.getItem('strix_lab_api_base')||'https://jxseph-backend.onrender.com';
+let selectedRoute=null;
+let tests=JSON.parse(sessionStorage.getItem('strix_lab_history')||'[]');
+
+const routes=[
+['General','GET','/','Estado básico del servidor','none',null],
+['General','GET','/api/health','Estado de API y conexión MongoDB','none',null],
+['Free Fire','GET','/verificar?uid=123456789','Verificar UID ruta compatible','none',null],
+['Free Fire','POST','/api/verificar-id','Verificar UID Free Fire','none',{uid:'123456789'}],
+
+['Autenticación','POST','/api/auth/send-code','Enviar código de verificación de correo','none',{email:'cliente@correo.com'}],
+['Autenticación','POST','/api/auth/verify-code','Verificar código de seis dígitos','none',{email:'cliente@correo.com',code:'000000'}],
+['Autenticación','POST','/api/auth/register','Registrar usuario (requiere correo verificado)','none',{nombre:'Cliente Prueba',email:'cliente@correo.com',telefono:'0000000000',password:'Contraseña123'}],
+['Autenticación','POST','/api/auth/login','Iniciar sesión cliente','none',{email:'cliente@correo.com',password:'Contraseña123'}],
+['Autenticación','POST','/api/auth/google','Login Google con credential real','none',{credential:'PEGAR_GOOGLE_ID_TOKEN'}],
+['Autenticación','POST','/api/auth/forgot-password','Solicitar recuperación de contraseña','none',{email:'cliente@correo.com'}],
+['Autenticación','POST','/api/auth/reset-password','Restablecer contraseña mediante token','none',{token:'TOKEN_DEL_ENLACE',password:'NuevaClave123'}],
+['Autenticación','GET','/api/auth/usuario','Consultar usuario autenticado','customer',null],
+['Autenticación','GET','/api/auth/me','Consultar sesión autenticada','customer',null],
+['Autenticación','PUT','/api/auth/usuario','Actualizar perfil de cliente','customer',{nombre:'Cliente actualizado',telefono:'0000000000',foto:''}],
+['Autenticación','POST','/api/admin/auth/login','Login de administrador','none',{email:'admin@strixstore.com',password:'CONTRASEÑA_ADMIN'}],
+
+['Pedidos','POST','/api/pedidos','Crear pedido pendiente','customer',{email:'cliente@correo.com',productId:'freefire',productName:'Free Fire',packageType:'Paquete de prueba',amountBs:100,quantity:1}],
+['Pagos','POST','/api/verificar-pago','Verificar pago real (usar multipart para comprobante)','customer',{referencia:'123456',montoEsperado:'100',email:'cliente@correo.com',productId:'freefire',packageType:'100 diamantes',quantity:1}],
+['Pedidos','GET','/api/pedidos','Consultar pedidos propios','customer',null],
+['Pedidos','GET','/api/compras','Consultar compras propias','customer',null],
+['Pedidos','GET','/api/admin/pedidos','Consultar todos los pedidos','admin',null],
+['Pedidos','PUT','/api/admin/pedidos/:id','Actualizar estado de pedido (reemplazar :id)','admin',{status:'Pendiente'}],
+['Pedidos','DELETE','/api/admin/pedidos/:id','Eliminar pedido (reemplazar :id)','admin',null],
+['Pedidos','POST','/api/admin/pedidos/:id/reintentar-correo','Reintentar correo de pedido completado','admin',{}],
+['Pagos','GET','/api/admin/pagos','Consultar referencias de pago verificadas','admin',null],
+
+['STRIX Points','GET','/api/points/me','Saldo e historial del cliente','customer',null],
+['STRIX Points','GET','/api/strix-points','Alias de saldo e historial','customer',null],
+['STRIX Points','GET','/api/points/rewards','Recompensas activas','none',null],
+['STRIX Points','GET','/api/points/redemptions','Canjes propios','customer',null],
+['STRIX Points','POST','/api/points/redeem/:rewardId','Canjear recompensa (reemplazar :rewardId)','customer',{}],
+['STRIX Points','GET','/api/admin/points/redemptions','Todos los canjes','admin',null],
+['STRIX Points','PATCH','/api/admin/points/redemptions/:id','Actualizar estado de canje','admin',{status:'Entregado'}],
+['STRIX Points','GET','/api/admin/points/rewards','Todas las recompensas','admin',null],
+['STRIX Points','POST','/api/admin/points/rewards','Crear recompensa','admin',{rewardId:'recompensa-prueba',name:'Recompensa de prueba',description:'Prueba de laboratorio',pointsCost:100,type:'manual',stock:5,active:true}],
+['STRIX Points','PUT','/api/admin/points/rewards/:rewardId','Editar recompensa','admin',{name:'Recompensa editada',pointsCost:120,stock:4,active:true}],
+['STRIX Points','DELETE','/api/admin/points/rewards/:rewardId','Eliminar recompensa','admin',null],
+['STRIX Points','GET','/api/admin/points/users','Usuarios y puntos','admin',null],
+['STRIX Points','POST','/api/admin/points/adjust','Ajustar puntos manualmente','admin',{email:'cliente@correo.com',amount:10,description:'Prueba de laboratorio'}],
+['STRIX Points','PUT','/api/admin/points/rules/:productId','Cambiar regla de puntos por producto','admin',{pointsPer100Bs:1}],
+
+['Favoritos','GET','/api/favoritos','Consultar favoritos','customer',null],
+['Favoritos','POST','/api/favoritos/:productId','Agregar favorito','customer',{}],
+['Favoritos','DELETE','/api/favoritos/:productId','Eliminar favorito','customer',null],
+
+['Reseñas','GET','/api/productos/:productId/comentarios','Reseñas públicas de un producto','none',null],
+['Reseñas','GET','/api/comentarios?productId=freefire','Comentarios públicos por producto','none',null],
+['Reseñas','POST','/api/productos/:productId/comentarios','Crear reseña (requiere compra completada)','customer',{rating:5,comment:'Excelente servicio de prueba'}],
+['Reseñas','GET','/api/admin/comentarios','Todas las reseñas','admin',null],
+['Reseñas','DELETE','/api/admin/comentarios/:id','Eliminar reseña','admin',null],
+
+['Catálogo','GET','/api/catalogo','Catálogo público activo','none',null],
+['Catálogo','GET','/api/admin/catalogo','Catálogo completo','admin',null],
+['Catálogo','POST','/api/admin/catalogo','Crear producto','admin',{productId:'producto-prueba',name:'Producto de prueba',category:'games',active:true,packages:[{packageId:'pack1',name:'Paquete de prueba',priceBs:100,active:true}]}],
+['Catálogo','PUT','/api/admin/catalogo/:productId','Editar producto y paquetes','admin',{name:'Producto actualizado',packages:[{packageId:'pack1',name:'Paquete prueba',priceBs:100,active:true}]}],
+['Catálogo','DELETE','/api/admin/catalogo/:productId','Eliminar producto','admin',null],
+['Mantenimiento','GET','/api/games-status','Estado público de mantenimiento','none',null],
+['Mantenimiento','GET','/api/admin/games-status','Estado administrativo de juegos','admin',null],
+['Mantenimiento','PUT','/api/admin/games-status/:gameId','Cambiar mantenimiento de juego','admin',{maintenance:true}],
+
+['Cupones','POST','/api/cupones/validar','Validar cupón','none',{code:'PRUEBA10',amountBs:100,productId:'freefire'}],
+['Cupones','GET','/api/admin/cupones','Listar cupones','admin',null],
+['Cupones','POST','/api/admin/cupones','Crear cupón','admin',{code:'PRUEBA10',discountPercent:10,active:true,usageLimit:0,productIds:[]}],
+['Cupones','PUT','/api/admin/cupones/:id','Actualizar cupón','admin',{active:false}],
+['Cupones','DELETE','/api/admin/cupones/:id','Eliminar cupón','admin',null],
+
+['Códigos de canje','POST','/api/redeem/verificar','Verificar código','none',{code:'STRIX-CODIGO'}],
+['Códigos de canje','POST','/api/redeem/canjear','Canjear código','customer',{code:'STRIX-CODIGO',uid:'123456789',playerName:'Jugador prueba',email:'cliente@correo.com'}],
+['Códigos de canje','POST','/api/admin/redeem/generar','Generar código','admin',{game:'Free Fire',packageType:'100 diamantes'}],
+['Códigos de canje','GET','/api/admin/redeem/todos','Listar códigos de canje','admin',null],
+['Códigos de canje','DELETE','/api/admin/redeem/:id','Eliminar código por ID o código','admin',null],
+
+['Seguridad','GET','/api/admin/verificaciones','Registros de verificaciones UID','admin',null],
+['Seguridad','DELETE','/api/admin/verificaciones','Eliminar registros de verificaciones','admin',{ids:[]}],
+['Seguridad','POST','/api/admin/bloquear-ip','Bloquear IP','admin',{ip:'203.0.113.10',reason:'Prueba controlada'}],
+['Seguridad','GET','/api/admin/ips-bloqueadas','Listar IP bloqueadas','admin',null],
+['Seguridad','DELETE','/api/admin/desbloquear-ip','Desbloquear IP','admin',{ip:'203.0.113.10'}],
+
+['Soporte','POST','/api/support/chat/init','Crear chat o recuperar uno existente','none',{userName:'Cliente Prueba',userEmail:'cliente@correo.com'}],
+['Soporte','GET','/api/support/chat/:id','Leer mensajes de chat','none',null],
+['Soporte','POST','/api/support/chat/:id/send','Enviar mensaje o imagen','none',{text:'Mensaje de prueba'}],
+['Soporte','POST','/api/support/chat/:id/react','Reaccionar a mensaje','none',{msgId:'ID_MENSAJE',emoji:'👍'}],
+['Soporte','GET','/api/admin/support/chats','Listar chats de soporte','admin',null],
+['Soporte','POST','/api/support/chat/:id/admin-action','Acción admin unirse/salir','admin',{action:'join'}],
+['Soporte','DELETE','/api/admin/support/chat/:id','Eliminar chat','admin',null],
+
+['Correos','GET','/api/admin/history','Historial de correos','admin',null],
+['Correos','POST','/api/admin/send-manual','Enviar correo manual Resend','admin',{type:'generic',email:'cliente@correo.com',subject:'Prueba STRIX',message:'Mensaje de prueba'}],
+['Correos','POST','/api/admin/deliver','Enviar entrega digital Resend','admin',{type:'giftcard',email:'cliente@correo.com',productName:'Gift Card',code:'CODIGO-PRUEBA'}],
+
+['Administración','GET','/api/admin/usuarios','Listar usuarios','admin',null],
+['Administración','PATCH','/api/admin/usuarios/:id','Cambiar rol o estado de usuario','admin',{active:true,role:'user'}],
+['Administración','GET','/api/admin/stats','Estadísticas generales','admin',null]
+];
+
+function init(){
+ $('apiBase').value=getBase();
+ $('dashUrl').textContent=getBase().replace('https://','');
+ $('customerToken').value=localStorage.getItem('strix_lab_customer_token')||'';
+ $('adminToken').value=localStorage.getItem('strix_lab_admin_token')||'';
+ const cats=[...new Set(routes.map(r=>r[0]))];
+ $('routeCategory').innerHTML='<option value="">Todos los módulos</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
+ $('routeCount').textContent=routes.length+' definiciones de endpoints cargadas desde server(8).js.';
+ updateSessionStatus();renderHistory();renderRoutes();
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2800)}
+function showView(name){
+ document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));
+ $('view-'+name).classList.remove('hidden');
+ document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.view===name));
+}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+
+function renderRoutes(){
+ const q=val('routeSearch').toLowerCase(),cat=val('routeCategory');
+ const filtered=routes.filter(r=>(!cat||r[0]===cat)&&(!q||(r.join(' ').toLowerCase().includes(q))));
+ $('routeList').innerHTML=filtered.map(r=>{
+  const i=routes.indexOf(r);
+  return `<div class="endpoint ${selectedRoute===i?'selected':''}" onclick="selectRoute(${i})">
+   <div class="row"><span class="pill ${r[1].toLowerCase()}">${r[1]}</span><span class="muted">${esc(r[0])}</span></div>
+   <div class="path">${esc(r[2])}</div><div class="desc">${esc(r[3])}</div>
+  </div>`;
+ }).join('')||'<p>No se encontraron endpoints.</p>';
+}
+function selectRoute(i){
+ selectedRoute=i;const r=routes[i];
+ $('method').value=r[1];$('path').value=r[2];$('body').value=JSON.stringify(r[5]||{},null,2);
+ $('tokenMode').value=r[4]||'none';
+ $('authNeeded').textContent=r[4]==='admin'?'Requiere admin':r[4]==='customer'?'Requiere cliente':'Pública / opcional';
+ $('requestWarning').textContent=r[3]+'. Revisa los parámetros dinámicos como :id, :productId o :rewardId antes de ejecutar.';
+ $('requestWarning').className='notice'+(r[1]==='DELETE'?' danger-notice':'');
+ renderRoutes();
+}
+function toggleUpload(){
+ const is=$('contentType').value==='multipart';
+ $('jsonEditor').classList.toggle('hidden',is);
+ $('multipartEditor').classList.toggle('hidden',!is);
+}
+function formatBody(){
+ try{$('body').value=JSON.stringify(JSON.parse($('body').value),null,2);toast('JSON formateado')}
+ catch(e){toast('JSON no válido: '+e.message)}
+}
+function parseJson(id){try{return JSON.parse(val(id))}catch(e){toast('JSON no válido: '+e.message);throw e}}
+function clearResponse(){
+ $('responseBody').textContent='La respuesta JSON aparecerá aquí.';
+ $('responseStatus').textContent='Sin ejecutar';$('responseMeta').textContent='';
+}
+function copyResponse(){navigator.clipboard?.writeText($('responseBody').textContent).then(()=>toast('Respuesta copiada'))}
+function saveBase(){
+ let b=val('apiBase').replace(/\/+$/,'');
+ if(!/^https?:\/\//i.test(b)){toast('Introduce una URL válida');return}
+ localStorage.setItem('strix_lab_api_base',b);$('dashUrl').textContent=b;toast('URL guardada');
+}
+function saveToken(type){
+ const id=type==='customer'?'customerToken':'adminToken';
+ const key=type==='customer'?'strix_lab_customer_token':'strix_lab_admin_token';
+ localStorage.setItem(key,val(id));updateSessionStatus();toast('Token guardado localmente');
+}
+function clearToken(type){
+ const key=type==='customer'?'strix_lab_customer_token':'strix_lab_admin_token';
+ const id=type==='customer'?'customerToken':'adminToken';
+ localStorage.removeItem(key);$(id).value='';updateSessionStatus();toast('Token eliminado');
+}
+function updateSessionStatus(){
+ const c=!!localStorage.getItem('strix_lab_customer_token'),a=!!localStorage.getItem('strix_lab_admin_token');
+ $('customerState').textContent=c?'Token guardado':'Sin token';
+ $('adminState').textContent=a?'Token guardado':'Sin token';
+ $('customerState').className='pill '+(c?'green':'');
+ $('adminState').className='pill '+(a?'green':'');
+}
+function tokenFor(type){
+ if(type==='customer')return localStorage.getItem('strix_lab_customer_token')||'';
+ if(type==='admin')return localStorage.getItem('strix_lab_admin_token')||'';
+ return '';
+}
+async function request(path,method,body,tokenType='none',opts={}){
+ const base=getBase();
+ const headers={};
+ const token=tokenFor(tokenType);
+ if(token)headers.Authorization='Bearer '+token;
+ let url=path.startsWith('http')?path:base+(path.startsWith('/')?path:'/'+path);
+ let fetchBody;
+ if(opts.formData){fetchBody=body}
+ else if(body!==null&&body!==undefined&&method!=='GET'&&method!=='HEAD'){
+  headers['Content-Type']='application/json';fetchBody=JSON.stringify(body);
+ }
+ const started=performance.now();
+ let response,textBody,data;
+ try{
+  response=await fetch(url,{method,headers,body:fetchBody});
+  textBody=await response.text();
+  try{data=JSON.parse(textBody)}catch{data=textBody}
+ }catch(e){
+  const elapsed=Math.round(performance.now()-started);
+  showResult(0,elapsed,{error:e.message,detail:'No se pudo leer la respuesta. Revisa la URL, CORS y conexión.'},path,method);
+  return {ok:false,error:e.message};
+ }
+ const elapsed=Math.round(performance.now()-started);
+ showResult(response.status,elapsed,data,path,method);
+ const entry={time:new Date().toLocaleString(),method,path,status:response.status,elapsed};
+ tests.unshift(entry);tests=tests.slice(0,150);sessionStorage.setItem('strix_lab_history',JSON.stringify(tests));
+ updateCounters();renderHistory();
+ if(response.ok&&data?.token){
+  if(data.user?.role==='admin'){
+   localStorage.setItem('strix_lab_admin_token',data.token);$('adminToken').value=data.token;
+  }else{
+   localStorage.setItem('strix_lab_customer_token',data.token);$('customerToken').value=data.token;
+  }
+  updateSessionStatus();
+ }
+ return {ok:response.ok,status:response.status,data};
+}
+function showResult(status,elapsed,data,path,method){
+ $('responseStatus').textContent=status?`HTTP ${status} · ${status>=200&&status<300?'ÉXITO':'RESPUESTA CON ERROR'}`:'ERROR DE RED';
+ $('responseStatus').className='status '+(status>=200&&status<300?'ok':'fail');
+ $('responseMeta').textContent=method+' '+path+' · '+elapsed+' ms';
+ $('responseBody').textContent=typeof data==='string'?data:JSON.stringify(data,null,2);
+ $('lastStatus').textContent=status||'ERR';
+}
+async function runRequest(){
+ let path=val('path'),method=$('method').value;
+ if(!path){toast('Introduce una ruta');return}
+ let body=null;
+ try{
+  if(method!=='GET'&&method!=='DELETE'){
+   body=$('contentType').value==='json'?JSON.parse($('body').value||'{}'):null;
+  }
+ }catch(e){toast('JSON inválido: '+e.message);return}
+ if(method==='DELETE'&&!confirm('Vas a ejecutar una operación DELETE sobre el backend real. ¿Continuar?'))return;
+ if(path.includes(':')){toast('Sustituye los parámetros :id / :productId / :rewardId de la ruta');return}
+ if($('contentType').value==='multipart'&&method!=='GET'){
+  const fd=new FormData();
+  const fields=parseJson('multipartBody');
+  Object.entries(fields).forEach(([k,v])=>fd.append(k,typeof v==='object'?JSON.stringify(v):String(v)));
+  const file=$('receipt').files[0];if(file)fd.append('comprobante',file);
+  await request(path,method,fd,$('tokenMode').value,{formData:true});return;
+ }
+ const query=val('query');
+ if(query)path+=(path.includes('?')?'&':'?')+query;
+ if((method==='POST'||method==='PUT'||method==='PATCH')&&confirm('¿Ejecutar esta petición en el servidor real?')===false)return;
+ await request(path,method,body,$('tokenMode').value);
+}
+async function quick(path,method,body,token='none'){
+ if(path.includes(':')){toast('Completa primero el identificador de la ruta');return}
+ if(method==='DELETE'&&!confirm('Esta acción eliminará datos reales. ¿Continuar?'))return;
+ if(['POST','PUT','PATCH'].includes(method)&&!confirm('¿Ejecutar esta operación en el backend real?'))return;
+ await request(path,method,body,token);
+}
+async function healthCheck(){
+ const r=await request('/api/health','GET',null,'none');
+ $('healthResult').textContent=JSON.stringify(r.data??r,null,2);
+ $('connectionStatus').textContent=r.ok?'SERVIDOR ONLINE':'ERROR DE CONEXIÓN';
+}
+async function loginCustomer(){
+ const r=await request('/api/auth/login','POST',{email:val('loginEmail'),password:val('loginPass')});
+ if(r.ok&&r.data?.token){localStorage.setItem('strix_lab_customer_token',r.data.token);$('customerToken').value=r.data.token;updateSessionStatus();toast('Sesión de cliente iniciada')}
+}
+async function loginAdmin(){
+ const r=await request('/api/admin/auth/login','POST',{email:val('adminEmail'),password:val('adminPass')});
+ if(r.ok&&r.data?.token){localStorage.setItem('strix_lab_admin_token',r.data.token);$('adminToken').value=r.data.token;updateSessionStatus();toast('Sesión de administrador iniciada')}
+}
+async function verifyPayment(){
+ const fd=new FormData();
+ const fields={
+  referencia:val('payRef'),montoEsperado:val('payAmount'),email:val('payEmail'),
+  telefono:val('payPhone'),productId:val('payProduct'),packageType:val('payPackage'),
+  quantity:Number(val('payQty')||1),uid:val('payUid')
+ };
+ Object.entries(fields).forEach(([k,v])=>fd.append(k,String(v)));
+ const file=$('payReceipt').files[0];if(file)fd.append('comprobante',file);
+ if(!confirm('La referencia puede consumirse y crearse un pedido real. ¿Quieres verificarla?'))return;
+ await request('/api/verificar-pago','POST',fd,'customer',{formData:true});
+}
+async function updateOrder(){
+ const id=val('updateOrderId');if(!id)return toast('Falta el ID del pedido');
+ if(!confirm('Cambiar el estado puede otorgar puntos y enviar un correo real. ¿Continuar?'))return;
+ await request('/api/admin/pedidos/'+encodeURIComponent(id),'PUT',{status:val('updateOrderStatus')},'admin');
+}
+async function deleteOrder(){
+ const id=val('deleteOrderId');if(!id)return toast('Falta ID');
+ if(!confirm('Esta acción eliminará el pedido de MongoDB. ¿Continuar?'))return;
+ await request('/api/admin/pedidos/'+encodeURIComponent(id),'DELETE',null,'admin');
+}
+async function createProduct(){
+ let packages;try{packages=JSON.parse(val('createProductPackages'))}catch(e){return toast('JSON de paquetes no válido')}
+ await quick('/api/admin/catalogo','POST',{productId:val('createProductId'),name:val('createProductName'),category:val('createProductCategory'),packages,active:true},'admin');
+}
+async function createCoupon(){
+ let productIds;try{productIds=JSON.parse(val('couponNewProducts'))}catch(e){return toast('Product IDs debe ser un JSON array')}
+ await quick('/api/admin/cupones','POST',{code:val('couponNewCode'),discountPercent:Number(val('couponNewPercent')),usageLimit:Number(val('couponNewLimit')),productIds,active:true},'admin');
+}
+async function sendManualEmail(){
+ let data;try{data=JSON.parse(val('emailData'))}catch(e){return toast('JSON no válido')}
+ data.email=val('emailTo');data.type=val('emailType');
+ if(!confirm('Se enviará un correo real por Resend. ¿Continuar?'))return;
+ await request('/api/admin/send-manual','POST',data,'admin');
+}
+async function deliverEmail(){
+ let data;try{data=JSON.parse(val('deliverData'))}catch(e){return toast('JSON no válido')}
+ data.email=val('deliverEmail');data.type=val('deliverType');
+ if(!confirm('Se enviará una entrega real por correo. ¿Continuar?'))return;
+ await request('/api/admin/deliver','POST',data,'admin');
+}
+async function quickChatRead(){
+ const id=val('chatReadId');if(!id)return toast('Falta Chat ID');
+ const headers={};const t=val('chatReadToken');if(t)headers['X-Chat-Token']=t;
+ const token=tokenFor('customer');if(token)headers.Authorization='Bearer '+token;
+ await request('/api/support/chat/'+encodeURIComponent(id),'GET',null,'customer',{headers});
+}
+async function sendChatMessage(){
+ const id=val('chatSendId');if(!id)return toast('Falta Chat ID');
+ const body={text:val('chatMessage'),image:val('chatImage')};
+ const t=val('chatSendToken');
+ await requestWithChatToken('/api/support/chat/'+encodeURIComponent(id)+'/send',body,t);
+}
+async function reactChat(){
+ const id=val('chatReactId');if(!id)return toast('Falta Chat ID');
+ await requestWithChatToken('/api/support/chat/'+encodeURIComponent(id)+'/react',{msgId:val('chatMsgId'),emoji:val('chatEmoji')},val('chatReactToken'));
+}
+async function requestWithChatToken(path,body,chatToken){
+ const headers={'Content-Type':'application/json'};
+ const token=tokenFor('customer');if(token)headers.Authorization='Bearer '+token;
+ if(chatToken)headers['X-Chat-Token']=chatToken;
+ const started=performance.now();
+ try{
+  const r=await fetch(getBase()+path,{method:'POST',headers,body:JSON.stringify(body)});
+  const txt=await r.text();let data;try{data=JSON.parse(txt)}catch{data=txt}
+  showResult(r.status,Math.round(performance.now()-started),data,path,'POST');
+ }catch(e){showResult(0,Math.round(performance.now()-started),{error:e.message},path,'POST')}
+}
+function renderHistory(){
+ $('historyTable').innerHTML=tests.map(t=>`<tr><td>${esc(t.time)}</td><td><span class="pill ${t.method.toLowerCase()}">${esc(t.method)}</span></td><td>${esc(t.path)}</td><td>${esc(t.status)}</td><td>${esc(t.elapsed)} ms</td></tr>`).join('')||'<tr><td colspan="5">Todavía no hay pruebas.</td></tr>';
+ updateCounters();
+}
+function updateCounters(){
+ $('testCount').textContent=tests.length;
+ $('lastStatus').textContent=tests[0]?.status||'—';
+}
+function clearHistory(){
+ if(!confirm('¿Borrar el historial local de pruebas?'))return;
+ tests=[];sessionStorage.removeItem('strix_lab_history');renderHistory();
+}
+init();
+</script>
+</body>
+</html>
