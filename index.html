@@ -1323,8 +1323,8 @@
     }
     async function init(){
       try{
-        let cfg={};try{cfg=await fetch(API+'/api/auth/config',{cache:'no-store'}).then(r=>r.json())}catch(_){}
-        const clientId=cfg.googleClientId||'469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com';
+        
+        const clientId='469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com';
         const setup=()=>{if(!window.google?.accounts?.oauth2)return false;tokenClient=window.google.accounts.oauth2.initTokenClient({client_id:clientId,scope:'openid email profile',prompt:'select_account',callback:authenticate,error_callback:e=>{button.disabled=false;button.title=e?.type==='popup_closed'?'Se cerró la ventana de Google.':'No se pudo abrir el selector de Google.';}});return true;};
         if(setup())return;
         const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.defer=true;s.onload=setup;s.onerror=()=>{button.title='No se pudo cargar Google';};document.head.appendChild(s);
