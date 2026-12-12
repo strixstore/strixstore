@@ -420,7 +420,7 @@ function publicUser(user) {
 // HEALTH
 // -----------------------------------------------------------------------------
 app.get('/', (req, res) => res.json({ service: 'STRIX Store API', status: 'online', version: '2.0.0' }));
-app.get('/api/health', (req, res) => res.json({ success: true, status: 'ok', database: mongoose.connection.readyState === 1 ? 'connected' : 'connecting' }));
+app.get('/api/health', (req, res) => res.json({ success: true, status: 'ok', database: mongoose.connection.readyState === 1 ? 'connected' : 'connecting', integrations: { freeFireAccountsConfigured: loadFreeFireAccounts().length, paymentVerifierConfigured: !!PAGO_MOVIL_SCRIPT_URL } }));
 
 // -----------------------------------------------------------------------------
 // FREE FIRE UID - cache MongoDB + cinco credenciales configuradas en Render
