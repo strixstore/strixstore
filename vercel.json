@@ -1,8 +1,263 @@
 {
   "redirects": [
     {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/admin.html",
       "destination": "/admin",
+      "permanent": true
+    },
+    {
+      "source": "/laboratorio.html",
+      "destination": "/laboratorio",
+      "permanent": true
+    },
+    {
+      "source": "/prueba.html",
+      "destination": "/prueba",
+      "permanent": true
+    },
+    {
+      "source": "/productos/Arenabreackout/arena-breakout-strix.html",
+      "destination": "/productos/arena-breakout",
+      "permanent": true
+    },
+    {
+      "source": "/productos/arena-breakout/index.html",
+      "destination": "/productos/arena-breakout",
+      "permanent": true
+    },
+    {
+      "source": "/productos/bloodstrike/bloodstrike-strix-pase-strike.html",
+      "destination": "/productos/bloodstrike",
+      "permanent": true
+    },
+    {
+      "source": "/productos/bloodstrike/index.html",
+      "destination": "/productos/bloodstrike",
+      "permanent": true
+    },
+    {
+      "source": "/productos/brawlstars/brawl-stars-strix.html",
+      "destination": "/productos/brawl-stars",
+      "permanent": true
+    },
+    {
+      "source": "/productos/brawl-stars/index.html",
+      "destination": "/productos/brawl-stars",
+      "permanent": true
+    },
+    {
+      "source": "/productos/clashofclans/clash-of-clans-strix.html",
+      "destination": "/productos/clash-of-clans",
+      "permanent": true
+    },
+    {
+      "source": "/productos/clash-of-clans/index.html",
+      "destination": "/productos/clash-of-clans",
+      "permanent": true
+    },
+    {
+      "source": "/productos/clashroyale/clash-royale-strix.html",
+      "destination": "/productos/clash-royale",
+      "permanent": true
+    },
+    {
+      "source": "/productos/clash-royale/index.html",
+      "destination": "/productos/clash-royale",
+      "permanent": true
+    },
+    {
+      "source": "/productos/discord/discord-strix.html",
+      "destination": "/productos/discord-nitro",
+      "permanent": true
+    },
+    {
+      "source": "/productos/discord-nitro/index.html",
+      "destination": "/productos/discord-nitro",
+      "permanent": true
+    },
+    {
+      "source": "/productos/disney+/disney-plus-strix.html",
+      "destination": "/productos/disney-plus",
+      "permanent": true
+    },
+    {
+      "source": "/productos/disney-plus/index.html",
+      "destination": "/productos/disney-plus",
+      "permanent": true
+    },
+    {
+      "source": "/productos/duolingo/duolingo-super-strix.html",
+      "destination": "/productos/duolingo",
+      "permanent": true
+    },
+    {
+      "source": "/productos/duolingo/index.html",
+      "destination": "/productos/duolingo",
+      "permanent": true
+    },
+    {
+      "source": "/productos/eneba/eneba-giftcards-strix.html",
+      "destination": "/productos/eneba",
+      "permanent": true
+    },
+    {
+      "source": "/productos/eneba/index.html",
+      "destination": "/productos/eneba",
+      "permanent": true
+    },
+    {
+      "source": "/productos/freefire/index.html",
+      "destination": "/productos/freefire",
+      "permanent": true
+    },
+    {
+      "source": "/productos/freefire/index.html",
+      "destination": "/productos/freefire",
+      "permanent": true
+    },
+    {
+      "source": "/productos/genshinimpact/genshin-impact-strix.html",
+      "destination": "/productos/genshin-impact",
+      "permanent": true
+    },
+    {
+      "source": "/productos/genshin-impact/index.html",
+      "destination": "/productos/genshin-impact",
+      "permanent": true
+    },
+    {
+      "source": "/productos/hbomax/hbo-max-strix.html",
+      "destination": "/productos/hbo-max",
+      "permanent": true
+    },
+    {
+      "source": "/productos/hbo-max/index.html",
+      "destination": "/productos/hbo-max",
+      "permanent": true
+    },
+    {
+      "source": "/productos/minecraft/minecraft-strix.html",
+      "destination": "/productos/minecraft-pc",
+      "permanent": true
+    },
+    {
+      "source": "/productos/minecraft-pc/index.html",
+      "destination": "/productos/minecraft-pc",
+      "permanent": true
+    },
+    {
+      "source": "/productos/mobilelegends/mobile-legends-strix.html",
+      "destination": "/productos/mobile-legends",
+      "permanent": true
+    },
+    {
+      "source": "/productos/mobile-legends/index.html",
+      "destination": "/productos/mobile-legends",
+      "permanent": true
+    },
+    {
+      "source": "/productos/netflix/netflix-strix.html",
+      "destination": "/productos/netflix",
+      "permanent": true
+    },
+    {
+      "source": "/productos/netflix/index.html",
+      "destination": "/productos/netflix",
+      "permanent": true
+    },
+    {
+      "source": "/productos/nintendo/nintendo-giftcards-strix.html",
+      "destination": "/productos/nintendo",
+      "permanent": true
+    },
+    {
+      "source": "/productos/nintendo/index.html",
+      "destination": "/productos/nintendo",
+      "permanent": true
+    },
+    {
+      "source": "/productos/playstation/playstation-giftcards-strix.html",
+      "destination": "/productos/playstation",
+      "permanent": true
+    },
+    {
+      "source": "/productos/playstation/index.html",
+      "destination": "/productos/playstation",
+      "permanent": true
+    },
+    {
+      "source": "/productos/pubgmobile/pubg-mobile-strix.html",
+      "destination": "/productos/pubg-mobile",
+      "permanent": true
+    },
+    {
+      "source": "/productos/pubg-mobile/index.html",
+      "destination": "/productos/pubg-mobile",
+      "permanent": true
+    },
+    {
+      "source": "/productos/roblox/index.html",
+      "destination": "/productos/roblox",
+      "permanent": true
+    },
+    {
+      "source": "/productos/roblox/index.html",
+      "destination": "/productos/roblox",
+      "permanent": true
+    },
+    {
+      "source": "/productos/spotify/spotify-strix.html",
+      "destination": "/productos/spotify",
+      "permanent": true
+    },
+    {
+      "source": "/productos/spotify/index.html",
+      "destination": "/productos/spotify",
+      "permanent": true
+    },
+    {
+      "source": "/productos/steam/steam-giftcards-strix.html",
+      "destination": "/productos/steam",
+      "permanent": true
+    },
+    {
+      "source": "/productos/steam/index.html",
+      "destination": "/productos/steam",
+      "permanent": true
+    },
+    {
+      "source": "/productos/valorant/valorant-points-strix.html",
+      "destination": "/productos/valorant-points",
+      "permanent": true
+    },
+    {
+      "source": "/productos/valorant-points/index.html",
+      "destination": "/productos/valorant-points",
+      "permanent": true
+    },
+    {
+      "source": "/productos/xbox/xbox-giftcards-strix.html",
+      "destination": "/productos/xbox",
+      "permanent": true
+    },
+    {
+      "source": "/productos/xbox/index.html",
+      "destination": "/productos/xbox",
+      "permanent": true
+    },
+    {
+      "source": "/productos/Canva/canva-pro-strix.html",
+      "destination": "/productos/canva",
+      "permanent": true
+    },
+    {
+      "source": "/productos/canva/index.html",
+      "destination": "/productos/canva",
       "permanent": true
     }
   ],
@@ -12,91 +267,107 @@
       "destination": "/admin.html"
     },
     {
-      "source": "/productos/arena-breakout/index.html",
+      "source": "/laboratorio",
+      "destination": "/laboratorio.html"
+    },
+    {
+      "source": "/prueba",
+      "destination": "/prueba.html"
+    },
+    {
+      "source": "/productos/arena-breakout",
       "destination": "/productos/Arenabreackout/arena-breakout-strix.html"
     },
     {
-      "source": "/productos/bloodstrike/index.html",
+      "source": "/productos/bloodstrike",
       "destination": "/productos/bloodstrike/bloodstrike-strix-pase-strike.html"
     },
     {
-      "source": "/productos/brawl-stars/index.html",
+      "source": "/productos/brawl-stars",
       "destination": "/productos/brawlstars/brawl-stars-strix.html"
     },
     {
-      "source": "/productos/clash-of-clans/index.html",
+      "source": "/productos/clash-of-clans",
       "destination": "/productos/clashofclans/clash-of-clans-strix.html"
     },
     {
-      "source": "/productos/clash-royale/index.html",
+      "source": "/productos/clash-royale",
       "destination": "/productos/clashroyale/clash-royale-strix.html"
     },
     {
-      "source": "/productos/discord-nitro/index.html",
+      "source": "/productos/discord-nitro",
       "destination": "/productos/discord/discord-strix.html"
     },
     {
-      "source": "/productos/disney-plus/index.html",
+      "source": "/productos/disney-plus",
       "destination": "/productos/disney+/disney-plus-strix.html"
     },
     {
-      "source": "/productos/duolingo/index.html",
+      "source": "/productos/duolingo",
       "destination": "/productos/duolingo/duolingo-super-strix.html"
     },
     {
-      "source": "/productos/eneba/index.html",
+      "source": "/productos/eneba",
       "destination": "/productos/eneba/eneba-giftcards-strix.html"
     },
     {
-      "source": "/productos/genshin-impact/index.html",
+      "source": "/productos/freefire",
+      "destination": "/productos/freefire/index.html"
+    },
+    {
+      "source": "/productos/genshin-impact",
       "destination": "/productos/genshinimpact/genshin-impact-strix.html"
     },
     {
-      "source": "/productos/hbo-max/index.html",
+      "source": "/productos/hbo-max",
       "destination": "/productos/hbomax/hbo-max-strix.html"
     },
     {
-      "source": "/productos/minecraft-pc/index.html",
+      "source": "/productos/minecraft-pc",
       "destination": "/productos/minecraft/minecraft-strix.html"
     },
     {
-      "source": "/productos/mobile-legends/index.html",
+      "source": "/productos/mobile-legends",
       "destination": "/productos/mobilelegends/mobile-legends-strix.html"
     },
     {
-      "source": "/productos/netflix/index.html",
+      "source": "/productos/netflix",
       "destination": "/productos/netflix/netflix-strix.html"
     },
     {
-      "source": "/productos/nintendo/index.html",
+      "source": "/productos/nintendo",
       "destination": "/productos/nintendo/nintendo-giftcards-strix.html"
     },
     {
-      "source": "/productos/playstation/index.html",
+      "source": "/productos/playstation",
       "destination": "/productos/playstation/playstation-giftcards-strix.html"
     },
     {
-      "source": "/productos/pubg-mobile/index.html",
+      "source": "/productos/pubg-mobile",
       "destination": "/productos/pubgmobile/pubg-mobile-strix.html"
     },
     {
-      "source": "/productos/spotify/index.html",
+      "source": "/productos/roblox",
+      "destination": "/productos/roblox/index.html"
+    },
+    {
+      "source": "/productos/spotify",
       "destination": "/productos/spotify/spotify-strix.html"
     },
     {
-      "source": "/productos/steam/index.html",
+      "source": "/productos/steam",
       "destination": "/productos/steam/steam-giftcards-strix.html"
     },
     {
-      "source": "/productos/valorant-points/index.html",
+      "source": "/productos/valorant-points",
       "destination": "/productos/valorant/valorant-points-strix.html"
     },
     {
-      "source": "/productos/xbox/index.html",
+      "source": "/productos/xbox",
       "destination": "/productos/xbox/xbox-giftcards-strix.html"
     },
     {
-      "source": "/productos/canva/index.html",
+      "source": "/productos/canva",
       "destination": "/productos/Canva/canva-pro-strix.html"
     }
   ]
