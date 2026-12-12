@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'strix.catalog.v1';
+  const API_BASE = 'https://jxseph-backend.onrender.com';
   const DEFAULT_PRODUCTS = [
     // Recargas de juegos
     { id: 'free-fire', name: 'Free Fire', category: 'games', rating: '4.9', sales: '39K vendidos', price: null, image: 'images/games/free-fire.webp', popular: true, maintenance: false, active: true, coverLabel: 'FREE FIRE', coverAlt: 'Free Fire' },
@@ -66,7 +67,7 @@
   function productMarkup(product) {
     const id = escapeHTML(product.id);
     const name = escapeHTML(product.name);
-    const image = product.image ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.coverAlt || product.name)}" loading="lazy">` : '';
+    const image = product.image ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.coverAlt || product.name)}" loading="lazy" decoding="async">` : '';
     const popular = product.popular ? '<span class="popular-badge">POPULAR</span>' : '';
     const maintenance = product.maintenance ? '<div class="maintenance-overlay">En mantenimiento</div>' : '';
     const price = product.price !== null && product.price !== undefined && product.price !== ''
@@ -135,7 +136,68 @@
     });
   }
 
+  // Catálogo local de respaldo inmediato; después MongoDB será la fuente principal.
   renderProducts();
+
+  function mapApiProduct(item){
+    const raw=String(item.category||'games').toLowerCase();
+    const category=raw==='gift-cards'||raw==='gift_cards'?'giftcards':raw==='subscription'||raw==='suscripciones'?'subscriptions':raw;
+    const packages=Array.isArray(item.packages)?item.packages.filter(p=>p&&p.active!==false&&Number.isFinite(Number(p.priceBs))):[];
+    const prices=packages.map(p=>Number(p.priceBs)).filter(n=>n>=0);
+    return {
+      id:String(item.productId||item.id||''),name:String(item.name||item.productId||'Producto'),
+      category:['games','giftcards','subscriptions'].includes(category)?category:'games',
+      rating:item.rating==null?'':String(item.rating),sales:String(item.sales||'0 vendidos'),
+      price:prices.length?Math.min(...prices):null,currency:'Bs ',
+      image:String(item.image||item.coverImage||''),popular:Boolean(item.popular),
+      maintenance:Boolean(item.maintenance),active:item.active!==false,
+      coverLabel:String(item.name||item.productId||''),coverAlt:String(item.name||'')
+    };
+  }
+
+  async function loadRemoteCatalog(){
+    const controller=new AbortController(),timeout=window.setTimeout(()=>controller.abort(),7000);
+    try{
+      const response=await fetch(API_BASE+'/api/catalogo',{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});
+      if(!response.ok)throw new Error('Catálogo API HTTP '+response.status);
+      const data=await response.json();
+      const remote=Array.isArray(data.products)?data.products.map(mapApiProduct).filter(p=>p.id):[];
+      if(remote.length){products=remote;renderProducts();}
+    }catch(error){
+      console.warn('[STRIX] No se pudo cargar el catálogo remoto; se conserva el catálogo de respaldo.',error);
+    }finally{
+      window.clearTimeout(timeout);
+      window.dispatchEvent(new CustomEvent('strix:catalog-ready'));
+    }
+  }
+  loadRemoteCatalog();
+
+  // La IP se detecta exclusivamente en el backend; aquí solo enviamos un ID temporal.
+  function initVisitorTracking(){
+    let sessionId='';
+    try{
+      sessionId=sessionStorage.getItem('strix.visitor.session')||'';
+      if(!sessionId){
+        sessionId=window.crypto&&typeof window.crypto.randomUUID==='function'?window.crypto.randomUUID():
+          'v-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);
+        sessionStorage.setItem('strix.visitor.session',sessionId);
+      }
+    }catch(_){sessionId='v-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);}
+    const ping=()=>{
+      if(document.visibilityState==='hidden')return;
+      fetch(API_BASE+'/api/visitors/ping',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({sessionId,path:window.location.pathname||'/',title:document.title||'STRIX Store'}),
+        keepalive:true
+      }).catch(()=>{});
+    };
+    ping();
+    const heartbeat=window.setInterval(ping,25000);
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ping();});
+    window.addEventListener('pagehide',()=>window.clearInterval(heartbeat),{once:true});
+    window.addEventListener('pageshow',ping);
+  }
+  initVisitorTracking();
 
   // Solo anima la franja verde inferior del header; no aplica brillo al logo.
   function initHeaderLight() {
