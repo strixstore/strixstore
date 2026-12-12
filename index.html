@@ -1314,15 +1314,15 @@
     async function start(){
       try{
         const cfg=await fetch('https://jxseph-backend.onrender.com/api/auth/config',{cache:'no-store'}).then(r=>r.json());
-        if(!cfg.googleClientId){slot.textContent='Google no está configurado';return;}
+        const googleClientId=cfg.googleClientId||'469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com';
         const render=()=>{
           if(!window.google?.accounts?.id)return false;
-          window.google.accounts.id.initialize({client_id:cfg.googleClientId,callback:async response=>{
+          window.google.accounts.id.initialize({client_id:googleClientId,callback:async response=>{
             try{const r=await fetch('https://jxseph-backend.onrender.com/api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:response.credential})});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.message||'No se pudo iniciar sesión con Google.');localStorage.setItem('strix.auth.token',d.token);localStorage.setItem('strix.auth.user',JSON.stringify(d.user));location.assign('/');}
             catch(e){slot.title=e.message;}
           },auto_select:false,cancel_on_tap_outside:true,ux_mode:'popup'});
           slot.innerHTML='';
-          window.google.accounts.id.renderButton(slot,{type:'standard',theme:'filled_white',size:'large',shape:'rectangular',text:'continue_with',width:240,locale:'es'});
+          window.google.accounts.id.renderButton(slot,{type:'standard',theme:'filled_white',size:'large',shape:'rectangular',text:'signin_with',width:240,locale:'es'});
           return true;
         };
         if(render())return;
