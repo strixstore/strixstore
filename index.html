@@ -1315,203 +1315,39 @@
   </footer>
 
 
-<div class="strix-auth-backdrop" id="strix-auth-backdrop" aria-hidden="true">
-  <section class="strix-auth-modal" role="dialog" aria-modal="true" aria-labelledby="strix-auth-title">
-    <button class="strix-auth-close" type="button" id="strix-auth-close" aria-label="Cerrar">×</button>
-    <img class="strix-auth-logo" src="images/logos/strix.png" alt="STRIX">
-    <h2 class="strix-auth-title" id="strix-auth-title">WELCOME TO STRIX</h2>
-    <p class="strix-auth-subtitle">Accede a tu cuenta para consultar tus compras y acumular Strix Points.</p>
-    <div class="strix-auth-tabs"><button type="button" class="active" data-auth-tab="login">Iniciar sesión</button><button type="button" data-auth-tab="register">Crear cuenta</button></div>
-    <div class="strix-auth-panel" id="strix-auth-login">
-      <div class="strix-auth-google" id="strix-google-button"></div>
-      <div class="strix-auth-divider">o continúa con tu correo</div>
-      <form class="strix-auth-form" id="strix-email-login">
-        <input type="email" name="email" placeholder="Correo electrónico" autocomplete="email" required>
-        <input type="password" name="password" placeholder="Contraseña" autocomplete="current-password" required>
-        <button class="strix-auth-submit" type="submit">Iniciar sesión</button>
-      </form>
-    </div>
-    <div class="strix-auth-panel" id="strix-auth-register" hidden>
-      
-      <div class="strix-auth-divider">o crea tu cuenta con correo</div>
-      <form class="strix-auth-form" id="strix-email-register">
-        <input name="nombre" placeholder="Nombre completo" autocomplete="name" maxlength="100" required>
-        <input type="email" name="email" placeholder="Correo electrónico" autocomplete="email" required>
-        <input name="telefono" placeholder="Teléfono (opcional)" autocomplete="tel">
-        <input type="password" name="password" placeholder="Contraseña (mínimo 8 caracteres)" minlength="8" autocomplete="new-password" required>
-        <button class="strix-auth-submit" type="button" id="strix-send-code">Enviar código de verificación</button>
-        <input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Código de 6 dígitos recibido por correo" required>
-        <button class="strix-auth-submit" type="submit">Verificar y crear cuenta</button>
-      </form>
-      <p class="strix-auth-note">Primero solicita el código y verifica tu correo. El código caduca en 10 minutos.</p>
-    </div>
-    <p class="strix-auth-message" id="strix-auth-message" role="status" aria-live="polite"></p>
-  </section>
-</div>
 
   <script>
-    // El preloader espera la carga de la página y el catálogo inicial.
-    (() => {
-      const loader=document.getElementById('strix-preloader');
-      if(!loader)return;
-      let pageLoaded=document.readyState==='complete',catalogReady=false,hidden=false;
-      const hide=()=>{
-        if(hidden||!pageLoaded||!catalogReady)return;
-        hidden=true;loader.classList.add('is-hidden');
-        window.setTimeout(()=>loader.remove(),350);
-      };
-      if(!pageLoaded)window.addEventListener('load',()=>{pageLoaded=true;hide()},{once:true});
-      window.addEventListener('strix:catalog-ready',()=>{catalogReady=true;hide()},{once:true});
-      window.setTimeout(()=>{catalogReady=true;if(!pageLoaded)pageLoaded=true;hide()},9000);
-    })();
-
-    // Header translúcido al desplazarse
-    (() => {
-      const header = document.querySelector('header');
-
-      const updateHeader = () => {
-        header?.classList.toggle('is-scrolled', window.scrollY > 24);
-      };
-
-      updateHeader();
-      window.addEventListener('scroll', updateHeader, { passive: true });
-    })();
-
-    // Navegación de botones del encabezado
-    document.querySelectorAll('[data-go-to]').forEach(button => {
-      button.addEventListener('click', () => {
-        window.location.href = button.dataset.goTo;
-      });
+  (() => {
+    const button=document.querySelector('[data-auth-provider="google"]');
+    if(!button)return;
+    let ready=false,failed=false;
+    async function loadGoogle(){
+      try{
+        const cfg=await fetch('https://jxseph-backend.onrender.com/api/auth/config',{cache:'no-store'}).then(r=>r.json());
+        if(!cfg.googleClientId){failed=true;return;}
+        const init=()=>{
+          if(!window.google?.accounts?.id)return false;
+          window.google.accounts.id.initialize({client_id:cfg.googleClientId,callback:async response=>{
+            try{
+              const r=await fetch('https://jxseph-backend.onrender.com/api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:response.credential})});
+              const d=await r.json();if(!r.ok||!d.success)throw new Error(d.message||'No se pudo iniciar sesión con Google.');
+              localStorage.setItem('strix.auth.token',d.token);localStorage.setItem('strix.auth.user',JSON.stringify(d.user));location.assign('/');
+            }catch(e){button.title=e.message;button.setAttribute('aria-label',e.message);}
+          },auto_select:false,cancel_on_tap_outside:true});
+          ready=true;return true;
+        };
+        if(init())return;
+        const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.defer=true;s.onload=init;s.onerror=()=>{failed=true;};document.head.appendChild(s);
+      }catch(e){failed=true;}
+    }
+    loadGoogle();
+    button.addEventListener('click',()=>{
+      if(ready){window.google.accounts.id.prompt();return;}
+      if(failed)location.assign('/cuenta/iniciar-sesion/');
+      else button.title='Cargando el selector de Google…';
     });
-
-    // Carrusel
-    (() => {
-      const slides = [...document.querySelectorAll('.hero-slide')];
-      const dots = [...document.querySelectorAll('.hero-dot')];
-      const carousel = document.querySelector('.hero-carousel');
-
-      if (!slides.length || !dots.length) return;
-
-      let active = 0;
-      let timer;
-
-      const show = (index) => {
-        active = (index + slides.length) % slides.length;
-
-        slides.forEach((slide, i) => {
-          slide.classList.toggle('is-active', i === active);
-          slide.setAttribute('aria-hidden', String(i !== active));
-        });
-
-        dots.forEach((dot, i) => {
-          dot.classList.toggle('is-active', i === active);
-
-          if (i === active) dot.setAttribute('aria-current', 'true');
-          else dot.removeAttribute('aria-current');
-        });
-      };
-
-      const restart = () => {
-        clearInterval(timer);
-        timer = setInterval(() => show(active + 1), 6000);
-      };
-
-      dots.forEach((dot, i) => {
-        dot.addEventListener('click', () => {
-          show(i);
-          restart();
-        });
-      });
-
-      document.querySelector('.hero-prev')?.addEventListener('click', () => {
-        show(active - 1);
-        restart();
-      });
-
-      document.querySelector('.hero-next')?.addEventListener('click', () => {
-        show(active + 1);
-        restart();
-      });
-
-      carousel?.addEventListener('mouseenter', () => clearInterval(timer));
-      carousel?.addEventListener('mouseleave', restart);
-
-      restart();
-    })();
-
-    // Botones de inicio de sesión
-    document.querySelectorAll('[data-auth-provider]').forEach(button => {
-      button.addEventListener('click', () => {
-        const provider = button.dataset.authProvider;
-
-        window.dispatchEvent(
-          new CustomEvent('strix:auth-request', { detail: { provider } })
-        );
-
-        if (provider === 'email') {
-          window.dispatchEvent(new CustomEvent('strix:email-login-request'));
-        }
-      });
-    });
-
-    // Redes sociales: coloca las URLs reales de tus perfiles aquí.
-    const socialUrls = {
-      facebook: '',
-      tiktok: '',
-      instagram: ''
-    };
-
-    document.querySelectorAll('[data-social]').forEach(link => {
-      const network = link.dataset.social;
-      const url = socialUrls[network];
-
-      if (url) {
-        link.href = url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-      } else {
-        link.addEventListener('click', event => {
-          event.preventDefault();
-          window.dispatchEvent(
-            new CustomEvent('strix:social-request', { detail: { network } })
-          );
-        });
-      }
-    });
-  </script>
-
-
-  <script>
-    // Autenticación STRIX: Google Identity Services y API propia.
-    (() => {
-      const API='https://jxseph-backend.onrender.com';
-      const backdrop=document.getElementById('strix-auth-backdrop');
-      if(!backdrop)return;
-      const message=document.getElementById('strix-auth-message');
-      let googleReady=false,googleClientId='';
-      const showMessage=(text,error=false)=>{message.textContent=text||'';message.classList.toggle('error',!!error)};
-      const open=(tab='login')=>{backdrop.classList.add('is-open');backdrop.setAttribute('aria-hidden','false');setTab(tab);showMessage('');document.body.style.overflow='hidden';};
-      const close=()=>{backdrop.classList.remove('is-open');backdrop.setAttribute('aria-hidden','true');document.body.style.overflow='';};
-      const setTab=tab=>{document.querySelectorAll('[data-auth-tab]').forEach(b=>b.classList.toggle('active',b.dataset.authTab===tab));document.getElementById('strix-auth-login').hidden=tab!=='login';document.getElementById('strix-auth-register').hidden=tab!=='register';};
-      document.querySelectorAll('[data-auth-provider]').forEach(button=>button.addEventListener('click',()=>open(button.dataset.authProvider==='google'?'login':'login')));
-      document.querySelectorAll('[data-auth-tab]').forEach(button=>button.addEventListener('click',()=>{setTab(button.dataset.authTab);showMessage('');}));
-      document.getElementById('strix-auth-close').addEventListener('click',close);
-      backdrop.addEventListener('click',e=>{if(e.target===backdrop)close();});
-      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&backdrop.classList.contains('is-open'))close();});
-      async function api(path,data){const res=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const json=await res.json().catch(()=>({}));if(!res.ok||json.success===false)throw new Error(json.message||'No se pudo completar la solicitud.');return json;}
-      function saveSession(data){if(!data.token||!data.user)throw new Error('El servidor no devolvió una sesión válida.');localStorage.setItem('strix.auth.token',data.token);localStorage.setItem('strix.auth.user',JSON.stringify(data.user));showMessage('¡Bienvenido, '+(data.user.nombre||'usuario')+'! Tu sesión está iniciada.');setTimeout(close,1100);}
-      async function googleCallback(response){try{showMessage('Verificando tu cuenta de Google…');const data=await api('/api/auth/google',{credential:response.credential});saveSession(data);}catch(e){showMessage(e.message,true);}}
-      async function initGoogle(){try{const cfg=await fetch(API+'/api/auth/config',{cache:'no-store'}).then(r=>r.json());googleClientId=cfg.googleClientId||'';if(!googleClientId){showMessage('El inicio con Google todavía no está configurado en el servidor.',true);return;}const load=()=>{if(!window.google?.accounts?.id)return false;window.google.accounts.id.initialize({client_id:googleClientId,callback:googleCallback,auto_select:false,cancel_on_tap_outside:true});['strix-google-button'].forEach(id=>{const el=document.getElementById(id);if(el&&!el.dataset.rendered){window.google.accounts.id.renderButton(el,{type:'standard',theme:'outline',size:'large',shape:'rectangular',text:'continue_with',width:280,locale:'es'});el.dataset.rendered='1';}});googleReady=true;return true;};if(load())return;const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;script.defer=true;script.onload=load;script.onerror=()=>showMessage('No se pudo cargar Google. Comprueba tu conexión.',true);document.head.appendChild(script);}catch(e){showMessage('No se pudo cargar la configuración de Google.',true);}}
-      document.getElementById('strix-email-login').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const btn=e.currentTarget.querySelector('button[type=submit]');btn.disabled=true;showMessage('Iniciando sesión…');try{const data=await api('/api/auth/login',{email:f.get('email'),password:f.get('password')});saveSession(data);}catch(err){showMessage(err.message,true);}finally{btn.disabled=false;}});
-      document.getElementById('strix-send-code').addEventListener('click',async()=>{const form=document.getElementById('strix-email-register');const email=form.elements.email.value.trim();if(!email){showMessage('Escribe tu correo electrónico primero.',true);return;}const btn=document.getElementById('strix-send-code');btn.disabled=true;showMessage('Enviando código…');try{const data=await api('/api/auth/send-code',{email});showMessage(data.message||'Código enviado. Revisa tu correo.');}catch(err){showMessage(err.message,true);}finally{btn.disabled=false;}});
-      document.getElementById('strix-email-register').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const btn=e.currentTarget.querySelector('button[type=submit]');btn.disabled=true;showMessage('Verificando correo y creando cuenta…');try{await api('/api/auth/verify-code',{email:f.get('email'),code:f.get('code')});const data=await api('/api/auth/register',{nombre:f.get('nombre'),email:f.get('email'),telefono:f.get('telefono'),password:f.get('password')});saveSession(data);}catch(err){showMessage(err.message,true);}finally{btn.disabled=false;}});
-      fetch(API+'/api/auth/config',{cache:'no-store'}).then(r=>r.json()).then(cfg=>{googleClientId=cfg.googleClientId||'';}).catch(()=>{});
-      const originalOpen=open;
-      document.querySelectorAll('[data-auth-provider]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.authProvider==='google')initGoogle();}));
-
-      document.querySelectorAll('[data-go-to="cuenta/iniciar-sesion/index.html"],a[href="cuenta/iniciar-sesion/index.html"]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();open('login');},true));
-      window.STRIXAuth={open,close};
-    })();
+    document.querySelectorAll('[data-go-to="cuenta/iniciar-sesion/index.html"]').forEach(el=>el.addEventListener('click',()=>location.assign('/cuenta/iniciar-sesion/')));
+  })();
   </script>
 
   <script src="app.js" defer></script>
