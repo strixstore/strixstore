@@ -740,7 +740,7 @@ async function loadRemotePackages(){
    const old=local.find(x=>x.id===p.packageId);
    return {id:p.packageId,name:p.name,amount:p.description||old?.amount||p.name,price:Number(p.priceBs),image:old?.image||'../../images/packages/freefire/diamante6.png',tag:old?.tag};
   });
-  if(mapped.length){PRODUCTS.packages=mapped.filter(p=>/^ff-\\d+$/.test(p.id));PRODUCTS.memberships=mapped.filter(p=>!/^ff-\\d+$/.test(p.id));if(selected)selected=mapped.find(p=>p.id===selected.id)||null;}
+  if(mapped.length){PRODUCTS.packages=mapped.filter(p=>/^ff-\d+$/.test(p.id));PRODUCTS.memberships=mapped.filter(p=>!/^ff-\d+$/.test(p.id));if(selected)selected=mapped.find(p=>p.id===selected.id)||null;}
  }catch(error){console.warn('[STRIX Free Fire] Se mantienen los precios de respaldo.',error)}
 }
 $('year').textContent=new Date().getFullYear();renderProducts();updateSummary();loadRemotePackages().then(()=>{renderProducts();updateSummary()});
