@@ -1508,6 +1508,19 @@ async function initializeDatabase() {
   await Product.bulkWrite(DEFAULT_CATALOG.map(product=>({
     updateOne:{filter:{productId:product.productId},update:{$setOnInsert:product},upsert:true}
   })));
+  // Inserta precios iniciales solo cuando no hay paquetes configurados; no pisa el panel admin.
+  const initialPackages={
+    'free-fire':[['ff-110','110 Diamantes',925],['ff-220','220 Diamantes',1850],['ff-341','341 Diamantes',2780],['ff-572','572 Diamantes',4500],['ff-1166','1.166 Diamantes',8600],['ff-2398','2.398 Diamantes',17000],['ff-6160','6.160 Diamantes',43200],['ff-12320','12.320 Diamantes',86500],['ff-weekly-basic','Semanal básica',698],['ff-weekly-card','Tarjeta semanal',2099],['ff-monthly-card','Tarjeta mensual',9800],['ff-booyah-pass','Pase Booyah',2700]],
+    roblox:[['rbx-50','50 Robux',25],['rbx-100','100 Robux',45],['rbx-275','275 Robux',110],['rbx-360','360 Robux',140],['rbx-550','550 Robux',210],['rbx-1000','1.000 Robux',370]]
+  };
+  for(const [productId,packages] of Object.entries(initialPackages)){
+    for(const [packageId,name,priceBs] of packages){
+      await Product.updateOne(
+        {productId,'packages.packageId':{$ne:packageId}},
+        {$push:{packages:{packageId,name,priceBs,active:true}}}
+      );
+    }
+  }
   if (ADMIN_EMAIL && ADMIN_PASSWORD) {
     let admin = await UserAuth.findOne({ email: ADMIN_EMAIL }).select('+passwordHash +password');
     if (!admin) {

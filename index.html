@@ -152,6 +152,7 @@
     }
 
     .search-box {
+      position: relative;
       width: clamp(150px, 19vw, 240px);
       height: 40px;
       display: flex;
@@ -181,6 +182,11 @@
     }
 
     .search-box input::placeholder { color: #858b7e; }
+    .strix-search-results{position:absolute;top:calc(100% + 9px);left:0;width:min(420px,calc(100vw - 32px));max-height:min(65vh,520px);overflow:auto;padding:7px;background:#090d09;border:1px solid rgba(198,255,0,.22);border-radius:13px;box-shadow:0 18px 50px rgba(0,0,0,.55);z-index:80}
+    .strix-search-results[hidden]{display:none}.strix-search-result{width:100%;display:flex;align-items:center;gap:11px;padding:9px;border:0;border-radius:9px;background:transparent;color:#f5f7f2;text-align:left;cursor:pointer}.strix-search-result:hover{background:rgba(198,255,0,.08)}
+    .strix-search-result img,.strix-search-result-icon{width:40px;height:40px;flex:0 0 40px;object-fit:cover;border-radius:8px;background:#151a14}.strix-search-result-icon{display:grid;place-items:center;color:#c6ff00}
+    .strix-search-result span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.strix-search-result strong{font-size:12px}.strix-search-result small{font-size:10px;color:#899187}.strix-search-result>i{color:#899187;font-size:11px}.strix-search-empty{padding:16px 12px;color:#a3aa9d;font-size:12px;text-align:center}
+    @media(max-width:700px){.search-box.is-open{position:relative;z-index:85;width:min(260px,calc(100vw - 120px));height:38px;justify-content:flex-start;padding:0 10px;background:#101510;border-color:rgba(198,255,0,.5)}.search-box.is-open input{display:block;font-size:12px}.search-box.is-open .strix-search-results{width:min(340px,calc(100vw - 32px));left:0}}
 
     .action-button {
       height: 40px;
@@ -689,36 +695,21 @@
       right: 0;
       overflow: hidden;
       padding: 7px 10px 8px;
-      color: #f4f8ff;
-      background: linear-gradient(110deg, #0756bd 0%, #168bff 48%, #0756bd 100%);
-      border: 1px solid rgba(91,174,255,.9);
+      color: #ffffff;
+      background: #00bfff;
+      border: 0;
       border-radius: 0 13px 0 12px;
       font-size: 10px;
       line-height: 1;
       font-weight: 900;
       letter-spacing: .07em;
-      box-shadow: 0 0 18px rgba(18,120,255,.32);
+      box-shadow: none;
       isolation: isolate;
     }
 
-    .popular-badge::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      top: -40%;
-      bottom: -40%;
-      left: -65%;
-      width: 42%;
-      transform: skewX(-22deg);
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,.78), transparent);
-      animation: popularShine 2.8s ease-in-out infinite;
-    }
+    .popular-badge::after { content: none; }
 
-    @keyframes popularShine {
-      0%, 25% { left: -65%; opacity: 0; }
-      35% { opacity: 1; }
-      72%, 100% { left: 135%; opacity: 0; }
-    }
+    /* POPULAR cian sólido, sin animación. */
 
     .product-info {
       min-height: 82px;
