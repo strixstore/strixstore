@@ -126,6 +126,7 @@ const userAuthSchema = new mongoose.Schema({
   passwordHash: { type: String, select: false },
   telefono: { type: String, default: '' },
   googleId: { type: String, default: '' },
+  emailVerified: { type: Boolean, default: false },
   foto: { type: String, default: '' },
   role: { type: String, enum: ['user', 'admin'], default: 'user' },
   active: { type: Boolean, default: true },
@@ -596,7 +597,7 @@ app.post('/api/auth/register', authLimiter, async (req, res) => {
     const verifiedEmail = await EmailVerification.findOne({ email, verifiedAt: { $gt: new Date(Date.now() - 30 * 60 * 1000) }, expiresAt: { $gt: new Date() } });
     if (!verifiedEmail) return res.status(403).json({ success: false, message: 'Primero verifica tu correo electrónico.' });
     const passwordHash = await bcrypt.hash(password, 12);
-    const user = await UserAuth.create({ nombre, email, telefono, passwordHash });
+    const user = await UserAuth.create({ nombre, email, telefono, passwordHash, emailVerified: true });
     await EmailVerification.deleteOne({ _id: verifiedEmail._id });
     return res.status(201).json({ success: true, message: '¡Cuenta creada exitosamente!', token: signToken(user), user: publicUser(user) });
   } catch (err) {
@@ -642,10 +643,11 @@ app.post('/api/auth/google', authLimiter, async (req, res) => {
     const email = cleanEmail(payload.email);
     let user = await UserAuth.findOne({ email });
     if (!user) {
-      user = await UserAuth.create({ nombre: cleanText(payload.name || 'Usuario STRIX', 100), email, googleId: payload.sub, foto: cleanText(payload.picture || '', 500) });
+      user = await UserAuth.create({ nombre: cleanText(payload.name || 'Usuario STRIX', 100), email, googleId: payload.sub, emailVerified: true, foto: cleanText(payload.picture || '', 500) });
     } else {
       if (user.googleId && user.googleId !== payload.sub) return res.status(409).json({ success: false, message: 'Esta cuenta tiene un método de acceso distinto.' });
       user.googleId = payload.sub;
+      user.emailVerified = true;
       if (payload.picture) user.foto = cleanText(payload.picture, 500);
       await user.save();
     }
