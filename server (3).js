@@ -91,7 +91,6 @@ const visitorSessionSchema = new mongoose.Schema({
   startedAt:{type:Date,default:Date.now},
   lastSeen:{type:Date,default:Date.now,expires:120}
 });
-visitorSessionSchema.index({lastSeen:1},{expireAfterSeconds:120});
 const VisitorSession=mongoose.models.VisitorSession||mongoose.model('VisitorSession',visitorSessionSchema);
 
 const cacheSchema = new mongoose.Schema({
