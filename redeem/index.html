@@ -340,6 +340,23 @@ main{
 }
 .redeem-message.visible{display:block}
 
+
+.redeem-details{margin-top:18px}
+.redeem-details[hidden]{display:none}
+.redeem-reward{display:grid;gap:7px;margin-bottom:18px;padding:17px;border:1px solid rgba(198,255,0,.25);border-radius:12px;background:rgba(198,255,0,.055);text-align:center}
+.redeem-reward-label{color:var(--green);font-size:10px;font-weight:900;letter-spacing:.14em}
+.redeem-reward strong{color:#fff;font-size:18px}
+.redeem-reward span:last-child{color:#b5bcae;font-size:13px}
+.redeem-contact-fields{display:grid;gap:9px}
+.redeem-contact-fields .redeem-label{margin:4px 0 0}
+.redeem-contact-fields .redeem-input{height:50px;margin-bottom:7px;letter-spacing:normal;text-transform:none;font-size:15px}
+.redeem-submit:disabled{opacity:.55;cursor:wait}
+@media(max-width:700px){
+  header.search-open .brand{opacity:0;pointer-events:none}
+  .search-box.is-open{width:min(190px,46vw);justify-content:flex-start;padding:0 11px}
+  .search-box.is-open input{display:block}
+}
+
 /* PASOS */
 .redeem-steps{
   display:grid;
@@ -528,17 +545,17 @@ main{
   <div class="header-actions">
     <label class="search-box" aria-label="Buscar">
       <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-      <input type="search" placeholder="Buscar..." aria-label="Buscar en STRIX">
+      <input type="search" id="redeem-search" placeholder="Buscar..." aria-label="Buscar en STRIX">
     </label>
 
-    <button class="action-button" type="button" aria-label="Redeem">
+    <a class="action-button" href="/redeem/" aria-label="Redeem" aria-current="page">
       <i class="fa-solid fa-ticket" aria-hidden="true"></i>
       <span>Redeem</span>
-    </button>
+    </a>
 
-    <button class="profile-button" type="button" aria-label="Mi cuenta">
+    <a class="profile-button" href="/cuenta/iniciar-sesion" aria-label="Mi cuenta">
       <i class="fa-solid fa-user" aria-hidden="true"></i>
-    </button>
+    </a>
   </div>
 </header>
 
@@ -572,8 +589,8 @@ main{
           id="redeem-code"
           name="code"
           type="text"
-          placeholder="STRIX-XXXX-XXXX"
-          maxlength="15"
+          placeholder="STRIX-XXXX-XXXX-XX"
+          maxlength="18"
           autocomplete="off"
           autocapitalize="characters"
           spellcheck="false"
@@ -581,7 +598,7 @@ main{
         >
 
         <p class="redeem-hint">
-          Formato válido: STRIX-XXXX-XXXX
+          Formato válido: STRIX-XXXX-XXXX-XX
         </p>
 
         <button class="redeem-submit" id="redeem-submit" type="submit">
@@ -590,6 +607,22 @@ main{
         </button>
 
         <div class="redeem-message" id="redeem-message" role="status" aria-live="polite"></div>
+        <div class="redeem-details" id="redeem-details" hidden>
+          <div class="redeem-reward">
+            <span class="redeem-reward-label">RECOMPENSA DISPONIBLE</span>
+            <strong id="redeem-game"></strong>
+            <span id="redeem-package"></span>
+          </div>
+          <div class="redeem-contact-fields" id="redeem-contact-fields">
+            <label class="redeem-label" for="redeem-uid" id="redeem-uid-label">ID de jugador</label>
+            <input class="redeem-input" id="redeem-uid" type="text" inputmode="numeric" maxlength="20" placeholder="Ingresa tu UID" autocomplete="off">
+            <label class="redeem-label" for="redeem-email" id="redeem-email-label">Correo electrónico</label>
+            <input class="redeem-input" id="redeem-email" type="email" maxlength="160" placeholder="correo@ejemplo.com" autocomplete="email">
+          </div>
+          <button class="redeem-submit" id="redeem-confirm" type="button">
+            <i class="fa-solid fa-gift"></i> CANJEAR RECOMPENSA
+          </button>
+        </div>
       </form>
     </div>
 
@@ -739,77 +772,159 @@ if (document.readyState === 'loading') {
 }
 </script>
 
-<!-- FORMATO Y VALIDACIÓN VISUAL DEL CÓDIGO -->
+<!-- VALIDACIÓN Y CANJE REAL CON EL SERVIDOR STRIX -->
 <script>
 (() => {
+  const API = 'https://jxseph-backend.onrender.com';
   const input = document.getElementById('redeem-code');
   const form = document.getElementById('redeem-form');
   const message = document.getElementById('redeem-message');
-  const button = document.getElementById('redeem-submit');
+  const verifyButton = document.getElementById('redeem-submit');
+  const details = document.getElementById('redeem-details');
+  const gameLabel = document.getElementById('redeem-game');
+  const packageLabel = document.getElementById('redeem-package');
+  const uidInput = document.getElementById('redeem-uid');
+  const emailInput = document.getElementById('redeem-email');
+  const confirmButton = document.getElementById('redeem-confirm');
+  let verifiedCode = '';
+  let verifiedReward = null;
+  let busy = false;
 
-  function formatCode(value) {
-    let clean = value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const showMessage = (text, ok = false) => {
+    message.textContent = text;
+    message.classList.add('visible');
+    message.style.borderColor = ok ? 'rgba(198,255,0,.35)' : '';
+    message.style.color = ok ? '#c6ff00' : '';
+    message.style.background = ok ? 'rgba(198,255,0,.07)' : '';
+  };
+  const setBusy = (button, active, label, icon) => {
+    button.disabled = active;
+    button.innerHTML = active
+      ? '<i class="fa-solid fa-spinner fa-spin"></i> '+label
+      : '<i class="fa-solid '+icon+'"></i> '+label;
+  };
+  const formatCode = value => {
+    let clean = String(value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (clean.startsWith('STRIX')) clean = clean.slice(5);
+    const body = clean.slice(0, 10);
+    const groups = [body.slice(0,4), body.slice(4,8), body.slice(8,10)].filter(Boolean);
+    return 'STRIX' + (groups.length ? '-' + groups.join('-') : '');
+  };
+  const isFreeFire = game => String(game || '').trim().toLowerCase() === 'free fire';
 
-    if (clean.startsWith('STRIX')) {
-      clean = clean.slice(5);
-    }
-
-    const body = clean.slice(0,8);
-
-    let result = 'STRIX';
-
-    if (body.length > 0) {
-      result += '-' + body.slice(0,4);
-    }
-
-    if (body.length > 4) {
-      result += '-' + body.slice(4,8);
-    }
-
-    return result;
-  }
-
-  input.addEventListener('input',() => {
+  input.addEventListener('input', () => {
     input.value = formatCode(input.value);
+    verifiedCode = '';
+    verifiedReward = null;
+    details.hidden = true;
     message.classList.remove('visible');
   });
 
-  form.addEventListener('submit',event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-
+    if (busy) return;
     const code = input.value.trim().toUpperCase();
-
-    if (!/^STRIX-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) {
-      message.textContent =
-        'Revisa el formato. Tu código debe verse así: STRIX-XXXX-XXXX.';
-      message.classList.add('visible');
+    if (!/^STRIX-[A-Z0-9]{4}-[A-Z0-9]{4}(?:-[A-Z0-9]{2})?$/.test(code)) {
+      showMessage('Revisa el formato. Usa STRIX-XXXX-XXXX-XX.');
       return;
     }
-
-    button.disabled = true;
-    button.innerHTML =
-      '<i class="fa-solid fa-spinner fa-spin"></i> VERIFICANDO...';
-
-    /*
-      PENDIENTE: conexión con el servidor de STRIX.
-
-      El servidor tendrá que comprobar:
-      1. Que el código exista.
-      2. A qué juego pertenece.
-      3. Qué recompensa contiene.
-      4. Que no haya sido utilizado.
-      5. Qué método de entrega necesita.
-    */
-
-    message.textContent =
-      'El formato del código es correcto. La validación de disponibilidad y la recompensa se activarán al conectar el servidor de STRIX.';
-
-    message.classList.add('visible');
-
-    button.disabled = false;
-    button.innerHTML =
-      '<i class="fa-solid fa-gift"></i> VERIFICAR CÓDIGO';
+    busy = true;
+    details.hidden = true;
+    setBusy(verifyButton, true, 'VERIFICANDO CÓDIGO...', 'gift');
+    try {
+      const response = await fetch(API + '/api/redeem/verificar', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify({code})
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.success) throw new Error(data.message || 'No se pudo verificar el código.');
+      verifiedCode = code;
+      verifiedReward = {game:data.game, packageType:data.packageType};
+      gameLabel.textContent = data.game || 'Recompensa STRIX';
+      packageLabel.textContent = data.packageType || 'Recompensa disponible';
+      const freeFire = isFreeFire(data.game);
+      document.getElementById('redeem-uid-label').hidden = !freeFire;
+      uidInput.hidden = !freeFire;
+      uidInput.required = freeFire;
+      document.getElementById('redeem-email-label').textContent = freeFire ? 'Correo electrónico (opcional)' : 'Correo electrónico para la entrega';
+      emailInput.required = !freeFire;
+      details.hidden = false;
+      showMessage('¡Código válido! Tu recompensa está disponible. Completa los datos para canjearla.', true);
+    } catch (error) {
+      showMessage(error.message || 'No se pudo conectar con STRIX. Inténtalo de nuevo.');
+    } finally {
+      busy = false;
+      setBusy(verifyButton, false, 'VERIFICAR CÓDIGO', 'gift');
+    }
   });
+
+  confirmButton.addEventListener('click', async () => {
+    if (busy || !verifiedCode || !verifiedReward) return;
+    const uid = uidInput.value.trim();
+    const email = emailInput.value.trim();
+    const freeFire = isFreeFire(verifiedReward.game);
+    if (freeFire && !/^\d{6,20}$/.test(uid)) {
+      showMessage('Introduce un UID de Free Fire válido (de 6 a 20 números).');
+      uidInput.focus();
+      return;
+    }
+    if (!freeFire && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      showMessage('Introduce un correo electrónico válido para recibir tu recompensa.');
+      emailInput.focus();
+      return;
+    }
+    busy = true;
+    setBusy(confirmButton, true, 'PROCESANDO CANJE...', 'gift');
+    try {
+      const token = localStorage.getItem('strix.auth.token') || '';
+      const headers = {'Content-Type':'application/json','Accept':'application/json'};
+      if (token) headers.Authorization = 'Bearer ' + token;
+      const response = await fetch(API + '/api/redeem/canjear', {
+        method:'POST',
+        headers,
+        body:JSON.stringify({code:verifiedCode, uid, email})
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.success) throw new Error(data.message || data.error || 'No se pudo completar el canje.');
+      showMessage(data.message || '¡Canje procesado exitosamente!', true);
+      input.disabled = true;
+      verifyButton.disabled = true;
+      details.hidden = true;
+    } catch (error) {
+      showMessage(error.message || 'No se pudo completar el canje. Inténtalo de nuevo.');
+    } finally {
+      busy = false;
+      if (!input.disabled) setBusy(confirmButton, false, 'CANJEAR RECOMPENSA', 'gift');
+    }
+  });
+
+  const searchBox = document.querySelector('.search-box');
+  const searchInput = document.getElementById('redeem-search');
+  if (searchBox && searchInput) {
+    searchBox.addEventListener('click', event => {
+      if (matchMedia('(max-width:700px)').matches && !searchBox.classList.contains('is-open')) {
+        event.preventDefault();
+        searchBox.classList.add('is-open');
+        document.querySelector('header')?.classList.add('search-open');
+        searchInput.focus();
+      }
+    });
+    searchInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        const query = searchInput.value.trim();
+        if (query) location.href = '/?buscar=' + encodeURIComponent(query);
+        else location.href = '/';
+      }
+      if (event.key === 'Escape') {
+        searchInput.value = '';
+        searchBox.classList.remove('is-open');
+        document.querySelector('header')?.classList.remove('search-open');
+        searchInput.blur();
+      }
+    });
+  }
 })();
 </script>
 
