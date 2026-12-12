@@ -1344,7 +1344,7 @@
   </script>
 
   <script>
-  // STRIX_PRELOADER_FAILSAFE: el preloader nunca debe bloquear la tienda.
+  // STRIX_PRELOADER: mostrar la pantalla de carga durante 3 segundos.
   (() => {
     const hidePreloader = () => {
       const preloader = document.getElementById('strix-preloader');
@@ -1352,14 +1352,7 @@
       preloader.classList.add('is-hidden');
       window.setTimeout(() => preloader.remove(), 400);
     };
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => window.setTimeout(hidePreloader, 250), { once: true });
-    } else {
-      window.setTimeout(hidePreloader, 250);
-    }
-    window.addEventListener('load', hidePreloader, { once: true });
-    window.addEventListener('strix:catalog-ready', hidePreloader, { once: true });
-    window.setTimeout(hidePreloader, 6000);
+    window.setTimeout(hidePreloader, 3000);
   })();
   </script>
 
