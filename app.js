@@ -130,7 +130,7 @@
   const searchBox=document.querySelector('.search-box'),searchInput=searchBox?.querySelector('input');
   if(searchBox&&searchInput){
     const results=document.createElement('div');results.className='strix-search-results';results.hidden=true;searchBox.appendChild(results);
-    const norm=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+    const norm=v=>String(v||'').normalize('NFD').split('').filter(ch=>{const n=ch.charCodeAt(0);return n<768||n>879}).join('').toLowerCase();
     const url=id=>'productos/'+(id==='free-fire'?'freefire':String(id||'').toLowerCase())+'/index.html';
     const show=q=>{
       const term=norm(q.trim());if(!term){results.hidden=true;return}
