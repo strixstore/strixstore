@@ -787,6 +787,7 @@ if (document.readyState === 'loading') {
   const emailInput = document.getElementById('redeem-email');
   const confirmButton = document.getElementById('redeem-confirm');
   let verifiedCode = '';
+  let verifiedApiCode = '';
   let verifiedReward = null;
   let busy = false;
 
@@ -815,6 +816,7 @@ if (document.readyState === 'loading') {
   input.addEventListener('input', () => {
     input.value = formatCode(input.value);
     verifiedCode = '';
+    verifiedApiCode = '';
     verifiedReward = null;
     details.hidden = true;
     message.classList.remove('visible');
@@ -832,14 +834,26 @@ if (document.readyState === 'loading') {
     details.hidden = true;
     setBusy(verifyButton, true, 'VERIFICANDO CÓDIGO...', 'gift');
     try {
-      const response = await fetch(API + '/api/redeem/verificar', {
-        method: 'POST',
-        headers: {'Content-Type':'application/json','Accept':'application/json'},
-        body: JSON.stringify({code})
-      });
-      const data = await response.json().catch(() => ({}));
+      // El panel administrativo genera códigos STRIX-XXXXXXXXXX (sin guiones internos).
+      // Se acepta también el formato visual antiguo si el registro fue guardado con guiones.
+      const compactCode = 'STRIX-' + code.slice(6).replace(/-/g, '');
+      const requestVerification = async candidate => {
+        const response = await fetch(API + '/api/redeem/verificar', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json','Accept':'application/json'},
+          body: JSON.stringify({code:candidate})
+        });
+        const data = await response.json().catch(() => ({}));
+        return {response,data};
+      };
+      let checked = await requestVerification(compactCode);
+      if ((!checked.response.ok || !checked.data.success) && compactCode !== code) {
+        checked = await requestVerification(code);
+      }
+      const {response,data} = checked;
       if (!response.ok || !data.success) throw new Error(data.message || 'No se pudo verificar el código.');
       verifiedCode = code;
+      verifiedApiCode = compactCode === code ? code : (checked.data.success ? compactCode : code);
       verifiedReward = {game:data.game, packageType:data.packageType};
       gameLabel.textContent = data.game || 'Recompensa STRIX';
       packageLabel.textContent = data.packageType || 'Recompensa disponible';
@@ -883,7 +897,7 @@ if (document.readyState === 'loading') {
       const response = await fetch(API + '/api/redeem/canjear', {
         method:'POST',
         headers,
-        body:JSON.stringify({code:verifiedCode, uid, email})
+        body:JSON.stringify({code:verifiedApiCode || verifiedCode, uid, email})
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.success) throw new Error(data.message || data.error || 'No se pudo completar el canje.');
