@@ -692,10 +692,34 @@ async function resolveAuthoritativePaymentAmount(body) {
   const packageId = cleanText(body.packageId || body.paqueteId, 100);
   const quantity = Math.max(1, Math.min(99, Number(body.quantity || body.cantidad || 1)));
   const product = productId ? await Product.findOne({ productId }).lean() : null;
-  const selectedPackage = product?.packages?.find(item => item.active !== false && (
+  const matchesPackage = item => (
     (packageId && item.packageId === packageId) ||
     (!packageId && packageType && item.name?.trim().toLowerCase() === packageType.toLowerCase())
-  ));
+  );
+  const storedPackage = product?.packages?.find(matchesPackage);
+
+  // Precios de respaldo definidos en el servidor para Free Fire. La página
+  // puede mostrar el catálogo estático aunque MongoDB todavía no esté sembrado.
+  // Un precio positivo guardado desde el panel admin siempre tiene prioridad.
+  const freeFireDefaults = [
+    { packageId: 'ff-110', name: '110 Diamantes', priceBs: 925 },
+    { packageId: 'ff-220', name: '220 Diamantes', priceBs: 1850 },
+    { packageId: 'ff-341', name: '341 Diamantes', priceBs: 2780 },
+    { packageId: 'ff-572', name: '572 Diamantes', priceBs: 4500 },
+    { packageId: 'ff-1166', name: '1.166 Diamantes', priceBs: 8600 },
+    { packageId: 'ff-2398', name: '2.398 Diamantes', priceBs: 17000 },
+    { packageId: 'ff-6160', name: '6.160 Diamantes', priceBs: 43200 },
+    { packageId: 'ff-12320', name: '12.320 Diamantes', priceBs: 86500 },
+    { packageId: 'ff-weekly-basic', name: 'Semanal básica', priceBs: 698 },
+    { packageId: 'ff-weekly-card', name: 'Tarjeta semanal', priceBs: 2099 },
+    { packageId: 'ff-monthly-card', name: 'Tarjeta mensual', priceBs: 9800 },
+    { packageId: 'ff-booyah-pass', name: 'Pase Booyah', priceBs: 2700 }
+  ];
+  let selectedPackage = storedPackage;
+  if (storedPackage?.active === false) return null;
+  if ((!selectedPackage || !Number.isFinite(Number(selectedPackage.priceBs)) || Number(selectedPackage.priceBs) <= 0) && productId === 'free-fire') {
+    selectedPackage = freeFireDefaults.find(matchesPackage) || null;
+  }
 
   if (!selectedPackage || !Number.isFinite(Number(selectedPackage.priceBs)) || Number(selectedPackage.priceBs) <= 0) {
     if (allowClientAmount) {
