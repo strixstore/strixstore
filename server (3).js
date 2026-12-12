@@ -531,7 +531,7 @@ app.post('/api/auth/send-code', authLimiter, async (req, res) => {
     const previous = await EmailVerification.findOne({ email });
     if (previous && Date.now() - previous.lastSentAt.getTime() < 60000) return res.status(429).json({ success: false, message: 'Espera un minuto antes de solicitar otro código.' });
     const code = String(crypto.randomInt(0, 1000000)).padStart(6, '0');
-    await EmailVerification.findOneAndUpdate({ email }, { $set: { codeHash: hashSecret(code), expiresAt: new Date(Date.now() + 10 * 60 * 1000), lastSentAt: new Date(), attempts: 0, verifiedAt: null } }, { upsert: true, new: true });
+    await EmailVerification.findOneAndUpdate({ email }, { $set: { codeHash: hashSecret(code), expiresAt: new Date(Date.now() + 10 * 60 * 1000), lastSentAt: new Date(), attempts: 0, verifiedAt: null } }, { upsert: true, returnDocument: 'after' });
     const html = brandedEmail('Verifica tu correo', `<p style="color:#b8c0b4;line-height:1.6">Usa este código para verificar tu correo electrónico:</p><div style="background:#090c09;border:1px solid #2b3429;border-radius:12px;padding:20px;text-align:center;font-size:32px;letter-spacing:8px;font-weight:bold;color:#c6ff00">${code}</div><p style="color:#b8c0b4">El código caduca en 10 minutos. Si no solicitaste esta verificación, ignora este mensaje.</p>`);
     await sendTransactionalEmail({ to: email, subject: 'Tu código de verificación STRIX', html });
     res.json({ success: true, message: 'Código enviado. Revisa tu correo.' });
@@ -662,7 +662,7 @@ app.put('/api/auth/usuario', requireAuth, async (req, res) => {
   if (req.body?.nombre !== undefined) updates.nombre = cleanText(req.body.nombre, 100);
   if (req.body?.telefono !== undefined) updates.telefono = cleanText(req.body.telefono, 30);
   if (req.body?.foto !== undefined) updates.foto = cleanText(req.body.foto, 1000);
-  const user = await UserAuth.findByIdAndUpdate(req.user._id, { $set: updates }, { new: true, runValidators: true });
+  const user = await UserAuth.findByIdAndUpdate(req.user._id, { $set: updates }, { returnDocument: 'after', runValidators: true });
   res.json({ success: true, user: publicUser(user) });
 });
 
@@ -828,7 +828,7 @@ app.post('/api/verificar-pago', paymentLimiter, optionalAuth, upload.single('com
           { $or: [{ usageLimit: 0 }, { $expr: { $lt: ['$usedCount', '$usageLimit'] } }] },
           { $or: [{ productIds: { $size: 0 } }, { productIds: fields.productId }] }
         ]
-      }, { $inc: { usedCount: 1 } }, { new: true });
+      }, { $inc: { usedCount: 1 } }, { returnDocument: 'after' });
       if (!couponUpdate) console.warn(`[Cupón] El pago ${order.orderId} fue confirmado, pero no se pudo contabilizar el uso del cupón ${pricing.couponCode}. Revisar desde el panel.`);
     }
     console.log(`[Pago Móvil] Pago verificado. Pedido ${order.orderId}; referencia ${reference}; monto Bs ${amountBs}.`);
@@ -992,7 +992,7 @@ app.patch('/api/admin/points/redemptions/:id', ...adminOnly, async (req, res) =>
   if (!validObjectId(req.params.id)) return res.status(400).json({ success: false, error: 'ID no válido.' });
   const status = cleanText(req.body?.status, 30);
   if (!['Pendiente', 'Entregado', 'Cancelado'].includes(status)) return res.status(400).json({ success: false, error: 'Estado no válido.' });
-  const updated = await PointsRedemption.findByIdAndUpdate(req.params.id, { $set: { status, updatedAt: new Date() } }, { new: true });
+  const updated = await PointsRedemption.findByIdAndUpdate(req.params.id, { $set: { status, updatedAt: new Date() } }, { returnDocument: 'after' });
   if (!updated) return res.status(404).json({ success: false, error: 'Canje no encontrado.' });
   res.json({ success: true, redemption: updated });
 });
@@ -1013,7 +1013,7 @@ app.put('/api/admin/points/rewards/:rewardId', ...adminOnly, async (req, res) =>
   const updates = {};
   for (const key of allowed) if (req.body?.[key] !== undefined) updates[key] = req.body[key];
   updates.updatedAt = new Date();
-  const reward = await PointsReward.findOneAndUpdate({ rewardId: cleanText(req.params.rewardId, 100) }, { $set: updates }, { new: true, runValidators: true });
+  const reward = await PointsReward.findOneAndUpdate({ rewardId: cleanText(req.params.rewardId, 100) }, { $set: updates }, { returnDocument: 'after', runValidators: true });
   if (!reward) return res.status(404).json({ success: false, error: 'Recompensa no encontrada.' });
   res.json({ success: true, reward });
 });
@@ -1049,7 +1049,7 @@ app.post('/api/admin/points/adjust', ...adminOnly, async (req, res) => {
 app.put('/api/admin/points/rules/:productId', ...adminOnly, async (req, res) => {
   const rate = Number(req.body?.pointsPer100Bs);
   if (!Number.isFinite(rate) || rate < 0 || rate > 1000) return res.status(400).json({ success: false, error: 'La tasa de puntos no es válida.' });
-  const product = await Product.findOneAndUpdate({ productId: cleanText(req.params.productId, 100) }, { $set: { pointsPer100Bs: rate, updatedAt: new Date() } }, { new: true });
+  const product = await Product.findOneAndUpdate({ productId: cleanText(req.params.productId, 100) }, { $set: { pointsPer100Bs: rate, updatedAt: new Date() } }, { returnDocument: 'after' });
   if (!product) return res.status(404).json({ success: false, error: 'Producto no encontrado en el catálogo.' });
   res.json({ success: true, productId: product.productId, pointsPer100Bs: rate });
 });
@@ -1133,7 +1133,7 @@ app.post('/api/visitors/ping',visitorPingLimiter,async(req,res)=>{
   const now=new Date(),ip=String(req.clientIp||req.ip||'unknown').replace(/^::ffff:/,'').slice(0,64);
   await VisitorSession.findOneAndUpdate({sessionId},{
     $set:{ip,path,title,device,lastSeen:now},$setOnInsert:{sessionId,startedAt:now}
-  },{upsert:true,new:true,setDefaultsOnInsert:true});
+  },{upsert:true,returnDocument: 'after',setDefaultsOnInsert:true});
   res.set('Cache-Control','no-store');
   res.json({success:true});
 });
@@ -1164,7 +1164,7 @@ app.put('/api/admin/catalogo/:productId', ...adminOnly, async (req, res) => {
   const updates = {};
   for (const key of allowed) if (req.body?.[key] !== undefined) updates[key] = req.body[key];
   updates.updatedAt = new Date();
-  const product = await Product.findOneAndUpdate({ productId: cleanText(req.params.productId, 100) }, { $set: updates }, { new: true, runValidators: true });
+  const product = await Product.findOneAndUpdate({ productId: cleanText(req.params.productId, 100) }, { $set: updates }, { returnDocument: 'after', runValidators: true });
   if (!product) return res.status(404).json({ success: false, error: 'Producto no encontrado.' });
   res.json({ success: true, product });
 });
@@ -1186,7 +1186,7 @@ app.get('/api/admin/games-status', ...adminOnly, async (req, res) => {
   res.json({ success: true, games });
 });
 app.put('/api/admin/games-status/:gameId', ...adminOnly, async (req, res) => {
-  const updated = await GameStatus.findOneAndUpdate({ gameId: cleanText(req.params.gameId, 100) }, { $set: { maintenance: !!req.body?.maintenance, updatedAt: new Date() } }, { new: true });
+  const updated = await GameStatus.findOneAndUpdate({ gameId: cleanText(req.params.gameId, 100) }, { $set: { maintenance: !!req.body?.maintenance, updatedAt: new Date() } }, { returnDocument: 'after' });
   if (!updated) return res.status(404).json({ success: false, error: 'Juego no encontrado.' });
   await Product.updateOne({ productId: updated.gameId }, { $set: { maintenance: updated.maintenance } });
   res.json({ success: true, game: updated });
@@ -1224,7 +1224,7 @@ app.put('/api/admin/cupones/:id', ...adminOnly, async (req, res) => {
   const allowed = ['discountPercent', 'active', 'usageLimit', 'expiresAt', 'startsAt', 'productIds'];
   const updates = {};
   for (const key of allowed) if (req.body?.[key] !== undefined) updates[key] = req.body[key];
-  const coupon = await Coupon.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true, runValidators: true });
+  const coupon = await Coupon.findByIdAndUpdate(req.params.id, { $set: updates }, { returnDocument: 'after', runValidators: true });
   if (!coupon) return res.status(404).json({ success: false, error: 'Cupón no encontrado.' });
   res.json({ success: true, coupon });
 });
@@ -1262,9 +1262,9 @@ app.post('/api/redeem/canjear', optionalAuth, async (req, res) => {
     }
   }
   const userInfo = req.user ? req.user.nombre : cleanText(req.body?.playerName || req.body?.email || req.body?.phone || req.body?.contacto || 'Sin contacto', 160);
-  const used = await RedeemCode.findOneAndUpdate({ code, used: false }, { $set: { used: true, usedByUid: isFreeFire ? uid : 'Giftcard Entregada', usedByName: isFreeFire ? userInfo : userInfo, usedByEmail: req.user?.email || cleanEmail(req.body?.email) } }, { new: true });
+  const used = await RedeemCode.findOneAndUpdate({ code, used: false }, { $set: { used: true, usedByUid: isFreeFire ? uid : 'Giftcard Entregada', usedByName: isFreeFire ? userInfo : userInfo, usedByEmail: req.user?.email || cleanEmail(req.body?.email) } }, { returnDocument: 'after' });
   if (!used) return res.status(409).json({ success: false, message: 'Este código acaba de ser canjeado por otra persona.' });
-  if (isFreeFire) await RedeemCooldown.findOneAndUpdate({ uid }, { $set: { lastRedeemTime: new Date() } }, { upsert: true, new: true });
+  if (isFreeFire) await RedeemCooldown.findOneAndUpdate({ uid }, { $set: { lastRedeemTime: new Date() } }, { upsert: true, returnDocument: 'after' });
   res.json({ success: true, message: '¡Canje procesado exitosamente!' });
 });
 app.post('/api/admin/redeem/generar', ...adminOnly, async (req, res) => {
@@ -1306,7 +1306,7 @@ app.delete('/api/admin/verificaciones', ...adminOnly, async (req, res) => {
 app.post('/api/admin/bloquear-ip', ...adminOnly, async (req, res) => {
   const ip = cleanText(req.body?.ip, 64);
   if (!ip) return res.status(400).json({ success: false, error: 'Falta la IP.' });
-  await BlockedIp.findOneAndUpdate({ ip }, { $set: { reason: cleanText(req.body?.reason || 'Bloqueado por administrador', 300), createdAt: new Date() } }, { upsert: true, new: true });
+  await BlockedIp.findOneAndUpdate({ ip }, { $set: { reason: cleanText(req.body?.reason || 'Bloqueado por administrador', 300), createdAt: new Date() } }, { upsert: true, returnDocument: 'after' });
   res.json({ success: true, message: `IP ${ip} bloqueada.` });
 });
 app.get('/api/admin/ips-bloqueadas', ...adminOnly, async (req, res) => {
@@ -1447,7 +1447,7 @@ app.patch('/api/admin/usuarios/:id', ...adminOnly, async (req, res) => {
   const updates = {};
   if (typeof req.body?.active === 'boolean') updates.active = req.body.active;
   if (req.body?.role === 'user' || req.body?.role === 'admin') updates.role = req.body.role;
-  const user = await UserAuth.findByIdAndUpdate(req.params.id, { $set: updates }, { new: true }).select('nombre email role active points totalCompras');
+  const user = await UserAuth.findByIdAndUpdate(req.params.id, { $set: updates }, { returnDocument: 'after' }).select('nombre email role active points totalCompras');
   if (!user) return res.status(404).json({ success: false, error: 'Usuario no encontrado.' });
   res.json({ success: true, user });
 });
