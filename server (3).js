@@ -1514,7 +1514,12 @@ async function initializeDatabase() {
     roblox:[['rbx-50','50 Robux',25],['rbx-100','100 Robux',45],['rbx-275','275 Robux',110],['rbx-360','360 Robux',140],['rbx-550','550 Robux',210],['rbx-1000','1.000 Robux',370]]
   };
   for(const [productId,packages] of Object.entries(initialPackages)){
-    await Product.updateOne({productId,$or:[{packages:{$exists:false}},{packages:{$size:0}}]},{$set:{packages:packages.map(([packageId,name,priceBs])=>({packageId,name,priceBs,active:true}))}});
+    for(const [packageId,name,priceBs] of packages){
+      await Product.updateOne(
+        {productId,'packages.packageId':{$ne:packageId}},
+        {$push:{packages:{packageId,name,priceBs,active:true}}}
+      );
+    }
   }
   if (ADMIN_EMAIL && ADMIN_PASSWORD) {
     let admin = await UserAuth.findOne({ email: ADMIN_EMAIL }).select('+passwordHash +password');
