@@ -145,6 +145,19 @@
     document.addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea/i.test(document.activeElement?.tagName||'')){e.preventDefault();searchBox.classList.add('is-open');searchInput.focus()}});
   }
 
+  // Recupera búsquedas enviadas desde páginas internas como Redeem.
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get('buscar');
+    if (initialQuery && searchInput) {
+      searchInput.value = initialQuery;
+      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+      const firstVisible = document.querySelector('.product-card:not([hidden])');
+      if (firstVisible) window.setTimeout(() => firstVisible.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+      window.history.replaceState({}, '', '/');
+    }
+  } catch (_) {}
+
   // Catálogo local de respaldo inmediato; después MongoDB será la fuente principal.
   renderProducts();
 
