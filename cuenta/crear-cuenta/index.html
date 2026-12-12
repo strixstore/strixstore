@@ -31,7 +31,7 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background: #050605 url("images/logo/fondo.png") center center / cover no-repeat;
+      background: #050605 url("../../images/logo/fondo.png") center center / cover no-repeat;
     }
     .wallpaper::after {
       content: "";
@@ -653,15 +653,19 @@
       .auth-card { max-width: none; }
     }
 
+  .google-auth-slot{display:flex;justify-content:center;align-items:center;min-height:44px;width:100%;padding:0!important;background:transparent!important;border:0!important;overflow:visible}
+.google-auth-slot iframe{max-width:100%}.auth-feedback{min-height:18px;margin:8px 0;color:#c6ff00;font-size:12px;line-height:1.5}.auth-feedback.error{color:#ff8585}.auth-feedback:empty{display:none}
+.auth-form button:disabled{opacity:.6;cursor:wait}.verification-row{display:flex;gap:8px;align-items:flex-end}.verification-row .field{flex:1;min-width:0}
+.verification-row button{flex:0 0 auto;min-height:44px;padding:0 12px;border:1px solid rgba(198,255,0,.4);border-radius:10px;background:rgba(198,255,0,.1);color:#c6ff00;font-weight:800;font-size:11px;cursor:pointer}
   </style>
 </head>
 <body>
   <div class="wallpaper" aria-hidden="true"></div>
   <header>
     <div class="header-light-track" aria-hidden="true"><span class="header-light"></span></div>
-    <a class="brand" href="index.html" aria-label="STRIX inicio">
+    <a class="brand" href="../../" aria-label="STRIX inicio">
       <span class="brand-logo-wrap">
-        <img src="images/logos/strix.png" alt="STRIX" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='inline-flex'">
+        <img src="../../images/logos/strix.png" alt="STRIX" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='inline-flex'">
       </span>
       <span style="display:none;font-weight:800;letter-spacing:.04em;font-size:25px;color:#fff">STRI<span style="color:#c6ff00">X</span></span>
     </a>
@@ -684,7 +688,7 @@
   <main class="page-shell">
     <div class="login-layout">
       <section class="brand-panel" aria-label="Bienvenido a STRIX">
-        <div class="brand-symbol"><img src="images/logo/sx.png" alt="STRIX"></div>
+        <div class="brand-symbol"><img src="../../../../images/logos/strix.png" alt="STRIX"></div>
         <p class="brand-welcome">WELCOME TO</p>
         <h1>STRI<span>X</span></h1>
         <p class="brand-description">Únete a la comunidad STRIX. Crea tu cuenta, mantén tus compras organizadas y disfruta de tus juegos favoritos.</p>
@@ -694,26 +698,42 @@
         <p class="auth-eyebrow">Únete a STRIX</p>
         <h2 id="register-title">Crear cuenta</h2>
         <p class="auth-intro">Completa tus datos para comenzar.</p>
-        <button class="google-auth" type="button" onclick="alert('El acceso con Google todavía debe conectarse a tu sistema de autenticación.')">
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.91c-.58 2.96-2.26 5.48-4.73 7.18l7.63 5.91c4.45-4.1 7.17-10.15 7.17-17.56z"/><path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.89l-7.63-5.91c-2.12 1.42-4.84 2.27-8.28 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-          Continuar con Google
-        </button>
+        <div class="google-auth google-auth-slot" id="google-auth-button" aria-label="Continuar con Google"></div>
+        <div class="auth-feedback" id="auth-feedback" role="status" aria-live="polite"></div>
         <div class="auth-divider">O continúa con tu correo</div>
         <form class="auth-form" id="register-form">
           <div class="field"><label for="name">Nombre completo</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required></div>
           <div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required></div>
           <div class="field"><label for="password">Contraseña</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" required></div>
           <div class="field"><label for="confirm-password">Confirmar contraseña</label><input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" placeholder="Repite tu contraseña" required></div>
+<div class="verification-row"><div class="field"><label for="email-code">Código de verificación</label><input id="email-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Código de 6 dígitos" required></div><button type="button" id="send-verification-code">Enviar código</button></div>
+<p class="auth-switch" style="font-size:11px">Verifica tu correo antes de crear la cuenta. El código caduca en 10 minutos.</p>
           <button class="auth-submit" type="submit">CREAR CUENTA</button>
         </form>
-        <p class="auth-switch">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
-        <nav class="legal-links" aria-label="Información legal"><a href="terms.html">Términos y condiciones</a><a href="privacy.html">Política de privacidad</a></nav>
-        <p class="auth-switch" style="font-size:11px;margin-top:18px">Al registrarte, confirmas que has leído los <a href="terms.html">Términos y condiciones</a> y la <a href="privacy.html">Política de privacidad</a>.</p>
+        <p class="auth-switch">¿Ya tienes cuenta? <a href="../iniciar-sesion/">Inicia sesión</a></p>
+        <nav class="legal-links" aria-label="Información legal"><a href="/terminos-y-condiciones/">Términos y condiciones</a><a href="/politica-de-privacidad/">Política de privacidad</a></nav>
+        <p class="auth-switch" style="font-size:11px;margin-top:18px">Al registrarte, confirmas que has leído los <a href="/terminos-y-condiciones/">Términos y condiciones</a> y la <a href="/politica-de-privacidad/">Política de privacidad</a>.</p>
       </section>
     </div>
   </main>
   <footer class="site-footer">© <span id="year"></span> STRIX. Todos los derechos reservados.</footer>
-  <script>document.getElementById('year').textContent=new Date().getFullYear();document.getElementById('register-form').addEventListener('submit',e=>{e.preventDefault();const p=document.getElementById('password').value,c=document.getElementById('confirm-password').value;if(p!==c){alert('Las contraseñas no coinciden.');return;}alert('El registro todavía debe conectarse a tu sistema de autenticación.');});</script>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+<script>
+(()=> {
+const API='https://jxseph-backend.onrender.com';
+const feedback=document.getElementById('auth-feedback');
+const say=(m,err=false)=>{feedback.textContent=m||'';feedback.classList.toggle('error',!!err)};
+async function post(path,data){const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json().catch(()=>({}));if(!r.ok||d.success===false)throw new Error(d.message||'No se pudo completar la solicitud.');return d}
+function finish(d,viaGoogle=false){if(!d.token||!d.user)throw new Error('El servidor no devolvió una sesión válida.');localStorage.setItem('strix.auth.token',d.token);localStorage.setItem('strix.auth.user',JSON.stringify(d.user));say(viaGoogle?'Google confirmó tu correo. ¡Tu cuenta STRIX está lista!':'¡Sesión iniciada correctamente!');setTimeout(()=>location.assign('/'),700)}
+async function googleCallback(response){try{say('Verificando tu cuenta de Google…');finish(await post('/api/auth/google',{credential:response.credential}),true)}catch(e){say(e.message,true)}}
+async function initGoogle(){try{const cfg=await fetch(API+'/api/auth/config',{cache:'no-store'}).then(r=>r.json());if(!cfg.googleClientId){say('El acceso con Google no está configurado en el servidor.',true);return}const render=()=>{if(!window.google?.accounts?.id)return false;window.google.accounts.id.initialize({client_id:cfg.googleClientId,callback:googleCallback,auto_select:false,cancel_on_tap_outside:true,ux_mode:'popup'});const slot=document.getElementById('google-auth-button');slot.innerHTML='';window.google.accounts.id.renderButton(slot,{type:'standard',theme:'outline',size:'large',shape:'rectangular',text:'continue_with',width:Math.min(360,slot.clientWidth||320),locale:'es'});return true};if(render())return;const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.defer=true;s.onload=render;s.onerror=()=>say('No se pudo cargar el selector de cuentas de Google.',true);document.head.appendChild(s)}catch(e){say('No se pudo cargar la configuración de Google.',true)}}
+initGoogle();
+
+document.getElementById('send-verification-code').addEventListener('click',async()=>{const email=document.getElementById('email').value.trim(),btn=document.getElementById('send-verification-code');if(!email){say('Escribe tu correo electrónico primero.',true);return}btn.disabled=true;say('Enviando código de verificación…');try{const d=await post('/api/auth/send-code',{email});say(d.message||'Código enviado. Revisa tu correo.')}catch(e){say(e.message,true)}finally{btn.disabled=false}});
+document.getElementById('register-form').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),btn=e.currentTarget.querySelector('button[type=submit]');if(f.get('password')!==f.get('confirm-password')){say('Las contraseñas no coinciden.',true);return}btn.disabled=true;say('Verificando tu correo y creando la cuenta…');try{await post('/api/auth/verify-code',{email:f.get('email'),code:f.get('code')});finish(await post('/api/auth/register',{nombre:f.get('name'),email:f.get('email'),password:f.get('password')}))}catch(err){say(err.message,true)}finally{btn.disabled=false}});
+})();
+</script>
 
 
   <script>
