@@ -1262,6 +1262,21 @@ $('recommend-grid').innerHTML = shuffled.map(game => `
   </a>
 `).join('');
 
+async function loadRemotePackages(){
+ try{
+  const response=await fetch('https://jxseph-backend.onrender.com/api/catalogo',{cache:'no-store'});
+  if(!response.ok)return;
+  const data=await response.json();
+  const product=(data.products||[]).find(item=>item.productId==='roblox');
+  if(!product||!Array.isArray(product.packages)||!product.packages.length)return;
+  const local=PRODUCTS.packages;
+  const mapped=product.packages.filter(p=>p.active!==false&&Number(p.priceBs)>0).map(p=>{
+   const old=local.find(x=>x.id===p.packageId);
+   return {id:p.packageId,name:p.name,amount:p.description||old?.amount||p.name,price:Number(p.priceBs),image:old?.image||'../../images/packages/roblox/robux.png',tag:old?.tag};
+  });
+  if(mapped.length){PRODUCTS.packages=mapped;if(selected)selected=mapped.find(p=>p.id===selected.id)||null;}
+ }catch(error){console.warn('[STRIX Roblox] Se mantienen los precios de respaldo.',error)}
+}
 // AÑO
 $('year').textContent = new Date().getFullYear();
 
@@ -1280,6 +1295,7 @@ $('year').textContent = new Date().getFullYear();
 // INICIO
 renderProducts();
 updateSummary();
+loadRemotePackages().then(()=>{renderProducts();updateSummary()});
 
 </script>
 </body>
