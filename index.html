@@ -1214,15 +1214,7 @@
         </div>
 
         <div class="login-actions">
-          <button class="login-button google" type="button" data-auth-provider="google">
-            <svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true">
-              <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11c-.5 2.5-1.9 4.6-4 6v5h6.5c3.8-3.5 6.1-8.6 6.1-14.7z"/>
-              <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.5-5c-1.8 1.2-4.1 2-7 2-5.3 0-9.8-3.6-11.4-8.4H5.9v5.2C9.3 39.6 16.1 44 24 44z"/>
-              <path fill="#FBBC05" d="M12.6 27.8a12 12 0 0 1 0-7.6V15H5.9a20 20 0 0 0 0 18z"/>
-              <path fill="#EA4335" d="M24 11.8c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 5.8 29.5 4 24 4 16.1 4 9.3 8.4 5.9 15l6.7 5.2c1.6-4.8 6.1-8.4 11.4-8.4z"/>
-            </svg>
-            Iniciar sesión con Google
-          </button>
+          <div class="login-button google" id="home-google-button" role="group" aria-label="Iniciar sesión con Google" style="padding:0;overflow:hidden"></div>
 
           <span class="login-separator" aria-hidden="true"></span>
 
@@ -1318,35 +1310,27 @@
 
   <script>
   (() => {
-    const button=document.querySelector('[data-auth-provider="google"]');
-    if(!button)return;
-    let ready=false,failed=false;
-    async function loadGoogle(){
+    const slot=document.getElementById('home-google-button');if(!slot)return;
+    async function start(){
       try{
         const cfg=await fetch('https://jxseph-backend.onrender.com/api/auth/config',{cache:'no-store'}).then(r=>r.json());
-        if(!cfg.googleClientId){failed=true;return;}
-        const init=()=>{
+        if(!cfg.googleClientId){slot.textContent='Google no está configurado';return;}
+        const render=()=>{
           if(!window.google?.accounts?.id)return false;
           window.google.accounts.id.initialize({client_id:cfg.googleClientId,callback:async response=>{
-            try{
-              const r=await fetch('https://jxseph-backend.onrender.com/api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:response.credential})});
-              const d=await r.json();if(!r.ok||!d.success)throw new Error(d.message||'No se pudo iniciar sesión con Google.');
-              localStorage.setItem('strix.auth.token',d.token);localStorage.setItem('strix.auth.user',JSON.stringify(d.user));location.assign('/');
-            }catch(e){button.title=e.message;button.setAttribute('aria-label',e.message);}
-          },auto_select:false,cancel_on_tap_outside:true});
-          ready=true;return true;
+            try{const r=await fetch('https://jxseph-backend.onrender.com/api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:response.credential})});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.message||'No se pudo iniciar sesión con Google.');localStorage.setItem('strix.auth.token',d.token);localStorage.setItem('strix.auth.user',JSON.stringify(d.user));location.assign('/');}
+            catch(e){slot.title=e.message;}
+          },auto_select:false,cancel_on_tap_outside:true,ux_mode:'popup'});
+          slot.innerHTML='';
+          window.google.accounts.id.renderButton(slot,{type:'standard',theme:'filled_white',size:'large',shape:'rectangular',text:'continue_with',width:240,locale:'es'});
+          return true;
         };
-        if(init())return;
-        const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.defer=true;s.onload=init;s.onerror=()=>{failed=true;};document.head.appendChild(s);
-      }catch(e){failed=true;}
+        if(render())return;
+        const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.defer=true;s.onload=render;s.onerror=()=>{slot.textContent='No se pudo cargar Google';};document.head.appendChild(s);
+      }catch(e){slot.textContent='No se pudo cargar Google';}
     }
-    loadGoogle();
-    button.addEventListener('click',()=>{
-      if(ready){window.google.accounts.id.prompt();return;}
-      if(failed)location.assign('/cuenta/iniciar-sesion/');
-      else button.title='Cargando el selector de Google…';
-    });
-    document.querySelectorAll('[data-go-to="cuenta/iniciar-sesion/index.html"]').forEach(el=>el.addEventListener('click',()=>location.assign('/cuenta/iniciar-sesion/')));
+    start();
+    document.querySelectorAll('[data-auth-provider="email"],[data-go-to="cuenta/iniciar-sesion/index.html"]').forEach(el=>el.addEventListener('click',()=>location.assign('/cuenta/iniciar-sesion/')));
   })();
   </script>
 
