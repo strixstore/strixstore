@@ -523,6 +523,8 @@ function brandedEmail(title, body) {
 }
 
 // Solicitar código de verificación de correo (6 dígitos, 10 minutos, cooldown 60 s).
+app.get('/api/auth/config', (req, res) => res.json({ success: true, googleClientId: GOOGLE_CLIENT_ID }));
+
 app.post('/api/auth/send-code', authLimiter, async (req, res) => {
   try {
     const email = cleanEmail(req.body?.email);
