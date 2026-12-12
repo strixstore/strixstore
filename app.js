@@ -86,7 +86,8 @@
         const open = () => {
           const product = products.find(item => item.id === card.dataset.productId);
           if (!product || product.maintenance) return;
-          window.dispatchEvent(new CustomEvent('strix:product-select', { detail: { ...product } }));
+          const slug=product.id==='free-fire'?'freefire':String(product.id||'').toLowerCase();
+          window.location.href='productos/'+slug+'/index.html';
         };
         card.addEventListener('click', open);
         card.addEventListener('keydown', event => {
@@ -126,14 +127,22 @@
     reset() { products = structuredClone(DEFAULT_PRODUCTS); localStorage.removeItem(STORAGE_KEY); renderProducts(); }
   };
 
-  const searchInput = document.querySelector('.search-box input');
-  if (searchInput) {
-    searchInput.addEventListener('input', () => {
-      const query = searchInput.value.trim().toLocaleLowerCase();
-      Object.values(grids).forEach(grid => grid?.querySelectorAll('.product-card').forEach(card => {
-        card.hidden = !card.querySelector('.product-name')?.textContent.toLocaleLowerCase().includes(query);
-      }));
-    });
+  const searchBox=document.querySelector('.search-box'),searchInput=searchBox?.querySelector('input');
+  if(searchBox&&searchInput){
+    const results=document.createElement('div');results.className='strix-search-results';results.hidden=true;searchBox.appendChild(results);
+    const norm=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+    const url=id=>'productos/'+(id==='free-fire'?'freefire':String(id||'').toLowerCase())+'/index.html';
+    const show=q=>{
+      const term=norm(q.trim());if(!term){results.hidden=true;return}
+      const found=products.filter(p=>p.active!==false&&norm(p.name+' '+p.id+' '+p.category).includes(term)).slice(0,8);
+      results.innerHTML=found.length?found.map(p=>'<button type="button" class="strix-search-result" data-search-id="'+escapeHTML(p.id)+'">'+(p.image?'<img src="'+escapeHTML(p.image)+'" alt="">':'<span class="strix-search-result-icon"><i class="fa-solid fa-gamepad"></i></span>')+'<span><strong>'+escapeHTML(p.name)+'</strong><small>'+escapeHTML(p.category==='giftcards'?'Gift Card':p.category==='subscriptions'?'Suscripción':'Recarga de juego')+'</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></button>').join(''):'<div class="strix-search-empty">No encontramos productos con ese nombre.</div>';
+      results.hidden=false;results.querySelectorAll('[data-search-id]').forEach(b=>b.onclick=()=>{const p=products.find(x=>x.id===b.dataset.searchId);if(p&&!p.maintenance)location.href=url(p.id)});
+    };
+    searchInput.addEventListener('input',()=>{const q=norm(searchInput.value);Object.values(grids).forEach(g=>g?.querySelectorAll('.product-card').forEach(card=>{const p=products.find(x=>x.id===card.dataset.productId);card.hidden=!!q&&!norm((p?.name||'')+' '+(p?.id||'')).includes(q)}));show(searchInput.value)});
+    searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){searchInput.value='';searchInput.dispatchEvent(new Event('input'));searchInput.blur()}if(e.key==='Enter'){const q=norm(searchInput.value.trim()),found=products.filter(p=>p.active!==false&&norm(p.name+' '+p.id).includes(q));if(found.length===1&&!found[0].maintenance)location.href=url(found[0].id);else if(found.length){results.hidden=true;document.getElementById(found[0].category==='giftcards'?'giftcards-grid':found[0].category==='subscriptions'?'subscriptions-grid':'games-grid')?.scrollIntoView({behavior:'smooth',block:'center'})}}});
+    searchBox.addEventListener('click',e=>{if(matchMedia('(max-width:700px)').matches&&!searchBox.classList.contains('is-open')&&e.target!==searchInput){searchBox.classList.add('is-open');searchInput.focus()}});
+    document.addEventListener('click',e=>{if(!searchBox.contains(e.target))results.hidden=true});
+    document.addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea/i.test(document.activeElement?.tagName||'')){e.preventDefault();searchBox.classList.add('is-open');searchInput.focus()}});
   }
 
   // Catálogo local de respaldo inmediato; después MongoDB será la fuente principal.
