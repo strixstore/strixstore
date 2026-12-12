@@ -846,14 +846,16 @@ if (document.readyState === 'loading') {
         const data = await response.json().catch(() => ({}));
         return {response,data};
       };
-      let checked = await requestVerification(compactCode);
+      let lookupCode = compactCode;
+      let checked = await requestVerification(lookupCode);
       if ((!checked.response.ok || !checked.data.success) && compactCode !== code) {
-        checked = await requestVerification(code);
+        lookupCode = code;
+        checked = await requestVerification(lookupCode);
       }
       const {response,data} = checked;
       if (!response.ok || !data.success) throw new Error(data.message || 'No se pudo verificar el código.');
       verifiedCode = code;
-      verifiedApiCode = compactCode === code ? code : (checked.data.success ? compactCode : code);
+      verifiedApiCode = lookupCode;
       verifiedReward = {game:data.game, packageType:data.packageType};
       gameLabel.textContent = data.game || 'Recompensa STRIX';
       packageLabel.textContent = data.packageType || 'Recompensa disponible';
