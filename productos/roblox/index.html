@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050605">
+<title>Roblox | STRIX Store</title>
+<meta name="description" content="Compra Robux en STRIX Store. Entrega digital mediante código de canje.">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+:root {
+  --bg:#050605;
+  --panel:#090b09;
+  --green:#c6ff00;
+  --white:#f5f7f2;
+  --muted:#92998c;
+  --border:rgba(198,255,0,.2);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--white);
+  background:var(--bg);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.7)),
+    url("../../images/logo/fondo.png") center/cover no-repeat;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+/* HEADER */
+header{
+  height:66px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  padding:0 clamp(20px,6vw,96px);
+  background:rgba(5,6,5,.94);
+  border-bottom:1px solid rgba(198,255,0,.18);
+  backdrop-filter:blur(14px);
+  transition:.25s;
+}
+header.is-scrolled{background:rgba(5,6,5,.72)}
+.brand{display:flex;align-items:center;height:100%}
+.brand img{
+  display:block;
+  height:30px;
+  width:auto;
+  max-width:min(190px,48vw);
+  object-fit:contain;
+}
+.header-actions{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.search-box{
+  width:clamp(140px,19vw,240px);
+  height:40px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 13px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;
+  color:#858b7e;
+  background:rgba(255,255,255,.045);
+}
+.search-box input{
+  width:100%;
+  min-width:0;
+  border:0;
+  outline:0;
+  color:white;
+  background:transparent;
+}
+.search-box input::placeholder{color:#858b7e}
+.action-button,.profile-button{
+  height:40px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:0 14px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;
+  color:white;
+  background:rgba(255,255,255,.045);
+}
+.profile-button{
+  width:38px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  color:#080a05;
+  background:var(--green);
+}
+
+/* CONTENIDO */
+main{
+  width:min(1360px,calc(100% - clamp(32px,9vw,160px)));
+  margin:auto;
+  padding:35px 0 80px;
+}
+.breadcrumb{
+  margin-bottom:23px;
+  color:#858b7e;
+  font-size:12px;
+}
+.breadcrumb a:hover{color:var(--green)}
+.game-heading{
+  display:flex;
+  align-items:center;
+  gap:17px;
+  margin-bottom:28px;
+}
+.game-icon{
+  width:65px;
+  height:65px;
+  flex:0 0 65px;
+  object-fit:cover;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:#111;
+}
+.game-heading h1{
+  margin:0 0 6px;
+  font-size:clamp(25px,3vw,34px);
+  font-weight:900;
+}
+.game-heading p{
+  margin:0;
+  color:#aab1a3;
+  font-size:13px;
+}
+
+/* LAYOUT */
+.shop-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 340px;
+  gap:22px;
+  align-items:start;
+}
+.panel{
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  background:rgba(8,11,8,.94);
+  box-shadow:0 12px 35px rgba(0,0,0,.23);
+}
+.step-heading{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+.step-heading>span{
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(198,255,0,.5);
+  border-radius:10px;
+  color:#080a05;
+  background:var(--green);
+  font-weight:900;
+}
+.step-heading h2{
+  margin:0;
+  color:white;
+  font-size:19px;
+  font-weight:850;
+}
+.step-description{
+  margin:-6px 0 19px;
+  color:#9ca495;
+  font-size:13px;
+  line-height:1.6;
+}
+
+/* AVISO DE CANJE */
+.redeem-notice{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:17px;
+  margin-bottom:27px;
+  border:1px solid rgba(198,255,0,.28);
+  border-radius:13px;
+  background:rgba(198,255,0,.055);
+}
+.redeem-notice>i{
+  margin-top:3px;
+  color:var(--green);
+  font-size:20px;
+}
+.redeem-notice p{
+  margin:0;
+  color:#c4cbbd;
+  font-size:13px;
+  line-height:1.65;
+}
+.redeem-notice strong{color:white}
+.redeem-notice a{
+  color:var(--green);
+  font-weight:800;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+/* PRODUCTOS */
+.section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:26px 0 16px;
+}
+.section-title h2{
+  margin:0;
+  font-size:17px;
+  font-weight:850;
+}
+.section-title span{
+  color:#858b7e;
+  font-size:11px;
+}
+.package-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+}
+.package{
+  position:relative;
+  min-width:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:12px 10px 15px;
+  border:1px solid rgba(198,255,0,.19);
+  border-radius:14px;
+  color:white;
+  background:linear-gradient(155deg,rgba(18,23,16,.98),rgba(6,8,6,.98));
+  transition:.22s;
+}
+.package:hover{
+  transform:translateY(-4px);
+  border-color:rgba(198,255,0,.7);
+  box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 18px rgba(198,255,0,.07);
+}
+.package.selected{
+  border-color:var(--green);
+  background:linear-gradient(155deg,rgba(40,53,13,.55),rgba(6,8,6,.98));
+  box-shadow:0 0 0 1px rgba(198,255,0,.22),0 0 22px rgba(198,255,0,.09);
+}
+.package img{
+  width:100%;
+  max-width:145px;
+  aspect-ratio:1;
+  object-fit:contain;
+  margin-bottom:9px;
+}
+.package strong{
+  font-size:15px;
+  font-weight:850;
+}
+.package small{
+  margin-top:5px;
+  color:#aab1a3;
+  font-size:11px;
+}
+.package b{
+  margin-top:11px;
+  color:var(--green);
+  font-size:14px;
+}
+.package .tag{
+  position:absolute;
+  top:8px;
+  right:8px;
+  z-index:2;
+  padding:5px 8px;
+  border-radius:7px;
+  color:#080a05;
+  background:var(--green);
+  font-size:9px;
+  font-weight:950;
+}
+
+/* CUPÓN */
+.coupon-area{
+  margin-top:24px;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.coupon-area label{
+  display:block;
+  margin-bottom:10px;
+  color:#c4cbbd;
+  font-size:12px;
+  font-weight:700;
+}
+.coupon-entry{display:flex;gap:9px}
+.coupon-entry input{
+  min-width:0;
+  flex:1;
+  height:43px;
+  padding:0 13px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:10px;
+  outline:0;
+  color:white;
+  background:rgba(255,255,255,.045);
+}
+.coupon-entry input:focus{border-color:rgba(198,255,0,.6)}
+.btn{
+  min-height:42px;
+  padding:0 17px;
+  border:1px solid var(--green);
+  border-radius:10px;
+  color:#080a05;
+  background:var(--green);
+  font-size:12px;
+  font-weight:900;
+  transition:.2s;
+}
+.btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 5px 20px rgba(198,255,0,.18);
+}
+.coupon-result{
+  min-height:18px;
+  margin-top:9px;
+  color:var(--green);
+  font-size:12px;
+}
+
+/* INFORMACIÓN */
+.info-details{
+  margin-top:22px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:12px;
+  background:rgba(255,255,255,.025);
+}
+.info-details summary{
+  padding:15px;
+  color:#e4e9df;
+  font-size:13px;
+  font-weight:750;
+  cursor:pointer;
+}
+.info-body{
+  padding:0 15px 14px;
+  color:#aab1a3;
+  font-size:12px;
+  line-height:1.7;
+}
+.info-body p{margin:8px 0}
+.info-body strong{color:white}
+
+/* PEDIDO */
+.side-stack{position:sticky;top:86px}
+.order-panel h2{
+  margin:0 0 20px;
+  font-size:19px;
+}
+.summary-line{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  font-size:12px;
+}
+.summary-line span{color:#9ca495}
+.summary-line strong{
+  color:white;
+  text-align:right;
+}
+.quantity-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px 0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  color:#aab1a3;
+  font-size:12px;
+}
+.quantity-control{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.quantity-control button{
+  width:29px;
+  height:29px;
+  border:1px solid rgba(198,255,0,.3);
+  border-radius:8px;
+  color:var(--green);
+  background:rgba(198,255,0,.07);
+  font-size:17px;
+}
+.quantity-control strong{
+  min-width:14px;
+  color:white;
+  text-align:center;
+}
+.pay-total{
+  margin:19px 0;
+  color:var(--green);
+  font-size:25px;
+  font-weight:950;
+  text-align:right;
+}
+.order-panel>.btn{width:100%;height:47px}
+.notice{
+  margin:13px 0 0;
+  color:#858b7e;
+  font-size:11px;
+  line-height:1.55;
+  text-align:center;
+}
+
+/* COMENTARIOS */
+.comments{margin-top:22px}
+.comments h2{margin:0 0 15px;font-size:17px}
+.login-gate{
+  padding:18px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;
+  text-align:center;
+  background:rgba(255,255,255,.025);
+}
+.login-gate p{color:#aab1a3;font-size:12px}
+.login-gate a{color:var(--green);font-size:12px;font-weight:800}
+.field{margin-bottom:14px}
+.field label{
+  display:block;
+  margin-bottom:7px;
+  color:#c4cbbd;
+  font-size:12px;
+  font-weight:750;
+}
+.field input,.field textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:10px;
+  outline:0;
+  color:white;
+  background:rgba(255,255,255,.045);
+}
+.field textarea{resize:vertical}
+
+/* RECOMENDACIONES */
+.recommend-section{margin-top:38px}
+.recommend-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:13px;
+}
+.recommend-card{
+  overflow:hidden;
+  border:1px solid rgba(198,255,0,.2);
+  border-radius:13px;
+  background:rgba(8,11,8,.9);
+  transition:.2s;
+}
+.recommend-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(198,255,0,.65);
+}
+.recommend-card img{
+  display:block;
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+}
+.recommend-info{padding:11px;text-align:center}
+.recommend-info strong{font-size:12px}
+.recommend-info small{
+  display:block;
+  margin-top:6px;
+  color:#92998c;
+  font-size:10px;
+}
+
+/* BARRA MÓVIL */
+.mobile-buy-bar{
+  position:fixed;
+  z-index:60;
+  left:12px;
+  right:12px;
+  bottom:12px;
+  display:none;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  padding-top:15px;
+  border:1px solid rgba(198,255,0,.5);
+  border-radius:15px;
+  background:rgba(8,11,8,.97);
+  box-shadow:0 10px 35px rgba(0,0,0,.55);
+  backdrop-filter:blur(15px);
+}
+.mobile-buy-bar.visible{display:flex}
+.mobile-buy-close{
+  position:absolute;
+  top:3px;
+  right:6px;
+  width:22px;
+  height:22px;
+  border:0;
+  color:#aab1a3;
+  background:transparent;
+  font-size:19px;
+}
+.mobile-buy-product{
+  min-width:0;
+  flex:1;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.mobile-buy-product img{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+.mobile-buy-product strong{
+  display:block;
+  max-width:125px;
+  overflow:hidden;
+  color:white;
+  font-size:11px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.mobile-buy-product small{
+  display:block;
+  margin-top:4px;
+  color:var(--green);
+  font-size:10px;
+}
+.mobile-buy-controls{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.mobile-buy-controls .quantity-control{gap:6px}
+.mobile-buy-controls .quantity-control button{
+  width:25px;
+  height:25px;
+}
+.mobile-buy-controls>strong{
+  color:var(--green);
+  font-size:12px;
+  white-space:nowrap;
+}
+.mobile-buy-controls .btn{
+  min-height:36px;
+  padding:0 11px;
+  font-size:11px;
+}
+
+/* MODAL DE PAGO */
+.modal-backdrop{
+  position:fixed;
+  z-index:100;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(0,0,0,.78);
+  backdrop-filter:blur(8px);
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  width:min(480px,100%);
+  max-height:90vh;
+  overflow:auto;
+  padding:22px;
+  border:1px solid rgba(198,255,0,.3);
+  border-radius:17px;
+  background:#090c09;
+  box-shadow:0 25px 80px rgba(0,0,0,.6);
+}
+.modal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+.modal-head h2{margin:5px 0 0;font-size:21px}
+.payment-kicker{
+  color:var(--green);
+  font-size:9px;
+  font-weight:950;
+  letter-spacing:.17em;
+}
+.close{
+  width:34px;
+  height:34px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:9px;
+  color:white;
+  background:rgba(255,255,255,.05);
+  font-size:20px;
+}
+.payment-data{
+  padding:15px;
+  border:1px solid rgba(198,255,0,.2);
+  border-radius:11px;
+  color:#c4cbbd;
+  background:rgba(198,255,0,.045);
+  font-size:12px;
+  line-height:1.9;
+}
+.payment-data strong{color:var(--green)}
+.proof-preview{
+  min-height:85px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:7px;
+  margin-top:9px;
+  padding:12px;
+  border:1px dashed rgba(198,255,0,.3);
+  border-radius:10px;
+  color:#92998c;
+  font-size:11px;
+}
+.proof-preview img{
+  max-width:100%;
+  max-height:180px;
+  object-fit:contain;
+}
+.payment-progress{padding:15px 0}
+.progress-step{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  color:#92998c;
+  font-size:13px;
+}
+.progress-icon{
+  width:29px;
+  height:29px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:50%;
+}
+.progress-step.active{color:white}
+.progress-step.active .progress-icon{color:var(--green);border-color:var(--green)}
+.progress-step.done{color:var(--green)}
+.progress-final{
+  display:none;
+  margin-top:15px;
+  padding:15px;
+  border:1px solid rgba(198,255,0,.3);
+  border-radius:11px;
+  color:var(--green);
+  text-align:center;
+  font-weight:850;
+}
+.progress-final.show{display:block}
+footer{
+  padding:25px;
+  border-top:1px solid rgba(198,255,0,.12);
+  color:#777d70;
+  font-size:11px;
+  text-align:center;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .shop-layout{grid-template-columns:minmax(0,1fr) 290px}
+  .package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .recommend-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  header{height:60px;padding:0 17px}
+  .search-box{width:39px;padding:0;justify-content:center;border:0;background:transparent}
+  .search-box input{display:none}
+  .action-button{display:none}
+  main{width:calc(100% - 28px);padding-top:23px}
+  .game-icon{width:55px;height:55px;flex-basis:55px}
+  .game-heading h1{font-size:25px}
+  .shop-layout{grid-template-columns:1fr}
+  .side-stack{position:static}
+  .panel{padding:17px}
+  .package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .package img{max-width:125px}
+  .package strong{font-size:13px}
+  .recommend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mobile-buy-bar.visible{display:flex}
+  body{padding-bottom:90px}
+}
+@media(max-width:390px){
+  .mobile-buy-bar{gap:6px;padding-left:8px;padding-right:8px}
+  .mobile-buy-product{gap:5px}
+  .mobile-buy-product img{width:34px;height:34px}
+  .mobile-buy-controls{gap:6px}
+  .mobile-buy-controls>strong{font-size:10px}
+  .mobile-buy-controls .btn{padding:0 8px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="../../index.html">
+    <img src="../../images/logo/strix.png" alt="STRIX Store"
+         onerror="this.src='../../images/logo/sx.png'">
+  </a>
+
+  <div class="header-actions">
+    <label class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" placeholder="Buscar...">
+    </label>
+    <a class="action-button" href="../../login.html">
+      <i class="fa-regular fa-user"></i> Mi cuenta
+    </a>
+    <a class="profile-button" href="../../login.html" aria-label="Mi perfil">
+      <i class="fa-solid fa-user"></i>
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <div class="breadcrumb">
+    <a href="../../index.html">STRIX</a> /
+    <a href="../../index.html">Juegos</a> / Roblox
+  </div>
+
+  <div class="game-heading">
+    <img class="game-icon"
+         src="../../images/games/roblox.png"
+         alt="Roblox">
+    <div>
+      <h1>Roblox</h1>
+      <p><i class="fa-solid fa-bolt" style="color:#c6ff00"></i>
+        Recargas rápidas · Entrega digital
+      </p>
+    </div>
+  </div>
+
+  <div class="shop-layout">
+
+    <div class="main-stack">
+
+      <section class="panel">
+
+        <div class="step-heading">
+          <span>1</span>
+          <h2>Información de entrega</h2>
+        </div>
+
+        <div class="redeem-notice">
+          <i class="fa-solid fa-ticket"></i>
+          <p>
+            Una vez confirmado el pago, se te entregará un
+            <strong>código de canje</strong> para que puedas canjearlo
+            directamente en tu cuenta de Roblox en
+            <a href="https://www.roblox.com/redeem"
+               target="_blank" rel="noopener noreferrer">roblox.com/redeem</a>.
+          </p>
+        </div>
+
+        <div class="step-heading">
+          <span>2</span>
+          <h2>Selecciona tu paquete</h2>
+        </div>
+
+        <div class="section-title">
+          <h2>Paquetes de Robux</h2>
+          <span>Precios en bolívares (Bs)</span>
+        </div>
+
+        <div class="package-grid" id="package-grid"></div>
+
+        <div class="coupon-area">
+          <label for="coupon-code">¿Tienes un código de descuento?</label>
+          <div class="coupon-entry">
+            <input id="coupon-code" type="text"
+                   placeholder="ESCRIBE TU CÓDIGO"
+                   autocomplete="off">
+            <button class="btn" id="apply-coupon" type="button">Aplicar</button>
+          </div>
+          <div class="coupon-result" id="coupon-result" aria-live="polite"></div>
+        </div>
+
+        <details class="info-details">
+          <summary>Información del producto</summary>
+          <div class="info-body">
+            <p><strong>Antes de comprar:</strong> selecciona el paquete de Robux que deseas adquirir.</p>
+            <p><strong>Entrega:</strong> recibirás un código de canje una vez confirmado el pago.</p>
+            <p><strong>Importante:</strong> nunca compartas tu contraseña de Roblox. STRIX no necesita acceder a tu cuenta.</p>
+            <p><strong>Canje:</strong> utiliza la página oficial
+              <a href="https://www.roblox.com/redeem" target="_blank" rel="noopener noreferrer">roblox.com/redeem</a>.
+            </p>
+          </div>
+        </details>
+
+      </section>
+
+      <section class="panel comments" id="comments">
+        <h2><i class="fa-regular fa-comments" style="color:#c6ff00;margin-right:8px"></i>
+          Comentarios de compradores
+        </h2>
+        <div id="comment-area"></div>
+      </section>
+
+    </div>
+
+    <aside class="side-stack">
+      <section class="panel order-panel">
+        <h2>Tu pedido</h2>
+
+        <div class="summary-line">
+          <span>Producto</span>
+          <strong id="selected-name">Ninguno</strong>
+        </div>
+
+        <div class="quantity-row">
+          <span>Cantidad</span>
+          <div class="quantity-control">
+            <button type="button" id="qty-minus" aria-label="Disminuir">−</button>
+            <strong id="qty-value">1</strong>
+            <button type="button" id="qty-plus" aria-label="Aumentar">+</button>
+          </div>
+        </div>
+
+        <div class="summary-line">
+          <span>Descuento</span>
+          <strong id="discount-label">—</strong>
+        </div>
+
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <strong id="subtotal">Bs 0,00</strong>
+        </div>
+
+        <div class="pay-total" id="total">Bs 0,00</div>
+
+        <button class="btn" id="checkout-btn" type="button">
+          Continuar al pago
+        </button>
+
+        <p class="notice">
+          Selecciona un paquete de Robux para continuar.
+        </p>
+      </section>
+    </aside>
+
+  </div>
+
+  <section class="recommend-section">
+    <div class="section-title">
+      <h2>También te puede interesar</h2>
+      <span>Descubre más juegos</span>
+    </div>
+    <div class="recommend-grid" id="recommend-grid"></div>
+  </section>
+
+</main>
+
+<div class="mobile-buy-bar" id="mobile-buy-bar" aria-live="polite">
+  <button class="mobile-buy-close" id="hide-mobile-buy"
+          type="button" aria-label="Ocultar compra">×</button>
+
+  <div class="mobile-buy-product">
+    <img id="mobile-product-image" src="" alt="">
+    <div>
+      <strong id="mobile-product-name">Selecciona un paquete</strong>
+      <small id="mobile-product-price">—</small>
+    </div>
+  </div>
+
+  <div class="mobile-buy-controls">
+    <div class="quantity-control">
+      <button type="button" id="mobile-qty-minus" aria-label="Disminuir">−</button>
+      <strong id="mobile-qty-value">1</strong>
+      <button type="button" id="mobile-qty-plus" aria-label="Aumentar">+</button>
+    </div>
+    <strong id="mobile-total">Bs 0,00</strong>
+    <button class="btn" id="mobile-checkout" type="button">Comprar</button>
+  </div>
+</div>
+
+<footer>
+  © <span id="year"></span> STRIX Store. Todos los derechos reservados.
+</footer>
+
+<!-- MODAL DE PAGO -->
+<div class="modal-backdrop" id="payment-modal"
+     role="dialog" aria-modal="true" aria-labelledby="payment-title">
+
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <span class="payment-kicker">STRIX CHECKOUT</span>
+        <h2 id="payment-title">Completar pago</h2>
+      </div>
+      <button class="close" data-close="payment-modal"
+              type="button" aria-label="Cerrar">×</button>
+    </div>
+
+    <div class="payment-data">
+      <strong><i class="fa-solid fa-building-columns"></i> Datos para Pago Móvil</strong>
+      <br>Banco: [TU BANCO]
+      <br>Teléfono: [TU TELÉFONO]
+      <br>Cédula/RIF: [TU CÉDULA O RIF]
+      <br>Tipo: Pago móvil
+    </div>
+
+    <form id="payment-form" style="margin-top:18px">
+
+      <div class="field">
+        <label for="buyer-phone">Número de teléfono</label>
+        <input id="buyer-phone" required inputmode="tel"
+               placeholder="0412-0000000">
+      </div>
+
+      <div class="field">
+        <label for="buyer-email">Correo electrónico</label>
+        <input id="buyer-email" type="email" required
+               placeholder="tucorreo@ejemplo.com">
+      </div>
+
+      <div class="field">
+        <label for="reference">Últimos 6 dígitos de la referencia</label>
+        <input id="reference" required inputmode="numeric"
+               maxlength="6" minlength="6"
+               pattern="[0-9]{6}" placeholder="000000">
+      </div>
+
+      <div class="field">
+        <label for="payment-proof">Comprobante de pago</label>
+        <input id="payment-proof" type="file"
+               accept="image/*" required>
+        <div class="proof-preview" id="proof-preview">
+          <i class="fa-regular fa-image"></i>
+          <span>La vista previa del comprobante aparecerá aquí</span>
+        </div>
+      </div>
+
+      <button class="btn" type="submit" style="width:100%;margin-top:8px">
+        Confirmar pago
+      </button>
+    </form>
+
+    <div class="payment-progress" id="payment-progress" hidden>
+      <div class="progress-step active" id="progress-search">
+        <span class="progress-icon"><i class="fa-solid fa-spinner fa-spin"></i></span>
+        <span>Buscando pago en el sistema...</span>
+      </div>
+      <div class="progress-step" id="progress-package">
+        <span class="progress-icon"><i class="fa-solid fa-circle"></i></span>
+        <span>Comprobando paquete</span>
+      </div>
+      <div class="progress-final" id="progress-final">
+        ¡Tu pedido está siendo procesado!
+      </div>
+    </div>
+
+    <p class="notice">
+      La verificación real del pago requiere conectar este formulario
+      a tu sistema de pedidos.
+    </p>
+  </div>
+</div>
+
+<script>
+// ======================================================
+// PRODUCTOS ROBLOX
+// CAMBIA LOS PRECIOS AQUÍ CUANDO QUIERAS.
+// ======================================================
+
+const PRODUCTS = {
+  packages: [
+    {id:'rbx-50',name:'50 Robux',amount:'50 Robux',price:25,image:'../../images/packages/roblox/robux.png'},
+    {id:'rbx-100',name:'100 Robux',amount:'100 Robux',price:45,image:'../../images/packages/roblox/robux.png'},
+    {id:'rbx-275',name:'275 Robux',amount:'275 Robux',price:110,image:'../../images/packages/roblox/robux.png'},
+    {id:'rbx-360',name:'360 Robux',amount:'360 Robux',price:140,image:'../../images/packages/roblox/robux.png'},
+    {id:'rbx-550',name:'550 Robux',amount:'550 Robux',price:210,image:'../../images/packages/roblox/robux.png'},
+    {id:'rbx-1000',name:'1.000 Robux',amount:'1.000 Robux',price:370,image:'../../images/packages/roblox/robux.png',tag:'POPULAR'}
+  ]
+};
+
+// Cupones de ejemplo.
+const COUPONS = {
+  STRIX10:10,
+  BIENVENIDO5:5
+};
+
+// Juegos recomendados.
+const GAMES = [
+  {id:'free-fire',name:'Free Fire',rating:'4.9',sales:'12K vendidos',image:'../../images/games/free-fire.png',url:'../free-fire/index.html'},
+  {id:'bloodstrike',name:'Blood Strike',rating:'4.8',sales:'4K vendidos',image:'../../images/games/bloodstrike.png',url:'../bloodstrike/index.html'},
+  {id:'minecraft',name:'Minecraft',rating:'4.8',sales:'2.6K vendidos',image:'../../images/games/minecraft-pc.webp',url:'../minecraft/index.html'},
+  {id:'clash-of-clans',name:'Clash of Clans',rating:'4.9',sales:'1.8K vendidos',image:'../../images/games/clash-of-clans.png',url:'../clash-of-clans/index.html'},
+  {id:'clash-royale',name:'Clash Royale',rating:'4.8',sales:'1.2K vendidos',image:'../../images/games/clash-royale.png',url:'../clash-royale/index.html'},
+  {id:'valorant-points',name:'Valorant Points',rating:'4.9',sales:'860 vendidos',image:'../../images/games/valorant-points.webp',url:'../valorant-points/index.html'},
+  {id:'mobile-legends',name:'Mobile Legends',rating:'4.9',sales:'1.5K vendidos',image:'../../images/games/mobile-legends.webp',url:'../mobile-legends/index.html'},
+  {id:'pubg-mobile',name:'PUBG Mobile',rating:'4.9',sales:'2K vendidos',image:'../../images/games/pubg-mobile.webp',url:'../pubg-mobile/index.html'},
+  {id:'brawl-stars',name:'Brawl Stars',rating:'4.8',sales:'1.1K vendidos',image:'../../images/games/brawl-stars.webp',url:'../brawl-stars/index.html'}
+];
+
+let selected = null;
+let discount = 0;
+let quantity = 1;
+let mobileBarDismissed = false;
+
+const $ = id => document.getElementById(id);
+
+const money = n => 'Bs ' + Number(n).toLocaleString('es-VE',{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+});
+
+function totalAmount(){
+  return (selected?.price || 0) * quantity * (1-discount/100);
+}
+
+function renderProducts(){
+  const items = PRODUCTS.packages;
+
+  $('package-grid').innerHTML = items.map(p => `
+    <button type="button"
+      class="package ${selected?.id===p.id?'selected':''}"
+      data-id="${p.id}">
+      ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
+      <img src="${p.image}" alt="${p.name}"
+           onerror="this.style.opacity='.15'">
+      <strong>${p.name}</strong>
+      <small>${p.amount}</small>
+      <b>${money(p.price)}</b>
+    </button>
+  `).join('');
+
+  document.querySelectorAll('.package').forEach(button => {
+    button.addEventListener('click',() => {
+      selected = items.find(p => p.id === button.dataset.id);
+      quantity = 1;
+      mobileBarDismissed = false;
+      renderProducts();
+      updateSummary();
+    });
+  });
+}
+
+function setQuantity(value){
+  quantity = Math.max(1,Math.min(99,value));
+  updateSummary();
+}
+
+function updateSummary(){
+  const subtotal = (selected?.price || 0) * quantity;
+  const total = totalAmount();
+
+  $('selected-name').textContent = selected?.name || 'Ninguno';
+  $('discount-label').textContent = discount ? discount+'%' : '—';
+  $('subtotal').textContent = money(subtotal);
+  $('total').textContent = money(total);
+
+  $('qty-value').textContent = quantity;
+  $('mobile-qty-value').textContent = quantity;
+  $('mobile-total').textContent = money(total);
+
+  $('mobile-product-name').textContent =
+    selected ? selected.name : 'Selecciona un paquete';
+
+  $('mobile-product-price').textContent =
+    selected ? money(selected.price)+' c/u' : '—';
+
+  $('mobile-product-image').src = selected?.image || '';
+  $('mobile-product-image').style.visibility = selected ? 'visible' : 'hidden';
+
+  $('mobile-buy-bar').classList.toggle(
+    'visible',
+    !!selected && !mobileBarDismissed
+  );
+}
+
+// CUPONES
+$('coupon-code').addEventListener('input',event => {
+  const input = event.target;
+  const position = input.selectionStart;
+  input.value = input.value.toUpperCase();
+  input.setSelectionRange(position,position);
+});
+
+$('apply-coupon').onclick = () => {
+  const code = $('coupon-code').value.trim().toUpperCase();
+
+  if(!(code in COUPONS)){
+    discount = 0;
+    $('coupon-result').textContent = 'Código no válido o expirado.';
+    $('coupon-result').style.color = '#ff9b75';
+    updateSummary();
+    return;
+  }
+
+  discount = COUPONS[code];
+  $('coupon-result').textContent =
+    '¡Código aplicado! '+discount+'% de descuento.';
+  $('coupon-result').style.color = '#c6ff00';
+
+  updateSummary();
+};
+
+// MODAL
+function openModal(id){
+  $(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id){
+  $(id).classList.remove('open');
+  if(!document.querySelector('.modal-backdrop.open')){
+    document.body.style.overflow = '';
+  }
+}
+
+document.querySelectorAll('[data-close]').forEach(button => {
+  button.onclick = () => closeModal(button.dataset.close);
+});
+
+document.querySelectorAll('.modal-backdrop').forEach(modal => {
+  modal.addEventListener('click',event => {
+    if(event.target === modal) closeModal(modal.id);
+  });
+});
+
+function checkout(){
+  if(!selected){
+    alert('Selecciona primero un paquete de Robux.');
+    return;
+  }
+  openModal('payment-modal');
+}
+
+$('checkout-btn').onclick = checkout;
+$('mobile-checkout').onclick = checkout;
+
+$('qty-minus').onclick = () => setQuantity(quantity-1);
+$('qty-plus').onclick = () => setQuantity(quantity+1);
+$('mobile-qty-minus').onclick = () => setQuantity(quantity-1);
+$('mobile-qty-plus').onclick = () => setQuantity(quantity+1);
+
+$('hide-mobile-buy').onclick = () => {
+  mobileBarDismissed = true;
+  $('mobile-buy-bar').classList.remove('visible');
+};
+
+// PREVISUALIZACIÓN DEL COMPROBANTE
+$('payment-proof').addEventListener('change',event => {
+  const file = event.target.files?.[0];
+  const box = $('proof-preview');
+
+  box.innerHTML = '';
+
+  if(!file){
+    box.innerHTML =
+      '<i class="fa-regular fa-image"></i><span>La vista previa del comprobante aparecerá aquí</span>';
+    return;
+  }
+
+  if(!file.type.startsWith('image/')){
+    box.textContent = 'Selecciona un archivo de imagen.';
+    return;
+  }
+
+  const image = document.createElement('img');
+  image.alt = 'Vista previa del comprobante';
+  image.src = URL.createObjectURL(file);
+  box.append(image);
+});
+
+// FLUJO VISUAL DE PAGO
+$('payment-form').onsubmit = event => {
+  event.preventDefault();
+
+  if(!event.target.reportValidity()) return;
+
+  $('payment-form').hidden = true;
+  $('payment-progress').hidden = false;
+
+  const search = $('progress-search');
+  const pack = $('progress-package');
+
+  setTimeout(() => {
+    search.classList.remove('active');
+    search.classList.add('done');
+    search.querySelector('.progress-icon').innerHTML =
+      '<i class="fa-solid fa-check"></i>';
+
+    pack.classList.add('active');
+    pack.querySelector('.progress-icon').innerHTML =
+      '<i class="fa-solid fa-spinner fa-spin"></i>';
+  },2200);
+
+  setTimeout(() => {
+    pack.classList.remove('active');
+    pack.classList.add('done');
+    pack.querySelector('.progress-icon').innerHTML =
+      '<i class="fa-solid fa-check"></i>';
+
+    $('progress-final').classList.add('show');
+  },4300);
+};
+
+// COMENTARIOS
+function renderComments(){
+  const logged = localStorage.getItem('strix.loggedIn') === 'true';
+  const area = $('comment-area');
+
+  if(!logged){
+    area.innerHTML = `
+      <div class="login-gate">
+        <i class="fa-solid fa-lock"
+           style="color:#c6ff00;font-size:20px"></i>
+        <p>Debes iniciar sesión para dejar un comentario o valorar tu compra.</p>
+        <a href="../../login.html">Iniciar sesión</a>
+      </div>`;
+    return;
+  }
+
+  area.innerHTML = `
+    <form id="comment-form">
+      <div class="field">
+        <label for="comment-text">Tu comentario</label>
+        <textarea id="comment-text" rows="3" required
+          placeholder="Cuéntanos cómo fue tu experiencia..."></textarea>
+      </div>
+      <button class="btn" type="submit">Publicar comentario</button>
+    </form>
+    <div id="comment-list"></div>`;
+
+  const storageKey = 'strix.roblox.comments';
+  const comments = JSON.parse(localStorage.getItem(storageKey) || '[]');
+
+  $('comment-list').innerHTML = comments.map(comment => `
+    <div style="padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)">
+      <strong>${comment.user}</strong>
+      <p style="color:#aab1a3;font-size:12px">${comment.text}</p>
+    </div>
+  `).join('');
+
+  $('comment-form').onsubmit = event => {
+    event.preventDefault();
+
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+
+    saved.unshift({
+      user:'Usuario STRIX',
+      text:$('comment-text').value
+    });
+
+    localStorage.setItem(storageKey,JSON.stringify(saved));
+    renderComments();
+  };
+}
+
+renderComments();
+
+// RECOMENDACIONES
+const shuffled = GAMES.slice()
+  .sort(() => Math.random()-.5)
+  .slice(0,5);
+
+$('recommend-grid').innerHTML = shuffled.map(game => `
+  <a class="recommend-card" href="${game.url}">
+    <img src="${game.image}" alt="${game.name}"
+         onerror="this.style.opacity='.15'">
+    <div class="recommend-info">
+      <strong>${game.name}</strong>
+      <small><i class="fa-solid fa-star" style="color:#c6ff00"></i>
+        ${game.rating} · ${game.sales}
+      </small>
+    </div>
+  </a>
+`).join('');
+
+// AÑO
+$('year').textContent = new Date().getFullYear();
+
+// HEADER TRANSPARENTE AL HACER SCROLL
+(() => {
+  const header = document.querySelector('header');
+
+  const update = () => {
+    header.classList.toggle('is-scrolled',window.scrollY > 24);
+  };
+
+  update();
+  window.addEventListener('scroll',update,{passive:true});
+})();
+
+// INICIO
+renderProducts();
+updateSummary();
+
+</script>
+</body>
+</html>
