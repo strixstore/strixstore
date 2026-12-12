@@ -81,7 +81,7 @@
       "permanent": true
     },
     {
-      "source": "/productos/disney+/disney-plus-strix.html",
+      "source": "/productos/disney\\\\+/disney-plus-strix.html",
       "destination": "/productos/disney-plus",
       "permanent": true
     },
