@@ -659,6 +659,42 @@ app.post('/api/auth/google', authLimiter, async (req, res) => {
   }
 });
 
+app.post('/api/auth/google/access-token', authLimiter, async (req, res) => {
+  try {
+    const accessToken = String(req.body?.accessToken || '');
+    if (!GOOGLE_CLIENT_ID || accessToken.length < 20 || accessToken.length > 5000) {
+      return res.status(400).json({ success: false, message: 'No se recibió una autorización válida de Google.' });
+    }
+    const tokenInfoResponse = await fetch('https://oauth2.googleapis.com/tokeninfo?access_token=' + encodeURIComponent(accessToken), { signal: AbortSignal.timeout(10000) });
+    const tokenInfo = await tokenInfoResponse.json().catch(() => ({}));
+    const tokenAudience = tokenInfo.aud || tokenInfo.audience || tokenInfo.issued_to;
+    if (!tokenInfoResponse.ok || tokenAudience !== GOOGLE_CLIENT_ID) {
+      return res.status(401).json({ success: false, message: 'La autorización de Google no es válida para STRIX.' });
+    }
+    const profileResponse = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', { headers: { Authorization: 'Bearer ' + accessToken }, signal: AbortSignal.timeout(10000) });
+    const payload = await profileResponse.json().catch(() => ({}));
+    if (!profileResponse.ok || !payload?.email || String(payload.email_verified) !== 'true' || !payload.sub) {
+      return res.status(401).json({ success: false, message: 'La cuenta de Google no está verificada.' });
+    }
+    const email = cleanEmail(payload.email);
+    let user = await UserAuth.findOne({ email });
+    if (!user) {
+      user = await UserAuth.create({ nombre: cleanText(payload.name || 'Usuario STRIX', 100), email, googleId: payload.sub, emailVerified: true, foto: cleanText(payload.picture || '', 500) });
+    } else {
+      if (user.googleId && user.googleId !== payload.sub) return res.status(409).json({ success: false, message: 'Esta cuenta tiene un método de acceso distinto.' });
+      user.googleId = payload.sub;
+      user.emailVerified = true;
+      if (payload.picture) user.foto = cleanText(payload.picture, 500);
+      await user.save();
+    }
+    if (!user.active) return res.status(403).json({ success: false, message: 'Esta cuenta está deshabilitada.' });
+    return res.json({ success: true, token: signToken(user), user: publicUser(user) });
+  } catch (err) {
+    console.error('[Google OAuth token]', err.message);
+    return res.status(401).json({ success: false, message: 'No se pudo verificar la cuenta de Google.' });
+  }
+});
+
 app.get('/api/auth/usuario', requireAuth, async (req, res) => res.json({ success: true, user: publicUser(req.user) }));
 app.get('/api/auth/me', requireAuth, async (req, res) => res.json({ success: true, user: publicUser(req.user) }));
 app.put('/api/auth/usuario', requireAuth, async (req, res) => {
