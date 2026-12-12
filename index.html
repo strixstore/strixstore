@@ -54,6 +54,16 @@
       background: rgba(0,0,0,.12);
     }
 
+    /* PRELOADER STRIX */
+    .strix-preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#050605;opacity:1;visibility:visible;transition:opacity .28s ease,visibility .28s ease}
+    .strix-preloader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .strix-preloader-logo{display:block;width:min(190px,48vw);height:auto;object-fit:contain}
+    .strix-loader-ring{width:42px;height:42px;border:3px solid rgba(198,255,0,.16);border-top-color:#c6ff00;border-right-color:#c6ff00;border-radius:50%;animation:strixSpin .78s linear infinite}
+    @keyframes strixSpin{to{transform:rotate(360deg)}}
+    .strix-loader-label{margin:0;color:#c6ff00;font-size:12px;font-weight:650;letter-spacing:.08em}
+    .strix-loader-caption{margin:-15px 0 0;color:#858b7e;font-size:10px;letter-spacing:.04em}
+    @media(prefers-reduced-motion:reduce){.strix-loader-ring{animation-duration:2s}.strix-preloader{transition:none}}
+
     /* HEADER */
 
     header {
@@ -1073,10 +1083,20 @@
       .footer-socials { flex-wrap: wrap; }
       .footer-bottom p { font-size: 11px; }
     }
+    /* Viewport móvil estable: el fondo no cambia de escala al ocultarse las barras del navegador. */
+    @media (max-width:768px){
+      .wallpaper{height:100vh;height:100svh;background-position:center top;background-size:cover;background-attachment:scroll}
+    }
   </style>
 </head>
 
 <body>
+  <div class="strix-preloader" id="strix-preloader" role="status" aria-live="polite" aria-label="Cargando STRIX Store">
+    <img class="strix-preloader-logo" src="images/logos/strix.png" alt="STRIX">
+    <span class="strix-loader-ring" aria-hidden="true"></span>
+    <p class="strix-loader-label">Cargando experiencia...</p>
+    <p class="strix-loader-caption">Preparando STRIX Store</p>
+  </div>
   <div class="wallpaper" aria-hidden="true"></div>
 
   <header>
@@ -1274,6 +1294,21 @@
   </footer>
 
   <script>
+    // El preloader espera la carga de la página y el catálogo inicial.
+    (() => {
+      const loader=document.getElementById('strix-preloader');
+      if(!loader)return;
+      let pageLoaded=document.readyState==='complete',catalogReady=false,hidden=false;
+      const hide=()=>{
+        if(hidden||!pageLoaded||!catalogReady)return;
+        hidden=true;loader.classList.add('is-hidden');
+        window.setTimeout(()=>loader.remove(),350);
+      };
+      if(!pageLoaded)window.addEventListener('load',()=>{pageLoaded=true;hide()},{once:true});
+      window.addEventListener('strix:catalog-ready',()=>{catalogReady=true;hide()},{once:true});
+      window.setTimeout(()=>{catalogReady=true;if(!pageLoaded)pageLoaded=true;hide()},9000);
+    })();
+
     // Header translúcido al desplazarse
     (() => {
       const header = document.querySelector('header');

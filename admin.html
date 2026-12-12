@@ -164,6 +164,7 @@ tr:last-child td{border-bottom:0}
    <button data-page="emails"><span>✉</span> Correos</button>
    <button data-page="verifications"><span>⌕</span> Verificaciones UID</button>
    <button data-page="security"><span>⬡</span> Seguridad IP</button>
+   <button data-page="visitors"><span>◉</span> Visitantes en vivo</button>
   </div>
   <div class="sidebar-bottom">
    <div class="admin-user" id="adminEmail">Administrador</div>
@@ -192,6 +193,7 @@ let currentPage='dashboard';
 let cache={};
 let activeChat=null;
 let chatTimer=null;
+let visitorsTimer=null;
 
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -253,13 +255,14 @@ function toggleSidebar(){
  $('sidebar').classList.toggle('open');$('overlay').classList.toggle('show');
 }
 document.querySelectorAll('.nav button[data-page]').forEach(btn=>btn.addEventListener('click',()=>navigate(btn.dataset.page)));
-const pageNames={dashboard:'Resumen general',orders:'Pedidos',payments:'Pagos',catalog:'Catálogo',games:'Mantenimiento',coupons:'Cupones',redeem:'Códigos de canje',users:'Usuarios',points:'Strix Points',comments:'Comentarios',support:'Soporte',emails:'Correos',verifications:'Verificaciones UID',security:'Seguridad IP'};
+const pageNames={dashboard:'Resumen general',orders:'Pedidos',payments:'Pagos',catalog:'Catálogo',games:'Mantenimiento',coupons:'Cupones',redeem:'Códigos de canje',users:'Usuarios',points:'Strix Points',comments:'Comentarios',support:'Soporte',emails:'Correos',verifications:'Verificaciones UID',security:'Seguridad IP',visitors:'Visitantes en vivo'};
 function navigate(page){
  currentPage=page;
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
  $('topTitle').textContent=pageNames[page]||'STRIX';
  $('sidebar').classList.remove('open');$('overlay').classList.remove('show');
  if(chatTimer){clearInterval(chatTimer);chatTimer=null}
+ if(visitorsTimer){clearInterval(visitorsTimer);visitorsTimer=null}
  renderPage();
 }
 function refreshPage(){cache={};renderPage()}
@@ -293,9 +296,35 @@ function formData(form){return Object.fromEntries(new FormData(form).entries())}
 async function renderPage(){
  $('content').innerHTML='<div class="loading">Cargando información...</div>';
  try{
-  const renderers={dashboard:dashboard,orders:orders,payments:payments,catalog:catalog,games:games,coupons:coupons,redeem:redeem,users:users,points:points,comments:comments,support:support,emails:emails,verifications:verifications,security:security};
+  const renderers={dashboard:dashboard,orders:orders,payments:payments,catalog:catalog,games:games,coupons:coupons,redeem:redeem,users:users,points:points,comments:comments,support:support,emails:emails,verifications:verifications,security:security,visitors:visitors};
   await (renderers[currentPage]||dashboard)();
  }catch(e){$('content').innerHTML=`<div class="panel"><h3>No se pudo cargar este apartado</h3><p class="muted">${esc(e.message)}</p><button class="btn" onclick="refreshPage()">Reintentar</button></div>`}
+}
+
+/* VISITANTES EN VIVO */
+function durationLabel(seconds){
+ const value=Math.max(0,Number(seconds)||0),minutes=Math.floor(value/60),hours=Math.floor(minutes/60);
+ if(hours)return hours+' h '+(minutes%60)+' min';
+ if(minutes)return minutes+' min '+(value%60)+' s';
+ return value+' s';
+}
+async function visitors(){
+ const loadVisitors=async()=>{
+  try{
+   const data=await api('/api/admin/visitors'),list=Array.isArray(data.visitors)?data.visitors:[];
+   const rows=list.map(v=>'<tr><td><strong>'+esc(v.ip||'—')+'</strong></td><td>'+esc(v.title||'STRIX Store')+'<br><span class="muted">'+esc(v.path||'/')+'</span></td><td>'+pill(v.device||'PC')+'</td><td>'+durationLabel(v.durationSeconds)+'</td><td>'+date(v.lastSeen)+'</td></tr>');
+   $('visitorStats').textContent=String(Number(data.count)||list.length);
+   $('visitorTable').innerHTML=table(['IP pública','Sección / página','Dispositivo','Tiempo en la web','Última actividad'],rows);
+   $('visitorUpdated').textContent='Actualizado: '+new Date().toLocaleTimeString('es-VE');
+  }catch(e){$('visitorTable').innerHTML='<div class="empty">'+esc(e.message)+'</div>'}
+ };
+ $('content').innerHTML=pageHead('Visitantes en vivo','Personas activas en STRIX durante los últimos 90 segundos')+
+ '<div class="cards"><div class="stat"><small>PERSONAS ONLINE</small><strong id="visitorStats">—</strong><em>Sesiones activas</em></div><div class="stat"><small>ACTUALIZACIÓN</small><strong style="font-size:18px">Cada 5 segundos</strong><em id="visitorUpdated">Consultando...</em></div></div>'+
+ '<div class="panel"><div class="panel-head"><h3>Actividad actual</h3><button class="btn secondary small" onclick="refreshVisitors()">↻ Actualizar</button></div><div id="visitorTable"><div class="loading">Consultando visitantes...</div></div></div>'+
+ '<p class="muted" style="font-size:11px">Las direcciones IP se obtienen desde el servidor y se eliminan automáticamente tras un breve periodo sin actividad.</p>';
+ window.refreshVisitors=loadVisitors;
+ await loadVisitors();
+ visitorsTimer=window.setInterval(loadVisitors,5000);
 }
 
 /* INICIO */
