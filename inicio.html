@@ -682,28 +682,48 @@
     .product-card[data-product-id="roblox"] .cover-wordmark,
     .product-card[data-product-id="bloodstrike"] .cover-wordmark { color: #f5f7f2; }
 
+    /* POPULAR: esquina superior derecha + brillo azul */
     .popular-badge {
       position: absolute;
       z-index: 3;
-      top: 10px;
-      right: 10px;
-      padding: 5px 8px;
-      color: #c6ff00;
-      background: #26330f;
-      border: 1px solid #394b1b;
-      border-radius: 30px;
+      top: 0;
+      right: 0;
+      overflow: hidden;
+      padding: 7px 11px 7px 12px;
+      color: #fff;
+      background: #1769e8;
+      border: 0;
+      border-radius: 0 13px 0 12px;
       font-size: 10px;
       line-height: 1;
       font-weight: 800;
-      letter-spacing: .04em;
+      letter-spacing: .05em;
       box-shadow: none;
+      isolation: isolate;
     }
-    .popular-badge::after { content: none; }
+    .popular-badge::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -55%;
+      left: -75%;
+      width: 48%;
+      height: 210%;
+      transform: rotate(24deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18) 28%, rgba(255,255,255,.9) 50%, rgba(255,255,255,.18) 72%, transparent);
+      animation: popularShine 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes popularShine {
+      0%, 18% { left: -75%; opacity: 0; }
+      28% { opacity: 1; }
+      62%, 100% { left: 145%; opacity: 0; }
+    }
 
     .product-info {
       min-height: 82px;
       padding: 13px 12px 14px;
-      text-align: left;
+      text-align: center;
       background: #101410;
       border-radius: 0 0 13px 13px;
     }
@@ -712,11 +732,12 @@
       color: #f5f7f2;
       font-size: 13px;
       font-weight: 700;
+      text-align: center;
     }
     .product-meta {
       display: flex;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: center;
       gap: 7px;
       color: #899187;
       font-size: 11px;
@@ -726,7 +747,7 @@
     .product-rating i { color: #c6ff00; font-size: 10px; }
     .meta-divider { width: 1px; height: 13px; background: #303a30; }
     .product-sales { color: #899187; }
-    .product-price { margin-top: 10px; color: #c6ff00; font-size: 12px; font-weight: 700; }
+    .product-price { margin-top: 10px; color: #c6ff00; font-size: 12px; font-weight: 700; text-align: center; }
 
     .maintenance-overlay {
       position: absolute;
