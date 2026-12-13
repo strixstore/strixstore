@@ -701,23 +701,27 @@
       box-shadow: none;
       isolation: isolate;
     }
+    .popular-badge > span {
+      position: relative;
+      z-index: 2;
+    }
     .popular-badge::after {
       content: "";
       position: absolute;
-      z-index: -1;
-      top: -55%;
-      left: -75%;
+      z-index: 1;
+      top: -35%;
+      bottom: -35%;
+      left: -65%;
       width: 48%;
-      height: 210%;
-      transform: rotate(24deg);
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18) 28%, rgba(255,255,255,.9) 50%, rgba(255,255,255,.18) 72%, transparent);
-      animation: popularShine 2.8s ease-in-out infinite;
+      transform: skewX(-22deg);
+      background: linear-gradient(90deg, transparent 0%, rgba(95,190,255,.35) 28%, rgba(255,255,255,.98) 50%, rgba(95,190,255,.45) 72%, transparent 100%);
+      filter: blur(.3px);
+      animation: popularShine 2.2s linear infinite;
       pointer-events: none;
     }
     @keyframes popularShine {
-      0%, 18% { left: -75%; opacity: 0; }
-      28% { opacity: 1; }
-      62%, 100% { left: 145%; opacity: 0; }
+      0% { transform: translateX(0) skewX(-22deg); }
+      100% { transform: translateX(390%) skewX(-22deg); }
     }
 
     .product-info {
@@ -1393,6 +1397,51 @@
       window.setTimeout(() => preloader.remove(), 400);
     };
     window.setTimeout(hidePreloader, 3000);
+  })();
+  </script>
+
+  <script>
+  // Carrusel de banners: autoplay + controles manuales.
+  (() => {
+    const carousel = document.querySelector('.hero-carousel');
+    if (!carousel) return;
+    const slides = Array.from(carousel.querySelectorAll('.hero-slide'));
+    const dots = Array.from(carousel.querySelectorAll('.hero-dot'));
+    const prev = carousel.querySelector('.hero-prev');
+    const next = carousel.querySelector('.hero-next');
+    if (slides.length < 2) return;
+
+    let active = Math.max(0, slides.findIndex(slide => slide.classList.contains('is-active')));
+    let timer = null;
+    const show = index => {
+      active = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const selected = i === active;
+        slide.classList.toggle('is-active', selected);
+        slide.setAttribute('aria-hidden', selected ? 'false' : 'true');
+      });
+      dots.forEach((dot, i) => {
+        const selected = i === active;
+        dot.classList.toggle('is-active', selected);
+        if (selected) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    };
+    const stop = () => { if (timer) window.clearInterval(timer); timer = null; };
+    const start = () => {
+      stop();
+      if (!document.hidden) timer = window.setInterval(() => show(active + 1), 5000);
+    };
+    prev?.addEventListener('click', () => { show(active - 1); start(); });
+    next?.addEventListener('click', () => { show(active + 1); start(); });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', start);
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+    show(active);
+    start();
   })();
   </script>
 
