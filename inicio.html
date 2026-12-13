@@ -315,12 +315,7 @@
       transition: opacity .8s ease, transform .8s cubic-bezier(.22,.75,.25,1), visibility 0s;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .hero-slide, .hero-slide.is-active {
-        transition: opacity .2s ease, visibility 0s;
-        transform: none;
-      }
-    }
+    /* El carrusel conserva su transición porque el usuario pidió movimiento visible. */
 
     .hero-copy { position: relative; z-index: 1; max-width: 720px; }
 
@@ -725,12 +720,14 @@
       transform: skewX(-22deg);
       background: linear-gradient(90deg, transparent 0%, rgba(95,190,255,.35) 28%, rgba(255,255,255,.98) 50%, rgba(95,190,255,.45) 72%, transparent 100%);
       filter: blur(.3px);
-      animation: popularShine 8s ease-in-out infinite;
+      animation: popularShine 8s linear infinite;
       pointer-events: none;
     }
     @keyframes popularShine {
-      0%, 62% { transform: translateX(0) skewX(-22deg); }
-      88%, 100% { transform: translateX(390%) skewX(-22deg); }
+      0%, 68% { transform: translateX(0) skewX(-22deg); opacity: 0; }
+      72% { opacity: 1; }
+      88% { transform: translateX(390%) skewX(-22deg); opacity: 1; }
+      92%, 100% { transform: translateX(390%) skewX(-22deg); opacity: 0; }
     }
 
     .product-info {
@@ -1124,14 +1121,28 @@
       .product-card { box-shadow: 0 5px 14px rgba(0,0,0,.18); transition: border-color .16s ease; }
       .product-card:hover { transform: none; box-shadow: 0 5px 14px rgba(0,0,0,.18); }
       .hero-carousel { box-shadow: none; }
-      .hero-slide { transition: opacity .3s ease, visibility .3s; transform: none; }
-      .hero-slide.is-active { transform: none; }
+      /* Mantener el desplazamiento y fundido del carrusel también en escritorio. */
+      .hero-slide {
+        transition: opacity .8s ease, transform .8s cubic-bezier(.22,.75,.25,1), visibility 0s linear .8s;
+      }
+      .hero-slide.is-active {
+        transition: opacity .8s ease, transform .8s cubic-bezier(.22,.75,.25,1), visibility 0s;
+      }
       .login-prompt { box-shadow: none; }
       .catalog-heading .heading-icon { filter: none; }
       .strix-auth-modal { box-shadow: 0 12px 36px rgba(0,0,0,.4); }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      /* Excepción intencional: animaciones solicitadas para banners y etiqueta Popular. */
+      .hero-slide, .hero-slide.is-active {
+        transition-duration: .8s !important;
+        transition-delay: 0s, 0s, 0s !important;
+      }
+      .popular-badge::after {
+        animation-duration: 8s !important;
+        animation-iteration-count: infinite !important;
+      }
     }
 
   
@@ -1444,10 +1455,7 @@
     prev?.addEventListener('click', () => { show(active - 1); start(); });
     next?.addEventListener('click', () => { show(active + 1); start(); });
     dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
-    carousel.addEventListener('mouseenter', stop);
-    carousel.addEventListener('mouseleave', start);
-    carousel.addEventListener('focusin', stop);
-    carousel.addEventListener('focusout', start);
+    /* El autoplay no se pausa al pasar el cursor: los banners siempre rotan. */
     document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
     show(active);
     start();
