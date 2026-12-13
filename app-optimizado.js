@@ -68,7 +68,7 @@
     const id = escapeHTML(product.id);
     const name = escapeHTML(product.name);
     const image = product.image ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.coverAlt || product.name)}" loading="lazy" decoding="async">` : '';
-    const popular = product.popular ? '<span class="popular-badge">POPULAR</span>' : '';
+    const popular = product.popular ? '<span class="popular-badge"><span>POPULAR</span></span>' : '';
     const maintenance = product.maintenance ? '<div class="maintenance-overlay">En mantenimiento</div>' : '';
     const price = product.price !== null && product.price !== undefined && product.price !== ''
       ? `<div class="product-price">Desde ${escapeHTML(product.currency || '$')}${escapeHTML(product.price)}</div>` : '';
