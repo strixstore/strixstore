@@ -819,7 +819,7 @@ footer{text-align:center;color:#687161;font-size:11px;padding:28px 16px;border-t
   </header>
 <main class="detail-wrap">
  <div class="breadcrumb"><a href="../../index.html">STRIX</a> / <a href="../../index.html">Juegos</a> / Free Fire</div>
- <div class="game-heading"><img class="game-icon" src="../../images/games/free-fire.png" alt="Free Fire" onerror="this.src='../../images/games/free-fire.webp'"><div><h1>Free Fire</h1><p><i class="fa-solid fa-bolt" style="color:#c6ff00"></i> Recargas rápidas · Entrega digital</p></div></div>
+ <div class="game-heading"><img class="game-icon" src="../../images/games/free-fire.webp" alt="Free Fire"><div><h1>Free Fire</h1><p><i class="fa-solid fa-bolt" style="color:#c6ff00"></i> Recargas rápidas · Entrega digital</p></div></div>
  <div class="layout">
   <div>
    <section class="panel" aria-labelledby="verify-title"><div class="step-heading"><span>1</span><h2 id="verify-title">Datos del jugador</h2></div><p class="muted">Introduce tu ID de jugador para asociar correctamente tu recarga.</p><div class="field"><label for="player-id">ID de jugador de Free Fire</label><div class="verify-row"><div class="player-id-wrap"><input id="player-id" inputmode="numeric" maxlength="20" placeholder="Ej. 1234567890" autocomplete="off"><button class="edit-player-id" id="edit-player-id" type="button" aria-label="Editar ID" title="Editar ID"><i class="fa-solid fa-pen"></i></button></div><button class="btn" id="verify-btn" type="button">Verificar</button></div></div><div class="verify-result" id="verify-result" aria-live="polite">Introduce tu ID y pulsa Verificar.</div><div class="player-found" id="player-found" aria-live="polite"></div></section>
@@ -1018,7 +1018,7 @@ async function loadRemotePackages(){
   if(mapped.length){const remotePackages=mapped.filter(p=>/^ff-\d+$/.test(p.id));const remoteMemberships=mapped.filter(p=>!/^ff-\d+$/.test(p.id));if(remotePackages.length)PRODUCTS.packages=remotePackages;if(remoteMemberships.length)PRODUCTS.memberships=remoteMemberships;if(selected)selected=mapped.find(p=>p.id===selected.id)||null;}
  }catch(error){console.warn('[STRIX Free Fire] Se mantienen los precios de respaldo.',error)}
 }
-$('year').textContent=new Date().getFullYear();
+const yearElement=$('year');if(yearElement)yearElement.textContent=new Date().getFullYear();
 // Render inicial tras el primer ciclo de pintado para evitar que la cuadrícula quede vacía al entrar directamente.
 function renderInitialProducts(){renderProducts();updateSummary();requestAnimationFrame(()=>{renderProducts();updateSummary()});}
 function ensureInitialProducts(){const grid=$('package-grid');if(grid&&!grid.children.length){renderProducts();updateSummary();}}
