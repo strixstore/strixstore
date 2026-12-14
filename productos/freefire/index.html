@@ -733,6 +733,34 @@ footer{text-align:center;color:#687161;font-size:11px;padding:28px 16px;border-t
 .reviews-empty i{color:#c6ff00;font-size:18px}
 .review-error{color:#ff9b75;font-size:12px}
 @media(max-width:600px){.review-form{padding:14px}.review-text{margin-left:0}.review-top{align-items:flex-start}.review-card{padding:14px 0}}
+
+/* Ajustes móviles alineados exactamente con el footer y wallpaper del inicio. */
+@media (max-width:700px){
+  .site-footer{margin-top:35px!important;padding:38px clamp(24px,7vw,100px) 22px!important}
+  .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:32px 22px!important;padding-bottom:30px!important}
+  .footer-brand{grid-column:1/-1!important}
+  .footer-column h3{margin-bottom:15px!important;font-size:12px!important}
+  .footer-links{gap:12px!important}
+  .footer-links a{font-size:12px!important}
+  .footer-socials{gap:8px!important}
+  .footer-socials a{width:37px!important;height:37px!important}
+}
+@media (max-width:480px){
+  .footer-main{gap:28px 16px!important}
+  .footer-brand img{height:30px!important}
+  .footer-socials{flex-wrap:wrap!important}
+  .footer-bottom p{font-size:11px!important}
+}
+/* En móvil usa el mismo encuadre cover y el mismo viewport estable que la home. */
+@media (max-width:768px){
+  .wallpaper{
+    position:fixed!important;inset:0!important;width:100%!important;
+    height:100vh!important;height:100svh!important;min-height:0!important;
+    background-position:center top!important;background-size:cover!important;
+    background-repeat:no-repeat!important;background-attachment:scroll!important;
+    z-index:0!important;opacity:.65!important;
+  }
+}
 </style></head><body>
 <div class="wallpaper" aria-hidden="true"></div>
 <header>
