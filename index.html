@@ -568,10 +568,9 @@
       background: rgba(198,255,0,.08);
     }
 
-    .login-button.google{display:block;width:250px;max-width:100%;height:44px;min-height:44px;padding:0;border:0;border-radius:11px;background:transparent;color:#171917;overflow:hidden}
-    .login-button.google>div{max-width:100%!important}
-    .login-button.google iframe{max-width:100%!important;border:0}
-    .login-button.google:hover{background:transparent;border-color:transparent;transform:none}
+    .login-button.google { color:#171917; background:#f6f7f5; border-color:#f6f7f5; }
+    .login-button.google:hover { background:#fff; border-color:#fff; }
+    .google-mark { width:18px; height:18px; flex:0 0 18px; }
     .login-separator {
       width: 1px;
       height: 34px;
@@ -1282,7 +1281,7 @@
         </div>
 
         <div class="login-actions">
-          <div class="login-button google" id="home-google-button" aria-label="Iniciar sesión con Google"></div>
+          <button class="login-button google" id="home-google-button" type="button"><svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z"/></svg><span>Iniciar sesión con Google</span></button>
 
           <span class="login-separator" aria-hidden="true"></span>
 
@@ -1378,37 +1377,48 @@
 
   <script>
   (() => {
-    const box=document.getElementById('home-google-button');if(!box)return;
+    const button=document.getElementById('home-google-button');if(!button)return;
     const API='https://jxseph-backend.onrender.com';
-    const CLIENT_ID='469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com';
-    let initialized=false,lastWidth=0;
-    async function googleCallback(response){
+    let tokenClient=null;
+    async function authenticate(response){
+      if(!response||!response.access_token){button.disabled=false;button.title='No se pudo seleccionar la cuenta de Google.';return;}
       try{
-        if(!response?.credential)throw new Error('Google no devolvió una credencial válida.');
-        box.title='Verificando tu cuenta…';
-        const res=await fetch(API+'/api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:response.credential})});
-        const data=await res.json().catch(()=>({}));
-        if(!res.ok||!data.success||!data.token)throw new Error(data.message||data.error||'No se pudo iniciar sesión con Google.');
-        localStorage.setItem('strix.auth.token',data.token);
-        localStorage.setItem('strix.auth.user',JSON.stringify(data.user||{}));
-        location.reload();
-      }catch(error){box.title=error.message||'No se pudo completar el inicio de sesión.';box.dataset.authError='true';}
+        const r=await fetch(API+'/api/auth/google/access-token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accessToken:response.access_token})});
+        const d=await r.json().catch(()=>({}));
+        if(!r.ok||!d.success)throw new Error(d.message||'No se pudo iniciar sesión con Google.');
+        localStorage.setItem('strix.auth.token',d.token);
+        localStorage.setItem('strix.auth.user',JSON.stringify(d.user));
+        location.assign('/');
+      }catch(e){button.title=e.message;button.disabled=false;}
     }
-    function renderGoogle(force=false){
-      if(!window.google?.accounts?.id)return false;
-      const width=Math.min(400,Math.max(120,Math.floor(box.getBoundingClientRect().width||250)));
-      if(initialized&&!force&&Math.abs(width-lastWidth)<8&&box.querySelector('iframe'))return true;
+    async function init(){
       try{
-        if(!initialized){window.google.accounts.id.initialize({client_id:CLIENT_ID,callback:googleCallback,auto_select:false});initialized=true;}
-        box.replaceChildren();
-        window.google.accounts.id.renderButton(box,{theme:'outline',size:'large',shape:'rectangular',text:'signin_with',width,logo_alignment:'left',locale:'es'});
-        lastWidth=width;box.removeAttribute('title');return true;
-      }catch(error){box.title='No se pudo cargar Google: '+error.message;return false;}
+        const clientId='469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com';
+        const setup=()=>{
+          if(!window.google?.accounts?.oauth2)return false;
+          tokenClient=window.google.accounts.oauth2.initTokenClient({
+            client_id:clientId,scope:'openid email profile',prompt:'select_account',
+            callback:authenticate,
+            error_callback:e=>{
+              button.disabled=false;
+              button.title=e?.type==='popup_closed'?'Se cerró la ventana de Google.':'No se pudo abrir el selector de Google.';
+              
+            }
+          });
+          return true;
+        };
+        if(setup())return;
+        const s=document.createElement('script');
+        s.src='https://accounts.google.com/gsi/client';s.async=true;s.defer=true;
+        s.onload=setup;s.onerror=()=>{button.title='No se pudo cargar Google';};
+        document.head.appendChild(s);
+      }catch(e){button.title='No se pudo cargar Google';}
     }
-    function waitGoogle(attempt=0){if(renderGoogle())return;if(attempt<30)setTimeout(()=>waitGoogle(attempt+1),300);else box.title='No se pudo cargar Google. Comprueba la conexión y los dominios autorizados.';}
-    const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client?hl=es';script.async=true;script.defer=true;
-    script.onload=()=>waitGoogle();script.onerror=()=>{box.title='No se pudo cargar Google.';};document.head.appendChild(script);
-    let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>renderGoogle(true),180);},{passive:true});
+    button.addEventListener('click',()=>{
+      if(tokenClient){button.disabled=true;button.title='';tokenClient.requestAccessToken({prompt:'select_account'});}
+      else{button.title='Google todavía se está cargando. Inténtalo de nuevo.';}
+    });
+    init();
   })();
   </script>
 
