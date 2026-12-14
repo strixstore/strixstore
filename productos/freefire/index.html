@@ -1021,7 +1021,11 @@ async function loadRemotePackages(){
 $('year').textContent=new Date().getFullYear();
 // Render inicial tras el primer ciclo de pintado para evitar que la cuadrícula quede vacía al entrar directamente.
 function renderInitialProducts(){renderProducts();updateSummary();requestAnimationFrame(()=>{renderProducts();updateSummary()});}
+function ensureInitialProducts(){const grid=$('package-grid');if(grid&&!grid.children.length){renderProducts();updateSummary();}}
 renderInitialProducts();
+// pageshow también se ejecuta al volver desde la caché de navegación (bfcache), donde el script no se reinicia.
+window.addEventListener('pageshow',ensureInitialProducts);
+window.addEventListener('load',ensureInitialProducts,{once:true});
 loadRemotePackages().then(()=>{renderProducts();updateSummary()});
 // Header idéntico: transparencia al desplazarse y franja luminosa animada.
 (()=>{const h=document.querySelector('header');const update=()=>h?.classList.toggle('is-scrolled',window.scrollY>24);update();window.addEventListener('scroll',update,{passive:true});})();
