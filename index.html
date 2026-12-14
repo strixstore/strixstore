@@ -1281,7 +1281,7 @@
         </div>
 
         <div class="login-actions">
-          <button class="login-button google" id="home-google-button" type="button" aria-label="Iniciar sesión con Google"><svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z"/></svg><span>Iniciar sesión con Google</span></button>
+          <div class="login-button google" id="home-google-button" role="group" aria-label="Iniciar sesión con Google"></div>
 
           <span class="login-separator" aria-hidden="true"></span>
 
@@ -1377,20 +1377,19 @@
 
   <script>
   (() => {
-    const button=document.getElementById('home-google-button');if(!button)return;
+    const host=document.getElementById('home-google-button');if(!host)return;
     const API='https://jxseph-backend.onrender.com',CLIENT_ID='469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com';
-    let ready=false;
     function load(){if(window.google?.accounts?.id)return Promise.resolve();return new Promise((ok,no)=>{
       const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client?hl=es';s.async=true;s.defer=true;s.onload=ok;s.onerror=()=>no(Error('No se pudo cargar Google.'));document.head.appendChild(s);
     });}
     async function callback(response){try{
       if(!response?.credential)throw Error('Google no devolvió una credencial.');
       const r=await fetch(API+'/api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:response.credential})});
-      const d=await r.json().catch(()=>({}));if(!r.ok||!d.token||!d.user)throw Error(d.error||d.message||'No se pudo iniciar sesión.');
-      localStorage.setItem('strix.auth.token',d.token);localStorage.setItem('strix.auth.user',JSON.stringify(d.user));location.assign('/');
-    }catch(e){button.disabled=false;button.title=e.message;console.error(e);}}
-    load().then(()=>{google.accounts.id.initialize({client_id:CLIENT_ID,callback,auto_select:false});ready=true;}).catch(e=>{button.title=e.message;});
-    button.addEventListener('click',()=>{if(!ready){button.title='Google todavía se está cargando.';return;}google.accounts.id.prompt(n=>{if(n.isNotDisplayed?.()||n.isSkippedMoment?.())button.title='Google no pudo mostrar el selector. Revisa cookies y dominios autorizados.';});});
+      const d=await r.json().catch(()=>({}));if(!r.ok||!d.token)throw Error(d.error||d.message||'No se pudo iniciar sesión.');
+      const user=d.user||d.usuario||null;
+      localStorage.setItem('strix.auth.token',d.token);if(user)localStorage.setItem('strix.auth.user',JSON.stringify(user));location.assign('/');
+    }catch(e){host.title=e.message;console.error('STRIX Google login:',e);}}
+    load().then(()=>{google.accounts.id.initialize({client_id:CLIENT_ID,callback,auto_select:false});google.accounts.id.renderButton(host,{type:'standard',theme:'filled_white',size:'large',shape:'rectangular',text:'signin_with',logo_alignment:'center',width:Math.max(220,Math.min(420,Math.round(host.getBoundingClientRect().width||320)))});}).catch(e=>{host.title=e.message;console.error(e);});
   })();
   </script>
 
