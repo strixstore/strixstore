@@ -761,6 +761,37 @@ footer{text-align:center;color:#687161;font-size:11px;padding:28px 16px;border-t
     z-index:0!important;opacity:.65!important;
   }
 }
+
+/* FOOTER: sincronizado exactamente con index.html */
+.site-footer{position:relative!important;z-index:2!important;margin-top:50px!important;padding:52px clamp(24px,7vw,100px) 22px!important;border-top:1px solid rgba(198,255,0,.2)!important;background:rgba(4,6,4,.94)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;text-align:left!important}
+.footer-main{width:min(1360px,100%)!important;margin:0 auto!important;display:grid!important;grid-template-columns:1.4fr 1fr 1fr 1fr!important;gap:42px!important;padding-bottom:38px!important}
+.footer-brand img{display:block!important;width:auto!important;height:34px!important;max-width:180px!important;object-fit:contain!important;object-position:left center!important}
+.footer-column h3{margin:0 0 19px!important;color:#fff!important;font-size:13px!important;font-weight:850!important;letter-spacing:.1em!important;text-transform:uppercase!important}
+.footer-links{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:13px!important}
+.footer-links a{color:#9da397!important;text-decoration:none!important;font-size:13px!important;transition:color .2s ease,transform .2s ease!important}
+.footer-links a:hover{color:var(--green)!important;transform:translateX(3px)!important}
+.footer-socials{display:flex!important;align-items:center!important;gap:11px!important}
+.footer-socials a{display:grid!important;place-items:center!important;width:40px!important;height:40px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:12px!important;color:#d9ded4!important;background:rgba(255,255,255,.045)!important;text-decoration:none!important;font-size:17px!important;transition:.2s ease!important}
+.footer-socials a:hover{color:#080a05!important;border-color:var(--green)!important;background:var(--green)!important;transform:translateY(-3px)!important}
+.footer-bottom{width:min(1360px,100%)!important;margin:0 auto!important;padding-top:20px!important;border-top:1px solid rgba(255,255,255,.09)!important;text-align:center!important}
+.footer-bottom p{margin:0!important;color:#777f72!important;font-size:12px!important;line-height:1.6!important}
+@media(max-width:900px){.footer-main{grid-template-columns:1.2fr 1fr 1fr!important}.footer-brand{grid-column:1/-1!important}}
+@media(max-width:700px){
+.site-footer{margin-top:35px!important;padding:38px clamp(24px,7vw,100px) 22px!important}
+.footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:32px 22px!important;padding-bottom:30px!important}
+.footer-brand{grid-column:1/-1!important}
+.footer-column h3{margin-bottom:15px!important;font-size:12px!important}
+.footer-links{gap:12px!important}
+.footer-links a{font-size:12px!important}
+.footer-socials{gap:8px!important}
+.footer-socials a{width:37px!important;height:37px!important}
+}
+@media(max-width:480px){
+.footer-main{gap:28px 16px!important}
+.footer-brand img{height:30px!important}
+.footer-socials{flex-wrap:wrap!important}
+.footer-bottom p{font-size:11px!important}
+}
 </style></head><body>
 <div class="wallpaper" aria-hidden="true"></div>
 <header>
@@ -806,46 +837,59 @@ footer{text-align:center;color:#687161;font-size:11px;padding:28px 16px;border-t
  <section class="section-title" style="margin-top:42px"><h2>También te puede interesar</h2><span>Selección aleatoria</span></section><div class="recommend-grid" id="recommend-grid"></div>
 </main>
 <div class="mobile-buy-bar" id="mobile-buy-bar" aria-live="polite"><button class="mobile-buy-close" id="hide-mobile-buy" type="button" aria-label="Ocultar compra">×</button><div class="mobile-buy-product"><img id="mobile-product-image" src="" alt=""><div><strong id="mobile-product-name">Selecciona un paquete</strong><small id="mobile-product-price">—</small></div></div><div class="mobile-buy-controls"><div class="quantity-control"><button type="button" id="mobile-qty-minus" aria-label="Disminuir">−</button><strong id="mobile-qty-value">1</strong><button type="button" id="mobile-qty-plus" aria-label="Aumentar">+</button></div><strong id="mobile-total">Bs 0,00</strong><button class="btn" id="mobile-checkout" type="button">Comprar</button></div></div>
-<!-- FOOTER STRIX: mismo diseño de la página principal -->
 <footer class="site-footer">
-  <div class="footer-main">
-    <div class="footer-brand">
-      <a href="../../index.html" aria-label="STRIX inicio">
-        <img src="../../images/logos/strix.png" alt="STRIX Store">
-      </a>
-      <p class="footer-tagline">Tu próximo nivel empieza aquí.</p>
-    </div>
-    <div class="footer-column">
-      <h3>Navegación</h3>
-      <nav class="footer-links" aria-label="Navegación del pie de página">
-        <a href="../../index.html">Inicio</a>
-        <a href="../../cuenta/iniciar-sesion/index.html">Mi cuenta</a>
-        <a href="../../redeem/index.html">Redeem</a>
-      </nav>
-    </div>
-    <div class="footer-column">
-      <h3>Ayuda</h3>
-      <nav class="footer-links" aria-label="Ayuda">
-        <a href="../../soporte/index.html">Soporte</a>
-        <a href="../../contacto/index.html">Contacto</a>
-        <a href="../../contacto/index.html#preguntas-frecuentes">Preguntas frecuentes</a>
-      </nav>
-    </div>
-    <div class="footer-column">
-      <h3>Legal y redes</h3>
-      <nav class="footer-links" aria-label="Información legal">
-        <a href="../../terminos-y-condiciones/index.html">Términos y condiciones</a>
-        <a href="../../politica-de-privacidad/index.html">Política de privacidad</a>
-      </nav>
-      <div class="footer-socials" style="margin-top:20px">
-        <a href="#" data-social="facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#" data-social="tiktok" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-        <a href="#" data-social="instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a href="../../index.html" aria-label="STRIX inicio">
+          <img src="../../images/logos/strix.png" alt="STRIX Store">
+        </a>
       </div>
+
+      <div class="footer-column">
+        <h3>Navegación</h3>
+        <nav class="footer-links" aria-label="Navegación del pie de página">
+          <a href="../../index.html">Inicio</a>
+          <a href="../../cuenta/iniciar-sesion/index.html">Mi cuenta</a>
+          <a href="../../redeem/index.html">Redeem</a>
+        </nav>
+      </div>
+
+      <div class="footer-column">
+        <h3>Ayuda</h3>
+        <nav class="footer-links" aria-label="Ayuda">
+          <a href="../../soporte/index.html">Soporte</a>
+          <a href="../../contacto/index.html">Contacto</a>
+          <a href="../../contacto/index.html#preguntas-frecuentes">Preguntas frecuentes</a>
+        </nav>
+      </div>
+
+      <div class="footer-column">
+        <h3>Legal y redes</h3>
+        <nav class="footer-links" aria-label="Información legal">
+          <a href="../../terminos-y-condiciones/index.html">Términos y condiciones</a>
+          <a href="../../politica-de-privacidad/index.html">Política de privacidad</a>
+        </nav>
+
+        <div class="footer-socials" style="margin-top:20px">
+          <a href="#" data-social="facebook" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#" data-social="tiktok" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+          <a href="#" data-social="instagram" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+
     </div>
-  </div>
-  <div class="footer-bottom"><p>© <span id="year"></span> STRIX Store. Todos los derechos reservados.</p></div>
-</footer>
+
+    <div class="footer-bottom">
+      <p>© 2026 STRIX Store. Todos los derechos reservados.</p>
+    </div>
+  </footer>
 <!-- Panel de pago -->
 <div class="modal-backdrop payment-backdrop" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="payment-title"><div class="modal payment-modal"><div class="modal-head"><div><span class="payment-kicker">STRIX CHECKOUT</span><h2 id="payment-title">Completar pago</h2></div><button class="close" data-close="payment-modal" aria-label="Cerrar">×</button></div>
 <div class="payment-data" style="margin-bottom:15px"><strong><i class="fa-solid fa-building-columns"></i> Datos para Pago Móvil</strong><br>Banco: Banco del Caribe (Bancaribe)<br>Teléfono: 0412-7588201<br>Cédula: 32995732<br>Tipo: Pago móvil</div><div class="payment-total-box"><span>Monto exacto a pagar</span><strong id="checkout-amount">Bs 0,00</strong><small>Transfiere exactamente este monto para que el sistema pueda validar tu pago.</small></div>
