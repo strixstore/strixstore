@@ -1113,11 +1113,7 @@
     /* STRIX PERFORMANCE TEST: menos trabajo de composición en escritorio */
     @media (min-width: 701px) {
       html { scroll-behavior: auto; }
-      header, header.is-scrolled {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-      }
-      .header-light { animation: none !important; }
+.header-light { animation: none !important; }
       .product-card { box-shadow: 0 5px 14px rgba(0,0,0,.18); transition: border-color .16s ease; }
       .product-card:hover { transform: none; box-shadow: 0 5px 14px rgba(0,0,0,.18); }
       .hero-carousel { box-shadow: none; }
@@ -1180,6 +1176,8 @@
       -webkit-backdrop-filter: none;
     }
 
+  
+    @media(max-width:700px){header.search-open .brand,header.search-open .profile-button,header.search-open .action-button{visibility:hidden!important;pointer-events:none!important}header.search-open .search-box{position:absolute!important;left:12px!important;right:12px!important;top:10px!important;width:auto!important;max-width:none!important;height:40px!important;z-index:95!important;display:flex!important;justify-content:flex-start!important;padding:0 12px!important;margin:0!important;background:#101510!important;border-color:rgba(198,255,0,.5)!important}header.search-open .search-box input{display:block!important;width:100%!important;font-size:13px!important}}
   </style>
 </head>
 
@@ -1462,6 +1460,7 @@
   })();
   </script>
 
+  <script src="profile-menu.js" defer></script>
   <script src="app-optimizado.js" defer></script>
 </body>
 </html>
