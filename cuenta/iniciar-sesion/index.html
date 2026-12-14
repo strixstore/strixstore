@@ -600,12 +600,9 @@
     .auth-card h1 { margin: 0; color: #fff; font-size: clamp(28px, 5vw, 38px); font-weight: 900; letter-spacing: -.04em; }
     .auth-intro { margin: 10px 0 26px; color: #aeb5a9; font-size: 14px; line-height: 1.65; }
     .auth-form { display: grid; gap: 15px; }
-    .google-auth { position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;margin:0 0 20px;padding:0 16px;border:1px solid rgba(255,255,255,.2);border-radius:11px;color:#171917;background:#f6f7f5;font:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:background .2s,transform .2s;overflow:hidden; }
-    .google-auth .google-mark{width:19px;height:19px;flex:0 0 19px}
-    .google-auth .gsi-click-layer{position:absolute;inset:0;z-index:3;opacity:0;overflow:hidden;cursor:pointer}
-    .google-auth .gsi-click-layer>div,.google-auth .gsi-click-layer iframe{width:100%!important;height:100%!important;max-width:100%!important}
-    .google-auth:hover { background:#fff; transform:translateY(-1px); }
-    .google-auth svg { width:19px; height:19px; flex:0 0 19px; }
+    .google-auth{display:flex;align-items:center;justify-content:center;width:min(100%,400px);min-height:40px;margin:0 auto 20px;padding:0;border:0;border-radius:11px;color:#171917;background:transparent;font:inherit;overflow:visible}
+    .google-auth>div{max-width:100%!important}
+    .google-auth iframe{max-width:100%!important;border:0}
     .auth-divider { display:flex; align-items:center; gap:13px; margin:0 0 19px; color:#858d80; font-size:10px; font-weight:800; letter-spacing:.13em; text-align:center; text-transform:uppercase; }
     .auth-divider::before,.auth-divider::after { content:''; height:1px; flex:1; background:rgba(255,255,255,.13); }
     .field { display: grid; gap: 8px; }
@@ -703,7 +700,7 @@
         <p class="auth-eyebrow">Bienvenido de vuelta</p>
         <h2 id="login-title">Inicia sesión</h2>
         <p class="auth-intro">Accede a tu cuenta para consultar tus compras, administrar tu perfil y acumular Strix Points.</p>
-        <div class="google-auth" id="google-auth-button" aria-label="Iniciar sesión con Google"><svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z"/></svg><span>Iniciar sesión con Google</span><div class="gsi-click-layer" aria-hidden="true"></div></div>
+        <div class="google-auth" id="google-auth-button" aria-label="Iniciar sesión con Google"></div></div>
         <div class="auth-feedback" id="auth-feedback" role="status" aria-live="polite"></div>
         <div class="auth-divider">O continúa con tu correo</div>
         <form class="auth-form" id="login-form">
@@ -780,10 +777,12 @@ const say=(m,err=false)=>{feedback.textContent=m||'';feedback.classList.toggle('
 async function post(path,data){const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json().catch(()=>({}));if(!r.ok||d.success===false)throw new Error(d.message||d.error||'No se pudo completar la solicitud.');return d}
 function finish(d,viaGoogle=false){if(!d.token||!d.user)throw new Error('El servidor no devolvió una sesión válida.');localStorage.setItem('strix.auth.token',d.token);localStorage.setItem('strix.auth.user',JSON.stringify(d.user));say(viaGoogle?'Google confirmó tu correo. ¡Tu cuenta STRIX está lista!':'¡Sesión iniciada correctamente!');setTimeout(()=>location.assign('/'),700)}
 async function googleCallback(response){try{if(!response?.credential)throw new Error('Google no devolvió una credencial válida.');say('Verificando tu cuenta de Google…');finish(await post('/api/auth/google',{credential:response.credential}),true)}catch(e){say(e.message,true)}}
-function renderGoogle(){const box=document.getElementById('google-auth-button');const layer=box?.querySelector('.gsi-click-layer');if(!window.google?.accounts?.id||!box||!layer)return false;try{window.google.accounts.id.initialize({client_id:'469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com',callback:googleCallback,auto_select:false});layer.innerHTML='';const width=Math.max(120,Math.floor(box.getBoundingClientRect().width||320));window.google.accounts.id.renderButton(layer,{theme:'filled_white',size:'large',shape:'rectangular',text:'continue_with',width,logo_alignment:'left'});return true}catch(e){say('No se pudo cargar Google: '+e.message,true);return false}}
+let googleInitialized=false,lastGoogleWidth=0;
+function renderGoogle(force=false){const box=document.getElementById('google-auth-button');if(!window.google?.accounts?.id||!box)return false;try{const width=Math.min(400,Math.max(120,Math.floor(box.getBoundingClientRect().width||320)));if(googleInitialized&&!force&&Math.abs(width-lastGoogleWidth)<8&&box.querySelector('iframe'))return true;if(!googleInitialized){window.google.accounts.id.initialize({client_id:'469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com',callback:googleCallback,auto_select:false});googleInitialized=true;}box.replaceChildren();window.google.accounts.id.renderButton(box,{theme:'outline',size:'large',shape:'rectangular',text:'signin_with',width,logo_alignment:'left',locale:'es'});lastGoogleWidth=width;return true}catch(e){say('No se pudo cargar Google: '+e.message,true);return false}}
 function waitGoogle(attempt=0){if(renderGoogle())return;if(attempt<30)setTimeout(()=>waitGoogle(attempt+1),300);else say('No se pudo cargar Google. Comprueba la conexión y los dominios autorizados.',true)}
-function initGoogle(){const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;script.defer=true;script.onload=()=>waitGoogle();script.onerror=()=>say('No se pudo cargar el servicio de Google.',true);document.head.appendChild(script)}
+function initGoogle(){const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client?hl=es';script.async=true;script.defer=true;script.onload=()=>waitGoogle();script.onerror=()=>say('No se pudo cargar el servicio de Google.',true);document.head.appendChild(script)}
 initGoogle();
+let googleResizeTimer;window.addEventListener('resize',()=>{clearTimeout(googleResizeTimer);googleResizeTimer=setTimeout(()=>renderGoogle(true),180)},{passive:true});
 
 document.getElementById('login-form').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget),btn=e.currentTarget.querySelector('button[type=submit]');btn.disabled=true;say('Iniciando sesión…');try{finish(await post('/api/auth/login',{email:f.get('email'),password:f.get('password')}))}catch(err){say(err.message,true)}finally{btn.disabled=false}});
 })();
