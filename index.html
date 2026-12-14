@@ -561,7 +561,7 @@
       background: rgba(198,255,0,.08);
     }
 
-    .login-button.google { position:relative; overflow:hidden; padding:0; min-width:210px; }
+    .login-button.google { position:relative; overflow:hidden; padding:0; min-width:0; width:100%; }
       color: #171917;
       background: #f6f7f5;
       border-color: #f6f7f5;
@@ -1400,7 +1400,7 @@
       try{
         window.google.accounts.id.initialize({client_id:CLIENT_ID,callback:googleCallback,auto_select:false});
         box.innerHTML='';
-        const width=Math.max(190,Math.min(310,Math.floor(box.getBoundingClientRect().width||240)));
+        const width=Math.max(120,Math.min(310,Math.floor(box.getBoundingClientRect().width||240)));
         window.google.accounts.id.renderButton(box,{theme:'filled_white',size:'large',shape:'rectangular',text:'continue_with',width,logo_alignment:'left'});
         return true;
       }catch(error){box.title='No se pudo cargar Google: '+error.message;return false;}
