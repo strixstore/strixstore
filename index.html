@@ -432,7 +432,7 @@
 
     /* INVITACIÓN DE INICIO DE SESIÓN */
 
-    .login-prompt {
+    .login-prompt[hidden] { display:none!important; }\n    .login-prompt {
       display: flex;
       align-items: center;
       gap: clamp(14px, 2.5vw, 34px);
@@ -561,13 +561,13 @@
       background: rgba(198,255,0,.08);
     }
 
-    .login-button.google {
+    .login-button.google { position:relative; overflow:hidden; padding:0; min-width:210px; }
       color: #171917;
       background: #f6f7f5;
       border-color: #f6f7f5;
     }
 
-    .login-button.google:hover {
+    .login-button.google iframe { max-width:100%!important; }\n    .login-button.google>div { width:100%!important; }\n    .login-button.google:hover {
       background: #fff;
       border-color: #fff;
     }
@@ -1380,28 +1380,34 @@
 
   <script>
   (() => {
-    const button=document.getElementById('home-google-button');if(!button)return;
+    const box=document.getElementById('home-google-button');if(!box)return;
     const API='https://jxseph-backend.onrender.com';
-    let tokenClient=null;
-    async function authenticate(response){
-      if(!response||!response.access_token){button.disabled=false;button.title='No se pudo seleccionar la cuenta de Google.';return;}
+    const CLIENT_ID='469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com';
+    async function googleCallback(response){
       try{
-        const r=await fetch(API+'/api/auth/google/access-token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accessToken:response.access_token})});
-        const d=await r.json();if(!r.ok||!d.success)throw new Error(d.message||'No se pudo iniciar sesión con Google.');
-        localStorage.setItem('strix.auth.token',d.token);localStorage.setItem('strix.auth.user',JSON.stringify(d.user));location.assign('/');
-      }catch(e){button.title=e.message;button.disabled=false;}
+        if(!response?.credential)throw new Error('Google no devolvió una credencial válida.');
+        box.title='Verificando tu cuenta…';
+        const res=await fetch(API+'/api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:response.credential})});
+        const data=await res.json();
+        if(!res.ok||!data.success||!data.token)throw new Error(data.message||data.error||'No se pudo iniciar sesión con Google.');
+        localStorage.setItem('strix.auth.token',data.token);
+        localStorage.setItem('strix.auth.user',JSON.stringify(data.user||{}));
+        location.reload();
+      }catch(error){box.title=error.message||'No se pudo completar el inicio de sesión.';}
     }
-    async function init(){
+    function renderGoogle(){
+      if(!window.google?.accounts?.id)return false;
       try{
-        
-        const clientId='469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com';
-        const setup=()=>{if(!window.google?.accounts?.oauth2)return false;tokenClient=window.google.accounts.oauth2.initTokenClient({client_id:clientId,scope:'openid email profile',prompt:'select_account',callback:authenticate,error_callback:e=>{button.disabled=false;button.title=e?.type==='popup_closed'?'Se cerró la ventana de Google.':'No se pudo abrir el selector de Google.';}});return true;};
-        if(setup())return;
-        const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.defer=true;s.onload=setup;s.onerror=()=>{button.title='No se pudo cargar Google';};document.head.appendChild(s);
-      }catch(e){button.title='No se pudo cargar Google';}
+        window.google.accounts.id.initialize({client_id:CLIENT_ID,callback:googleCallback,auto_select:false});
+        box.innerHTML='';
+        const width=Math.max(190,Math.min(310,Math.floor(box.getBoundingClientRect().width||240)));
+        window.google.accounts.id.renderButton(box,{theme:'filled_white',size:'large',shape:'rectangular',text:'continue_with',width,logo_alignment:'left'});
+        return true;
+      }catch(error){box.title='No se pudo cargar Google: '+error.message;return false;}
     }
-    button.addEventListener('click',()=>{if(tokenClient){button.disabled=true;button.title='';tokenClient.requestAccessToken({prompt:'select_account'});}else{button.title='Google todavía se está cargando. Inténtalo de nuevo.';}});
-    init();
+    function waitGoogle(attempt=0){if(renderGoogle())return;if(attempt<30)setTimeout(()=>waitGoogle(attempt+1),300);else box.title='No se pudo cargar Google. Comprueba tu conexión.';}
+    const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;script.defer=true;
+    script.onload=()=>waitGoogle();script.onerror=()=>{box.title='No se pudo cargar Google.';};document.head.appendChild(script);
   })();
   </script>
 
