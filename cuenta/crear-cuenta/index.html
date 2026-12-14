@@ -718,7 +718,59 @@
       </section>
     </div>
   </main>
-  <footer class="site-footer">© <span id="year"></span> STRIX. Todos los derechos reservados.</footer>
+  <footer class="site-footer">
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a href="../../index.html" aria-label="STRIX inicio">
+          <img src="../../images/logos/strix.png" alt="STRIX Store">
+        </a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Navegación</h3>
+        <nav class="footer-links" aria-label="Navegación del pie de página">
+          <a href="../../index.html">Inicio</a>
+          <a href="../iniciar-sesion/index.html">Mi cuenta</a>
+          <a href="../../redeem/index.html">Redeem</a>
+        </nav>
+      </div>
+
+      <div class="footer-column">
+        <h3>Ayuda</h3>
+        <nav class="footer-links" aria-label="Ayuda">
+          <a href="../../soporte/index.html">Soporte</a>
+          <a href="../../contacto/index.html">Contacto</a>
+          <a href="contacto/index.html#preguntas-frecuentes">Preguntas frecuentes</a>
+        </nav>
+      </div>
+
+      <div class="footer-column">
+        <h3>Legal y redes</h3>
+        <nav class="footer-links" aria-label="Información legal">
+          <a href="../../terminos-y-condiciones/index.html">Términos y condiciones</a>
+          <a href="../../politica-de-privacidad/index.html">Política de privacidad</a>
+        </nav>
+
+        <div class="footer-socials" style="margin-top:20px">
+          <a href="#" data-social="facebook" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#" data-social="tiktok" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+          <a href="#" data-social="instagram" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 STRIX Store. Todos los derechos reservados.</p>
+    </div>
+  </footer>
   <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 
 <script>
@@ -774,5 +826,6 @@ document.getElementById('register-form').addEventListener('submit',async e=>{e.p
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHeaderLight, { once: true });
   else initHeaderLight();
 </script>
+<script src="../../profile-menu.js" defer></script>
 </body>
 </html>
