@@ -84,7 +84,7 @@
   const loginPrompt = document.querySelector('.login-prompt');
   if (loginPrompt) loginPrompt.hidden = Boolean(token);
   if (!token || !user || !(user.nombre || user.name || user.email)) {
-    profile.addEventListener('click', () => location.assign('/cuenta/iniciar-sesion/'));
+    profile.addEventListener('click', event => { if (profile.tagName === 'A') event.preventDefault(); location.assign('/cuenta/iniciar-sesion/'); });
     return;
   }
 
