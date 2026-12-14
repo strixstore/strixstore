@@ -1018,7 +1018,11 @@ async function loadRemotePackages(){
   if(mapped.length){const remotePackages=mapped.filter(p=>/^ff-\d+$/.test(p.id));const remoteMemberships=mapped.filter(p=>!/^ff-\d+$/.test(p.id));if(remotePackages.length)PRODUCTS.packages=remotePackages;if(remoteMemberships.length)PRODUCTS.memberships=remoteMemberships;if(selected)selected=mapped.find(p=>p.id===selected.id)||null;}
  }catch(error){console.warn('[STRIX Free Fire] Se mantienen los precios de respaldo.',error)}
 }
-$('year').textContent=new Date().getFullYear();renderProducts();updateSummary();loadRemotePackages().then(()=>{renderProducts();updateSummary()});
+$('year').textContent=new Date().getFullYear();
+// Render inicial tras el primer ciclo de pintado para evitar que la cuadrícula quede vacía al entrar directamente.
+function renderInitialProducts(){renderProducts();updateSummary();requestAnimationFrame(()=>{renderProducts();updateSummary()});}
+renderInitialProducts();
+loadRemotePackages().then(()=>{renderProducts();updateSummary()});
 // Header idéntico: transparencia al desplazarse y franja luminosa animada.
 (()=>{const h=document.querySelector('header');const update=()=>h?.classList.toggle('is-scrolled',window.scrollY>24);update();window.addEventListener('scroll',update,{passive:true});})();
 function initHeaderLight(){const track=document.querySelector('.header-light-track'),light=document.querySelector('.header-light');if(!track||!light||typeof light.animate!=='function')return;let animation;let resizeTimer;const start=()=>{if(animation)animation.cancel();const trackWidth=track.getBoundingClientRect().width;const beamWidth=light.getBoundingClientRect().width||320;if(!trackWidth)return;animation=light.animate([{transform:`translate3d(${-beamWidth}px,0,0)`,opacity:0,offset:0},{transform:`translate3d(${-beamWidth*.62}px,0,0)`,opacity:.95,offset:.075},{transform:`translate3d(${trackWidth-beamWidth*.38}px,0,0)`,opacity:1,offset:.91},{transform:`translate3d(${trackWidth}px,0,0)`,opacity:0,offset:1}],{duration:4600,iterations:Infinity,easing:'linear'})};start();window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(start,140)},{passive:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHeaderLight,{once:true});else initHeaderLight();
