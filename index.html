@@ -562,21 +562,11 @@
       background: rgba(198,255,0,.08);
     }
 
-    .login-button.google { position:relative; overflow:hidden; padding:0; min-width:0; width:100%; }
-      color: #171917;
-      background: #f6f7f5;
-      border-color: #f6f7f5;
-    }
-
-    .login-button.google iframe { max-width:100%!important; }
-    .login-button.google>div { width:100%!important; }
-    .login-button.google:hover {
-      background: #fff;
-      border-color: #fff;
-    }
-
-    .google-mark { width: 18px; height: 18px; flex: 0 0 18px; }
-
+    .login-button.google { position:relative; overflow:hidden; padding:0 16px; min-width:210px; color:#171917; background:#f6f7f5; border-color:#f6f7f5; }
+    .login-button.google .google-mark { width:18px;height:18px;flex:0 0 18px; }
+    .login-button.google .gsi-click-layer { position:absolute;inset:0;z-index:3;opacity:0;overflow:hidden;cursor:pointer; }
+    .login-button.google .gsi-click-layer>div,.login-button.google .gsi-click-layer iframe { width:100%!important;height:100%!important;max-width:100%!important; }
+    .login-button.google:hover { background:#fff;border-color:#fff; }
     .login-separator {
       width: 1px;
       height: 34px;
@@ -1287,7 +1277,7 @@
         </div>
 
         <div class="login-actions">
-          <div class="login-button google" id="home-google-button" aria-label="Iniciar sesión con Google"></div>
+          <div class="login-button google" id="home-google-button" aria-label="Iniciar sesión con Google"><svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z"/></svg><span>Iniciar sesión con Google</span><div class="gsi-click-layer" aria-hidden="true"></div></div>
 
           <span class="login-separator" aria-hidden="true"></span>
 
@@ -1383,7 +1373,7 @@
 
   <script>
   (() => {
-    const box=document.getElementById('home-google-button');if(!box)return;
+    const box=document.getElementById('home-google-button');if(!box)return;const layer=box.querySelector('.gsi-click-layer');
     const API='https://jxseph-backend.onrender.com';
     const CLIENT_ID='469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com';
     async function googleCallback(response){
@@ -1399,12 +1389,12 @@
       }catch(error){box.title=error.message||'No se pudo completar el inicio de sesión.';}
     }
     function renderGoogle(){
-      if(!window.google?.accounts?.id)return false;
+      if(!window.google?.accounts?.id||!layer)return false;
       try{
         window.google.accounts.id.initialize({client_id:CLIENT_ID,callback:googleCallback,auto_select:false});
-        box.innerHTML='';
-        const width=Math.max(120,Math.min(310,Math.floor(box.getBoundingClientRect().width||240)));
-        window.google.accounts.id.renderButton(box,{theme:'filled_white',size:'large',shape:'rectangular',text:'continue_with',width,logo_alignment:'left'});
+        layer.innerHTML='';
+        const width=Math.max(120,Math.floor(box.getBoundingClientRect().width||240));
+        window.google.accounts.id.renderButton(layer,{theme:'filled_white',size:'large',shape:'rectangular',text:'continue_with',width,logo_alignment:'left'});
         return true;
       }catch(error){box.title='No se pudo cargar Google: '+error.message;return false;}
     }
