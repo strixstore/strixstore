@@ -14,6 +14,17 @@
     .strix-profile-user-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
     .strix-profile-user-copy strong{color:#f5f7f2;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .strix-profile-user-copy span{color:#8f9988;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .strix-profile-points{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:7px 3px 8px;padding:11px 10px;border:1px solid rgba(198,255,0,.2);border-radius:10px;background:linear-gradient(110deg,rgba(198,255,0,.09),rgba(255,255,255,.02))}
+    .strix-profile-points span{display:flex;align-items:center;gap:8px;color:#cbd4c5;font-size:11px;font-weight:750;letter-spacing:.04em}
+    .strix-profile-points i{color:#eacb48}.strix-profile-points strong{color:#c6ff00;font-size:14px;font-variant-numeric:tabular-nums}
+    .site-footer{position:relative;z-index:1;margin-top:48px;padding:38px clamp(22px,6vw,90px) 18px;border-top:1px solid rgba(198,255,0,.15);background:rgba(5,7,5,.78);color:#dce2d7}
+    .footer-main{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.2fr;gap:28px;max-width:1360px;margin:0 auto;padding-bottom:30px}
+    .footer-brand img{display:block;width:132px;height:auto;object-fit:contain}
+    .footer-column h3{margin:0 0 14px;color:#f5f7f2;font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+    .footer-links{display:grid;gap:10px}.footer-links a{color:#929b8d;text-decoration:none;font-size:11px;transition:color .2s}.footer-links a:hover{color:#c6ff00}
+    .footer-socials{display:flex;gap:9px}.footer-socials a{display:grid;place-items:center;width:32px;height:32px;border:1px solid #293329;border-radius:9px;color:#c6ff00;text-decoration:none}
+    .footer-bottom{max-width:1360px;margin:0 auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);color:#778174;font-size:10px;text-align:center}.footer-bottom p{margin:0}
+    @media(max-width:700px){.site-footer{margin-top:32px;padding:30px 20px 16px}.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 18px}.footer-brand{grid-column:1/-1}.footer-column h3{font-size:10px}.footer-links a{font-size:10px}}
     .strix-profile-menu a,.strix-profile-menu button{width:100%;display:flex;align-items:center;gap:11px;padding:11px 10px;border:0;border-radius:9px;background:transparent;color:#dce2d7;text-decoration:none;text-align:left;font:inherit;font-size:12px;cursor:pointer}
     .strix-profile-menu a:hover,.strix-profile-menu button:hover{background:rgba(198,255,0,.08);color:#c6ff00}
     .strix-profile-menu i{width:16px;color:#a7b19e;text-align:center}
@@ -70,7 +81,12 @@
   const token = localStorage.getItem('strix.auth.token');
   let user = {};
   try { user = JSON.parse(localStorage.getItem('strix.auth.user') || '{}') || {}; } catch (_) {}
-  if (!token || !user || !(user.nombre || user.name || user.email)) return;
+  const loginPrompt = document.querySelector('.login-prompt');
+  if (loginPrompt) loginPrompt.hidden = Boolean(token);
+  if (!token || !user || !(user.nombre || user.name || user.email)) {
+    profile.addEventListener('click', () => location.assign('/cuenta/iniciar-sesion/'));
+    return;
+  }
 
   const name = String(user.nombre || user.name || 'Usuario STRIX');
   const email = String(user.email || '');
@@ -96,6 +112,7 @@
   menu.className = 'strix-profile-menu';
   menu.innerHTML = `
     <div class="strix-profile-user">${avatar}<div class="strix-profile-user-copy"><strong>${name.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</strong><span>${email.replace(/[&<>"']/g, '')}</span></div></div>
+    <div class="strix-profile-points"><span><i class="fa-solid fa-star"></i> STRIX POINTS</span><strong>${Number(user.strixPoints ?? user.points ?? 0).toLocaleString('es')}</strong></div>
     <button type="button" class="is-coming" title="Disponible próximamente"><i class="fa-solid fa-gauge-high"></i>Mi panel <span style="margin-left:auto;font-size:9px;color:#8f9988">Próximamente</span></button>
     <button type="button" class="is-coming" title="Disponible próximamente"><i class="fa-solid fa-receipt"></i>Mis compras <span style="margin-left:auto;font-size:9px;color:#8f9988">Próximamente</span></button>
     <button type="button" class="is-coming" title="Disponible próximamente"><i class="fa-regular fa-user"></i>Mis datos <span style="margin-left:auto;font-size:9px;color:#8f9988">Próximamente</span></button>
@@ -116,4 +133,7 @@
   });
   document.addEventListener('click', event => { if (!wrap.contains(event.target)) close(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
+  window.addEventListener('storage', event => {
+    if (event.key === 'strix.auth.token' || event.key === 'strix.auth.user') location.reload();
+  });
 })();
