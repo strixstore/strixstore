@@ -658,7 +658,8 @@
 .google-auth-slot iframe{max-width:100%}.auth-feedback{min-height:18px;margin:8px 0;color:#c6ff00;font-size:12px;line-height:1.5}.auth-feedback.error{color:#ff8585}.auth-feedback:empty{display:none}
 .auth-form button:disabled{opacity:.6;cursor:wait}.verification-row{display:flex;gap:8px;align-items:flex-end}.verification-row .field{flex:1;min-width:0}
 .verification-row button{flex:0 0 auto;min-height:44px;padding:0 12px;border:1px solid rgba(198,255,0,.4);border-radius:10px;background:rgba(198,255,0,.1);color:#c6ff00;font-weight:800;font-size:11px;cursor:pointer}
-  </style>
+   .google-auth{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;overflow:hidden}.google-auth>div{width:100%!important}.google-auth iframe{max-width:100%!important}
+</style>
 </head>
 <body>
   <div class="wallpaper" aria-hidden="true"></div>
@@ -699,7 +700,7 @@
         <p class="auth-eyebrow">Únete a STRIX</p>
         <h2 id="register-title">Crear cuenta</h2>
         <p class="auth-intro">Completa tus datos para comenzar.</p>
-        <button class="google-auth" id="google-auth-button" type="button" aria-label="Iniciar sesión con Google"><svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z"/></svg><span>Iniciar sesión con Google</span></button>
+        <div class="google-auth" id="google-auth-button" aria-label="Continuar con Google"></div>
         <div class="auth-feedback" id="auth-feedback" role="status" aria-live="polite"></div>
         <div class="auth-divider">O continúa con tu correo</div>
         <form class="auth-form" id="register-form">
@@ -727,9 +728,10 @@ const feedback=document.getElementById('auth-feedback');
 const say=(m,err=false)=>{feedback.textContent=m||'';feedback.classList.toggle('error',!!err)};
 async function post(path,data){const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json().catch(()=>({}));if(!r.ok||d.success===false)throw new Error(d.message||d.error||'No se pudo completar la solicitud.');return d}
 function finish(d,viaGoogle=false){if(!d.token||!d.user)throw new Error('El servidor no devolvió una sesión válida.');localStorage.setItem('strix.auth.token',d.token);localStorage.setItem('strix.auth.user',JSON.stringify(d.user));say(viaGoogle?'Google confirmó tu correo. ¡Tu cuenta STRIX está lista!':'¡Sesión iniciada correctamente!');setTimeout(()=>location.assign('/'),700)}
-async function googleCallback(response){const btn=document.getElementById('google-auth-button');try{if(!response?.credential)throw new Error('Google no devolvió una credencial válida.');say('Verificando tu cuenta de Google…');finish(await post('/api/auth/google',{credential:response.credential}),true)}catch(e){say(e.message,true)}finally{btn.disabled=false}}
-async function initGoogle(){const btn=document.getElementById('google-auth-button');try{const clientId='469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com';const setup=()=>{if(!window.google?.accounts?.id)return false;window.google.accounts.id.initialize({client_id:clientId,callback:googleCallback,auto_select:false,cancel_on_tap_outside:true});return true};if(setup())return;const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.defer=true;s.onload=()=>{if(!setup())say('No se pudo inicializar Google. Recarga la página.',true)};s.onerror=()=>say('No se pudo cargar el selector de cuentas de Google.',true);document.head.appendChild(s)}catch(e){say('No se pudo cargar la configuración de Google.',true)}}
-document.getElementById('google-auth-button').addEventListener('click',()=>{const btn=document.getElementById('google-auth-button');if(window.google?.accounts?.id){btn.disabled=true;say('Esperando la selección de tu cuenta…');window.google.accounts.id.prompt(notification=>{if(notification?.isNotDisplayed?.()||notification?.isSkippedMoment?.()){btn.disabled=false;say('Google no pudo mostrar la ventana de acceso. Permite las ventanas emergentes e inténtalo de nuevo.',true)}})}else say('Google todavía se está cargando. Inténtalo de nuevo.',true)});
+async function googleCallback(response){try{if(!response?.credential)throw new Error('Google no devolvió una credencial válida.');say('Verificando tu cuenta de Google…');finish(await post('/api/auth/google',{credential:response.credential}),true)}catch(e){say(e.message,true)}}
+function renderGoogle(){const box=document.getElementById('google-auth-button');if(!window.google?.accounts?.id||!box)return false;try{window.google.accounts.id.initialize({client_id:'469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com',callback:googleCallback,auto_select:false});box.innerHTML='';const width=Math.max(240,Math.min(400,Math.floor(box.getBoundingClientRect().width||320)));window.google.accounts.id.renderButton(box,{theme:'filled_white',size:'large',shape:'rectangular',text:'continue_with',width,logo_alignment:'left'});return true}catch(e){say('No se pudo cargar Google: '+e.message,true);return false}}
+function waitGoogle(attempt=0){if(renderGoogle())return;if(attempt<30)setTimeout(()=>waitGoogle(attempt+1),300);else say('No se pudo cargar Google. Comprueba la conexión y los dominios autorizados.',true)}
+function initGoogle(){const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;script.defer=true;script.onload=()=>waitGoogle();script.onerror=()=>say('No se pudo cargar el servicio de Google.',true);document.head.appendChild(script)}
 initGoogle();
 
 document.getElementById('send-verification-code').addEventListener('click',async()=>{const email=document.getElementById('email').value.trim(),btn=document.getElementById('send-verification-code');if(!email){say('Escribe tu correo electrónico primero.',true);return}btn.disabled=true;say('Enviando código de verificación…');try{const d=await post('/api/auth/send-code',{email});say(d.message||'Código enviado. Revisa tu correo.')}catch(e){say(e.message,true)}finally{btn.disabled=false}});
