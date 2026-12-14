@@ -775,75 +775,46 @@
   (() => {
     const button=document.getElementById('google-auth-button');if(!button)return;
     const API='https://jxseph-backend.onrender.com';
-    const CLIENT_ID='469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com';
-
-    async function googleCallback(response){
-      if(!response?.credential){
-        button.title='No se recibió credencial de Google.';
-        say(button.title,true);
-        return;
-      }
+    let tokenClient=null;
+    async function authenticate(response){
+      if(!response||!response.access_token){button.disabled=false;button.title='No se pudo seleccionar la cuenta de Google.';say('No se pudo seleccionar la cuenta de Google.',true);return;}
       try{
-        const r=await fetch(API+'/api/auth/google',{
-          method:'POST',
-          headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({credential:response.credential})
-        });
+        const r=await fetch(API+'/api/auth/google/access-token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accessToken:response.access_token})});
         const d=await r.json().catch(()=>({}));
-        if(!r.ok||!d.success)throw new Error(d.error||d.message||'No se pudo iniciar sesión con Google.');
-        if(!d.token)throw new Error('El servidor no devolvió el token de STRIX.');
+        if(!r.ok||!d.success)throw new Error(d.message||'No se pudo iniciar sesión con Google.');
         localStorage.setItem('strix.auth.token',d.token);
-        localStorage.setItem('strix.auth.user',JSON.stringify(d.user||null));
+        localStorage.setItem('strix.auth.user',JSON.stringify(d.user));
         location.assign('/');
-      }catch(e){
-        button.title=e.message;
-        say(e.message,true);
-      }
+      }catch(e){button.title=e.message;button.disabled=false;say(e.message,true);}
     }
-
-    function renderGoogle(){
-      if(!window.google?.accounts?.id)return false;
+    async function init(){
       try{
-        google.accounts.id.initialize({
-          client_id:CLIENT_ID,
-          callback:googleCallback,
-          auto_select:false
-        });
-        button.innerHTML='';
-        google.accounts.id.renderButton(button,{
-          theme:'filled_white',
-          size:'large',
-          shape:'rectangular',
-          text:'continue_with',
-          width:270
-        });
-        return true;
-      }catch(e){
-        button.title='No se pudo cargar Google: '+e.message;
-        say(button.title,true);
-        return false;
-      }
+        const clientId='469007982039-lip0uvi3eovk9er3p0073jq00l2j9ssv.apps.googleusercontent.com';
+        const setup=()=>{
+          if(!window.google?.accounts?.oauth2)return false;
+          tokenClient=window.google.accounts.oauth2.initTokenClient({
+            client_id:clientId,scope:'openid email profile',prompt:'select_account',
+            callback:authenticate,
+            error_callback:e=>{
+              button.disabled=false;
+              button.title=e?.type==='popup_closed'?'Se cerró la ventana de Google.':'No se pudo abrir el selector de Google.';
+              say(button.title,true);
+            }
+          });
+          return true;
+        };
+        if(setup())return;
+        const s=document.createElement('script');
+        s.src='https://accounts.google.com/gsi/client';s.async=true;s.defer=true;
+        s.onload=setup;s.onerror=()=>{button.title='No se pudo cargar Google';say(button.title,true);};
+        document.head.appendChild(s);
+      }catch(e){button.title='No se pudo cargar Google';say(button.title,true);}
     }
-
-    function waitGoogle(n=0){
-      if(renderGoogle())return;
-      if(n<30)setTimeout(()=>waitGoogle(n+1),300);
-      else{
-        button.title='No se pudo cargar Google. Comprueba la conexión y los dominios autorizados.';
-        say(button.title,true);
-      }
-    }
-
-    if(window.google?.accounts?.id){waitGoogle();return;}
-    const s=document.createElement('script');
-    s.src='https://accounts.google.com/gsi/client';
-    s.async=true;s.defer=true;
-    s.onload=()=>waitGoogle();
-    s.onerror=()=>{
-      button.title='No se pudo cargar Google';
-      say(button.title,true);
-    };
-    document.head.appendChild(s);
+    button.addEventListener('click',()=>{
+      if(tokenClient){button.disabled=true;button.title='';tokenClient.requestAccessToken({prompt:'select_account'});}
+      else{button.title='Google todavía se está cargando. Inténtalo de nuevo.';say(button.title,true);}
+    });
+    init();
   })();
   </script>
 
