@@ -657,6 +657,33 @@
 .auth-form button:disabled{opacity:.6;cursor:wait}.verification-row{display:flex;gap:8px;align-items:flex-end}.verification-row .field{flex:1;min-width:0}
 .verification-row button{flex:0 0 auto;min-height:44px;padding:0 12px;border:1px solid rgba(198,255,0,.4);border-radius:10px;background:rgba(198,255,0,.1);color:#c6ff00;font-weight:800;font-size:11px;cursor:pointer}
    .google-auth{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;overflow:hidden}.google-auth>div{width:100%!important}.google-auth iframe{max-width:100%!important}
+
+/* Botón Google adaptado al tamaño de las páginas de autenticación */
+.auth-card #google-auth-button.login-button.google {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  gap: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.auth-card #google-auth-button .google-mark {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+}
+@media (max-width: 480px) {
+  .auth-card #google-auth-button.login-button.google {
+    min-height: 50px;
+    padding: 0 15px;
+    font-size: 13px;
+  }
+}
 </style>
 </head>
 <body>
