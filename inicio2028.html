@@ -333,13 +333,13 @@
         min-width: 0 !important;
         font-size: 13px !important;
       }
-      /* Los resultados se anclan al viewport para que no queden recortados por el header. */
+      /* El panel acompaña al campo expandido y aparece justo debajo. */
       header.search-open .search-box .strix-search-results {
-        position: fixed !important;
-        top: 62px !important;
-        left: 16px !important;
-        right: 16px !important;
-        width: auto !important;
+        position: absolute !important;
+        top: calc(100% + 9px) !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
         max-width: none !important;
         box-sizing: border-box !important;
         max-height: min(65vh, 520px) !important;
