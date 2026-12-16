@@ -1294,6 +1294,26 @@
     .search-box.has-query .search-clear{display:flex}
     .search-box .search-clear:hover{color:#c6ff00;background:rgba(198,255,0,.08)}
     @media(max-width:700px){header.search-open .search-box{left:12px!important;right:24px!important;width:auto!important;max-width:none!important}header.search-open .search-box input{flex:1;min-width:0}}
+
+    /* En móvil, el campo abierto se ancla al viewport y aprovecha el ancho disponible. */
+    @media (max-width:700px){
+      .search-box.is-open{
+        position:fixed!important;
+        left:12px!important;
+        right:24px!important;
+        top:10px!important;
+        width:auto!important;
+        max-width:none!important;
+        height:40px!important;
+        z-index:999!important;
+        display:flex!important;
+        margin:0!important;
+        padding:0 12px!important;
+        background:#101510!important;
+        border-color:rgba(198,255,0,.5)!important;
+      }
+      .search-box.is-open input{display:block!important;flex:1!important;width:100%!important;min-width:0!important;font-size:13px!important;}
+    }
 </style>
 
 </head>
