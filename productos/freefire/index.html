@@ -873,6 +873,70 @@ footer{text-align:center;color:#687161;font-size:11px;padding:28px 16px;border-t
     padding:3px 2px!important;
   }
 }
+
+/* Buscador Free Fire: mismo aspecto y expansión móvil que inicio2028. */
+.search-box input[type="search"]::-webkit-search-cancel-button,
+.search-box input[type="search"]::-webkit-search-decoration,
+.search-box input[type="search"]::-webkit-search-results-button,
+.search-box input[type="search"]::-webkit-search-results-decoration{
+  -webkit-appearance:none;appearance:none;display:none;
+}
+.search-box input[type="search"]::-ms-clear{display:none;width:0;height:0}
+.search-box .search-clear{
+  display:none;align-items:center;justify-content:center;flex:0 0 24px;
+  width:24px;height:24px;min-width:24px;margin:0 0 0 6px;padding:0;
+  border:0;border-radius:6px;background:transparent;color:#92988c;
+  font-size:14px;line-height:1;cursor:pointer;
+}
+.search-box.has-query .search-clear{display:flex}
+.search-box .search-clear:hover,.search-box .search-clear:focus-visible{
+  background:rgba(198,255,0,.08);color:#c6ff00;outline:none;
+}
+@keyframes strixSearchReveal{
+  0%{opacity:0;transform:translateX(-50%) scaleX(.88);box-shadow:0 0 0 rgba(198,255,0,0)}
+  65%{opacity:1;transform:translateX(-50%) scaleX(1.015);box-shadow:0 0 22px rgba(198,255,0,.22)}
+  100%{opacity:1;transform:translateX(-50%) scaleX(1);box-shadow:0 0 0 rgba(198,255,0,0)}
+}
+@media(max-width:700px){
+  header.search-open{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  header.search-open .brand,header.search-open .profile-button,header.search-open .action-button{
+    visibility:hidden!important;pointer-events:none!important;
+  }
+  header.search-open .search-box.is-open{
+    position:fixed!important;top:10px!important;left:50%!important;right:auto!important;
+    width:calc(100vw - 32px)!important;max-width:560px!important;min-width:0!important;
+    height:44px!important;margin:0!important;padding:0 14px!important;display:flex!important;
+    align-items:center!important;justify-content:flex-start!important;gap:10px!important;
+    box-sizing:border-box!important;z-index:10000!important;transform:translateX(-50%)!important;
+    overflow:visible!important;background:#101510!important;
+    border:1px solid rgba(198,255,0,.5)!important;border-radius:12px!important;
+    will-change:opacity,transform,box-shadow;
+    animation:strixSearchReveal .52s cubic-bezier(.16,1,.3,1) both;
+  }
+  header.search-open .search-box.is-open>i{display:inline-block!important;flex:0 0 auto!important;font-size:15px!important}
+  header.search-open .search-box.is-open input{display:block!important;flex:1 1 auto!important;width:0!important;min-width:0!important;font-size:13px!important}
+  header.search-open .search-box .strix-search-results{
+    position:absolute!important;top:calc(100% + 9px)!important;left:0!important;right:0!important;
+    width:100%!important;max-width:none!important;box-sizing:border-box!important;
+    max-height:min(65vh,520px)!important;overflow:auto!important;z-index:10001!important;
+  }
+  .search-box:not(.is-open) .search-clear{display:none!important}
+}
+@media(max-width:700px){
+  .strix-search-results{left:0!important;width:100%!important}
+}
+@media(max-width:700px){
+  .package-points{display:flex;align-items:center;gap:5px;margin-top:8px;min-width:0}
+  .package-points .points-coin{
+    display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;
+    border:1px solid rgba(255,232,104,.8);border-radius:50%;
+    color:#171707;background:linear-gradient(145deg,#fff5a8,#e3b928 58%,#9f7410);
+    box-shadow:0 0 10px rgba(255,210,45,.16),inset 0 0 0 2px rgba(255,255,255,.2);
+    font-size:10px;
+  }
+  .package-points>b{display:inline!important;margin:0!important;color:#c6ff00!important;font-size:11px!important;line-height:1}
+  .package-points>small{color:#899184!important;font-size:8px!important;letter-spacing:.035em;line-height:1.1}
+}
 </style></head><body>
 <div class="wallpaper" aria-hidden="true"></div>
 <header>
@@ -888,6 +952,7 @@ footer{text-align:center;color:#687161;font-size:11px;padding:28px 16px;border-t
       <label class="search-box" aria-label="Buscar">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         <input type="search" id="store-search" placeholder="Buscar..." aria-label="Buscar en STRIX">
+        <button class="search-clear" type="button" aria-label="Borrar búsqueda" title="Borrar búsqueda"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </label>
       <button class="action-button" type="button" aria-label="Redeem">
         <i class="fa-solid fa-ticket" aria-hidden="true"></i>
@@ -1025,7 +1090,7 @@ const GAMES=[
 let activeType='packages',selected=null,discount=0,appliedCouponCode='',verified=false,quantity=1,mobileBarDismissed=false,playerName='';
 const $=id=>document.getElementById(id);const money=n=>'Bs '+Number(n).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
 function totalAmount(){return (selected?.price||0)*quantity*(1-discount/100)}
-function renderProducts(){const items=PRODUCTS[activeType];$('products-title').textContent=activeType==='packages'?'Paquetes de diamantes':'Membresías';$('package-grid').innerHTML=items.map(p=>{const discounted=discount>0?p.price*(1-discount/100):p.price;return `<button type="button" class="package ${selected?.id===p.id?'selected':''}" data-id="${p.id}">${p.tag?`<span class="tag">${p.tag}</span>`:''}<img src="${p.image}" alt="${p.name}" onerror="this.style.opacity='.12'"><strong>${p.name}</strong><small>${p.amount}</small><b>${discount>0?`<del>${money(p.price)}</del><span class="discounted-price">${money(discounted)}</span>`:money(p.price)}</b></button>`}).join('');document.querySelectorAll('.package').forEach(b=>b.addEventListener('click',()=>{selected=items.find(p=>p.id===b.dataset.id);quantity=1;mobileBarDismissed=false;renderProducts();updateSummary()}));}
+function renderProducts(){const items=PRODUCTS[activeType];const ranked=Object.values(PRODUCTS).flat().slice().sort((a,b)=>Number(a.price)-Number(b.price));const pointsFor=p=>Math.max(1,ranked.findIndex(item=>item.id===p.id)+1);$('products-title').textContent=activeType==='packages'?'Paquetes de diamantes':'Membresías';$('package-grid').innerHTML=items.map(p=>{const discounted=discount>0?p.price*(1-discount/100):p.price;const points=pointsFor(p);return `<button type="button" class="package ${selected?.id===p.id?'selected':''}" data-id="${p.id}">${p.tag?`<span class="tag">${p.tag}</span>`:''}<img src="${p.image}" alt="${p.name}" onerror="this.style.opacity='.12'"><strong>${p.name}</strong><small>${p.amount}</small><span class="package-points"><span class="points-coin"><i class="fa-solid fa-star" aria-hidden="true"></i></span><b>+${points}</b><small>STRIX POINTS</small></span><b>${discount>0?`<del>${money(p.price)}</del><span class="discounted-price">${money(discounted)}</span>`:money(p.price)}</b></button>`}).join('');document.querySelectorAll('.package').forEach(b=>b.addEventListener('click',()=>{selected=items.find(p=>p.id===b.dataset.id);quantity=1;mobileBarDismissed=false;renderProducts();updateSummary()}));}
 function setQuantity(n){quantity=Math.max(1,Math.min(99,n));updateSummary()}
 function updateSummary(){const name=selected?.name||'Ninguno',sub=(selected?.price||0)*quantity,total=totalAmount();$('selected-name').textContent=name;$('summary-id').textContent=verified?$('player-id').value.trim():'—';$('summary-player').textContent=verified?(playerName||'Pendiente de API'):'—';$('discount-label').textContent=discount?discount+'%':'—';$('subtotal').textContent=money(sub);$('total').textContent=money(total);$('qty-value').textContent=quantity;$('mobile-qty-value').textContent=quantity;$('mobile-total').textContent=money(total);if($('checkout-amount'))$('checkout-amount').textContent=money(total);$('mobile-product-name').textContent=selected?selected.name:'Selecciona un paquete';$('mobile-product-price').textContent=selected?money(selected.price)+' c/u':'—';$('mobile-product-image').src=selected?.image||'';$('mobile-product-image').style.visibility=selected?'visible':'hidden';$('mobile-buy-bar').classList.toggle('visible',!!selected&&!mobileBarDismissed);}
 function switchTab(type){activeType=type;$('tab-packages').classList.toggle('active',type==='packages');$('tab-memberships').classList.toggle('active',type==='memberships');$('tab-packages').setAttribute('aria-selected',String(type==='packages'));$('tab-memberships').setAttribute('aria-selected',String(type==='memberships'));selected=null;quantity=1;mobileBarDismissed=false;renderProducts();updateSummary()}
