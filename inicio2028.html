@@ -1458,7 +1458,15 @@
         animation-fill-mode: both !important;
       }
     }
-  </style>
+  
+  /* Orden visual exclusivo de inicio2028: intercambiar Roblox y Arena Breakout. */
+  #games-grid > .product-card { order: 10; }
+  #games-grid > .product-card[data-product-id="free-fire"] { order: 1; }
+  #games-grid > .product-card[data-product-id="arena-breakout"] { order: 2; }
+  #games-grid > .product-card[data-product-id="bloodstrike"] { order: 3; }
+  #games-grid > .product-card[data-product-id="mobile-legends"] { order: 4; }
+  #games-grid > .product-card[data-product-id="roblox"] { order: 5; }
+</style>
 
 </head>
 
