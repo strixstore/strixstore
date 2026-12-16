@@ -525,6 +525,12 @@ main{
   backdrop-filter:blur(15px);
 }
 .mobile-buy-bar.visible{display:flex}
+ .mobile-buy-points{position:absolute;top:4px;right:34px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.mobile-buy-points .points-coin{width:22px;height:22px;flex:0 0 22px;font-size:10px}
+.mobile-buy-points>b{font-size:11px;color:#fff}
+.points-summary-row{justify-content:space-between}
+.points-summary-row .points-coin{width:25px;height:25px;flex:0 0 25px;font-size:11px}
+.points-summary-row strong{margin-left:auto;color:#fff}
 .mobile-buy-close{
   position:absolute;
   top:3px;
@@ -741,14 +747,15 @@ footer{
   </a>
 
   <div class="header-actions">
-    <label class="search-box">
+    <div class="search-box" role="search">
       <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="search" placeholder="Buscar...">
-    </label>
-    <a class="action-button" href="../../login.html">
+      <input id="store-search" type="search" placeholder="Buscar..." autocomplete="off">
+      <button class="search-clear" type="button" aria-label="Borrar búsqueda" title="Borrar búsqueda"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <a class="action-button" href="../../cuenta/iniciar-sesion/index.html">
       <i class="fa-regular fa-user"></i> Mi cuenta
     </a>
-    <a class="profile-button" href="../../login.html" aria-label="Mi perfil">
+    <a class="profile-button" href="../../cuenta/iniciar-sesion/index.html" aria-label="Mi perfil">
       <i class="fa-solid fa-user"></i>
     </a>
   </div>
@@ -802,7 +809,7 @@ footer{
 
         <div class="section-title">
           <h2>Paquetes de Robux</h2>
-          <span>Precios en bolívares (Bs)</span>
+          <span><b id="package-count">6 paquetes disponibles</b> · Precios en Bs</span>
         </div>
 
         <div class="package-grid" id="package-grid"></div>
@@ -894,6 +901,7 @@ footer{
 </main>
 
 <div class="mobile-buy-bar" id="mobile-buy-bar" aria-live="polite">
+  <span class="package-points mobile-buy-points" aria-label="STRIX Points que recibirás"><span class="points-coin"><i class="fa-solid fa-star" aria-hidden="true"></i></span><b id="mobile-points">+0</b></span>
   <button class="mobile-buy-close" id="hide-mobile-buy"
           type="button" aria-label="Ocultar compra">×</button>
 
@@ -1050,6 +1058,15 @@ function totalAmount(){
   return (selected?.price || 0) * quantity * (1-discount/100);
 }
 
+function pointsFor(product){
+  const ranked=PRODUCTS.packages.slice().sort((a,b)=>Number(a.price)-Number(b.price));
+  return Math.max(1,ranked.findIndex(item=>item.id===product.id)+1);
+}
+function updatePackageCount(){
+  const count=PRODUCTS.packages.filter(p=>p&&p.active!==false).length;
+  const label=$('package-count');
+  if(label)label.textContent=count+' paquete'+(count===1?'':'s')+' disponible'+(count===1?'':'s');
+}
 function renderProducts(){
   const items = PRODUCTS.packages;
 
@@ -1188,57 +1205,18 @@ $('payment-proof').addEventListener('change',event => {
 });
 
 // FLUJO VISUAL DE PAGO
-$('payment-form').onsubmit=async event=>{event.preventDefault();if(!event.target.reportValidity()||!selected)return;const submit=event.target.querySelector('[type="submit"]');if(submit){submit.disabled=true;submit.textContent='Verificando pago'}$('payment-form').hidden=true;$('payment-progress').hidden=false;const search=$('progress-search'),pack=$('progress-package');search.classList.add('active');search.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>';$('progress-final').classList.remove('show');const fd=new FormData();const fields={productId:'roblox',productName:'Roblox',category:'games',playerName:$('roblox-username').value.trim(),packageType:selected.name,packageId:selected.id,quantity,amountBs:Number(totalAmount().toFixed(2)),couponCode:$('coupon-code').value.trim().toUpperCase(),phone:$('buyer-phone').value.trim(),email:$('buyer-email').value.trim(),reference:$('reference').value.trim()};Object.entries(fields).forEach(([k,v])=>fd.append(k,String(v)));const proof=$('payment-proof').files?.[0];if(proof)fd.append('comprobante',proof);try{const token=localStorage.getItem('strix.token');const response=await fetch('https://jxseph-backend.onrender.com/api/verificar-pago',{method:'POST',body:fd,headers:token?{Authorization:'Bearer '+token}:{}});const data=await response.json().catch(()=>({}));if(!response.ok||data.ok!==true)throw new Error(data.mensaje||data.message||'No se pudo confirmar el pago.');search.classList.remove('active');search.classList.add('done');search.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';pack.classList.add('active');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>';await new Promise(r=>setTimeout(r,650));pack.classList.remove('active');pack.classList.add('done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';$('progress-final').textContent='¡Pago verificado! Pedido '+(data.orderId||'registrado')+'. Tu compra está siendo procesada.';$('progress-final').classList.add('show')}catch(err){$('payment-progress').hidden=true;$('payment-form').hidden=false;let note=$('payment-error');if(!note){note=document.createElement('p');note.id='payment-error';note.className='notice';$('payment-form').appendChild(note)}note.textContent=err.message}finally{if(submit){submit.disabled=false;submit.textContent='Verificar pago'}}};
+$('payment-form').onsubmit=async event=>{event.preventDefault();if(!event.target.reportValidity()||!selected)return;const submit=event.target.querySelector('[type="submit"]');if(submit){submit.disabled=true;submit.textContent='Verificando pago'}$('payment-form').hidden=true;$('payment-progress').hidden=false;const search=$('progress-search'),pack=$('progress-package');search.classList.add('active');search.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>';$('progress-final').classList.remove('show');const fd=new FormData();const fields={productId:'roblox',productName:'Roblox',category:'games',playerName:$('roblox-username').value.trim(),packageType:selected.name,packageId:selected.id,quantity,amountBs:Number(totalAmount().toFixed(2)),couponCode:$('coupon-code').value.trim().toUpperCase(),phone:$('buyer-phone').value.trim(),email:$('buyer-email').value.trim(),reference:$('reference').value.trim()};Object.entries(fields).forEach(([k,v])=>fd.append(k,String(v)));const proof=$('payment-proof').files?.[0];if(proof)fd.append('comprobante',proof);try{const token=localStorage.getItem('strix.auth.token')||localStorage.getItem('strix.token');const response=await fetch('https://jxseph-backend.onrender.com/api/verificar-pago',{method:'POST',body:fd,headers:token?{Authorization:'Bearer '+token}:{}});const data=await response.json().catch(()=>({}));if(!response.ok||data.ok!==true)throw new Error(data.mensaje||data.message||'No se pudo confirmar el pago.');search.classList.remove('active');search.classList.add('done');search.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';pack.classList.add('active');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>';await new Promise(r=>setTimeout(r,650));pack.classList.remove('active');pack.classList.add('done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';$('progress-final').textContent='¡Pago verificado! Pedido '+(data.orderId||'registrado')+'. Tu compra está siendo procesada.';$('progress-final').classList.add('show')}catch(err){$('payment-progress').hidden=true;$('payment-form').hidden=false;let note=$('payment-error');if(!note){note=document.createElement('p');note.id='payment-error';note.className='notice';$('payment-form').appendChild(note)}note.textContent=err.message}finally{if(submit){submit.disabled=false;submit.textContent='Verificar pago'}}};
 // COMENTARIOS
 function renderComments(){
-  const logged = localStorage.getItem('strix.loggedIn') === 'true';
-  const area = $('comment-area');
-
-  if(!logged){
-    area.innerHTML = `
-      <div class="login-gate">
-        <i class="fa-solid fa-lock"
-           style="color:#c6ff00;font-size:20px"></i>
-        <p>Debes iniciar sesión para dejar un comentario o valorar tu compra.</p>
-        <a href="../../login.html">Iniciar sesión</a>
-      </div>`;
-    return;
-  }
-
-  area.innerHTML = `
-    <form id="comment-form">
-      <div class="field">
-        <label for="comment-text">Tu comentario</label>
-        <textarea id="comment-text" rows="3" required
-          placeholder="Cuéntanos cómo fue tu experiencia..."></textarea>
-      </div>
-      <button class="btn" type="submit">Publicar comentario</button>
-    </form>
-    <div id="comment-list"></div>`;
-
-  const storageKey = 'strix.roblox.comments';
-  const comments = JSON.parse(localStorage.getItem(storageKey) || '[]');
-
-  $('comment-list').innerHTML = comments.map(comment => `
-    <div style="padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)">
-      <strong>${comment.user}</strong>
-      <p style="color:#aab1a3;font-size:12px">${comment.text}</p>
-    </div>
-  `).join('');
-
-  $('comment-form').onsubmit = event => {
-    event.preventDefault();
-
-    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
-
-    saved.unshift({
-      user:'Usuario STRIX',
-      text:$('comment-text').value
-    });
-
-    localStorage.setItem(storageKey,JSON.stringify(saved));
-    renderComments();
-  };
+ const area=$('comment-area');if(!area)return;
+ const token=localStorage.getItem('strix.auth.token')||'';
+ const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const stars=n=>'<span class="review-stars" aria-label="'+Number(n||0)+' de 5 estrellas">'+[1,2,3,4,5].map(i=>'<i class="fa-'+(i<=Number(n||0)?'solid':'regular')+' fa-star"></i>').join('')+'</span>';
+ area.innerHTML='<div id="reviews-summary" class="reviews-summary">Cargando valoraciones…</div>'+(token?'<form id="comment-form" class="review-form"><div class="field"><label for="comment-rating">Tu valoración</label><select id="comment-rating" required><option value="5">5 estrellas</option><option value="4">4 estrellas</option><option value="3">3 estrellas</option><option value="2">2 estrellas</option><option value="1">1 estrella</option></select></div><div class="field"><label for="comment-text">Tu comentario</label><textarea id="comment-text" rows="3" required maxlength="1200" placeholder="Cuéntanos cómo fue tu experiencia…"></textarea></div><button class="btn" id="publish-comment" type="submit">Publicar comentario</button><p class="notice">Solo puedes valorar después de completar una compra de Roblox. Una valoración por cuenta.</p></form>':'<div class="login-gate"><i class="fa-solid fa-lock" style="color:#c6ff00;font-size:20px"></i><p>Inicia sesión para publicar una valoración.</p><a href="../../cuenta/iniciar-sesion/index.html">Iniciar sesión</a></div>')+'<div id="comment-list" class="review-list"><p class="notice">Cargando comentarios…</p></div>';
+ const paint=reviews=>{const list=$('comment-list'),summary=$('reviews-summary'),items=Array.isArray(reviews)?reviews:[],avg=items.length?items.reduce((sum,item)=>sum+Number(item.rating||0),0)/items.length:0;if(summary)summary.innerHTML=items.length?'<strong>'+avg.toFixed(1)+'</strong> '+stars(Math.round(avg))+' <span>'+items.length+' valoración'+(items.length===1?'':'es')+'</span>':'Aún no hay valoraciones. ¡Sé el primero en opinar!';if(list)list.innerHTML=items.length?items.map(item=>'<article class="review-card"><div class="review-top"><strong>'+escapeHTML(item.userName||item.user||'Usuario STRIX')+'</strong>'+stars(item.rating)+'</div><p>'+escapeHTML(item.comment||item.text||'')+'</p></article>').join(''):'<div class="reviews-empty">Todavía no hay comentarios para Roblox.</div>'};
+ const load=async()=>{try{const response=await fetch('https://jxseph-backend.onrender.com/api/productos/roblox/comentarios',{headers:{Accept:'application/json'},cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok||data.success===false)throw new Error('No se pudieron cargar las valoraciones.');paint(data.reviews||data.comments||[])}catch(error){$('comment-list').innerHTML='<p class="notice">No se pudieron cargar los comentarios. Inténtalo más tarde.</p>';$('reviews-summary').textContent='Valoraciones no disponibles';console.warn('[STRIX Roblox] Comentarios:',error)}};
+ if(token){$('comment-form').onsubmit=async event=>{event.preventDefault();const button=$('publish-comment');button.disabled=true;button.textContent='Publicando…';try{const response=await fetch('https://jxseph-backend.onrender.com/api/productos/roblox/comentarios',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({rating:Number($('comment-rating').value),comment:$('comment-text').value.trim()})});const data=await response.json().catch(()=>({}));if(!response.ok||!data.success)throw new Error(data.error||data.message||'No se pudo publicar la valoración.');$('comment-text').value='';await load()}catch(error){alert(error.message||'No se pudo publicar el comentario.')}finally{button.disabled=false;button.textContent='Publicar comentario'}}}
+ load();
 }
 
 renderComments();
@@ -1298,5 +1276,6 @@ loadRemotePackages().then(()=>{renderProducts();updateSummary()});
 
 </script>
 <script src="/profile-menu.js" defer></script>
+<script src="../../freefire-header-search.js?v=20261217-roblox-search" defer></script>
 </body>
 </html>
