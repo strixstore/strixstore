@@ -735,6 +735,18 @@ footer{
   .mobile-buy-controls>strong{font-size:10px}
   .mobile-buy-controls .btn{padding:0 8px}
 }
+
+/* STRIX POINTS */
+.package-points{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:7px 0 4px;color:#fff;white-space:nowrap}
+.package-points .points-coin,.points-summary-row .points-coin{display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px;border:1px solid rgba(255,232,104,.8);border-radius:50%;color:#171707;background:linear-gradient(145deg,#fff5a8,#e3b928 58%,#9f7410);font-size:11px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)}
+.package-points>b{font-size:12px}
+.package-points>small{font-size:9px;color:#aab1a3;letter-spacing:.04em}
+.points-summary-row{justify-content:space-between}
+.points-summary-row .points-coin{width:25px;height:25px;flex-basis:25px}
+.points-summary-row strong{margin-left:auto;color:#fff}
+.mobile-buy-points{position:absolute;top:4px;right:34px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.mobile-buy-points .points-coin{width:22px;height:22px;flex-basis:22px;font-size:10px}
+.mobile-buy-points>b{font-size:11px;color:#fff}
 </style>
 </head>
 
@@ -1079,6 +1091,7 @@ function renderProducts(){
            onerror="this.style.opacity='.15'">
       <strong>${p.name}</strong>
       <small>${p.amount}</small>
+      <span class="package-points"><span class="points-coin"><i class="fa-solid fa-star" aria-hidden="true"></i></span><b>+${pointsFor(p)}</b><small>STRIX POINTS</small></span>
       <b>${money(p.price)}</b>
     </button>
   `).join('');
@@ -1104,6 +1117,8 @@ function updateSummary(){
   const total = totalAmount();
 
   $('selected-name').textContent = selected?.name || 'Ninguno';
+  $('summary-points').textContent = selected ? '+'+(pointsFor(selected)*quantity) : '—';
+  $('mobile-points').textContent = selected ? '+'+(pointsFor(selected)*quantity) : '+0';
   $('discount-label').textContent = discount ? discount+'%' : '—';
   $('subtotal').textContent = money(subtotal);
   $('total').textContent = money(total);
