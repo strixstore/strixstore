@@ -1286,21 +1286,19 @@
     }
 
   
-    @media(max-width:700px){header.search-open .brand,header.search-open .profile-button,header.search-open .action-button{visibility:hidden!important;pointer-events:none!important}header.search-open .search-box{position:absolute!important;left:12px!important;right:24px!important;top:10px!important;width:auto!important;max-width:none!important;height:40px!important;z-index:95!important;display:flex!important;justify-content:flex-start!important;padding:0 12px!important;margin:0!important;background:#101510!important;border-color:rgba(198,255,0,.5)!important}header.search-open .search-box input{display:block!important;width:100%!important;font-size:13px!important}}
-
-  
-    /* X para limpiar el texto sin cerrar el buscador. */
-    .search-box .search-clear{display:none;align-items:center;justify-content:center;flex:0 0 24px;width:24px;height:24px;margin-left:4px;padding:0;border:0;border-radius:6px;background:transparent;color:#92988c;font-size:14px;cursor:pointer}
-    .search-box.has-query .search-clear{display:flex}
-    .search-box .search-clear:hover{color:#c6ff00;background:rgba(198,255,0,.08)}
-    @media(max-width:700px){header.search-open .search-box{left:12px!important;right:24px!important;width:auto!important;max-width:none!important}header.search-open .search-box input{flex:1;min-width:0}}
-
-    /* El buscador abierto queda dentro de los márgenes del header. */
-    @media (max-width:700px){
-      header.search-open .search-box{
-        position:fixed!important;
-        left:12px!important;
-        right:24px!important;
+    /* Buscador móvil expandido: se calcula desde el área interior del header,
+       compensando sus 22px de padding para conservar márgenes reales de 12px/24px. */
+    @media (max-width:700px) {
+      header.search-open .brand,
+      header.search-open .profile-button,
+      header.search-open .action-button {
+        visibility:hidden!important;
+        pointer-events:none!important;
+      }
+      header.search-open .search-box {
+        position:absolute!important;
+        left:-10px!important;
+        right:2px!important;
         top:10px!important;
         width:auto!important;
         max-width:none!important;
@@ -1308,12 +1306,13 @@
         height:40px!important;
         z-index:999!important;
         display:flex!important;
+        justify-content:flex-start!important;
         margin:0!important;
         padding:0 12px!important;
         background:#101510!important;
         border-color:rgba(198,255,0,.5)!important;
       }
-      header.search-open .search-box input{
+      header.search-open .search-box input {
         display:block!important;
         flex:1 1 auto!important;
         width:100%!important;
