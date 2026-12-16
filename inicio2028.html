@@ -1291,11 +1291,12 @@
     .search-box.has-query .search-clear{display:flex}
     .search-box .search-clear:hover,.search-box .search-clear:focus{background:rgba(198,255,0,.08)!important;color:#c6ff00!important}
     .search-box .search-clear i{display:block;line-height:1}
+    @media(max-width:700px){header.search-open .search-box .strix-search-results{position:absolute!important;top:calc(100% + 9px)!important;left:0!important;right:auto!important;width:calc(100vw - 32px)!important;max-width:none!important;max-height:min(65vh,520px)!important;overflow:auto!important;z-index:1001!important}}
 
     /* Buscador móvil animado, manteniendo aire a ambos lados. */
     @media(max-width:700px){
       header.search-open .brand,header.search-open .profile-button,header.search-open .action-button{visibility:hidden!important;pointer-events:none!important}
-      header.search-open .search-box{position:fixed!important;left:var(--strix-search-left,22px)!important;right:auto!important;top:var(--strix-search-top,10px)!important;width:var(--strix-search-width,40px)!important;max-width:none!important;min-width:0!important;height:40px!important;box-sizing:border-box!important;z-index:999!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;margin:0!important;padding:0 12px!important;overflow:hidden!important;background:#101510!important;border-color:rgba(198,255,0,.5)!important;transition:width .32s cubic-bezier(.22,.75,.25,1),border-color .2s,background .2s!important}
+      header.search-open .search-box{position:fixed!important;left:var(--strix-search-left,22px)!important;right:auto!important;top:var(--strix-search-top,10px)!important;width:var(--strix-search-width,40px)!important;max-width:none!important;min-width:0!important;height:40px!important;box-sizing:border-box!important;z-index:999!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;margin:0!important;padding:0 12px!important;overflow:visible!important;background:#101510!important;border-color:rgba(198,255,0,.5)!important;transition:width .32s cubic-bezier(.22,.75,.25,1),border-color .2s,background .2s!important}
       header.search-open .search-box input{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;font-size:13px!important}
     }
 </style>
@@ -1612,9 +1613,8 @@
       const searchRect = box.getBoundingClientRect();
       const headerRect = header.getBoundingClientRect();
       const profileRect = profile.getBoundingClientRect();
-      const left = Math.max(16, headerRect.left + 12, searchRect.left);
-      const right = Math.min(profileRect.left - 12, window.innerWidth - 16);
-      const width = Math.max(40, right - left);
+      const left = 16;
+      const width = Math.max(40, window.innerWidth - 32);
       box.style.setProperty('--strix-search-left', left + 'px');
       box.style.setProperty('--strix-search-top', searchRect.top + 'px');
       box.style.setProperty('--strix-search-width', '40px');
