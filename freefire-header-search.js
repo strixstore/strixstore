@@ -57,7 +57,7 @@
   };
   let products=[];
   const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  const destination=id=>'../../productos/'+(id==='free-fire'?'freefire':String(id||'').toLowerCase())+'/index.html';
+  const destination=id=>'/productos/'+(id==='free-fire'?'freefire':String(id||'').toLowerCase())+'/index.html';
   const render=()=>{
     const term=normalize(input.value.trim());
     box.classList.toggle('has-query',!!term);
