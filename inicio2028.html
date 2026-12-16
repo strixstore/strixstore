@@ -183,7 +183,6 @@
     }
 
     .search-box input::placeholder { color: #858b7e; }
-    /* Evita la X nativa del navegador en campos type=search; usamos solo nuestro cierre móvil. */
     .search-box input[type="search"]::-webkit-search-cancel-button,
     .search-box input[type="search"]::-webkit-search-decoration,
     .search-box input[type="search"]::-webkit-search-results-button,
@@ -193,11 +192,150 @@
       display: none;
     }
     .search-box input[type="search"]::-ms-clear { display: none; width: 0; height: 0; }
-    .strix-search-results{position:absolute;top:calc(100% + 9px);left:0;width:min(420px,calc(100vw - 32px));max-height:min(65vh,520px);overflow:auto;padding:7px;background:#090d09;border:1px solid rgba(198,255,0,.22);border-radius:13px;box-shadow:0 18px 50px rgba(0,0,0,.55);z-index:80}
-    .strix-search-results[hidden]{display:none}.strix-search-result{width:100%;display:flex;align-items:center;gap:11px;padding:9px;border:0;border-radius:9px;background:transparent;color:#f5f7f2;text-align:left;cursor:pointer}.strix-search-result:hover{background:rgba(198,255,0,.08)}
-    .strix-search-result img,.strix-search-result-icon{width:40px;height:40px;flex:0 0 40px;object-fit:cover;border-radius:8px;background:#151a14}.strix-search-result-icon{display:grid;place-items:center;color:#c6ff00}
-    .strix-search-result span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.strix-search-result strong{font-size:12px}.strix-search-result small{font-size:10px;color:#899187}.strix-search-result>i{color:#899187;font-size:11px}.strix-search-empty{padding:16px 12px;color:#a3aa9d;font-size:12px;text-align:center}
-    @media(max-width:700px){.search-box.is-open{position:relative;z-index:85;width:min(260px,calc(100vw - 120px));height:38px;justify-content:flex-start;padding:0 10px;background:#101510;border-color:rgba(198,255,0,.5)}.search-box.is-open input{display:block;font-size:12px}.search-box.is-open .strix-search-results{width:min(340px,calc(100vw - 32px));left:0}}
+
+    /* Buscador STRIX: un único sistema de estilos para escritorio y móvil. */
+    .search-box .search-clear {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin: 0 0 0 6px;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #92988c;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .search-box.has-query .search-clear { display: flex; }
+    .search-box .search-clear:hover,
+    .search-box .search-clear:focus-visible {
+      background: rgba(198,255,0,.08);
+      color: #c6ff00;
+      outline: none;
+    }
+    .search-box .search-clear i { display: block; line-height: 1; }
+
+    .strix-search-results {
+      position: absolute;
+      top: calc(100% + 9px);
+      left: 0;
+      width: min(420px, calc(100vw - 32px));
+      max-height: min(65vh, 520px);
+      overflow: auto;
+      padding: 7px;
+      background: #090d09;
+      border: 1px solid rgba(198,255,0,.22);
+      border-radius: 13px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.55);
+      z-index: 10001;
+    }
+    .strix-search-results[hidden] { display: none; }
+    .strix-search-result {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #f5f7f2;
+      text-align: left;
+      cursor: pointer;
+    }
+    .strix-search-result:hover,
+    .strix-search-result:focus-visible { background: rgba(198,255,0,.08); outline: none; }
+    .strix-search-result img,
+    .strix-search-result-icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #151a14;
+    }
+    .strix-search-result-icon { display: grid; place-items: center; color: #c6ff00; }
+    .strix-search-result span:nth-child(2) {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .strix-search-result strong { font-size: 12px; }
+    .strix-search-result small { font-size: 10px; color: #899187; }
+    .strix-search-result > i { color: #899187; font-size: 11px; }
+    .strix-search-empty { padding: 16px 12px; color: #a3aa9d; font-size: 12px; text-align: center; }
+
+    @keyframes strixSearchReveal {
+      from { clip-path: inset(0 50% 0 50% round 12px); opacity: .65; }
+      to { clip-path: inset(0 0 0 0 round 12px); opacity: 1; }
+    }
+
+    @media (max-width: 700px) {
+      header.search-open {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      header.search-open .brand,
+      header.search-open .profile-button,
+      header.search-open .action-button {
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
+      header.search-open .search-box.is-open {
+        position: fixed !important;
+        inset: 10px 16px auto 16px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 40px !important;
+        margin: 0 !important;
+        padding: 0 12px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 10px !important;
+        box-sizing: border-box !important;
+        z-index: 10000 !important;
+        transform: none !important;
+        overflow: visible !important;
+        background: #101510 !important;
+        border: 1px solid rgba(198,255,0,.5) !important;
+        border-radius: 12px !important;
+        animation: strixSearchReveal .36s cubic-bezier(.2,.7,.25,1) both;
+      }
+      header.search-open .search-box.is-open > i {
+        display: inline-block !important;
+        flex: 0 0 auto !important;
+        font-size: 15px !important;
+      }
+      header.search-open .search-box.is-open input {
+        display: block !important;
+        flex: 1 1 auto !important;
+        width: 0 !important;
+        min-width: 0 !important;
+        font-size: 13px !important;
+      }
+      header.search-open .search-box .strix-search-results {
+        position: absolute !important;
+        top: calc(100% + 9px) !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        box-sizing: border-box !important;
+        max-height: min(65vh, 520px) !important;
+        overflow: auto !important;
+      }
+    }
+
 
     .action-button,
     .action-button:visited,
@@ -1283,74 +1421,6 @@
       box-shadow: none;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-    }
-
-  
-    /* X para limpiar: sin fondo ni borde nativo del botón. */
-    .search-box .search-clear{display:none;align-items:center;justify-content:center;flex:0 0 24px;width:24px;height:24px;min-width:24px;margin:0 0 0 6px;padding:0;border:0!important;border-radius:6px;outline:0;box-shadow:none!important;appearance:none;-webkit-appearance:none;background:transparent!important;color:#92988c!important;font:inherit;font-size:14px;line-height:1;cursor:pointer}
-    .search-box.has-query .search-clear{display:flex}
-    .search-box .search-clear:hover,.search-box .search-clear:focus{background:rgba(198,255,0,.08)!important;color:#c6ff00!important}
-    .search-box .search-clear i{display:block;line-height:1}
-    @media(max-width:700px){header.search-open .search-box .strix-search-results{position:absolute!important;top:calc(100% + 9px)!important;left:0!important;right:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;max-height:min(65vh,520px)!important;overflow:auto!important;z-index:1001!important}}
-
-    /* Buscador móvil: caja con márgenes idénticos y apertura desde el centro. */
-    @keyframes strixSearchOpenFromCenter {
-      from { clip-path: inset(0 50% 0 50%); opacity: .9; }
-      to { clip-path: inset(0 0 0 0); opacity: 1; }
-    }
-
-    @media(max-width:700px) {
-      header.search-open .brand,
-      header.search-open .profile-button,
-      header.search-open .action-button {
-        visibility: hidden !important;
-        pointer-events: none !important;
-      }
-
-      /* Anclado a ambos lados: conserva exactamente 16px de margen. */
-      header.search-open .search-box.is-open {
-        position: fixed !important;
-        left: 16px !important;
-        right: 16px !important;
-        top: 10px !important;
-        width: auto !important;
-        max-width: none !important;
-        min-width: 0 !important;
-        height: 40px !important;
-        box-sizing: border-box !important;
-        z-index: 9999 !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: flex-start !important;
-        margin: 0 !important;
-        padding: 0 12px !important;
-        overflow: visible !important;
-        transform: none !important;
-        animation: strixSearchOpenFromCenter .38s cubic-bezier(.2,.7,.25,1) both !important;
-        background: #101510 !important;
-        border-color: rgba(198,255,0,.5) !important;
-      }
-
-      header.search-open .search-box.is-open input {
-        display: block !important;
-        flex: 1 1 auto !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        font-size: 13px !important;
-      }
-
-      header.search-open .search-box .strix-search-results {
-        position: absolute !important;
-        top: calc(100% + 9px) !important;
-        left: 0 !important;
-        right: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-        max-height: min(65vh, 520px) !important;
-        overflow: auto !important;
-        z-index: 10001 !important;
-      }
     }
 </style>
 
