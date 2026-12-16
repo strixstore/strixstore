@@ -36,6 +36,25 @@
     @media(max-width:700px){.strix-search-results{left:0!important;width:100%!important}}
   `.replace('str ixSearchReveal','strixSearchReveal');
   document.head.appendChild(style);
+  const DEFAULT_IMAGES={
+    'free-fire':'/images/games/free-fire.webp','roblox':'/images/games/roblox.png','bloodstrike':'/images/games/bloodstrike.png',
+    'mobile-legends':'/images/games/mobile-legends.webp','arena-breakout':'/images/games/arena-breakout.webp',
+    'valorant-points':'/images/games/valorant-points.webp','genshin-impact':'/images/games/genshin-impact.webp',
+    'pubg-mobile':'/images/games/pubg-mobile.webp','clash-of-clans':'/images/games/clash-of-clans.png',
+    'clash-royale':'/images/games/clash-royale.png','minecraft-pc':'/images/games/minecraft-pc.webp',
+    'brawl-stars':'/images/games/brawl-stars.webp','playstation':'/images/giftcards/playstation.png',
+    'xbox':'/images/giftcards/xbox.png','nintendo':'/images/giftcards/nintendo.png','steam':'/images/giftcards/steam.png',
+    'eneba':'/images/giftcards/eneba.png','discord-nitro':'/images/giftcards/discord-nitro.webp',
+    'spotify':'/images/subscriptions/spotify.png','canva':'/images/subscriptions/canva.webp',
+    'duolingo':'/images/subscriptions/duolingo.webp','netflix':'/images/subscriptions/netflix.png',
+    'hbo-max':'/images/subscriptions/hbomax.png','disney-plus':'/images/subscriptions/disney+.png'
+  };
+  const imageSource=(value,id)=>{
+    const raw=String(value||'').trim();
+    if(!raw)return DEFAULT_IMAGES[id]||'';
+    if(/^(?:https?:|data:|blob:)/i.test(raw))return raw;
+    return '/'+raw.replace(/^\\.\\//,'').replace(/^(?:\\.\\.\\/)+/,'').replace(/^\\/+/, '');
+  };
   let products=[];
   const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const destination=id=>'../../productos/'+(id==='free-fire'?'freefire':String(id||'').toLowerCase())+'/index.html';
@@ -57,6 +76,6 @@
   document.addEventListener('click',event=>{if(!box.contains(event.target)){results.hidden=true;closeSearch()}});
   document.addEventListener('keydown',event=>{if(event.key==='/'&&!/input|textarea/i.test(document.activeElement?.tagName||'')){event.preventDefault();openSearch()}});
   fetch(API+'/api/catalogo',{headers:{Accept:'application/json'},cache:'no-store'}).then(r=>r.json()).then(data=>{
-    products=(Array.isArray(data.products)?data.products:[]).map(item=>({id:String(item.productId||item.id||''),name:String(item.name||item.productId||'Producto'),category:String(item.category||'games'),image:String(item.image||item.coverImage||''),maintenance:item.maintenance===true||item.maintenance===1||String(item.maintenance).toLowerCase()==='true',active:item.active!==false&&String(item.active).toLowerCase()!=='false'})).filter(p=>p.id);
+    products=(Array.isArray(data.products)?data.products:[]).map(item=>({id:String(item.productId||item.id||''),name:String(item.name||item.productId||'Producto'),category:String(item.category||'games'),image:imageSource(item.image||item.imageUrl||item.image_url||item.coverImage||item.cover_image||'',String(item.productId||item.id||'')),maintenance:item.maintenance===true||item.maintenance===1||String(item.maintenance).toLowerCase()==='true',active:item.active!==false&&String(item.active).toLowerCase()!=='false'})).filter(p=>p.id);
   }).catch(()=>{products=[{id:'free-fire',name:'Free Fire',category:'games',image:'../../images/games/free-fire.webp',maintenance:false,active:true}]});
 })();
