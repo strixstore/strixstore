@@ -291,20 +291,22 @@
       }
       header.search-open .search-box.is-open {
         position: fixed !important;
-        inset: 10px 16px auto 16px !important;
-        width: auto !important;
+        top: 10px !important;
+        left: 50% !important;
+        right: auto !important;
+        width: calc(100vw - 32px) !important;
+        max-width: 560px !important;
         min-width: 0 !important;
-        max-width: none !important;
-        height: 40px !important;
+        height: 44px !important;
         margin: 0 !important;
-        padding: 0 12px !important;
+        padding: 0 14px !important;
         display: flex !important;
         align-items: center !important;
         justify-content: flex-start !important;
         gap: 10px !important;
         box-sizing: border-box !important;
         z-index: 10000 !important;
-        transform: none !important;
+        transform: translateX(-50%) !important;
         overflow: visible !important;
         background: #101510 !important;
         border: 1px solid rgba(198,255,0,.5) !important;
