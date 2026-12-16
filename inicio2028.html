@@ -1286,33 +1286,34 @@
     }
 
   
-    @media(max-width:700px){header.search-open .brand,header.search-open .profile-button,header.search-open .action-button{visibility:hidden!important;pointer-events:none!important}header.search-open .search-box{position:absolute!important;left:12px!important;right:24px!important;top:10px!important;width:auto!important;max-width:none!important;height:40px!important;z-index:95!important;display:flex!important;justify-content:flex-start!important;padding:0 12px!important;margin:0!important;background:#101510!important;border-color:rgba(198,255,0,.5)!important}header.search-open .search-box input{display:block!important;width:100%!important;font-size:13px!important}}
-
-    /* X para limpiar el texto sin cerrar el buscador. */
-    .search-box .search-clear{display:none;align-items:center;justify-content:center;flex:0 0 24px;width:24px;height:24px;margin-left:4px;padding:0;border:0;border-radius:6px;background:transparent;color:#92988c;font-size:14px;cursor:pointer}
-    .search-box.has-query .search-clear{display:flex}
-    .search-box .search-clear:hover{color:#c6ff00;background:rgba(198,255,0,.08)}
-    @media(max-width:700px){header.search-open .search-box{left:12px!important;right:24px!important;width:auto!important;max-width:none!important}header.search-open .search-box input{flex:1;min-width:0}}
-
-    /* El buscador abierto queda dentro de los márgenes del header. */
-    @media (max-width:700px){
-      header.search-open .search-box{
+    /* Expansión móvil medida desde la posición real del icono de perfil. */
+    @media (max-width:700px) {
+      header.search-open .brand,
+      header.search-open .profile-button,
+      header.search-open .action-button {
+        visibility:hidden!important;
+        pointer-events:none!important;
+      }
+      header.search-open .search-box {
         position:fixed!important;
-        left:12px!important;
-        right:24px!important;
-        top:10px!important;
-        width:auto!important;
+        left:var(--strix-search-left,22px)!important;
+        right:auto!important;
+        top:var(--strix-search-top,10px)!important;
+        width:var(--strix-search-width,40px)!important;
         max-width:none!important;
         min-width:0!important;
         height:40px!important;
         z-index:999!important;
         display:flex!important;
+        justify-content:flex-start!important;
         margin:0!important;
         padding:0 12px!important;
         background:#101510!important;
         border-color:rgba(198,255,0,.5)!important;
+        transition:width .32s cubic-bezier(.22,.75,.25,1),border-color .2s,background .2s!important;
+        overflow:hidden;
       }
-      header.search-open .search-box input{
+      header.search-open .search-box input {
         display:block!important;
         flex:1 1 auto!important;
         width:100%!important;
@@ -1622,5 +1623,53 @@
   </script>
 
   <script src="app-optimizado.js" defer></script>
+  <script>
+  // Mide el extremo derecho real del botón de perfil y anima el buscador hasta ese punto.
+  (() => {
+    const box = document.querySelector('.search-box');
+    const header = box?.closest('header');
+    const profile = header?.querySelector('.profile-button');
+    if (!box || !header || !profile) return;
+
+    let measured = null;
+    box.addEventListener('pointerdown', () => {
+      if (window.matchMedia('(max-width:700px)').matches && !box.classList.contains('is-open')) {
+        const searchRect = box.getBoundingClientRect();
+        const profileRect = profile.getBoundingClientRect();
+        measured = {
+          left: searchRect.left,
+          top: searchRect.top,
+          width: Math.max(40, profileRect.right - searchRect.left)
+        };
+      }
+    }, true);
+
+    box.addEventListener('click', () => {
+      if (!window.matchMedia('(max-width:700px)').matches || !header.classList.contains('search-open')) return;
+      const searchRect = box.getBoundingClientRect();
+      const profileRect = profile.getBoundingClientRect();
+      const target = measured || {
+        left: searchRect.left,
+        top: searchRect.top,
+        width: Math.max(40, profileRect.right - searchRect.left)
+      };
+      box.style.setProperty('--strix-search-left', target.left + 'px');
+      box.style.setProperty('--strix-search-top', target.top + 'px');
+      box.style.setProperty('--strix-search-width', '40px');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        box.style.setProperty('--strix-search-width', target.width + 'px');
+      }));
+      measured = null;
+    });
+
+    document.addEventListener('click', event => {
+      if (!box.contains(event.target) && !header.classList.contains('search-open')) {
+        box.style.removeProperty('--strix-search-left');
+        box.style.removeProperty('--strix-search-top');
+        box.style.removeProperty('--strix-search-width');
+      }
+    });
+  })();
+  </script>
 </body>
 </html>
