@@ -1295,15 +1295,16 @@
     .search-box .search-clear:hover{color:#c6ff00;background:rgba(198,255,0,.08)}
     @media(max-width:700px){header.search-open .search-box{left:12px!important;right:24px!important;width:auto!important;max-width:none!important}header.search-open .search-box input{flex:1;min-width:0}}
 
-    /* En móvil, el campo abierto se ancla al viewport y aprovecha el ancho disponible. */
+    /* El buscador abierto ocupa el ancho del viewport, sin depender del ancho del grid del header. */
     @media (max-width:700px){
-      header.search-open .search-box.is-open{
+      header.search-open .search-box{
         position:fixed!important;
         left:12px!important;
-        right:24px!important;
+        right:auto!important;
         top:10px!important;
-        width:auto!important;
+        width:calc(100vw - 36px)!important;
         max-width:none!important;
+        min-width:0!important;
         height:40px!important;
         z-index:999!important;
         display:flex!important;
@@ -1312,7 +1313,13 @@
         background:#101510!important;
         border-color:rgba(198,255,0,.5)!important;
       }
-      .search-box.is-open input{display:block!important;flex:1!important;width:100%!important;min-width:0!important;font-size:13px!important;}
+      header.search-open .search-box input{
+        display:block!important;
+        flex:1 1 auto!important;
+        width:100%!important;
+        min-width:0!important;
+        font-size:13px!important;
+      }
     }
 </style>
 
