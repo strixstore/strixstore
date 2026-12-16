@@ -1295,14 +1295,14 @@
     .search-box .search-clear:hover{color:#c6ff00;background:rgba(198,255,0,.08)}
     @media(max-width:700px){header.search-open .search-box{left:12px!important;right:24px!important;width:auto!important;max-width:none!important}header.search-open .search-box input{flex:1;min-width:0}}
 
-    /* El buscador abierto ocupa el ancho del viewport, sin depender del ancho del grid del header. */
+    /* El buscador abierto queda dentro de los márgenes del header. */
     @media (max-width:700px){
       header.search-open .search-box{
         position:fixed!important;
         left:12px!important;
-        right:auto!important;
+        right:24px!important;
         top:10px!important;
-        width:calc(100vw - 36px)!important;
+        width:auto!important;
         max-width:none!important;
         min-width:0!important;
         height:40px!important;
