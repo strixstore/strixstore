@@ -197,34 +197,7 @@
     .strix-search-results[hidden]{display:none}.strix-search-result{width:100%;display:flex;align-items:center;gap:11px;padding:9px;border:0;border-radius:9px;background:transparent;color:#f5f7f2;text-align:left;cursor:pointer}.strix-search-result:hover{background:rgba(198,255,0,.08)}
     .strix-search-result img,.strix-search-result-icon{width:40px;height:40px;flex:0 0 40px;object-fit:cover;border-radius:8px;background:#151a14}.strix-search-result-icon{display:grid;place-items:center;color:#c6ff00}
     .strix-search-result span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.strix-search-result strong{font-size:12px}.strix-search-result small{font-size:10px;color:#899187}.strix-search-result>i{color:#899187;font-size:11px}.strix-search-empty{padding:16px 12px;color:#a3aa9d;font-size:12px;text-align:center}
-    @media(max-width:700px){
-      .search-box.is-open{position:relative;z-index:85;width:min(260px,calc(100vw - 120px));height:38px;justify-content:flex-start;padding:0 10px;background:#101510;border-color:rgba(198,255,0,.5)}
-      .search-box.is-open input{display:block;font-size:12px}
-      .search-box.is-open .strix-search-results{width:min(340px,calc(100vw - 32px));left:0}
-      header.search-open .brand,
-      header.search-open .profile-button,
-      header.search-open .action-button{display:none!important}
-      header.search-open .search-box.is-open{
-        position:absolute;
-        left:22px;
-        right:22px;
-        top:11px;
-        width:auto;
-        height:38px;
-        margin:0;
-        padding:0 42px 0 12px;
-        justify-content:flex-start;
-        z-index:10;
-        border-color:rgba(198,255,0,.55);
-        background:#101510;
-        border-radius:11px;
-      }
-      header.search-open .search-box.is-open input{display:block;width:100%;font-size:13px}
-      header.search-open .search-box.is-open>i{flex:0 0 auto;font-size:14px}
-      .search-close{display:none;width:28px;height:28px;flex:0 0 28px;align-items:center;justify-content:center;padding:0;border:0;border-radius:7px;background:transparent;color:#c6ff00;font-size:17px;cursor:pointer}
-      header.search-open .search-close{display:flex;position:absolute;right:7px;top:4px}
-      header.search-open .search-box.is-open .strix-search-results{left:0;right:0;width:100%;top:calc(100% + 9px)}
-    }
+    @media(max-width:700px){.search-box.is-open{position:relative;z-index:85;width:min(260px,calc(100vw - 120px));height:38px;justify-content:flex-start;padding:0 10px;background:#101510;border-color:rgba(198,255,0,.5)}.search-box.is-open input{display:block;font-size:12px}.search-box.is-open .strix-search-results{width:min(340px,calc(100vw - 32px));left:0}}
 
     .action-button,
     .action-button:visited,
@@ -1312,6 +1285,9 @@
       -webkit-backdrop-filter: none;
     }
 
+  
+    @media(max-width:700px){header.search-open .brand,header.search-open .profile-button,header.search-open .action-button{visibility:hidden!important;pointer-events:none!important}header.search-open .search-box{position:absolute!important;left:12px!important;right:12px!important;top:10px!important;width:auto!important;max-width:none!important;height:40px!important;z-index:95!important;display:flex!important;justify-content:flex-start!important;padding:0 12px!important;margin:0!important;background:#101510!important;border-color:rgba(198,255,0,.5)!important}header.search-open .search-box input{display:block!important;width:100%!important;font-size:13px!important}}
+
   </style>
 
 </head>
@@ -1340,7 +1316,6 @@
       <label class="search-box" aria-label="Buscar">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         <input type="text" id="store-search" placeholder="Buscar..." aria-label="Buscar en STRIX" autocomplete="off">
-        <button class="search-close" type="button" aria-label="Cerrar búsqueda"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </label>
 
       <a class="action-button" href="/redeem/" aria-label="Redeem">
@@ -1595,26 +1570,6 @@
     start();
   })();
   </script>
-
-  <script>
-  // Cerrar el buscador móvil y restaurar el header completo.
-  (() => {
-    const box = document.querySelector('.search-box');
-    const input = document.getElementById('store-search');
-    const close = box?.querySelector('.search-close');
-    if (!box || !input || !close) return;
-    close.addEventListener('click', event => {
-      event.preventDefault();
-      event.stopPropagation();
-      input.value = '';
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-      input.blur();
-      box.classList.remove('is-open');
-      box.closest('header')?.classList.remove('search-open');
-    });
-  })();
-  </script>
-
-  <script src="app-optimizado.js" defer></script>
+<script src="app-optimizado.js" defer></script>
 </body>
 </html>
