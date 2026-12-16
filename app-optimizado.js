@@ -147,8 +147,8 @@
       results.innerHTML=found.length?found.map(p=>'<button type="button" class="strix-search-result" data-search-id="'+escapeHTML(p.id)+'">'+(p.image?'<img src="'+escapeHTML(p.image)+'" alt="">':'<span class="strix-search-result-icon"><i class="fa-solid fa-gamepad"></i></span>')+'<span><strong>'+escapeHTML(p.name)+'</strong><small>'+escapeHTML(p.category==='giftcards'?'Gift Card':p.category==='subscriptions'?'Suscripción':'Recarga de juego')+(p.maintenance?' · EN MANTENIMIENTO':'')+'</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></button>').join(''):'<div class="strix-search-empty">No encontramos productos con ese nombre.</div>';
       results.hidden=false;results.querySelectorAll('[data-search-id]').forEach(b=>b.onclick=()=>{const p=products.find(x=>x.id===b.dataset.searchId);if(p&&!p.maintenance)location.href=url(p.id)});
     };
-    searchInput.addEventListener('input',()=>{const q=norm(searchInput.value);Object.values(grids).forEach(g=>g?.querySelectorAll('.product-card').forEach(card=>{const p=products.find(x=>x.id===card.dataset.productId);card.hidden=!!q&&!norm((p?.name||'')+' '+(p?.id||'')).includes(q)}));show(searchInput.value)});
-    searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){searchInput.value='';searchInput.dispatchEvent(new Event('input'));searchInput.blur();searchBox.classList.remove('is-open');searchBox.closest('header')?.classList.remove('search-open')}if(e.key==='Enter'){const q=norm(searchInput.value.trim()),found=products.filter(p=>p.active!==false&&norm(p.name+' '+p.id).includes(q));if(found.length===1&&!found[0].maintenance)location.href=url(found[0].id);else if(found.length){results.hidden=true;document.getElementById(found[0].category==='giftcards'?'giftcards-grid':found[0].category==='subscriptions'?'subscriptions-grid':'games-grid')?.scrollIntoView({behavior:'smooth',block:'center'})}}});
+    // En inicio2028 la búsqueda muestra sugerencias, pero deja intacto el catálogo.\n    const suggestionsOnly = window.location.pathname.endsWith('/inicio2028.html');\n    searchInput.addEventListener('input',()=>{if(!suggestionsOnly){const q=norm(searchInput.value);Object.values(grids).forEach(g=>g?.querySelectorAll('.product-card').forEach(card=>{const p=products.find(x=>x.id===card.dataset.productId);card.hidden=!!q&&!norm((p?.name||'')+' '+(p?.id||'')).includes(q)}))}show(searchInput.value)});
+    searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){searchInput.value='';searchInput.dispatchEvent(new Event('input'));searchInput.blur();searchBox.classList.remove('is-open');searchBox.closest('header')?.classList.remove('search-open')}if(e.key==='Enter'){const q=norm(searchInput.value.trim()),found=products.filter(p=>p.active!==false&&norm(p.name+' '+p.id).includes(q));if(found.length===1&&!found[0].maintenance)location.href=url(found[0].id);else if(found.length&&!suggestionsOnly){results.hidden=true;document.getElementById(found[0].category==='giftcards'?'giftcards-grid':found[0].category==='subscriptions'?'subscriptions-grid':'games-grid')?.scrollIntoView({behavior:'smooth',block:'center'})}}});
     searchBox.addEventListener('click',e=>{if(matchMedia('(max-width:700px)').matches&&!searchBox.classList.contains('is-open')&&e.target!==searchInput){searchBox.classList.add('is-open');searchBox.closest('header')?.classList.add('search-open');searchInput.focus()}});
     document.addEventListener('click',e=>{if(!searchBox.contains(e.target)){results.hidden=true;searchBox.classList.remove('is-open');searchBox.closest('header')?.classList.remove('search-open')}});
     document.addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea/i.test(document.activeElement?.tagName||'')){e.preventDefault();searchBox.classList.add('is-open');searchBox.closest('header')?.classList.add('search-open');searchInput.focus()}});
@@ -161,8 +161,10 @@
     if (initialQuery && searchInput) {
       searchInput.value = initialQuery;
       searchInput.dispatchEvent(new Event('input', { bubbles: true }));
-      const firstVisible = document.querySelector('.product-card:not([hidden])');
-      if (firstVisible) window.setTimeout(() => firstVisible.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+      if (!window.location.pathname.endsWith('/inicio2028.html')) {
+        const firstVisible = document.querySelector('.product-card:not([hidden])');
+        if (firstVisible) window.setTimeout(() => firstVisible.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+      }
       window.history.replaceState({}, '', '/');
     }
   } catch (_) {}
