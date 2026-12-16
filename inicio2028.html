@@ -274,8 +274,16 @@
     .strix-search-empty { padding: 16px 12px; color: #a3aa9d; font-size: 12px; text-align: center; }
 
     @keyframes strixSearchReveal {
-      from { clip-path: inset(0 50% 0 50% round 12px); opacity: .65; }
-      to { clip-path: inset(0 0 0 0 round 12px); opacity: 1; }
+      from {
+        width: 40px;
+        opacity: .55;
+        transform: translateX(-50%) scale(.96);
+      }
+      to {
+        width: calc(100vw - 32px);
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+      }
     }
 
     @media (max-width: 700px) {
@@ -325,16 +333,22 @@
         min-width: 0 !important;
         font-size: 13px !important;
       }
+      /* Los resultados se anclan al viewport para que no queden recortados por el header. */
       header.search-open .search-box .strix-search-results {
-        position: absolute !important;
-        top: calc(100% + 9px) !important;
-        left: 0 !important;
-        right: 0 !important;
-        width: 100% !important;
+        position: fixed !important;
+        top: 62px !important;
+        left: 16px !important;
+        right: 16px !important;
+        width: auto !important;
         max-width: none !important;
         box-sizing: border-box !important;
         max-height: min(65vh, 520px) !important;
         overflow: auto !important;
+        z-index: 10001 !important;
+      }
+      /* La X solo aparece mientras el buscador está abierto. */
+      .search-box:not(.is-open) .search-clear {
+        display: none !important;
       }
     }
 
