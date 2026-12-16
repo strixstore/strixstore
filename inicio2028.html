@@ -1195,8 +1195,7 @@
     }
 
     body { background: var(--bg); }
-    .wallpaper { background: var(--bg) !important; }
-    .wallpaper::after { background: transparent !important; }
+    /* Se conserva el fondo ilustrado original de STRIX. */
 
     header, header.is-scrolled {
       background: rgba(16,20,16,.96);
@@ -1213,7 +1212,15 @@
     .hero-slide,
     .hero-slide:nth-child(2),
     .hero-slide:nth-child(3) {
-      background: var(--panel) !important;
+      background: var(--panel);
+    }
+
+    /* Mantener la transición del banner incluso si el sistema reduce movimiento. */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-slide, .hero-slide.is-active {
+        transition-duration: .8s !important;
+        transition-delay: 0s, 0s, 0s !important;
+      }
     }
     .hero-arrow {
       border-color: var(--line);
@@ -1268,9 +1275,6 @@
       -webkit-backdrop-filter: none;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .hero-slide { transition: none !important; }
-    }
   </style>
 
 </head>
