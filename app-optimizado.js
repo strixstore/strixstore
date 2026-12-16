@@ -148,8 +148,16 @@
       results.hidden=false;results.querySelectorAll('[data-search-id]').forEach(b=>b.onclick=()=>{const p=products.find(x=>x.id===b.dataset.searchId);if(p&&!p.maintenance)location.href=url(p.id)});
     };
     // En inicio2028 la búsqueda muestra sugerencias, pero deja intacto el catálogo.
-    const suggestionsOnly = window.location.pathname.endsWith('/inicio2028.html');
-    searchInput.addEventListener('input',()=>{if(!suggestionsOnly){const q=norm(searchInput.value);Object.values(grids).forEach(g=>g?.querySelectorAll('.product-card').forEach(card=>{const p=products.find(x=>x.id===card.dataset.productId);card.hidden=!!q&&!norm((p?.name||'')+' '+(p?.id||'')).includes(q)}))}show(searchInput.value)});
+    const suggestionsOnly = document.documentElement.dataset.strixPage === 'inicio2028'
+      || /(?:^|\/)inicio2028\.html$/.test(window.location.pathname);
+    searchInput.addEventListener('input',()=>{
+      Object.values(grids).forEach(grid=>grid?.querySelectorAll('.product-card').forEach(card=>{
+        if(suggestionsOnly){card.hidden=false;card.removeAttribute('hidden');return;}
+        const q=norm(searchInput.value),product=products.find(item=>item.id===card.dataset.productId);
+        card.hidden=!!q&&!norm((product?.name||'')+' '+(product?.id||'')).includes(q);
+      }));
+      show(searchInput.value);
+    });
     searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'){searchInput.value='';searchInput.dispatchEvent(new Event('input'));searchInput.blur();searchBox.classList.remove('is-open');searchBox.closest('header')?.classList.remove('search-open')}if(e.key==='Enter'){const q=norm(searchInput.value.trim()),found=products.filter(p=>p.active!==false&&norm(p.name+' '+p.id).includes(q));if(found.length===1&&!found[0].maintenance)location.href=url(found[0].id);else if(found.length&&!suggestionsOnly){results.hidden=true;document.getElementById(found[0].category==='giftcards'?'giftcards-grid':found[0].category==='subscriptions'?'subscriptions-grid':'games-grid')?.scrollIntoView({behavior:'smooth',block:'center'})}}});
     searchBox.addEventListener('click',e=>{if(matchMedia('(max-width:700px)').matches&&!searchBox.classList.contains('is-open')&&e.target!==searchInput){searchBox.classList.add('is-open');searchBox.closest('header')?.classList.add('search-open');searchInput.focus()}});
     document.addEventListener('click',e=>{if(!searchBox.contains(e.target)){results.hidden=true;searchBox.classList.remove('is-open');searchBox.closest('header')?.classList.remove('search-open')}});
