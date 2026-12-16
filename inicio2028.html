@@ -1446,6 +1446,20 @@
     }
 </style>
 
+  <style id="strix-search-motion-fix">
+    /* El buscador debe conservar su animación aunque el sistema reduzca movimiento. */
+    @media (max-width: 700px) {
+      header.search-open .search-box.is-open {
+        animation-name: strixSearchReveal !important;
+        animation-duration: .7s !important;
+        animation-timing-function: cubic-bezier(.16, 1, .3, 1) !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        animation-fill-mode: both !important;
+      }
+    }
+  </style>
+
 </head>
 
 <body>
