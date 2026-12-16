@@ -53,7 +53,7 @@
     const raw=String(value||'').trim();
     if(!raw)return DEFAULT_IMAGES[id]||'';
     if(/^(?:https?:|data:|blob:)/i.test(raw))return raw;
-    return '/'+raw.replace(/^\\.\\//,'').replace(/^(?:\\.\\.\\/)+/,'').replace(/^\\/+/, '');
+    return '/'+raw.replace(/^\.\//,'').replace(/^(?:\.\.\/)+/,'').replace(/^\/+/, '');
   };
   let products=[];
   const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -77,5 +77,5 @@
   document.addEventListener('keydown',event=>{if(event.key==='/'&&!/input|textarea/i.test(document.activeElement?.tagName||'')){event.preventDefault();openSearch()}});
   fetch(API+'/api/catalogo',{headers:{Accept:'application/json'},cache:'no-store'}).then(r=>r.json()).then(data=>{
     products=(Array.isArray(data.products)?data.products:[]).map(item=>({id:String(item.productId||item.id||''),name:String(item.name||item.productId||'Producto'),category:String(item.category||'games'),image:imageSource(item.image||item.imageUrl||item.image_url||item.coverImage||item.cover_image||'',String(item.productId||item.id||'')),maintenance:item.maintenance===true||item.maintenance===1||String(item.maintenance).toLowerCase()==='true',active:item.active!==false&&String(item.active).toLowerCase()!=='false'})).filter(p=>p.id);
-  }).catch(()=>{products=[{id:'free-fire',name:'Free Fire',category:'games',image:'../../images/games/free-fire.webp',maintenance:false,active:true}]});
+  }).catch(()=>{products=[{id:'free-fire',name:'Free Fire',category:'games',image:'/images/games/free-fire.webp',maintenance:false,active:true}]});
 })();
