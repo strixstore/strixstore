@@ -960,6 +960,18 @@ footer{text-align:center;color:#687161;font-size:11px;padding:28px 16px;border-t
 .mobile-buy-points{position:absolute;right:39px;top:7px;display:inline-flex;align-items:center;gap:5px;justify-content:flex-end}
 .mobile-buy-points .points-coin{width:22px;height:22px;flex-basis:22px;font-size:10px}
 .mobile-buy-points>b{font-size:12px!important;color:#fff!important}
+</style><script>document.documentElement.classList.add('strix-maintenance-check');</script>
+<style>
+html.strix-maintenance-check .detail-wrap{visibility:hidden}
+#strix-maintenance-screen{min-height:calc(100vh - 90px);display:grid;place-items:center;padding:38px 18px;background:radial-gradient(ellipse at 50% 0%,#1d2b0b 0%,transparent 52%),#080a08;color:#f5f7f2;font-family:Inter,Arial,sans-serif}
+#strix-maintenance-screen .maintenance-card{width:min(620px,100%);text-align:center;padding:clamp(25px,5vw,48px);border:1px solid #303a30;border-radius:22px;background:linear-gradient(145deg,#121812,#0c100c);box-shadow:0 24px 80px #0008}
+#strix-maintenance-screen .maintenance-mark{font-size:27px;font-weight:900;letter-spacing:.14em;margin-bottom:28px}
+#strix-maintenance-screen .maintenance-mark span,#strix-maintenance-screen h1 span{color:#c6ff00}
+#strix-maintenance-screen .maintenance-icon{width:76px;height:76px;border:1px solid #526d19;border-radius:22px;background:#1d290d;color:#c6ff00;display:grid;place-items:center;font-size:30px;margin:0 auto 22px}
+#strix-maintenance-screen .maintenance-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:#c6ff00}
+#strix-maintenance-screen h1{font-size:clamp(27px,5vw,40px);line-height:1.12;letter-spacing:-1.4px;margin:13px 0}
+#strix-maintenance-screen p{color:#aab4a5;font-size:14px;line-height:1.75;margin:0 auto;max-width:460px}
+#strix-maintenance-screen .maintenance-home{display:inline-flex;margin-top:26px;padding:12px 18px;border-radius:10px;background:#c6ff00;color:#10140a;text-decoration:none;font-weight:800;font-size:12px}
 </style></head><body>
 <div class="wallpaper" aria-hidden="true"></div>
 <header>
@@ -1185,4 +1197,28 @@ renderInitialProducts();window.addEventListener('pageshow',ensureInitialProducts
 (()=>{const header=document.querySelector('header'),update=()=>header?.classList.toggle('is-scrolled',window.scrollY>24);update();window.addEventListener('scroll',update,{passive:true})})();
 function initHeaderLight(){const track=document.querySelector('.header-light-track'),light=document.querySelector('.header-light');if(!track||!light||typeof light.animate!=='function')return;let animation,timer;const start=()=>{if(animation)animation.cancel();const w=track.getBoundingClientRect().width,b=light.getBoundingClientRect().width||320;if(!w)return;animation=light.animate([{transform:'translate3d('+(-b)+'px,0,0)',opacity:0,offset:0},{transform:'translate3d('+(-b*.62)+'px,0,0)',opacity:.95,offset:.075},{transform:'translate3d('+(w-b*.38)+'px,0,0)',opacity:1,offset:.91},{transform:'translate3d('+w+'px,0,0)',opacity:0,offset:1}],{duration:4600,iterations:Infinity,easing:'linear'})};start();window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(start,140)},{passive:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHeaderLight,{once:true});else initHeaderLight();
-</script><script src="../../profile-menu.js" defer></script><script src="../../freefire-header-search.js?v=20261217-roblox-search" defer></script></body></html>
+</script><script src="../../profile-menu.js" defer></script><script src="../../freefire-header-search.js?v=20261217-roblox-search" defer></script><script>
+(async()=>{
+ const productId="roblox",label="Roblox",API='https://jxseph-backend.onrender.com';
+ try{
+  const response=await fetch(API+'/api/catalogo',{cache:'no-store',headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('No se pudo consultar el estado del juego');
+  const data=await response.json(),product=(data.products||[]).find(item=>item.productId===productId);
+  if(!product||!product.maintenance)return;
+  let isAdmin=false;
+  const adminToken=sessionStorage.getItem('strix.admin.token')||localStorage.getItem('strix.admin.token')||'';
+  if(adminToken){
+   try{const auth=await fetch(API+'/api/auth/me',{headers:{Authorization:'Bearer '+adminToken},cache:'no-store'});if(auth.ok){const userData=await auth.json();isAdmin=userData.user?.role==='admin'||userData.role==='admin'}}catch(_){}
+  }
+  if(isAdmin)return;
+  const main=document.querySelector('.detail-wrap');if(main)main.style.display='none';
+  const screen=document.createElement('section');screen.id='strix-maintenance-screen';screen.setAttribute('role','status');
+  const message=String(product.maintenanceMessage||'Estamos realizando tareas de mantenimiento. Volveremos pronto.');
+  screen.innerHTML='<div class="maintenance-card"><div class="maintenance-mark">STRI<span>X</span></div><div class="maintenance-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div><div class="maintenance-kicker">SERVICIO TEMPORALMENTE NO DISPONIBLE</div><h1>Estamos mejorando <span>'+label+'</span></h1><p></p><a class="maintenance-home" href="../../index.html">Volver a STRIX</a></div>';
+  screen.querySelector('p').textContent=message;
+  const header=document.querySelector('header');if(header)header.insertAdjacentElement('afterend',screen);else document.body.prepend(screen);
+ }catch(error){console.warn('[STRIX mantenimiento]',error)}
+ finally{document.documentElement.classList.remove('strix-maintenance-check')}
+})();
+</script>
+</body></html>
