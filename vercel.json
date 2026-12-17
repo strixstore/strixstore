@@ -264,7 +264,7 @@
   "rewrites": [
     {
       "source": "/admin",
-      "destination": "/admin"
+      "destination": "/admin.html"
     },
     {
       "source": "/laboratorio",
