@@ -95,6 +95,16 @@ tr:last-child td{border-bottom:0}
 .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form-grid .field{margin:0}
+.package-editor{padding:14px;background:#0b100b;border:1px solid #2b3629;border-radius:12px}
+.package-editor-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.package-editor-heading strong{display:block;font-size:13px}.package-editor-heading small{display:block;margin-top:5px}
+.package-editor-row{padding:12px;background:#141b13;border:1px solid #303b2d;border-radius:10px;margin-top:9px}
+.package-editor-fields{display:grid;grid-template-columns:1.1fr 1.4fr .8fr auto auto;gap:9px;align-items:end}
+.package-editor-fields .field{min-width:0}.package-editor-fields input{padding:10px;font-size:12px}
+.pkg-active{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;color:#cbd4c6;padding-bottom:11px}
+.pkg-active input{width:auto;accent-color:var(--green)}
+@media(max-width:760px){.package-editor-heading{align-items:flex-start;flex-direction:column}.package-editor-fields{grid-template-columns:1fr 1fr}.package-editor-fields .field:nth-child(2){grid-column:1/-1}.package-editor-fields .btn{grid-column:2;justify-self:end}}
+
 .form-grid .full{grid-column:1/-1}
 .modal-backdrop{position:fixed;inset:0;background:#000b;z-index:100;display:grid;place-items:center;padding:18px}
 .modal{width:min(680px,100%);max-height:90vh;overflow:auto;background:#111611;border:1px solid #354035;border-radius:16px;padding:22px}
@@ -456,8 +466,20 @@ async function catalog(){
  $('content').innerHTML=pageHead('Catálogo','Administra productos, imágenes, precios y paquetes',`<button class="btn" onclick="productModal()">＋ Nuevo producto</button>`)+
  `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar producto..." oninput="filterTable(this,'catalogTable')"><span class="muted">${list.length} productos</span></div><div id="catalogTable">${table(['Producto','Categoría','Valoración','Ventas','Visibilidad','Estado','Acciones'],rows)}</div></div>`;
 }
+function packageEditorRow(pkg={}){
+ const row=document.createElement('div');row.className='package-editor-row';
+ row.innerHTML=`<div class="package-editor-fields">
+  <div class="field"><label>Nombre del paquete</label><input class="pkg-name" maxlength="120" placeholder="Ej. 400 Robux" value="${esc(pkg.name||'')}"></div>
+  <div class="field"><label>Descripción</label><input class="pkg-description" maxlength="240" placeholder="Ej. Recibes 400 Robux" value="${esc(pkg.description||'')}"></div>
+  <div class="field"><label>Precio (Bs)</label><input class="pkg-price" type="number" min="0" step="0.01" placeholder="Ej. 2500" value="${pkg.priceBs??''}"></div>
+  <label class="pkg-active"><input class="pkg-enabled" type="checkbox" ${pkg.active!==false?'checked':''}> Disponible</label>
+  <button type="button" class="btn danger small" onclick="this.closest('.package-editor-row').remove()">Eliminar</button>
+ </div>`;
+ return row;
+}
+function addPackageRow(pkg={}){$('packageEditorList').appendChild(packageEditorRow(pkg))}
 function productModal(p={}){
- const packages=JSON.stringify(p.packages||[],null,2);
+ const existingPackages=Array.isArray(p.packages)?p.packages:[];
  const body=`<form id="productForm"><div class="form-grid">
  ${field('ID del producto','productId',p.productId||'')}
  ${field('Nombre','name',p.name||'')}
@@ -467,13 +489,14 @@ function productModal(p={}){
  ${field('Imagen (URL o ruta)','image',p.image||'')}
  ${field('Imagen de portada','coverImage',p.coverImage||'')}
  ${field('Puntos por cada 100 Bs','pointsPer100Bs',p.pointsPer100Bs??'','number')}
- ${`<div class="field full"><label>Descripción</label><textarea name="description">${esc(p.description||'')}</textarea></div>`}
- ${`<div class="field full"><label>Paquetes (JSON)</label><textarea name="packages" style="min-height:180px;font-family:monospace">${esc(packages)}</textarea><small class="muted">Cada paquete usa packageId, name, description, priceBs y active.</small></div>`}
+ <div class="field full"><label>Descripción</label><textarea name="description">${esc(p.description||'')}</textarea></div>
+ <div class="field full package-editor"><div class="package-editor-heading"><div><strong>Paquetes del producto</strong><small class="muted">Añade, modifica o desactiva los paquetes sin escribir código.</small></div><button type="button" class="btn small" onclick="addPackageRow()">+ Añadir paquete</button></div><div id="packageEditorList"></div></div>
  ${selectField('Producto visible','active', [['true','Sí'],['false','No']],String(p.active!==false))}
  ${selectField('Popular','popular',[['true','Sí'],['false','No']],String(!!p.popular))}
  ${selectField('En mantenimiento','maintenance',[['true','Sí'],['false','No']],String(!!p.maintenance))}
  </div></form>`;
  modal(p.productId?'Editar producto':'Crear producto',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveProduct('${esc(p.productId||'')}')">Guardar producto</button></div>`);
+ existingPackages.forEach(pkg=>addPackageRow(pkg));
 }
 async function editProduct(id){const p=arrayFrom(await api('/api/admin/catalogo'),'products').find(x=>x.productId===id);if(p)productModal(p)}
 async function saveProduct(oldId){
@@ -481,11 +504,18 @@ async function saveProduct(oldId){
  try{
   v.active=v.active==='true';v.popular=v.popular==='true';v.maintenance=v.maintenance==='true';
   v.pointsPer100Bs=v.pointsPer100Bs===''?null:Number(v.pointsPer100Bs);
-  v.packages=JSON.parse(v.packages||'[]');
+  v.packages=[...document.querySelectorAll('#packageEditorList .package-editor-row')].map((row,index)=>{
+   const name=row.querySelector('.pkg-name').value.trim();
+   const description=row.querySelector('.pkg-description').value.trim();
+   const priceBs=Number(row.querySelector('.pkg-price').value);
+   if(!name||!Number.isFinite(priceBs)||priceBs<0)throw new Error('Revisa el nombre y el precio de cada paquete.');
+   const packageId='pkg-'+name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+(index+1);
+   return {packageId,name,description,priceBs,active:row.querySelector('.pkg-enabled').checked};
+  });
   if(oldId){delete v.productId;await api('/api/admin/catalogo/'+encodeURIComponent(oldId),'PUT',v)}
   else{v.productId=v.productId.trim().toLowerCase();await api('/api/admin/catalogo','POST',v)}
   toast('Producto guardado.');closeModal();cache={};catalog();
- }catch(e){toast(e instanceof SyntaxError?'El JSON de paquetes no es válido.':e.message,'error')}
+ }catch(e){toast(e.message,'error')}
 }
 async function deleteProduct(id){
  if(!confirm('¿Eliminar este producto del catálogo?'))return;
