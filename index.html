@@ -59,7 +59,7 @@
 
     /* PRELOADER STRIX */
     .strix-preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#050605;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease}
-    .strix-preloader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .strix-preloader.is-visible{opacity:1;visibility:visible;pointer-events:auto}.strix-preloader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
     .strix-preloader-logo{display:block;width:min(190px,48vw);height:auto;object-fit:contain}
     .strix-loader-ring{width:42px;height:42px;border:3px solid rgba(198,255,0,.16);border-top-color:#c6ff00;border-right-color:#c6ff00;border-radius:50%;animation:strixSpin .78s linear infinite}
     @keyframes strixSpin{to{transform:rotate(360deg)}}
@@ -1715,15 +1715,13 @@
     const showTimer = window.setTimeout(() => {
       if (finished) return;
       shown = true;
-      preloader.classList.remove('is-hidden');
-      preloader.style.opacity = '1';
-      preloader.style.visibility = 'visible';
-      preloader.style.pointerEvents = 'auto';
+      preloader.classList.add('is-visible');
     }, 1200);
     const hide = () => {
       finished = true;
       window.clearTimeout(showTimer);
       if (shown) {
+        preloader.classList.remove('is-visible');
         preloader.classList.add('is-hidden');
         window.setTimeout(() => preloader.remove(), 400);
       } else {
