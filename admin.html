@@ -358,7 +358,7 @@ async function orders(){
  <td>${esc(o.productName||o.category||o.productId)}<br><span class="muted">${esc(o.packageType)} · ${Number(o.quantity||1)} ud.</span></td>
  <td>${esc(o.email||o.identifier)}<br><span class="muted">${esc(o.phone)}</span></td>
  <td>${esc(o.uidFreeFire||'—')}<br><span class="muted">${esc(o.playerName)}</span></td>
- <td><strong>${money(o.amountBs)}</strong></td><td>${pill(o.status)}${o.manualReview?'<br><span class="pill" style="background:#3a2b12;color:#ffd27a;margin-top:5px">Revisión manual</span>':''}</td>
+ <td><strong>${money(o.amountBs)}</strong></td><td>${pill(o.status)}${o.manualReview&&o.status==='Pendiente'?'<br><span class="pill" style="background:#3a2b12;color:#ffd27a;margin-top:5px">Revisión manual</span>':''}</td>
  <td><div class="actions">
  <button class="btn small secondary" onclick="orderDetail('${o._id}')">Ver</button>
  <button class="btn small" onclick="changeOrder('${o._id}','Completado')">Completar</button>
