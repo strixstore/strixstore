@@ -1241,7 +1241,7 @@ async function loadRemotePackages(){
  // Los paquetes locales se muestran aunque el catálogo remoto no esté disponible.
  catalogReady=true;
  try{const r=await fetch('https://jxseph-backend.onrender.com/api/catalogo',{cache:'no-store'});if(!r.ok)return;const d=await r.json(),p=(d.products||[]).find(x=>x.productId==='clash-of-clans');if(!p)return;productSoldOut=!!p.soldOut||!!p.maintenance||p.active===false;
- if(Array.isArray(p.packages)&&p.packages.length){PRODUCTS.packages=PRODUCTS.packages.map(local=>{const remote=p.packages.find(x=>x.packageId===local.id||x.name===local.name);return remote?{...local,stock:remote.stock??-1,soldOut:!!remote.soldOut,active:remote.active!==false}:local})}
+ if(Array.isArray(p.packages)&&p.packages.length){PRODUCTS.packages=PRODUCTS.packages.map(local=>{const remote=p.packages.find(x=>x.packageId===local.id||x.name===local.name);return remote?{...local,price:Number.isFinite(Number(remote.priceBs))&&Number(remote.priceBs)>0?Number(remote.priceBs):local.price,stock:remote.stock??-1,soldOut:!!remote.soldOut,active:remote.active!==false}:local})}
  }catch(e){console.warn('[STRIX Clash of Clans]',e)}
 }
 
