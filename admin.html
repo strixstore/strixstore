@@ -81,6 +81,15 @@ tr:last-child td{border-bottom:0}
 .pill.red{background:#351b1b;color:#ff7777}
 .pill.blue{background:#17283d;color:#82baff}
 .actions{display:flex;gap:6px;flex-wrap:wrap}
+.order-menu-wrap{position:relative;display:flex;justify-content:flex-end}
+.order-menu-trigger{width:34px;height:34px;padding:0;border:1px solid #354035;border-radius:9px;background:#1a2119;color:#f5f7f2;font-size:21px;line-height:1}
+.order-menu-trigger:hover,.order-menu-trigger[aria-expanded="true"]{border-color:var(--green);color:var(--green);background:#202b16}
+.order-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;width:190px;padding:6px;background:#151b15;border:1px solid #354035;border-radius:11px;box-shadow:0 14px 35px #000b}
+.order-menu button{display:flex;width:100%;align-items:center;gap:9px;padding:10px;border:0;border-radius:7px;background:transparent;color:#e5ebe1;text-align:left;font-size:12px}
+.order-menu button:hover{background:#263126}
+.order-menu button.danger{color:#ff8585}
+.order-menu .menu-separator{height:1px;background:#303a30;margin:5px 3px}
+
 .empty{padding:35px;text-align:center;color:var(--muted);font-size:12px}
 .loading{padding:28px;text-align:center;color:var(--muted)}
 .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
@@ -363,15 +372,42 @@ async function orders(){
  <td>${esc(o.email||o.identifier)}<br><span class="muted">${esc(o.phone)}</span></td>
  <td>${esc(o.uidFreeFire||'—')}<br><span class="muted">${esc(o.playerName)}</span></td>
  <td><strong>${money(o.amountBs)}</strong></td><td>${pill(o.status)}${o.manualReview&&o.status==='Pendiente'?'<br><span class="pill" style="background:#3a2b12;color:#ffd27a;margin-top:5px">Revisión manual</span>':''}</td>
- <td><div class="actions">
- <button class="btn small secondary" onclick="orderDetail('${o._id}')">Ver</button>
- <button class="btn small" onclick="changeOrder('${o._id}','Completado')">Completar</button>
- <button class="btn small secondary" onclick="changeOrder('${o._id}','Pendiente')">Pendiente</button>
- <button class="btn small danger" onclick="changeOrder('${o._id}','Cancelado')">Cancelar</button>
- ${o.isTest?`<button class="btn small danger" onclick="deleteTestOrder('${o._id}')">Eliminar prueba</button>`:''}
+ <td><div class="order-menu-wrap">
+ <button class="order-menu-trigger" type="button" aria-label="Opciones del pedido" aria-expanded="false" onclick="toggleOrderMenu(event,'${o._id}')">⋮</button>
+ <div class="order-menu hidden" id="order-menu-${o._id}">
+  <button onclick="orderDetail('${o._id}');closeOrderMenus()">◉ Ver detalles</button>
+  <div class="menu-separator"></div>
+  ${o.status!=='Completado'?'<button onclick="changeOrder(\''+o._id+'\',\'Completado\');closeOrderMenus()">✓ Completar pedido</button>':''}
+  ${o.status!=='Pendiente'?'<button onclick="changeOrder(\''+o._id+'\',\'Pendiente\');closeOrderMenus()">◷ Marcar pendiente</button>':''}
+  ${o.status!=='Cancelado'?'<button onclick="changeOrder(\''+o._id+'\',\'Cancelado\');closeOrderMenus()">⊘ Cancelar pedido</button>':''}
+  <div class="menu-separator"></div>
+  <button class="danger" onclick="deleteOrder('${o._id}','${esc(o.orderId)}');closeOrderMenus()">⌫ Eliminar pedido</button>
+ </div>
  </div></td></tr>`).reverse();
  $('content').innerHTML=pageHead('Pedidos','Gestiona compras, estados y entregas')+
  `<div class="panel"><div class="toolbar"><input class="search" id="orderSearch" placeholder="Buscar pedido, correo o producto..." oninput="filterTable(this,'ordersTable')"><span class="muted">${list.length} pedidos</span></div><div id="ordersTable">${table(['Pedido / fecha','Producto / paquete','Cliente','Jugador','Total','Estado','Acciones'],rows)}</div></div>`;
+}
+function closeOrderMenus(){
+ document.querySelectorAll('.order-menu').forEach(menu=>menu.classList.add('hidden'));
+ document.querySelectorAll('.order-menu-trigger').forEach(btn=>btn.setAttribute('aria-expanded','false'));
+}
+function toggleOrderMenu(event,id){
+ event.stopPropagation();
+ const menu=$('order-menu-'+id),button=event.currentTarget;
+ const wasOpen=menu&&!menu.classList.contains('hidden');
+ closeOrderMenus();
+ if(menu&&!wasOpen){menu.classList.remove('hidden');button.setAttribute('aria-expanded','true')}
+}
+document.addEventListener('click',event=>{
+ if(!event.target.closest('.order-menu-wrap'))closeOrderMenus();
+});
+async function deleteOrder(id,orderNumber){
+ if(!confirm('¿Eliminar definitivamente el pedido '+(orderNumber||'seleccionado')+'? Esta acción no se puede deshacer.'))return;
+ try{
+  await api('/api/admin/pedidos/'+id,'DELETE');
+  toast('Pedido eliminado correctamente.');
+  closeModal();cache={};await orders();
+ }catch(e){toast(e.message,'error')}
 }
 async function deleteTestOrder(id){
  if(!confirm('¿Eliminar este pedido de prueba?'))return;
