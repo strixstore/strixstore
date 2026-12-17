@@ -6,6 +6,9 @@
   <link rel="canonical" href="https://strixstore.com/admin">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a08">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/favicon.png">
 <title>STRIX | Administración</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -178,7 +181,7 @@ tr:last-child td{border-bottom:0}
   <header class="topbar">
    <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
    <div class="topbar-title" id="topTitle">Resumen general</div>
-   <div class="topbar-right"><span class="status-dot"></span><span class="muted" style="font-size:11px">STRIX API</span><a class="btn secondary small" href="/verificador.html" style="text-decoration:none">🧪 Verificador</a><button class="btn secondary small" onclick="refreshPage()">↻ Actualizar</button></div>
+   <div class="topbar-right"><span class="status-dot"></span><span class="muted" style="font-size:11px">STRIX API</span><a class="btn secondary small" href="/verificador.html" style="text-decoration:none">🧪 Verificador</a><button class="btn secondary small" id="adminInstallButton" onclick="installStrixApp()" style="display:none">⇩ Instalar STRIX</button><button class="btn secondary small" id="adminPushButton" onclick="enableStrixPush()">♧ Activar avisos</button><button class="btn secondary small" onclick="refreshPage()">↻ Actualizar</button></div>
   </header>
   <div class="content" id="content"><div class="loading">Cargando panel...</div></div>
  </main>
@@ -252,6 +255,7 @@ function openApp(user){
  $('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');
  $('adminEmail').textContent=user?.email||'Administrador';
  navigate('dashboard');
+ setupAdminPwa();
 }
 function toggleSidebar(){
  $('sidebar').classList.toggle('open');$('overlay').classList.toggle('show');
@@ -681,6 +685,48 @@ async function unblockIp(ip){
  if(!confirm('¿Desbloquear '+ip+'?'))return;
  try{await api('/api/admin/desbloquear-ip','DELETE',{ip});toast('IP desbloqueada.');cache={};security()}
  catch(e){toast(e.message,'error')}
+}
+
+
+let strixInstallPrompt=null;
+async function setupAdminPwa(){
+ try{
+  if('serviceWorker' in navigator) await navigator.serviceWorker.register('/sw.js');
+  const installBtn=$('adminInstallButton');
+  if(installBtn && !window.matchMedia('(display-mode: standalone)').matches) installBtn.style.display='';
+  const pushBtn=$('adminPushButton');
+  if(pushBtn && (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window))) pushBtn.disabled=true;
+ }catch(e){console.warn('[STRIX PWA]',e)}
+}
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();strixInstallPrompt=event;const b=$('adminInstallButton');if(b)b.style.display='';});
+async function installStrixApp(){
+ if(strixInstallPrompt){strixInstallPrompt.prompt();await strixInstallPrompt.userChoice;strixInstallPrompt=null;return;}
+ alert('En iPhone/iPad: abre STRIX en Safari, pulsa Compartir y elige “Añadir a pantalla de inicio”. En PC o Android, utiliza “Instalar aplicación” desde el menú del navegador.');
+}
+function urlBase64ToUint8Array(value){
+ const padding='='.repeat((4-value.length%4)%4);
+ const base64=(value+padding).replace(/-/g,'+').replace(/_/g,'/');
+ return Uint8Array.from(atob(base64),c=>c.charCodeAt(0));
+}
+async function enableStrixPush(){
+ const btn=$('adminPushButton');
+ try{
+  if(!token)throw new Error('Inicia sesión como administrador primero.');
+  if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window))throw new Error('Este navegador no admite notificaciones push.');
+  const permission=await Notification.requestPermission();
+  if(permission!=='granted')throw new Error('No se concedió permiso para las notificaciones.');
+  btn.disabled=true;btn.textContent='Activando...';
+  const keyResponse=await fetch(API+'/api/push/public-key');
+  const keyData=await keyResponse.json();
+  if(!keyResponse.ok||!keyData.publicKey)throw new Error(keyData.error||'No se pudo obtener la clave pública.');
+  const registration=await navigator.serviceWorker.ready;
+  let subscription=await registration.pushManager.getSubscription();
+  if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(keyData.publicKey)});
+  await api('/api/admin/push/subscribe','POST',{subscription:subscription.toJSON()});
+  btn.textContent='✓ Avisos activados';btn.classList.add('success');
+  toast('Este dispositivo ya recibirá avisos de STRIX.');
+ }catch(e){toast(e.message,'error');btn.textContent='♧ Activar avisos';}
+ finally{btn.disabled=false;}
 }
 
 validateSession();
