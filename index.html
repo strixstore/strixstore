@@ -60,12 +60,10 @@
     /* PRELOADER STRIX */
     .strix-preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#050605;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease}
     .strix-preloader.is-visible{opacity:1;visibility:visible;pointer-events:auto}.strix-preloader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-    .strix-preloader-logo{display:block;width:min(190px,48vw);height:auto;object-fit:contain}
-    .strix-loader-ring{width:42px;height:42px;border:3px solid rgba(198,255,0,.16);border-top-color:#c6ff00;border-right-color:#c6ff00;border-radius:50%;animation:strixSpin .78s linear infinite}
-    @keyframes strixSpin{to{transform:rotate(360deg)}}
-    .strix-loader-label{margin:0;color:#c6ff00;font-size:12px;font-weight:650;letter-spacing:.08em}
-    .strix-loader-caption{margin:-15px 0 0;color:#858b7e;font-size:10px;letter-spacing:.04em}
-    @media(prefers-reduced-motion:reduce){.strix-loader-ring{animation-duration:2s}.strix-preloader{transition:none}}
+    .strix-preloader-logo{display:block;width:min(190px,48vw);height:auto;object-fit:contain;margin-bottom:2px}
+    .strix-loader-track{width:min(230px,62vw);height:5px;overflow:hidden;border-radius:999px;background:rgba(198,255,0,.15);box-shadow:0 0 0 1px rgba(198,255,0,.06)}
+    .strix-loader-progress{display:block;width:0;height:100%;border-radius:inherit;background:#c6ff00;box-shadow:0 0 12px rgba(198,255,0,.55);transition:width .22s ease}
+    @media(prefers-reduced-motion:reduce){.strix-loader-progress{transition:none}.strix-preloader{transition:none}}
 
     /* HEADER */
 
@@ -1482,9 +1480,9 @@
 <body>
   <div class="strix-preloader" id="strix-preloader" role="status" aria-live="polite" aria-label="Cargando STRIX Store">
     <img class="strix-preloader-logo" src="images/logos/strix.png" alt="STRIX">
-    <span class="strix-loader-ring" aria-hidden="true"></span>
-    <p class="strix-loader-label">Cargando experiencia...</p>
-    <p class="strix-loader-caption">Preparando STRIX Store</p>
+    <div class="strix-loader-track" role="progressbar" aria-label="Conexión con el servidor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="strix-loader-progress" id="strix-loader-progress"></span>
+    </div>
   </div>
   <div class="wallpaper" aria-hidden="true"></div>
 
@@ -1705,13 +1703,25 @@
   </script>
 
   <script>
-  // STRIX_PRELOADER: solo aparece mientras el backend está apagado/iniciando.
+  // STRIX_PRELOADER: logo + barra de progreso mientras el backend inicia.
   (() => {
     const API_HEALTH = 'https://jxseph-backend.onrender.com/api/health';
     const preloader = document.getElementById('strix-preloader');
-    if (!preloader) return;
+    const progress = document.getElementById('strix-loader-progress');
+    const track = preloader?.querySelector('[role="progressbar"]');
+    if (!preloader || !progress || !track) return;
     let shown = false;
     let finished = false;
+    let percent = 0;
+    const paint = value => {
+      percent = Math.max(percent, Math.min(100, value));
+      progress.style.width = percent + '%';
+      track.setAttribute('aria-valuenow', String(Math.round(percent)));
+    };
+    const progressTimer = window.setInterval(() => {
+      if (finished || percent >= 92) return;
+      paint(Math.min(92, percent + (percent < 65 ? 1.15 : .18)));
+    }, 180);
     const showTimer = window.setTimeout(() => {
       if (finished) return;
       shown = true;
@@ -1720,6 +1730,8 @@
     const hide = () => {
       finished = true;
       window.clearTimeout(showTimer);
+      window.clearInterval(progressTimer);
+      paint(100);
       if (shown) {
         preloader.classList.remove('is-visible');
         preloader.classList.add('is-hidden');
