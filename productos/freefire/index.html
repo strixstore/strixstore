@@ -1146,7 +1146,7 @@ function showManualReview(orderId){
  $('manual-order-code').textContent=orderId||'—';$('payment-modal').querySelector('.payment-modal').classList.add('is-success');$('payment-success').hidden=false;
 }
 async function waitForPaymentOrManualReview(fd,token){
- const deadline=Date.now()+120000,searchLabel=$('progress-search-label'),searchTime=$('progress-search-time');let lastError='';
+ const deadline=Date.now()+50000,searchLabel=$('progress-search-label'),searchTime=$('progress-search-time');let lastError='';
  while(Date.now()<deadline){
   const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000)),mins=Math.floor(remaining/60),secs=String(remaining%60).padStart(2,'0');
   if(searchTime)searchTime.textContent=mins+':'+secs;
@@ -1174,7 +1174,7 @@ $('payment-form').onsubmit=async e=>{
  e.preventDefault();if(!e.target.reportValidity()||!selected||!verified)return;
  const submit=e.target.querySelector('[type="submit"]');if(submit){submit.disabled=true;submit.textContent='Verificando pago'}
  $('payment-form').hidden=true;$('payment-progress').hidden=false;
- const search=$('progress-search'),pack=$('progress-package');search.classList.add('active');search.classList.remove('done');search.querySelector('.progress-icon').innerHTML='<span class="payment-spinner" aria-hidden="true"></span>';if($('progress-search-time'))$('progress-search-time').textContent='02:00';pack.classList.remove('active','done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-circle"></i>';$('progress-final').classList.remove('show');
+ const search=$('progress-search'),pack=$('progress-package');search.classList.add('active');search.classList.remove('done');search.querySelector('.progress-icon').innerHTML='<span class="payment-spinner" aria-hidden="true"></span>';if($('progress-search-time'))$('progress-search-time').textContent='00:50';pack.classList.remove('active','done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-circle"></i>';$('progress-final').classList.remove('show');
  const fd=new FormData(),fields={productId:'free-fire',productName:'Free Fire',category:'games',uidFreeFire:$('player-id').value.trim(),playerName:playerName,packageType:selected.name,packageId:selected.id,quantity,amountBs:Number(totalAmount().toFixed(2)),couponCode:$('coupon-code').value.trim().toUpperCase(),phone:$('buyer-phone').value.trim(),email:$('buyer-email').value.trim(),reference:$('reference').value.trim()};
  Object.entries(fields).forEach(([k,v])=>fd.append(k,String(v)));const proof=$('payment-proof').files?.[0];if(proof)fd.append('comprobante',proof);
  try{
