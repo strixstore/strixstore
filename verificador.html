@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>STRIX | Verificador de pruebas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#080a08;--panel:#101410;--panel2:#151b15;--line:#293329;--green:#c6ff00;--muted:#929b90;--white:#f5f7f2;--red:#ff6262}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2a0c 0,transparent 48%),var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto;padding:34px 0 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 0 22px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.logo{font-weight:900;letter-spacing:.12em;font-size:28px}.logo span{color:var(--green)}
+.header-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}
+a{color:var(--green);text-decoration:none}.btn{border:0;border-radius:10px;background:var(--green);color:#10140a;font-weight:800;padding:11px 15px}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.secondary{background:#202820;color:#e8eee3;border:1px solid var(--line)}.btn.danger{background:#421d1d;color:#ffb6b6}
+h1{font-size:clamp(25px,4vw,38px);margin:0 0 9px;letter-spacing:-.04em}h1 span{color:var(--green)}.intro{color:var(--muted);line-height:1.65;margin:0 0 25px;max-width:760px;font-size:13px}
+.warning{border:1px solid #465323;background:#1b230e;color:#d7e9a8;padding:13px 15px;border-radius:12px;font-size:12px;line-height:1.6;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,#121812,#0d100d);border:1px solid var(--line);border-radius:17px;padding:20px;min-width:0}.card h2{font-size:16px;margin:0 0 6px}.sub{font-size:11px;color:var(--muted);margin:0 0 18px;line-height:1.5}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}.field label{font-size:11px;color:#c1c9bd;font-weight:700}.field input,.field select,.field textarea{width:100%;background:#090c09;color:white;border:1px solid #303a30;border-radius:9px;padding:12px;outline:none;min-width:0}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result{font-size:12px;line-height:1.6;margin-top:12px;padding:11px 12px;border-radius:9px;background:#171d16;color:#b9c3b5;min-height:40px;overflow-wrap:anywhere}.result.ok{color:#d9f89a;border:1px solid #40551c}.result.err{color:#ffb4b4;border:1px solid #613333}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}.tab{border:1px solid var(--line);background:#111611;color:#aeb7a9;padding:9px 13px;border-radius:9px;font-size:11px;font-weight:700}.tab.active{background:#24320e;border-color:#526d19;color:var(--green)}
+.stars{display:flex;gap:7px}.stars button{border:0;background:transparent;color:#596052;font-size:24px;padding:0}.stars button.active{color:var(--green)}
+.chat{height:270px;overflow:auto;border:1px solid var(--line);background:#090c09;border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:9px;margin-bottom:12px}.bubble{max-width:85%;background:#1a2119;border:1px solid #293329;padding:9px 11px;border-radius:11px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.bubble.me{align-self:flex-end;background:#24320e;border-color:#40551c}.bubble small{display:block;color:#9aa493;font-size:9px;margin-top:4px}.chat-form{display:flex;gap:8px}.chat-form input{flex:1;min-width:0;background:#090c09;color:white;border:1px solid #303a30;border-radius:9px;padding:11px}
+.comment-list{display:flex;flex-direction:column;gap:9px;margin-top:16px}.comment{border:1px solid var(--line);background:#0c100c;border-radius:10px;padding:11px}.comment strong{font-size:11px}.comment p{font-size:12px;color:#c7cec3;line-height:1.5;margin:7px 0 0}.comment .rating{color:var(--green);font-size:11px}
+.hidden{display:none!important}.gate{max-width:440px;margin:12vh auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center}.gate h2{margin-top:0}.gate p{color:var(--muted);font-size:13px;line-height:1.6}.gate input{background:#080a08;border:1px solid var(--line);color:white;padding:12px;border-radius:9px;width:100%;margin:8px 0 12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{width:min(100% - 22px,560px);padding-top:20px}.card{padding:16px}.header-right span{display:none}.two{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="gate" class="gate hidden"><div class="logo">STRI<span>X</span></div><h2>Acceso de administrador</h2><p>Para abrir el verificador, inicia sesión primero en el panel de administración. Después vuelve a esta página.</p><a class="btn" href="/admin.html">Ir al panel admin</a><p style="font-size:10px;margin-top:16px">Si ya iniciaste sesión, recarga esta página.</p></div>
+<main class="wrap hidden" id="app">
+<header><div class="logo">STRI<span>X</span></div><div class="header-right"><span><i class="fa-solid fa-flask"></i> ENTORNO DE PRUEBAS</span><a href="/admin.html">Panel admin ↗</a></div></header>
+<h1>Verificador <span>STRIX</span></h1><p class="intro">Prueba pedidos, comentarios y soporte conectados al backend real de STRIX. Todo se guarda en MongoDB y se refleja en el panel administrativo y en las páginas de los juegos.</p>
+<div class="warning"><strong><i class="fa-solid fa-triangle-exclamation"></i> Modo de prueba:</strong> los pedidos se guardan con importe Bs 0, estado Pendiente y la marca PRUEBA. No se consulta Pago Móvil, no se realiza ningún cobro y nunca se otorgan puntos ni se cuentan como compras completadas.</div>
+<div class="grid">
+<section class="card">
+<h2><i class="fa-solid fa-cart-shopping" style="color:var(--green)"></i> Crear pedido de prueba</h2><p class="sub">El pedido aparecerá en Pedidos dentro del panel admin, claramente marcado como PRUEBA.</p>
+<div class="field"><label>Juego</label><select id="order-game"></select></div>
+<div class="field"><label>Paquete</label><select id="order-package"></select></div>
+<div class="field" id="uid-field"><label>UID del jugador</label><input id="order-uid" placeholder="UID de Free Fire"></div>
+<div class="field hidden" id="roblox-email-field"><label>Correo Gmail de entrega</label><input id="order-email" type="email" placeholder="tucorreo@gmail.com"></div>
+<div class="two"><div class="field"><label>Nombre del jugador (opcional)</label><input id="order-player" placeholder="Nombre"></div><div class="field"><label>Cantidad</label><input id="order-quantity" type="number" min="1" max="99" value="1"></div></div>
+<div class="field"><label>Teléfono (opcional)</label><input id="order-phone" placeholder="0412..."></div>
+<button class="btn" id="send-order"><i class="fa-solid fa-paper-plane"></i> Enviar pedido de prueba</button><div class="result" id="order-result">Selecciona un juego y paquete.</div>
+</section>
+<section class="card">
+<h2><i class="fa-solid fa-comments" style="color:var(--green)"></i> Chat con soporte</h2><p class="sub">Escribe como si fueras un cliente. La conversación aparecerá en Clientes → Soporte del panel admin.</p>
+<div class="two"><div class="field"><label>Nombre visible</label><input id="chat-name" value="PRUEBA · Cliente STRIX"></div><div class="field"><label>Correo (opcional)</label><input id="chat-email" type="email" placeholder="cliente@gmail.com"></div></div>
+<div class="chat" id="chat-messages"><div class="bubble">Inicia una conversación escribiendo tu primer mensaje.</div></div>
+<form class="chat-form" id="chat-form"><input id="chat-text" maxlength="4000" placeholder="Escribe al soporte..." autocomplete="off" required><button class="btn" type="submit" aria-label="Enviar"><i class="fa-solid fa-paper-plane"></i></button></form>
+<div class="result" id="chat-result">El chat se creará al enviar el primer mensaje.</div>
+</section>
+<section class="card">
+<h2><i class="fa-solid fa-star" style="color:var(--green)"></i> Publicar comentario de prueba</h2><p class="sub">No necesitas iniciar sesión como cliente ni haber comprado. El comentario aparecerá en la página del juego seleccionado.</p>
+<div class="field"><label>Juego</label><select id="comment-game"></select></div>
+<div class="field"><label>Nombre que aparecerá</label><input id="comment-name" value="Cliente de prueba"></div>
+<div class="field"><label>Valoración</label><div class="stars" id="rating-picker"><button type="button" data-rating="1">★</button><button type="button" data-rating="2">★</button><button type="button" data-rating="3">★</button><button type="button" data-rating="4">★</button><button type="button" data-rating="5" class="active">★</button></div></div>
+<div class="field"><label>Comentario</label><textarea id="comment-text" maxlength="1200" placeholder="Escribe un comentario para probar cómo se muestra..."></textarea></div>
+<button class="btn" id="send-comment"><i class="fa-solid fa-comment"></i> Publicar comentario</button><div class="result" id="comment-result">Los comentarios de prueba se pueden borrar desde el panel admin → Comentarios.</div>
+<div class="comment-list" id="public-comments"></div>
+</section>
+<section class="card">
+<h2><i class="fa-solid fa-database" style="color:var(--green)"></i> Datos conectados</h2><p class="sub">Estado de conexión con el catálogo real y accesos a las vistas donde verás los registros.</p>
+<div class="result" id="connection-status">Conectando con STRIX API…</div>
+<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px"><a class="btn secondary" href="/productos/freefire/index.html">Ver Free Fire ↗</a><a class="btn secondary" href="/productos/roblox/index.html">Ver Roblox ↗</a><a class="btn secondary" href="/admin.html">Abrir panel admin ↗</a></div>
+</section>
+</div>
+</main>
+<script>
+(()=>{
+'use strict';
+const API='https://jxseph-backend.onrender.com';
+const token=localStorage.getItem('strix.admin.token')||sessionStorage.getItem('strix.admin.token')||'';
+const gate=document.getElementById('gate'),app=document.getElementById('app');
+if(!token){gate.classList.remove('hidden');return}
+app.classList.remove('hidden');
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let products=[],selectedRating=5,chatId='',chatToken='',chatPoll=null;
+async function request(path,options={}){const headers={...(options.headers||{})};if(options.admin)headers.Authorization='Bearer '+token;if(options.json){headers['Content-Type']='application/json';options.body=JSON.stringify(options.json)}const response=await fetch(API+path,{...options,headers});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||data.message||data.mensaje||'Error HTTP '+response.status);return data}
+function result(id,message,type=''){const el=$(id);el.className='result'+(type?' '+type:'');el.textContent=message}
+function gameOptions(){return products.filter(p=>['freefire','free-fire','roblox'].includes(String(p.productId||'').toLowerCase())||/free fire|roblox/i.test(p.name||''))}
+function selectedProduct(selectId){return products.find(p=>String(p.productId)=== $(selectId).value)}
+function fillGameSelect(id){const select=$(id);select.innerHTML=gameOptions().map(p=>'<option value="'+esc(p.productId)+'">'+esc(p.name)+'</option>').join('');}
+function fillPackages(){const p=selectedProduct('order-game'),select=$('order-package');if(!p){select.innerHTML='<option value="">No hay paquetes</option>';return}let packages=Array.isArray(p.packages)?p.packages.filter(x=>x&&x.active!==false):[];if(p.productId==='roblox'){packages=[{packageId:'rbx-50',name:'50 Robux'},{packageId:'rbx-100',name:'100 Robux'},{packageId:'rbx-275',name:'275 Robux'},{packageId:'rbx-300',name:'300 Robux'},{packageId:'rbx-500',name:'500 Robux'},{packageId:'rbx-1000',name:'1.000 Robux'}]}select.innerHTML=packages.map(x=>'<option value="'+esc(x.packageId||x.name)+'">'+esc(x.name||x.packageType||x.packageId)+'</option>').join('');}
+function syncOrderFields(){const p=selectedProduct('order-game'),roblox=String(p?.productId||'').toLowerCase()==='roblox';$('uid-field').classList.toggle('hidden',roblox);$('roblox-email-field').classList.toggle('hidden',!roblox)}
+async function loadComments(){const p=selectedProduct('comment-game');if(!p)return;const box=$('public-comments');box.innerHTML='<div class="result">Cargando comentarios…</div>';try{const d=await request('/api/productos/'+encodeURIComponent(p.productId)+'/comentarios');const list=d.reviews||d.comments||[];box.innerHTML=list.slice(0,5).map(c=>'<div class="comment"><strong>'+esc(c.userName||'Cliente')+'</strong> <span class="rating">'+('★'.repeat(Number(c.rating||0)))+'</span><p>'+esc(c.comment||'')+'</p></div>').join('')||'<div class="result">Todavía no hay comentarios para este juego.</div>'}catch(e){box.innerHTML='<div class="result err">'+esc(e.message)+'</div>'}}
+async function init(){try{const d=await request('/api/catalogo');products=d.products||[];fillGameSelect('order-game');fillGameSelect('comment-game');fillPackages();syncOrderFields();await loadComments();result('connection-status','Conectado al catálogo de STRIX. Juegos disponibles: '+gameOptions().map(p=>p.name).join(', ')+'.','ok')}catch(e){result('connection-status',e.message,'err')}}
+$('order-game').addEventListener('change',()=>{fillPackages();syncOrderFields()});
+$('comment-game').addEventListener('change',loadComments);
+$('rating-picker').addEventListener('click',e=>{const b=e.target.closest('[data-rating]');if(!b)return;selectedRating=Number(b.dataset.rating);$('rating-picker').querySelectorAll('button').forEach(x=>x.classList.toggle('active',Number(x.dataset.rating)<=selectedRating))});
+$('send-order').addEventListener('click',async()=>{const p=selectedProduct('order-game'),pkg=p&&((p.packages||[]).find(x=>(x.packageId||x.name)===$('order-package').value)||{name:$('order-package').selectedOptions[0]?.textContent});if(!p||!pkg){result('order-result','Selecciona un juego y un paquete.','err');return}const roblox=String(p.productId).toLowerCase()==='roblox',email=$('order-email').value.trim();if(roblox&&!/^[^\s@]+@gmail\.com$/i.test(email)){result('order-result','Para Roblox introduce un correo válido que termine en @gmail.com.','err');return}const quantity=Math.max(1,Math.min(99,Number($('order-quantity').value)||1));const body={productId:p.productId,productName:p.name,category:p.category||'games',packageType:pkg.name||pkg.packageType||$('order-package').selectedOptions[0]?.textContent,quantity,email:roblox?email:'',phone:$('order-phone').value.trim(),uidFreeFire:roblox?'':$('order-uid').value.trim(),playerName:$('order-player').value.trim()};if(!roblox&&!body.uidFreeFire){result('order-result','Introduce el UID del jugador.','err');return}const btn=$('send-order');btn.disabled=true;try{const d=await request('/api/admin/test/pedidos',{method:'POST',admin:true,json:body});result('order-result','Pedido '+d.orderId+' guardado correctamente. Está en Pedidos como PRUEBA, con Bs 0 y sin pago.','ok')}catch(e){result('order-result',e.message,'err')}finally{btn.disabled=false}});
+$('send-comment').addEventListener('click',async()=>{const p=selectedProduct('comment-game'),comment=$('comment-text').value.trim();if(!p||comment.length<3){result('comment-result','Selecciona un juego y escribe al menos 3 caracteres.','err');return}const btn=$('send-comment');btn.disabled=true;try{await request('/api/admin/test/comentarios',{method:'POST',admin:true,json:{productId:p.productId,userName:$('comment-name').value.trim()||'Cliente de prueba',rating:selectedRating,comment}});$('comment-text').value='';result('comment-result','Comentario publicado. Ya aparece en los comentarios del juego y en el panel admin.','ok');await loadComments()}catch(e){result('comment-result',e.message,'err')}finally{btn.disabled=false}});
+function paintChat(messages){const box=$('chat-messages');box.innerHTML=(messages||[]).map(m=>'<div class="bubble '+(m.sender==='user'?'me':'')+'">'+esc(m.text||'')+'<small>'+(m.sender==='admin'?'Soporte STRIX':m.sender==='system'?'Sistema':'Tú')+' · '+(m.timestamp?new Date(m.timestamp).toLocaleString():'')+'</small></div>').join('')||'<div class="bubble">Escribe tu primer mensaje para iniciar el chat.</div>';box.scrollTop=box.scrollHeight}
+async function refreshChat(){if(!chatId)return;try{const d=await request('/api/support/chat/'+chatId,{headers:{'X-Chat-Token':chatToken}});paintChat(d.messages)}catch(e){result('chat-result',e.message,'err')}}
+$('chat-form').addEventListener('submit',async e=>{e.preventDefault();const text=$('chat-text').value.trim();if(!text)return;try{if(!chatId){const init=await request('/api/support/chat/init',{method:'POST',json:{userName:'PRUEBA · '+($('chat-name').value.trim()||'Cliente STRIX'),userEmail:$('chat-email').value.trim()}});chatId=init.chatId;chatToken=init.accessToken;result('chat-result','Chat #'+init.chatNumber+' conectado. Ya aparece en el panel admin.','ok')}await request('/api/support/chat/'+chatId+'/send',{method:'POST',headers:{'X-Chat-Token':chatToken},json:{text}});$('chat-text').value='';await refreshChat();if(!chatPoll)chatPoll=setInterval(refreshChat,4000)}catch(e){result('chat-result',e.message,'err')}});
+init();
+})();
+</script>
+</body></html>
