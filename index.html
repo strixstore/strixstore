@@ -1,12 +1,13 @@
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-strix-page="inicio2028">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050605">
-  <script>try{if(localStorage.getItem("strix.device.intro.v1")==="1")document.documentElement.classList.add("strix-intro-seen")}catch(_){}</script>
-  <title>STRIX Store</title>
+  <meta name="theme-color" content="#080a08">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <title>STRIX Store | Inicio 2028</title>
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -56,20 +57,15 @@
       background: rgba(0,0,0,.12);
     }
 
-    /* STRIX: primera visita, carga real y bienvenida */
-    .strix-intro-seen #strix-preloader{display:none!important}
-    .strix-preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:19px;padding:24px;background:radial-gradient(ellipse at 50% 48%,rgba(198,255,0,.075),transparent 34%),#050605;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
+    /* PRELOADER STRIX */
+    .strix-preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#050605;opacity:1;visibility:visible;transition:opacity .28s ease,visibility .28s ease}
     .strix-preloader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-    .strix-preloader-logo{display:block;width:min(210px,54vw);height:auto;object-fit:contain}
-    .strix-loader-line{position:relative;width:min(150px,42vw);height:4px;overflow:hidden;border-radius:99px;background:rgba(198,255,0,.16);box-shadow:0 0 16px rgba(198,255,0,.08)}
-    .strix-loader-line span{position:absolute;top:0;left:-42%;width:42%;height:100%;border-radius:inherit;background:linear-gradient(90deg,transparent,#c6ff00,#f1ffad,transparent);box-shadow:0 0 12px rgba(198,255,0,.8);animation:strixSweep 1.05s ease-in-out infinite}
-    @keyframes strixSweep{0%{transform:translateX(0)}100%{transform:translateX(340%)}}
-    .strix-loader-label{margin:5px 0 0;color:#c6ff00;font-size:13px;font-weight:750;letter-spacing:.045em;text-align:center;transition:opacity .22s ease,transform .22s ease}
-    .strix-loader-caption{margin:-13px 0 0;color:#858b7e;font-size:10px;letter-spacing:.07em;text-align:center}
-    .strix-preloader.is-welcome .strix-preloader-logo{animation:strixWelcome .65s ease both}
-    .strix-preloader.is-welcome .strix-loader-label{font-size:clamp(15px,3vw,18px);letter-spacing:.02em}
-    @keyframes strixWelcome{0%{transform:scale(.94);opacity:.65}65%{transform:scale(1.035)}100%{transform:scale(1);opacity:1}}
-    @media(prefers-reduced-motion:reduce){.strix-loader-line span{animation-duration:3s}.strix-preloader,.strix-preloader-logo,.strix-loader-label{transition:none;animation:none!important}}
+    .strix-preloader-logo{display:block;width:min(190px,48vw);height:auto;object-fit:contain}
+    .strix-loader-ring{width:42px;height:42px;border:3px solid rgba(198,255,0,.16);border-top-color:#c6ff00;border-right-color:#c6ff00;border-radius:50%;animation:strixSpin .78s linear infinite}
+    @keyframes strixSpin{to{transform:rotate(360deg)}}
+    .strix-loader-label{margin:0;color:#c6ff00;font-size:12px;font-weight:650;letter-spacing:.08em}
+    .strix-loader-caption{margin:-15px 0 0;color:#858b7e;font-size:10px;letter-spacing:.04em}
+    @media(prefers-reduced-motion:reduce){.strix-loader-ring{animation-duration:2s}.strix-preloader{transition:none}}
 
     /* HEADER */
 
@@ -189,11 +185,181 @@
     }
 
     .search-box input::placeholder { color: #858b7e; }
-    .strix-search-results{position:absolute;top:calc(100% + 9px);left:0;width:min(420px,calc(100vw - 32px));max-height:min(65vh,520px);overflow:auto;padding:7px;background:#090d09;border:1px solid rgba(198,255,0,.22);border-radius:13px;box-shadow:0 18px 50px rgba(0,0,0,.55);z-index:80}
-    .strix-search-results[hidden]{display:none}.strix-search-result{width:100%;display:flex;align-items:center;gap:11px;padding:9px;border:0;border-radius:9px;background:transparent;color:#f5f7f2;text-align:left;cursor:pointer}.strix-search-result:hover{background:rgba(198,255,0,.08)}
-    .strix-search-result img,.strix-search-result-icon{width:40px;height:40px;flex:0 0 40px;object-fit:cover;border-radius:8px;background:#151a14}.strix-search-result-icon{display:grid;place-items:center;color:#c6ff00}
-    .strix-search-result span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.strix-search-result strong{font-size:12px}.strix-search-result small{font-size:10px;color:#899187}.strix-search-result>i{color:#899187;font-size:11px}.strix-search-empty{padding:16px 12px;color:#a3aa9d;font-size:12px;text-align:center}
-    @media(max-width:700px){.search-box.is-open{position:relative;z-index:85;width:min(260px,calc(100vw - 120px));height:38px;justify-content:flex-start;padding:0 10px;background:#101510;border-color:rgba(198,255,0,.5)}.search-box.is-open input{display:block;font-size:12px}.search-box.is-open .strix-search-results{width:min(340px,calc(100vw - 32px));left:0}}
+    .search-box input[type="search"]::-webkit-search-cancel-button,
+    .search-box input[type="search"]::-webkit-search-decoration,
+    .search-box input[type="search"]::-webkit-search-results-button,
+    .search-box input[type="search"]::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+    .search-box input[type="search"]::-ms-clear { display: none; width: 0; height: 0; }
+
+    /* Buscador STRIX: un único sistema de estilos para escritorio y móvil. */
+    .search-box .search-clear {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      margin: 0 0 0 6px;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #92988c;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .search-box.has-query .search-clear { display: flex; }
+    .search-box .search-clear:hover,
+    .search-box .search-clear:focus-visible {
+      background: rgba(198,255,0,.08);
+      color: #c6ff00;
+      outline: none;
+    }
+    .search-box .search-clear i { display: block; line-height: 1; }
+
+    .strix-search-results {
+      position: absolute;
+      top: calc(100% + 9px);
+      left: 0;
+      width: min(420px, calc(100vw - 32px));
+      max-height: min(65vh, 520px);
+      overflow: auto;
+      padding: 7px;
+      background: #090d09;
+      border: 1px solid rgba(198,255,0,.22);
+      border-radius: 13px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.55);
+      z-index: 10001;
+    }
+    .strix-search-results[hidden] { display: none; }
+    .strix-search-result {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #f5f7f2;
+      text-align: left;
+      cursor: pointer;
+    }
+    .strix-search-result:hover,
+    .strix-search-result:focus-visible { background: rgba(198,255,0,.08); outline: none; }
+    .strix-search-result img,
+    .strix-search-result-icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #151a14;
+    }
+    .strix-search-result-icon { display: grid; place-items: center; color: #c6ff00; }
+    .strix-search-result span:nth-child(2) {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .strix-search-result strong { font-size: 12px; }
+    .strix-search-result small { font-size: 10px; color: #899187; }
+    .strix-search-result > i { color: #899187; font-size: 11px; }
+    .strix-search-empty { padding: 16px 12px; color: #a3aa9d; font-size: 12px; text-align: center; }
+
+    @keyframes strixSearchReveal {
+      0% {
+        opacity: .72;
+        transform: translateX(-50%) scaleX(.72);
+        box-shadow: 0 0 0 rgba(198,255,0,0);
+      }
+      65% {
+        opacity: 1;
+        transform: translateX(-50%) scaleX(1.015);
+        box-shadow: 0 0 22px rgba(198,255,0,.22);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) scaleX(1);
+        box-shadow: 0 0 0 rgba(198,255,0,0);
+      }
+    }
+
+    @media (max-width: 700px) {
+      header.search-open {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      header.search-open .brand,
+      header.search-open .profile-button,
+      header.search-open .action-button {
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
+      header.search-open .search-box.is-open {
+        position: fixed !important;
+        top: 10px !important;
+        left: 50% !important;
+        right: auto !important;
+        width: calc(100vw - 32px) !important;
+        max-width: 560px !important;
+        min-width: 0 !important;
+        height: 44px !important;
+        margin: 0 !important;
+        padding: 0 14px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 10px !important;
+        box-sizing: border-box !important;
+        z-index: 10000 !important;
+        transform: translateX(-50%) !important;
+        overflow: visible !important;
+        background: #101510 !important;
+        border: 1px solid rgba(198,255,0,.5) !important;
+        border-radius: 12px !important;
+        will-change: opacity, transform, box-shadow;
+        animation: strixSearchReveal .52s cubic-bezier(.16,1,.3,1) both;
+      }
+      header.search-open .search-box.is-open > i {
+        display: inline-block !important;
+        flex: 0 0 auto !important;
+        font-size: 15px !important;
+      }
+      header.search-open .search-box.is-open input {
+        display: block !important;
+        flex: 1 1 auto !important;
+        width: 0 !important;
+        min-width: 0 !important;
+        font-size: 13px !important;
+      }
+      /* El panel acompaña al campo expandido y aparece justo debajo. */
+      header.search-open .search-box .strix-search-results {
+        position: absolute !important;
+        top: calc(100% + 9px) !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        box-sizing: border-box !important;
+        max-height: min(65vh, 520px) !important;
+        overflow: auto !important;
+        z-index: 10001 !important;
+      }
+      /* La X solo aparece mientras el buscador está abierto. */
+      .search-box:not(.is-open) .search-clear {
+        display: none !important;
+      }
+    }
+
 
     .action-button,
     .action-button:visited,
@@ -438,7 +604,6 @@
 
     /* INVITACIÓN DE INICIO DE SESIÓN */
 
-    .login-prompt[hidden] { display:none!important; }
     .login-prompt {
       display: flex;
       align-items: center;
@@ -568,9 +733,19 @@
       background: rgba(198,255,0,.08);
     }
 
-    .login-button.google { color:#171917; background:#f6f7f5; border-color:#f6f7f5; }
-    .login-button.google:hover { background:#fff; border-color:#fff; }
-    .google-mark { width:18px; height:18px; flex:0 0 18px; }
+    .login-button.google {
+      color: #171917;
+      background: #f6f7f5;
+      border-color: #f6f7f5;
+    }
+
+    .login-button.google:hover {
+      background: #fff;
+      border-color: #fff;
+    }
+
+    .google-mark { width: 18px; height: 18px; flex: 0 0 18px; }
+
     .login-separator {
       width: 1px;
       height: 34px;
@@ -1110,7 +1285,11 @@
     /* STRIX PERFORMANCE TEST: menos trabajo de composición en escritorio */
     @media (min-width: 701px) {
       html { scroll-behavior: auto; }
-.header-light { animation: none !important; }
+      header, header.is-scrolled {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .header-light { animation: none !important; }
       .product-card { box-shadow: 0 5px 14px rgba(0,0,0,.18); transition: border-color .16s ease; }
       .product-card:hover { transform: none; box-shadow: 0 5px 14px rgba(0,0,0,.18); }
       .hero-carousel { box-shadow: none; }
@@ -1173,17 +1352,139 @@
       -webkit-backdrop-filter: none;
     }
 
-  
-    @media(max-width:700px){header.search-open .brand,header.search-open .profile-button,header.search-open .action-button{visibility:hidden!important;pointer-events:none!important}header.search-open .search-box{position:absolute!important;left:12px!important;right:12px!important;top:10px!important;width:auto!important;max-width:none!important;height:40px!important;z-index:95!important;display:flex!important;justify-content:flex-start!important;padding:0 12px!important;margin:0!important;background:#101510!important;border-color:rgba(198,255,0,.5)!important}header.search-open .search-box input{display:block!important;width:100%!important;font-size:13px!important}}
   </style>
+
+  <!-- TEMA INICIO 2028: lenguaje visual del panel de administración -->
+  <style id="strix-admin-inspired-theme">
+    :root {
+      --bg: #080a08;
+      --panel: #101410;
+      --panel-2: #151b15;
+      --line: #252d25;
+      --green: #c6ff00;
+      --white: #f5f7f2;
+      --muted: #899187;
+    }
+
+    body { background: var(--bg); }
+    /* Se conserva el fondo ilustrado original de STRIX. */
+
+    header, header.is-scrolled {
+      background: rgba(16,20,16,.96);
+      border-bottom-color: var(--line);
+      box-shadow: none;
+    }
+
+    .hero-carousel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: none;
+    }
+    .hero-slide,
+    .hero-slide:nth-child(2),
+    .hero-slide:nth-child(3) {
+      background: var(--panel);
+    }
+
+    /* Mantener la transición del banner incluso si el sistema reduce movimiento. */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-slide, .hero-slide.is-active {
+        transition-duration: .8s !important;
+        transition-delay: 0s, 0s, 0s !important;
+      }
+    }
+    .hero-arrow {
+      border-color: var(--line);
+      border-radius: 10px;
+      background: #202820;
+      color: var(--white);
+    }
+
+    .login-prompt {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: none;
+    }
+    .login-icon {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .catalog-heading { color: var(--white); }
+    .catalog-heading::before {
+      box-shadow: none;
+      border-radius: 4px;
+    }
+    .catalog-heading .heading-icon { filter: none; }
+
+    .product-card {
+      background: var(--panel);
+      border-color: var(--line);
+      border-radius: 14px;
+      box-shadow: none;
+    }
+    .product-card:hover {
+      background: #121812;
+      border-color: #354035;
+      box-shadow: none;
+    }
+    .product-cover {
+      background: var(--panel-2);
+      border-bottom-color: var(--line);
+    }
+    .product-info { background: var(--panel); }
+    .product-name { color: var(--white); }
+    .product-meta, .product-sales { color: var(--muted); }
+
+    .site-footer {
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+</style>
+
+  <style id="strix-search-motion-fix">
+    /* El buscador debe conservar su animación aunque el sistema reduzca movimiento. */
+    @media (max-width: 700px) {
+      header.search-open .search-box.is-open {
+        animation-name: strixSearchReveal !important;
+        animation-duration: .7s !important;
+        animation-timing-function: cubic-bezier(.16, 1, .3, 1) !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        animation-fill-mode: both !important;
+      }
+    }
+  
+  /* Orden visual exclusivo de inicio2028: Roblox segundo y Clash Royale / Clash of Clans antes de Arena Breakout. */
+  #games-grid > .product-card { order: 99; }
+  #games-grid > .product-card[data-product-id="free-fire"] { order: 1; }
+  #games-grid > .product-card[data-product-id="roblox"] { order: 2; }
+  #games-grid > .product-card[data-product-id="clash-royale"] { order: 3; }
+  #games-grid > .product-card[data-product-id="clash-of-clans"] { order: 4; }
+  #games-grid > .product-card[data-product-id="arena-breakout"] { order: 5; }
+  #games-grid > .product-card[data-product-id="bloodstrike"] { order: 6; }
+  #games-grid > .product-card[data-product-id="mobile-legends"] { order: 7; }
+  #games-grid > .product-card[data-product-id="valorant-points"] { order: 8; }
+  #games-grid > .product-card[data-product-id="genshin-impact"] { order: 9; }
+  #games-grid > .product-card[data-product-id="pubg-mobile"] { order: 10; }
+  #games-grid > .product-card[data-product-id="minecraft-pc"] { order: 11; }
+  #games-grid > .product-card[data-product-id="brawl-stars"] { order: 12; }
+</style>
+
 </head>
 
 <body>
   <div class="strix-preloader" id="strix-preloader" role="status" aria-live="polite" aria-label="Cargando STRIX Store">
     <img class="strix-preloader-logo" src="images/logos/strix.png" alt="STRIX">
-    <div class="strix-loader-line" aria-hidden="true"><span></span></div>
-    <p class="strix-loader-label" id="strix-loader-label">Preparando tu experiencia...</p>
-    <p class="strix-loader-caption" id="strix-loader-caption">Cargando STRIX Store</p>
+    <span class="strix-loader-ring" aria-hidden="true"></span>
+    <p class="strix-loader-label">Cargando experiencia...</p>
+    <p class="strix-loader-caption">Preparando STRIX Store</p>
   </div>
   <div class="wallpaper" aria-hidden="true"></div>
 
@@ -1202,6 +1503,7 @@
       <label class="search-box" aria-label="Buscar">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         <input type="text" id="store-search" placeholder="Buscar..." aria-label="Buscar en STRIX" autocomplete="off">
+        <button class="search-clear" type="button" aria-label="Borrar búsqueda" title="Borrar búsqueda"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </label>
 
       <a class="action-button" href="/redeem/" aria-label="Redeem">
@@ -1403,30 +1705,15 @@
   </script>
 
   <script>
-  // En la primera visita espera a que carguen la página y el catálogo; luego da la bienvenida.
+  // STRIX_PRELOADER: mostrar la pantalla de carga durante 3 segundos.
   (() => {
-    const preloader=document.getElementById('strix-preloader');if(!preloader)return;
-    const KEY='strix.device.intro.v1';
-    try{if(localStorage.getItem(KEY)==='1'){preloader.remove();return;}}catch(_){}
-    const label=document.getElementById('strix-loader-label');
-    const caption=document.getElementById('strix-loader-caption');
-    let pageReady=document.readyState==='complete',catalogReady=false,finished=false;
-    const complete=()=>{
-      if(finished||!pageReady||!catalogReady)return;
-      finished=true;preloader.classList.add('is-welcome');
-      if(label)label.textContent='¡Bienvenido a STRIX!';
-      if(caption)caption.textContent='Tu mundo gamer comienza aquí';
-      window.setTimeout(()=>{
-        preloader.classList.add('is-hidden');
-        try{localStorage.setItem(KEY,'1');}catch(_){}
-        window.setTimeout(()=>preloader.remove(),480);
-      },1700);
+    const hidePreloader = () => {
+      const preloader = document.getElementById('strix-preloader');
+      if (!preloader || preloader.classList.contains('is-hidden')) return;
+      preloader.classList.add('is-hidden');
+      window.setTimeout(() => preloader.remove(), 400);
     };
-    if(!pageReady)window.addEventListener('load',()=>{pageReady=true;complete();},{once:true});
-    window.addEventListener('strix:catalog-ready',()=>{catalogReady=true;complete();},{once:true});
-    // Respaldo para que nunca se quede bloqueada si una API externa no responde.
-    window.setTimeout(()=>{pageReady=true;catalogReady=true;complete();},9000);
-    complete();
+    window.setTimeout(hidePreloader, 3000);
   })();
   </script>
 
@@ -1472,7 +1759,49 @@
   })();
   </script>
 
-  <script src="profile-menu.js" defer></script>
-  <script src="app-optimizado.js" defer></script>
+  <script>
+  // X del buscador: limpia el texto sin cerrar el buscador.
+  (() => {
+    const box=document.querySelector('.search-box');
+    const input=document.getElementById('store-search');
+    const clear=box?.querySelector('.search-clear');
+    if(!box||!input||!clear)return;
+    const sync=()=>box.classList.toggle('has-query',input.value.length>0);
+    input.addEventListener('input',sync);
+    clear.addEventListener('click',event=>{
+      event.preventDefault();event.stopPropagation();
+      input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();
+    });
+    sync();
+  })();
+  </script>
+
+  <script src="app-optimizado.js?v=20261216-catalog-search-fix" defer></script>
+
+
+<style>
+#strix-install-cta{position:fixed;right:18px;bottom:18px;z-index:8000;display:none;align-items:center;gap:9px;padding:12px 16px;border:1px solid #c6ff0088;border-radius:999px;background:#11170b;color:#c6ff00;font-weight:800;font-size:12px;box-shadow:0 8px 30px #0009;cursor:pointer}
+#strix-connection-status{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9998;background:#351b1b;color:#ffdede;border:1px solid #8e4141;padding:10px 16px;border-radius:12px;font:700 12px Inter,system-ui,sans-serif;display:none}
+@media(max-width:600px){#strix-install-cta{right:12px;bottom:12px;padding:11px 13px}}
+</style>
+<div id="strix-connection-status">Sin conexión a Internet. STRIX necesita conexión para funcionar.</div>
+<button id="strix-install-cta" type="button">⇩ Instalar STRIX</button>
+<script>
+(()=>{
+ let installPrompt=null;
+ const installButton=document.getElementById('strix-install-cta');
+ const status=document.getElementById('strix-connection-status');
+ const sync=()=>{status.style.display=navigator.onLine?'none':'block';};
+ window.addEventListener('online',sync);window.addEventListener('offline',sync);sync();
+ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(e=>console.warn('[STRIX SW]',e)));
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.style.display='inline-flex';});
+ installButton.addEventListener('click',async()=>{
+  if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.style.display='none';return;}
+  alert('En iPhone/iPad: abre STRIX en Safari, pulsa Compartir y elige “Añadir a pantalla de inicio”. En PC o Android, utiliza “Instalar aplicación” desde el menú del navegador.');
+ });
+ window.addEventListener('appinstalled',()=>{installButton.style.display='none';});
+})();
+</script>
+
 </body>
 </html>
