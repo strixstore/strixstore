@@ -1,0 +1,20 @@
+{
+  "id": "/inicio2028.html",
+  "name": "STRIX Store",
+  "short_name": "STRIX",
+  "description": "Tienda oficial STRIX",
+  "start_url": "/inicio2028.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050605",
+  "theme_color": "#080a08",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
