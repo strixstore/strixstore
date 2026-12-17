@@ -494,6 +494,7 @@ function productModal(p={}){
  <div class="field full"><label>Descripción</label><textarea name="description">${esc(p.description||'')}</textarea></div>
  <div class="field full package-editor"><div class="package-editor-heading"><div><strong>Paquetes del producto</strong><small class="muted">Añade, modifica o desactiva los paquetes sin escribir código.</small></div><button type="button" class="btn small" onclick="addPackageRow()">+ Añadir paquete</button></div><div id="packageEditorList"></div></div>
  ${selectField('Producto visible','active', [['true','Sí'],['false','No']],String(p.active!==false))}
+ ${selectField('Mostrar disponibilidad / stock','showStock',[['true','Sí'],['false','No']],String(p.showStock!==false))}
  ${selectField('Producto agotado','soldOut',[['false','No'],['true','Sí']],String(!!p.soldOut))}
  ${selectField('Popular','popular',[['true','Sí'],['false','No']],String(!!p.popular))}
  ${selectField('En mantenimiento','maintenance',[['true','Sí'],['false','No']],String(!!p.maintenance))}
@@ -505,7 +506,7 @@ async function editProduct(id){const p=arrayFrom(await api('/api/admin/catalogo'
 async function saveProduct(oldId){
  const f=$('productForm');const v=formData(f);
  try{
-  v.soldOut=v.soldOut==='true';v.active=v.active==='true';v.popular=v.popular==='true';v.maintenance=v.maintenance==='true';
+  v.showStock=v.showStock!=='false';v.soldOut=v.soldOut==='true';v.active=v.active==='true';v.popular=v.popular==='true';v.maintenance=v.maintenance==='true';
   v.pointsPer100Bs=v.pointsPer100Bs===''?null:Number(v.pointsPer100Bs);
   v.packages=[...document.querySelectorAll('#packageEditorList .package-editor-row')].map((row,index)=>{
    const name=row.querySelector('.pkg-name').value.trim();
