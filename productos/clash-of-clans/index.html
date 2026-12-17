@@ -1111,7 +1111,7 @@ $('apply-coupon').onclick=async()=>{const code=$('coupon-code').value.trim().toU
 function openModal(id){if(id==='payment-modal'){$('payment-modal').querySelector('.payment-modal').classList.remove('is-success');$('payment-success').hidden=true;$('payment-error').hidden=true;$('payment-progress').hidden=true;$('payment-form').hidden=false}$(id).classList.add('open');document.body.classList.add('modal-open')}
 function closeModal(id){$(id).classList.remove('open');if(!document.querySelector('.modal-backdrop.open'))document.body.classList.remove('modal-open')}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
-function checkout(){if(!$('contact-phone').reportValidity())return;alert('La compra de este juego aún no está habilitada en el servidor.');return;if(!available(selected)||quantity>maxQty()){$('delivery-email-status').textContent='Selecciona primero el paquete de Gemas que deseas comprar.';$('delivery-email-status').classList.add('is-invalid');return}const email=$('delivery-email');if(!validateDeliveryEmail()){email.reportValidity();email.focus();return}$('payment-error').hidden=true;$('payment-error').textContent='';openModal('payment-modal')}
+function checkout(){if(!$('contact-phone').reportValidity())return;if(!available(selected)||quantity>maxQty()){$('delivery-email-status').textContent='Selecciona primero el paquete de Gemas que deseas comprar.';$('delivery-email-status').classList.add('is-invalid');return}const email=$('delivery-email');if(!validateDeliveryEmail()){email.reportValidity();email.focus();return}$('payment-error').hidden=true;$('payment-error').textContent='';openModal('payment-modal')}
 $('checkout-btn').onclick=checkout;$('mobile-checkout').onclick=checkout;$('qty-minus').onclick=()=>setQuantity(quantity-1);$('qty-plus').onclick=()=>setQuantity(quantity+1);$('mobile-qty-minus').onclick=()=>setQuantity(quantity-1);$('mobile-qty-plus').onclick=()=>setQuantity(quantity+1);$('hide-mobile-buy').onclick=()=>{mobileBarDismissed=true;$('mobile-buy-bar').classList.remove('visible')};
 $('payment-proof').addEventListener('change',e=>{const file=e.target.files?.[0],box=$('proof-preview');box.innerHTML='';if(!file){box.innerHTML='<i class="fa-regular fa-image"></i><span>La vista previa del comprobante aparecerá aquí</span>';return}if(!file.type.startsWith('image/')){box.textContent='Selecciona un archivo de imagen.';return}const img=document.createElement('img');img.alt='Vista previa del comprobante';img.src=URL.createObjectURL(file);box.append(img)});
 
@@ -1148,7 +1148,7 @@ async function waitForPaymentOrManualReview(fd,token){
 }
 
 
-$('payment-form').onsubmit=async e=>{e.preventDefault();return;
+$('payment-form').onsubmit=async e=>{e.preventDefault();
  e.preventDefault();if(!e.target.reportValidity()||!selected)return;
  const deliveryEmail=$('delivery-email').value.trim();if(!validateDeliveryEmail()){closeModal('payment-modal');$('delivery-email').reportValidity();return}
  const submit=e.target.querySelector('[type="submit"]');if(submit){submit.disabled=true;submit.textContent='Verificando pago'}
