@@ -456,12 +456,15 @@ async function deleteProduct(id){
 /* MANTENIMIENTO */
 async function games(){
  const d=await load('/api/admin/games-status','games'),list=arrayFrom(d,'games');
- const rows=list.map(g=>`<tr><td><strong>${esc(g.name)}</strong></td><td>${esc(g.gameId)}</td><td>${pill(g.maintenance?'En mantenimiento':'Disponible')}</td><td><button class="btn small ${g.maintenance?'':'secondary'}" onclick="setMaintenance('${esc(g.gameId)}',${!g.maintenance})">${g.maintenance?'Desactivar mantenimiento':'Activar mantenimiento'}</button></td></tr>`);
- $('content').innerHTML=pageHead('Mantenimiento','Controla la disponibilidad de cada juego y servicio')+
- `<div class="panel"><div class="notice">Este apartado actualiza el estado de juegos en el backend. El servidor también sincroniza el estado de mantenimiento con el producto que tenga el mismo productId.</div>${table(['Juego','ID','Estado','Acción'],rows)}</div>`;
+ const rows=list.map(g=>`<tr><td><strong>${esc(g.name)}</strong></td><td>${esc(g.gameId)}</td><td>${pill(g.maintenance?'En mantenimiento':'Disponible')}</td><td><textarea id="maintenance-message-${esc(g.gameId)}" rows="3" maxlength="500" style="min-width:250px;min-height:72px">${esc(g.maintenanceMessage||'Estamos realizando tareas de mantenimiento. Volveremos pronto.')}</textarea><button class="btn small secondary" style="margin-top:6px" onclick="saveMaintenanceMessage('${esc(g.gameId)}',${!!g.maintenance})">Guardar mensaje</button></td><td><button class="btn small ${g.maintenance?'':'secondary'}" onclick="setMaintenance('${esc(g.gameId)}',${!g.maintenance})">${g.maintenance?'Desactivar mantenimiento':'Activar mantenimiento'}</button></td></tr>`);
+ $('content').innerHTML=pageHead('Mantenimiento','Activa o desactiva cada juego por separado')+`<div class="panel"><div class="notice">Cada juego tiene su propio interruptor. El mensaje personalizado solo se muestra cuando ese juego está en mantenimiento. El servidor también bloquea UID, pedidos y pagos mientras esté activo.</div>${table(['Juego','ID','Estado','Mensaje para clientes','Acción'],rows)}</div>`;
 }
 async function setMaintenance(id,value){
- try{await api('/api/admin/games-status/'+encodeURIComponent(id),'PUT',{maintenance:value});toast('Estado actualizado.');cache={};games()}
+ try{const message=$('maintenance-message-'+id)?.value||'Estamos realizando tareas de mantenimiento. Volveremos pronto.';await api('/api/admin/games-status/'+encodeURIComponent(id),'PUT',{maintenance:value,maintenanceMessage:message});toast(value?'Mantenimiento activado.':'Juego habilitado.');cache={};games()}
+ catch(e){toast(e.message,'error')}
+}
+async function saveMaintenanceMessage(id,maintenance){
+ try{const message=$('maintenance-message-'+id)?.value||'Estamos realizando tareas de mantenimiento. Volveremos pronto.';await api('/api/admin/games-status/'+encodeURIComponent(id),'PUT',{maintenance,maintenanceMessage:message});toast('Mensaje de mantenimiento guardado.');cache={};games()}
  catch(e){toast(e.message,'error')}
 }
 
