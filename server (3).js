@@ -1576,6 +1576,529 @@ async function initializeDatabase() {
   const initialPackages={
     'free-fire':[['ff-110','110 Diamantes',925],['ff-220','220 Diamantes',1850],['ff-341','341 Diamantes',2780],['ff-572','572 Diamantes',4500],['ff-1166','1.166 Diamantes',8600],['ff-2398','2.398 Diamantes',17000],['ff-6160','6.160 Diamantes',43200],['ff-12320','12.320 Diamantes',86500],['ff-weekly-basic','Semanal básica',698],['ff-weekly-card','Tarjeta semanal',2099],['ff-monthly-card','Tarjeta mensual',9800],['ff-booyah-pass','Pase Booyah',2700]],
     roblox:[['rbx-50','50 Robux',25],['rbx-100','100 Robux',45],['rbx-275','275 Robux',110],['rbx-360','360 Robux',140],['rbx-550','550 Robux',210],['rbx-1000','1.000 Robux',370]]
+    ,playstation:[['psn-1','PSN Card 1  };
+  for(const [productId,packages] of Object.entries(initialPackages)){
+    for(const [packageId,name,priceBs] of packages){
+      await Product.updateOne(
+        {productId,'packages.packageId':{$ne:packageId}},
+        {$push:{packages:{packageId,name,priceBs,active:true}}}
+      );
+    }
+  }
+  if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+    let admin = await UserAuth.findOne({ email: ADMIN_EMAIL }).select('+passwordHash +password');
+    if (!admin) {
+      admin = await UserAuth.create({ nombre: 'STRIX Admin', email: ADMIN_EMAIL, passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 12), role: 'admin' });
+      console.log('[Admin] Usuario administrador inicial creado.');
+    } else if (admin.role !== 'admin') {
+      admin.role = 'admin';
+      await admin.save();
+      console.log('[Admin] Rol de administrador asignado a ADMIN_EMAIL.');
+    }
+  } else {
+    console.warn('[Admin] ADMIN_EMAIL / ADMIN_PASSWORD no configurados: crea/promueve el administrador antes de usar el panel.');
+  }
+  console.log('✅ STRIX Store: colecciones inicializadas.');
+}
+
+// -----------------------------------------------------------------------------
+// ERRORES
+// -----------------------------------------------------------------------------
+app.use((req, res) => res.status(404).json({ success: false, error: 'Ruta no encontrada.' }));
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (err instanceof multer.MulterError) return res.status(400).json({ success: false, error: 'Archivo demasiado grande o inválido.' });
+  if (err.message?.includes('CORS')) return res.status(403).json({ success: false, error: 'Origen no autorizado.' });
+  console.error('[API Error]', err.stack || err.message);
+  res.status(500).json({ success: false, error: 'Error interno del servidor.' });
+});
+
+// Render: iniciar el servidor solo cuando MongoDB haya conectado correctamente.
+mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 15000 })
+  .then(async () => {
+    console.log('✅ Conectado a MongoDB Atlas.');
+    await initializeDatabase();
+    app.listen(PORT, () => console.log(`🚀 STRIX Store API activo en el puerto ${PORT}.`));
+  })
+  .catch(err => {
+    console.error('❌ No se pudo conectar a MongoDB:', err.message);
+    process.exit(1);
+  });
+
+// Limpieza diaria de chats de invitados inactivos por 90 días.
+setInterval(async () => {
+  try {
+    const expiration = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+    await SupportChat.deleteMany({ lastActivity: { $lt: expiration } });
+  } catch (err) { console.error('[Chat cleanup]', err.message); }
+}, 24 * 60 * 60 * 1000).unref();
+
+module.exports = app;
+,1648.08],['psn-2','PSN Card 2  };
+  for(const [productId,packages] of Object.entries(initialPackages)){
+    for(const [packageId,name,priceBs] of packages){
+      await Product.updateOne(
+        {productId,'packages.packageId':{$ne:packageId}},
+        {$push:{packages:{packageId,name,priceBs,active:true}}}
+      );
+    }
+  }
+  if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+    let admin = await UserAuth.findOne({ email: ADMIN_EMAIL }).select('+passwordHash +password');
+    if (!admin) {
+      admin = await UserAuth.create({ nombre: 'STRIX Admin', email: ADMIN_EMAIL, passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 12), role: 'admin' });
+      console.log('[Admin] Usuario administrador inicial creado.');
+    } else if (admin.role !== 'admin') {
+      admin.role = 'admin';
+      await admin.save();
+      console.log('[Admin] Rol de administrador asignado a ADMIN_EMAIL.');
+    }
+  } else {
+    console.warn('[Admin] ADMIN_EMAIL / ADMIN_PASSWORD no configurados: crea/promueve el administrador antes de usar el panel.');
+  }
+  console.log('✅ STRIX Store: colecciones inicializadas.');
+}
+
+// -----------------------------------------------------------------------------
+// ERRORES
+// -----------------------------------------------------------------------------
+app.use((req, res) => res.status(404).json({ success: false, error: 'Ruta no encontrada.' }));
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (err instanceof multer.MulterError) return res.status(400).json({ success: false, error: 'Archivo demasiado grande o inválido.' });
+  if (err.message?.includes('CORS')) return res.status(403).json({ success: false, error: 'Origen no autorizado.' });
+  console.error('[API Error]', err.stack || err.message);
+  res.status(500).json({ success: false, error: 'Error interno del servidor.' });
+});
+
+// Render: iniciar el servidor solo cuando MongoDB haya conectado correctamente.
+mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 15000 })
+  .then(async () => {
+    console.log('✅ Conectado a MongoDB Atlas.');
+    await initializeDatabase();
+    app.listen(PORT, () => console.log(`🚀 STRIX Store API activo en el puerto ${PORT}.`));
+  })
+  .catch(err => {
+    console.error('❌ No se pudo conectar a MongoDB:', err.message);
+    process.exit(1);
+  });
+
+// Limpieza diaria de chats de invitados inactivos por 90 días.
+setInterval(async () => {
+  try {
+    const expiration = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+    await SupportChat.deleteMany({ lastActivity: { $lt: expiration } });
+  } catch (err) { console.error('[Chat cleanup]', err.message); }
+}, 24 * 60 * 60 * 1000).unref();
+
+module.exports = app;
+,2943.00],['psn-5','PSN Card 5  };
+  for(const [productId,packages] of Object.entries(initialPackages)){
+    for(const [packageId,name,priceBs] of packages){
+      await Product.updateOne(
+        {productId,'packages.packageId':{$ne:packageId}},
+        {$push:{packages:{packageId,name,priceBs,active:true}}}
+      );
+    }
+  }
+  if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+    let admin = await UserAuth.findOne({ email: ADMIN_EMAIL }).select('+passwordHash +password');
+    if (!admin) {
+      admin = await UserAuth.create({ nombre: 'STRIX Admin', email: ADMIN_EMAIL, passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 12), role: 'admin' });
+      console.log('[Admin] Usuario administrador inicial creado.');
+    } else if (admin.role !== 'admin') {
+      admin.role = 'admin';
+      await admin.save();
+      console.log('[Admin] Rol de administrador asignado a ADMIN_EMAIL.');
+    }
+  } else {
+    console.warn('[Admin] ADMIN_EMAIL / ADMIN_PASSWORD no configurados: crea/promueve el administrador antes de usar el panel.');
+  }
+  console.log('✅ STRIX Store: colecciones inicializadas.');
+}
+
+// -----------------------------------------------------------------------------
+// ERRORES
+// -----------------------------------------------------------------------------
+app.use((req, res) => res.status(404).json({ success: false, error: 'Ruta no encontrada.' }));
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (err instanceof multer.MulterError) return res.status(400).json({ success: false, error: 'Archivo demasiado grande o inválido.' });
+  if (err.message?.includes('CORS')) return res.status(403).json({ success: false, error: 'Origen no autorizado.' });
+  console.error('[API Error]', err.stack || err.message);
+  res.status(500).json({ success: false, error: 'Error interno del servidor.' });
+});
+
+// Render: iniciar el servidor solo cuando MongoDB haya conectado correctamente.
+mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 15000 })
+  .then(async () => {
+    console.log('✅ Conectado a MongoDB Atlas.');
+    await initializeDatabase();
+    app.listen(PORT, () => console.log(`🚀 STRIX Store API activo en el puerto ${PORT}.`));
+  })
+  .catch(err => {
+    console.error('❌ No se pudo conectar a MongoDB:', err.message);
+    process.exit(1);
+  });
+
+// Limpieza diaria de chats de invitados inactivos por 90 días.
+setInterval(async () => {
+  try {
+    const expiration = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+    await SupportChat.deleteMany({ lastActivity: { $lt: expiration } });
+  } catch (err) { console.error('[Chat cleanup]', err.message); }
+}, 24 * 60 * 60 * 1000).unref();
+
+module.exports = app;
+,7946.64],['psn-10','PSN Card 10  };
+  for(const [productId,packages] of Object.entries(initialPackages)){
+    for(const [packageId,name,priceBs] of packages){
+      await Product.updateOne(
+        {productId,'packages.packageId':{$ne:packageId}},
+        {$push:{packages:{packageId,name,priceBs,active:true}}}
+      );
+    }
+  }
+  if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+    let admin = await UserAuth.findOne({ email: ADMIN_EMAIL }).select('+passwordHash +password');
+    if (!admin) {
+      admin = await UserAuth.create({ nombre: 'STRIX Admin', email: ADMIN_EMAIL, passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 12), role: 'admin' });
+      console.log('[Admin] Usuario administrador inicial creado.');
+    } else if (admin.role !== 'admin') {
+      admin.role = 'admin';
+      await admin.save();
+      console.log('[Admin] Rol de administrador asignado a ADMIN_EMAIL.');
+    }
+  } else {
+    console.warn('[Admin] ADMIN_EMAIL / ADMIN_PASSWORD no configurados: crea/promueve el administrador antes de usar el panel.');
+  }
+  console.log('✅ STRIX Store: colecciones inicializadas.');
+}
+
+// -----------------------------------------------------------------------------
+// ERRORES
+// -----------------------------------------------------------------------------
+app.use((req, res) => res.status(404).json({ success: false, error: 'Ruta no encontrada.' }));
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (err instanceof multer.MulterError) return res.status(400).json({ success: false, error: 'Archivo demasiado grande o inválido.' });
+  if (err.message?.includes('CORS')) return res.status(403).json({ success: false, error: 'Origen no autorizado.' });
+  console.error('[API Error]', err.stack || err.message);
+  res.status(500).json({ success: false, error: 'Error interno del servidor.' });
+});
+
+// Render: iniciar el servidor solo cuando MongoDB haya conectado correctamente.
+mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 15000 })
+  .then(async () => {
+    console.log('✅ Conectado a MongoDB Atlas.');
+    await initializeDatabase();
+    app.listen(PORT, () => console.log(`🚀 STRIX Store API activo en el puerto ${PORT}.`));
+  })
+  .catch(err => {
+    console.error('❌ No se pudo conectar a MongoDB:', err.message);
+    process.exit(1);
+  });
+
+// Limpieza diaria de chats de invitados inactivos por 90 días.
+setInterval(async () => {
+  try {
+    const expiration = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+    await SupportChat.deleteMany({ lastActivity: { $lt: expiration } });
+  } catch (err) { console.error('[Chat cleanup]', err.message); }
+}, 24 * 60 * 60 * 1000).unref();
+
+module.exports = app;
+,12949.20],['psn-20','PSN Card 20  };
+  for(const [productId,packages] of Object.entries(initialPackages)){
+    for(const [packageId,name,priceBs] of packages){
+      await Product.updateOne(
+        {productId,'packages.packageId':{$ne:packageId}},
+        {$push:{packages:{packageId,name,priceBs,active:true}}}
+      );
+    }
+  }
+  if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+    let admin = await UserAuth.findOne({ email: ADMIN_EMAIL }).select('+passwordHash +password');
+    if (!admin) {
+      admin = await UserAuth.create({ nombre: 'STRIX Admin', email: ADMIN_EMAIL, passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 12), role: 'admin' });
+      console.log('[Admin] Usuario administrador inicial creado.');
+    } else if (admin.role !== 'admin') {
+      admin.role = 'admin';
+      await admin.save();
+      console.log('[Admin] Rol de administrador asignado a ADMIN_EMAIL.');
+    }
+  } else {
+    console.warn('[Admin] ADMIN_EMAIL / ADMIN_PASSWORD no configurados: crea/promueve el administrador antes de usar el panel.');
+  }
+  console.log('✅ STRIX Store: colecciones inicializadas.');
+}
+
+// -----------------------------------------------------------------------------
+// ERRORES
+// -----------------------------------------------------------------------------
+app.use((req, res) => res.status(404).json({ success: false, error: 'Ruta no encontrada.' }));
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (err instanceof multer.MulterError) return res.status(400).json({ success: false, error: 'Archivo demasiado grande o inválido.' });
+  if (err.message?.includes('CORS')) return res.status(403).json({ success: false, error: 'Origen no autorizado.' });
+  console.error('[API Error]', err.stack || err.message);
+  res.status(500).json({ success: false, error: 'Error interno del servidor.' });
+});
+
+// Render: iniciar el servidor solo cuando MongoDB haya conectado correctamente.
+mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 15000 })
+  .then(async () => {
+    console.log('✅ Conectado a MongoDB Atlas.');
+    await initializeDatabase();
+    app.listen(PORT, () => console.log(`🚀 STRIX Store API activo en el puerto ${PORT}.`));
+  })
+  .catch(err => {
+    console.error('❌ No se pudo conectar a MongoDB:', err.message);
+    process.exit(1);
+  });
+
+// Limpieza diaria de chats de invitados inactivos por 90 días.
+setInterval(async () => {
+  try {
+    const expiration = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+    await SupportChat.deleteMany({ lastActivity: { $lt: expiration } });
+  } catch (err) { console.error('[Chat cleanup]', err.message); }
+}, 24 * 60 * 60 * 1000).unref();
+
+module.exports = app;
+,24599.12],['psn-25','PSN Card 25  };
+  for(const [productId,packages] of Object.entries(initialPackages)){
+    for(const [packageId,name,priceBs] of packages){
+      await Product.updateOne(
+        {productId,'packages.packageId':{$ne:packageId}},
+        {$push:{packages:{packageId,name,priceBs,active:true}}}
+      );
+    }
+  }
+  if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+    let admin = await UserAuth.findOne({ email: ADMIN_EMAIL }).select('+passwordHash +password');
+    if (!admin) {
+      admin = await UserAuth.create({ nombre: 'STRIX Admin', email: ADMIN_EMAIL, passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 12), role: 'admin' });
+      console.log('[Admin] Usuario administrador inicial creado.');
+    } else if (admin.role !== 'admin') {
+      admin.role = 'admin';
+      await admin.save();
+      console.log('[Admin] Rol de administrador asignado a ADMIN_EMAIL.');
+    }
+  } else {
+    console.warn('[Admin] ADMIN_EMAIL / ADMIN_PASSWORD no configurados: crea/promueve el administrador antes de usar el panel.');
+  }
+  console.log('✅ STRIX Store: colecciones inicializadas.');
+}
+
+// -----------------------------------------------------------------------------
+// ERRORES
+// -----------------------------------------------------------------------------
+app.use((req, res) => res.status(404).json({ success: false, error: 'Ruta no encontrada.' }));
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (err instanceof multer.MulterError) return res.status(400).json({ success: false, error: 'Archivo demasiado grande o inválido.' });
+  if (err.message?.includes('CORS')) return res.status(403).json({ success: false, error: 'Origen no autorizado.' });
+  console.error('[API Error]', err.stack || err.message);
+  res.status(500).json({ success: false, error: 'Error interno del servidor.' });
+});
+
+// Render: iniciar el servidor solo cuando MongoDB haya conectado correctamente.
+mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 15000 })
+  .then(async () => {
+    console.log('✅ Conectado a MongoDB Atlas.');
+    await initializeDatabase();
+    app.listen(PORT, () => console.log(`🚀 STRIX Store API activo en el puerto ${PORT}.`));
+  })
+  .catch(err => {
+    console.error('❌ No se pudo conectar a MongoDB:', err.message);
+    process.exit(1);
+  });
+
+// Limpieza diaria de chats de invitados inactivos por 90 días.
+setInterval(async () => {
+  try {
+    const expiration = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+    await SupportChat.deleteMany({ lastActivity: { $lt: expiration } });
+  } catch (err) { console.error('[Chat cleanup]', err.message); }
+}, 24 * 60 * 60 * 1000).unref();
+
+module.exports = app;
+,29235.52],['psn-50','PSN Card 50  };
+  for(const [productId,packages] of Object.entries(initialPackages)){
+    for(const [packageId,name,priceBs] of packages){
+      await Product.updateOne(
+        {productId,'packages.packageId':{$ne:packageId}},
+        {$push:{packages:{packageId,name,priceBs,active:true}}}
+      );
+    }
+  }
+  if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+    let admin = await UserAuth.findOne({ email: ADMIN_EMAIL }).select('+passwordHash +password');
+    if (!admin) {
+      admin = await UserAuth.create({ nombre: 'STRIX Admin', email: ADMIN_EMAIL, passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 12), role: 'admin' });
+      console.log('[Admin] Usuario administrador inicial creado.');
+    } else if (admin.role !== 'admin') {
+      admin.role = 'admin';
+      await admin.save();
+      console.log('[Admin] Rol de administrador asignado a ADMIN_EMAIL.');
+    }
+  } else {
+    console.warn('[Admin] ADMIN_EMAIL / ADMIN_PASSWORD no configurados: crea/promueve el administrador antes de usar el panel.');
+  }
+  console.log('✅ STRIX Store: colecciones inicializadas.');
+}
+
+// -----------------------------------------------------------------------------
+// ERRORES
+// -----------------------------------------------------------------------------
+app.use((req, res) => res.status(404).json({ success: false, error: 'Ruta no encontrada.' }));
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (err instanceof multer.MulterError) return res.status(400).json({ success: false, error: 'Archivo demasiado grande o inválido.' });
+  if (err.message?.includes('CORS')) return res.status(403).json({ success: false, error: 'Origen no autorizado.' });
+  console.error('[API Error]', err.stack || err.message);
+  res.status(500).json({ success: false, error: 'Error interno del servidor.' });
+});
+
+// Render: iniciar el servidor solo cuando MongoDB haya conectado correctamente.
+mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 15000 })
+  .then(async () => {
+    console.log('✅ Conectado a MongoDB Atlas.');
+    await initializeDatabase();
+    app.listen(PORT, () => console.log(`🚀 STRIX Store API activo en el puerto ${PORT}.`));
+  })
+  .catch(err => {
+    console.error('❌ No se pudo conectar a MongoDB:', err.message);
+    process.exit(1);
+  });
+
+// Limpieza diaria de chats de invitados inactivos por 90 días.
+setInterval(async () => {
+  try {
+    const expiration = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+    await SupportChat.deleteMany({ lastActivity: { $lt: expiration } });
+  } catch (err) { console.error('[Chat cleanup]', err.message); }
+}, 24 * 60 * 60 * 1000).unref();
+
+module.exports = app;
+,57257.70],['psn-75','PSN Card 75  };
+  for(const [productId,packages] of Object.entries(initialPackages)){
+    for(const [packageId,name,priceBs] of packages){
+      await Product.updateOne(
+        {productId,'packages.packageId':{$ne:packageId}},
+        {$push:{packages:{packageId,name,priceBs,active:true}}}
+      );
+    }
+  }
+  if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+    let admin = await UserAuth.findOne({ email: ADMIN_EMAIL }).select('+passwordHash +password');
+    if (!admin) {
+      admin = await UserAuth.create({ nombre: 'STRIX Admin', email: ADMIN_EMAIL, passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 12), role: 'admin' });
+      console.log('[Admin] Usuario administrador inicial creado.');
+    } else if (admin.role !== 'admin') {
+      admin.role = 'admin';
+      await admin.save();
+      console.log('[Admin] Rol de administrador asignado a ADMIN_EMAIL.');
+    }
+  } else {
+    console.warn('[Admin] ADMIN_EMAIL / ADMIN_PASSWORD no configurados: crea/promueve el administrador antes de usar el panel.');
+  }
+  console.log('✅ STRIX Store: colecciones inicializadas.');
+}
+
+// -----------------------------------------------------------------------------
+// ERRORES
+// -----------------------------------------------------------------------------
+app.use((req, res) => res.status(404).json({ success: false, error: 'Ruta no encontrada.' }));
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (err instanceof multer.MulterError) return res.status(400).json({ success: false, error: 'Archivo demasiado grande o inválido.' });
+  if (err.message?.includes('CORS')) return res.status(403).json({ success: false, error: 'Origen no autorizado.' });
+  console.error('[API Error]', err.stack || err.message);
+  res.status(500).json({ success: false, error: 'Error interno del servidor.' });
+});
+
+// Render: iniciar el servidor solo cuando MongoDB haya conectado correctamente.
+mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 15000 })
+  .then(async () => {
+    console.log('✅ Conectado a MongoDB Atlas.');
+    await initializeDatabase();
+    app.listen(PORT, () => console.log(`🚀 STRIX Store API activo en el puerto ${PORT}.`));
+  })
+  .catch(err => {
+    console.error('❌ No se pudo conectar a MongoDB:', err.message);
+    process.exit(1);
+  });
+
+// Limpieza diaria de chats de invitados inactivos por 90 días.
+setInterval(async () => {
+  try {
+    const expiration = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+    await SupportChat.deleteMany({ lastActivity: { $lt: expiration } });
+  } catch (err) { console.error('[Chat cleanup]', err.message); }
+}, 24 * 60 * 60 * 1000).unref();
+
+module.exports = app;
+,85325.20],['psn-100','PSN Card 100  };
+  for(const [productId,packages] of Object.entries(initialPackages)){
+    for(const [packageId,name,priceBs] of packages){
+      await Product.updateOne(
+        {productId,'packages.packageId':{$ne:packageId}},
+        {$push:{packages:{packageId,name,priceBs,active:true}}}
+      );
+    }
+  }
+  if (ADMIN_EMAIL && ADMIN_PASSWORD) {
+    let admin = await UserAuth.findOne({ email: ADMIN_EMAIL }).select('+passwordHash +password');
+    if (!admin) {
+      admin = await UserAuth.create({ nombre: 'STRIX Admin', email: ADMIN_EMAIL, passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 12), role: 'admin' });
+      console.log('[Admin] Usuario administrador inicial creado.');
+    } else if (admin.role !== 'admin') {
+      admin.role = 'admin';
+      await admin.save();
+      console.log('[Admin] Rol de administrador asignado a ADMIN_EMAIL.');
+    }
+  } else {
+    console.warn('[Admin] ADMIN_EMAIL / ADMIN_PASSWORD no configurados: crea/promueve el administrador antes de usar el panel.');
+  }
+  console.log('✅ STRIX Store: colecciones inicializadas.');
+}
+
+// -----------------------------------------------------------------------------
+// ERRORES
+// -----------------------------------------------------------------------------
+app.use((req, res) => res.status(404).json({ success: false, error: 'Ruta no encontrada.' }));
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  if (err instanceof multer.MulterError) return res.status(400).json({ success: false, error: 'Archivo demasiado grande o inválido.' });
+  if (err.message?.includes('CORS')) return res.status(403).json({ success: false, error: 'Origen no autorizado.' });
+  console.error('[API Error]', err.stack || err.message);
+  res.status(500).json({ success: false, error: 'Error interno del servidor.' });
+});
+
+// Render: iniciar el servidor solo cuando MongoDB haya conectado correctamente.
+mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 15000 })
+  .then(async () => {
+    console.log('✅ Conectado a MongoDB Atlas.');
+    await initializeDatabase();
+    app.listen(PORT, () => console.log(`🚀 STRIX Store API activo en el puerto ${PORT}.`));
+  })
+  .catch(err => {
+    console.error('❌ No se pudo conectar a MongoDB:', err.message);
+    process.exit(1);
+  });
+
+// Limpieza diaria de chats de invitados inactivos por 90 días.
+setInterval(async () => {
+  try {
+    const expiration = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+    await SupportChat.deleteMany({ lastActivity: { $lt: expiration } });
+  } catch (err) { console.error('[Chat cleanup]', err.message); }
+}, 24 * 60 * 60 * 1000).unref();
+
+module.exports = app;
+,114515.40]]
   };
   for(const [productId,packages] of Object.entries(initialPackages)){
     for(const [packageId,name,priceBs] of packages){
