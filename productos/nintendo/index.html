@@ -1291,7 +1291,7 @@ renderInitialProducts();window.addEventListener('pageshow',ensureInitialProducts
 (()=>{const header=document.querySelector('header'),update=()=>header?.classList.toggle('is-scrolled',window.scrollY>24);update();window.addEventListener('scroll',update,{passive:true})})();
 function initHeaderLight(){const track=document.querySelector('.header-light-track'),light=document.querySelector('.header-light');if(!track||!light||typeof light.animate!=='function')return;let animation,timer;const start=()=>{if(animation)animation.cancel();const w=track.getBoundingClientRect().width,b=light.getBoundingClientRect().width||320;if(!w)return;animation=light.animate([{transform:'translate3d('+(-b)+'px,0,0)',opacity:0,offset:0},{transform:'translate3d('+(-b*.62)+'px,0,0)',opacity:.95,offset:.075},{transform:'translate3d('+(w-b*.38)+'px,0,0)',opacity:1,offset:.91},{transform:'translate3d('+w+'px,0,0)',opacity:0,offset:1}],{duration:4600,iterations:Infinity,easing:'linear'})};start();window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(start,140)},{passive:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHeaderLight,{once:true});else initHeaderLight();
-</script><script src="../../profile-menu.js" defer></script><script src="../../nintendo-header-search.js?v=20261218" defer></script><script>
+</script><script src="../../profile-menu.js" defer></script><script src="../../freefire-header-search.js?v=20261218" defer></script><script>
 (async()=>{
  const productId="nintendo",label="Nintendo Gift Cards",API='https://jxseph-backend.onrender.com';
  try{
