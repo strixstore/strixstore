@@ -1138,7 +1138,7 @@ function showManualReview(orderId,order={}){
  root.innerHTML='<div class="success-check"><i class="fa-solid fa-check"></i></div><h2>Revisión manual</h2><p class="success-time">No se ha podido validar el pago automáticamente. Nuestro equipo revisará tu comprobante lo antes posible.</p><p class="success-time">Puedes consultar el estado de tu pedido desde tu cuenta si iniciaste sesión.</p><div class="success-details manual-details" style="display:block!important;text-align:center!important;padding:16px!important"><span>ID del pedido</span><strong id="manual-order-code" style="display:block;font-size:22px;color:#c6ff00;overflow-wrap:anywhere"></strong></div><p class="success-time" id="manual-email-note"></p><button type="button" class="manual-home-btn" id="manual-home-btn">Volver a la página principal</button>';
  $('manual-order-code').textContent=orderId||order.orderId||'—';
  $('manual-email-note').textContent='Te enviaremos la información del pedido a '+(order.email||$('buyer-email')?.value||'tu correo ingresado')+'. También recibirás un correo cuando tu pedido se complete exitosamente.';
- $('manual-home-btn').onclick=()=>{window.location.href='../../inicio2028.html'};
+ $('manual-home-btn').onclick=()=>{window.location.href='/index.html'};
  $('payment-modal').querySelector('.payment-modal').classList.add('is-success');root.hidden=false;
 }
 async function waitForPaymentOrManualReview(fd,token){
