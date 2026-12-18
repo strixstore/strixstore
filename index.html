@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="es" data-strix-page="inicio2028">
+<html class="strix-booting" lang="es" data-strix-page="inicio2028">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1475,6 +1475,11 @@
   #games-grid > .product-card[data-product-id="brawl-stars"] { order: 12; }
 </style>
 
+<style>
+html.strix-booting,html.strix-booting body{overflow:hidden!important}
+html.strix-booting #strix-preloader{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibility:hidden!important}
+</style>
 </head>
 
 <body>
@@ -1703,64 +1708,44 @@
   </script>
 
   <script>
-  // STRIX_PRELOADER: logo + barra de progreso mientras el backend inicia.
+  // STRIX: bloquear la tienda hasta confirmar servidor, base de datos y catálogo real.
   (() => {
-    const API_HEALTH = 'https://jxseph-backend.onrender.com/api/health';
-    const preloader = document.getElementById('strix-preloader');
-    const progress = document.getElementById('strix-loader-progress');
-    const track = preloader?.querySelector('[role="progressbar"]');
-    if (!preloader || !progress || !track) return;
-    let shown = false;
-    let finished = false;
-    let percent = 0;
-    const paint = value => {
-      percent = Math.max(percent, Math.min(100, value));
-      progress.style.width = percent + '%';
-      track.setAttribute('aria-valuenow', String(Math.round(percent)));
-    };
-    const progressTimer = window.setInterval(() => {
-      if (finished || percent >= 92) return;
-      paint(Math.min(92, percent + (percent < 65 ? 1.15 : .18)));
-    }, 180);
-    const showTimer = window.setTimeout(() => {
-      if (finished) return;
-      shown = true;
-      preloader.classList.add('is-visible');
-    }, 1200);
-    const hide = () => {
-      finished = true;
-      window.clearTimeout(showTimer);
-      window.clearInterval(progressTimer);
-      paint(100);
-      if (shown) {
-        preloader.classList.remove('is-visible');
-        preloader.classList.add('is-hidden');
-        window.setTimeout(() => preloader.remove(), 400);
-      } else {
-        preloader.remove();
+    const root=document.documentElement;
+    const loader=document.getElementById('strix-preloader');
+    const bar=document.getElementById('strix-loader-progress');
+    const track=loader.querySelector('[role="progressbar"]');
+    let ready=false, percent=0;
+    const timer=setInterval(()=>{
+      if(ready)return;
+      percent=Math.min(92,percent+(percent<60?1.1:.25));
+      bar.style.width=percent+'%';
+      track.setAttribute('aria-valuenow',String(Math.round(percent)));
+    },180);
+    const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+    async function check(){
+      while(!ready){
+        const controller=new AbortController();
+        const timeout=setTimeout(()=>controller.abort(),20000);
+        try{
+          const res=await fetch('https://jxseph-backend.onrender.com/api/health?_='+Date.now(),{cache:'no-store',signal:controller.signal});
+          if(!res.ok)throw new Error('Servidor no disponible');
+          const health=await res.json();
+          if(health.success!==true||health.status!=='ok'||health.database!=='connected')throw new Error('Base de datos no disponible');
+          if(typeof window.strixLoadRemoteCatalog!=='function')throw new Error('Catálogo aún no inicializado');
+          if(!await window.strixLoadRemoteCatalog())throw new Error('Catálogo no disponible');
+          ready=true;
+          clearInterval(timer);
+          bar.style.width='100%';
+          track.setAttribute('aria-valuenow','100');
+          root.classList.remove('strix-booting');
+          loader.remove();
+        }catch(_){
+          // Mantener el logo y la barra. Nunca abrir el catálogo local como respaldo.
+        }finally{clearTimeout(timeout);}
+        if(!ready)await sleep(5000);
       }
-    };
-    const checkServer = async () => {
-      try {
-        const controller = new AbortController();
-        const timeout = window.setTimeout(() => controller.abort(), 5000);
-        const response = await fetch(API_HEALTH + '?_=' + Date.now(), {
-          method: 'GET',
-          cache: 'no-store',
-          headers: { Accept: 'application/json' },
-          signal: controller.signal
-        });
-        window.clearTimeout(timeout);
-        if (!response.ok) throw new Error('Backend no disponible');
-        const data = await response.json();
-        if (data?.success === true && data?.status === 'ok' && data?.database === 'connected') {
-          hide();
-          return;
-        }
-      } catch (_) {}
-      if (!finished) window.setTimeout(checkServer, 5000);
-    };
-    checkServer();
+    }
+    check();
   })();
   </script>
 
@@ -1823,7 +1808,7 @@
   })();
   </script>
 
-  <script src="app-optimizado.js?v=20261216-catalog-search-fix" defer></script>
+  <script src="app-optimizado.js?v=20261218-live-gate" defer></script>
 
 
 <style>
