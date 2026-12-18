@@ -222,7 +222,7 @@ let visitorsTimer=null;
 
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const jsArg=value=>esc(JSON.stringify(String(value??'')));
+const jsArg=value=>esc(JSON.stringify(String(value??'')).replace(/[<>&\u2028\u2029]/g,char=>({'<':'\\u003c','>':'\\u003e','&':'\\u0026','\u2028':'\\u2028','\u2029':'\\u2029'}[char])));
 const money=value=>'Bs '+Number(value||0).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
 const date=value=>value?new Date(value).toLocaleString('es-VE'):'—';
 const idOf=x=>x?String(x._id||x.id||''):'';
