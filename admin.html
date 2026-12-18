@@ -460,9 +460,18 @@ async function retryEmail(id){
 /* PAGOS */
 async function payments(){
  const d=await load('/api/admin/pagos','payments'),list=arrayFrom(d,'payments');
- const rows=list.map(p=>`<tr><td>${esc(p.reference)}</td><td>${money(p.amountBs)}</td><td>${esc(p.orderId)}</td><td>${esc(p.phone||'—')}</td><td>${date(p.verifiedAt)}</td><td>${pill('Verificado')}</td></tr>`);
+ const rows=list.map(p=>`<tr><td>${esc(p.reference)}</td><td>${money(p.amountBs)}</td><td>${esc(p.orderId)}</td><td>${esc(p.phone||'—')}</td><td>${date(p.verifiedAt)}</td><td>${pill('Verificado')}</td><td><button class="btn small danger" onclick="deletePayment(${jsArg(p._id)})">Eliminar</button></td></tr>`);
  $('content').innerHTML=pageHead('Pagos','Referencias de Pago Móvil registradas por el servidor')+
- `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar referencia o pedido..." oninput="filterTable(this,'paymentsTable')"><span class="muted">${list.length} pagos</span></div><div id="paymentsTable">${table(['Referencia','Monto','Pedido','Teléfono','Fecha de verificación','Estado'],rows)}</div></div>`;
+ `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar referencia o pedido..." oninput="filterTable(this,'paymentsTable')"><span class="muted">${list.length} pagos</span></div><div class="notice">Eliminar un pago lo quita de esta lista, pero conserva el pedido y bloquea la referencia para evitar que se reutilice.</div><div id="paymentsTable">${table(['Referencia','Monto','Pedido','Teléfono','Fecha de verificación','Estado','Acciones'],rows)}</div></div>`;
+}
+async function deletePayment(id){
+ const payment=arrayFrom(cache.payments,'payments').find(p=>p._id===id);
+ const reference=payment?.reference||'este pago';
+ if(!confirm('¿Eliminar el pago '+reference+' de la lista? El pedido no se borrará y la referencia seguirá bloqueada para evitar reutilizarla.'))return;
+ try{
+  const d=await api('/api/admin/pagos/'+encodeURIComponent(id),'DELETE');
+  toast(d.message||'Pago eliminado de la lista.','ok');cache={};await payments();
+ }catch(e){toast(e.message,'error')}
 }
 
 /* CATÁLOGO */
