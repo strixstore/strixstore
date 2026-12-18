@@ -1012,7 +1012,7 @@ html.strix-maintenance-check .detail-wrap{visibility:hidden}
   </header>
 <main class="detail-wrap">
  <div class="breadcrumb"><a href="../../index.html">STRIX</a> / <a href="../../index.html">Juegos</a> / PlayStation</div>
- <div class="game-heading"><img class="game-icon" src="../../images/giftcards/playstation.png" alt="PlayStation"><div><h1>PlayStation</h1><p><i class="fa-solid fa-envelope" style="color:#c6ff00"></i> Gift Cards · Código digital al correo</p></div></div>
+ <div class="game-heading"><img class="game-icon" src="../../images/giftcards/playstation.png" alt="PlayStation"><div><h1>PlayStation</h1><p><i class="fa-solid fa-envelope" style="color:#c6ff00"></i> PSN Cards · Código digital al correo</p></div></div>
  <div class="layout">
   <div>
    <section class="panel delivery-panel" aria-labelledby="delivery-title"><div class="step-heading"><span>1</span><h2 id="delivery-title">Datos de entrega</h2></div><p class="muted">Escribe el correo electrónico donde deseas recibir tu código digital de PlayStation. Revisa que esté escrito correctamente.</p><div class="field"><label for="delivery-email">Correo electrónico de entrega</label><div class="delivery-email-wrap"><input id="delivery-email" type="email" required autocomplete="email" maxlength="160" placeholder="tucorreo@gmail.com"><span class="delivery-email-check" id="delivery-email-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span></div></div><p class="delivery-email-status" id="delivery-email-status" aria-live="polite">El código de tu Gift Card PlayStation se enviará al correo que indiques.</p></section>
@@ -1105,15 +1105,15 @@ html.strix-maintenance-check .detail-wrap{visibility:hidden}
 <script>
 // STRIX PLAYSTATION · compra de Gift Cards con correo de entrega.
 const PRODUCTS={packages:[
-{id:'ps-1',name:'Gift Card $1',amount:'Saldo PlayStation de 1 USD',price:1648.08},
-{id:'ps-2',name:'Gift Card $2',amount:'Saldo PlayStation de 2 USD',price:2943.00},
-{id:'ps-5',name:'Gift Card $5',amount:'Saldo PlayStation de 5 USD',price:7946.64},
-{id:'ps-10',name:'Gift Card $10',amount:'Saldo PlayStation de 10 USD',price:12949.20,tag:'POPULAR'},
-{id:'ps-20',name:'Gift Card $20',amount:'Saldo PlayStation de 20 USD',price:24599.12},
-{id:'ps-25',name:'Gift Card $25',amount:'Saldo PlayStation de 25 USD',price:29235.52},
-{id:'ps-50',name:'Gift Card $50',amount:'Saldo PlayStation de 50 USD',price:57257.70,tag:'MÁS VENDIDA'},
-{id:'ps-75',name:'Gift Card $75',amount:'Saldo PlayStation de 75 USD',price:85325.20},
-{id:'ps-100',name:'Gift Card $100',amount:'Saldo PlayStation de 100 USD',price:114515.40,tag:'MEJOR VALOR'}
+{id:'ps-1',name:'PSN Card 1$',amount:'Saldo PlayStation de 1 USD',price:1648.08},
+{id:'ps-2',name:'PSN Card 2$',amount:'Saldo PlayStation de 2 USD',price:2943.00},
+{id:'ps-5',name:'PSN Card 5$',amount:'Saldo PlayStation de 5 USD',price:7946.64},
+{id:'ps-10',name:'PSN Card 1$0',amount:'Saldo PlayStation de 10 USD',price:12949.20,tag:'POPULAR'},
+{id:'ps-20',name:'PSN Card 2$0',amount:'Saldo PlayStation de 20 USD',price:24599.12},
+{id:'ps-25',name:'PSN Card 2$5',amount:'Saldo PlayStation de 25 USD',price:29235.52},
+{id:'ps-50',name:'PSN Card 5$0',amount:'Saldo PlayStation de 50 USD',price:57257.70,tag:'MÁS VENDIDA'},
+{id:'ps-75',name:'PSN Card 75$',amount:'Saldo PlayStation de 75 USD',price:85325.20},
+{id:'ps-100',name:'PSN Card 1$00',amount:'Saldo PlayStation de 100 USD',price:114515.40,tag:'MEJOR VALOR'}
 ]};
 const $=id=>document.getElementById(id),money=n=>'Bs '+Number(n).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
 let selected=null,discount=0,appliedCouponCode='',quantity=1,mobileBarDismissed=false;
