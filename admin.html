@@ -464,25 +464,18 @@ async function catalog(){
  const rows=list.map(p=>`<tr><td><div class="product-cell">${p.image?`<img src="${esc(p.image)}" onerror="this.style.display='none'">`:''}<strong>${esc(p.name)}</strong></div><span class="muted">${esc(p.productId)}</span></td>
  <td>${esc(p.category)}</td><td>${esc(p.rating)} ★</td><td>${esc(p.sales||'—')}</td><td>${pill(p.active?'Activo':'Inactivo')}</td><td>${pill(p.maintenance?'Mantenimiento':'Disponible')}</td>
  <td><div class="actions"><button class="btn small secondary" onclick="editProduct('${esc(p.productId)}')">Editar</button><button class="btn small danger" onclick="deleteProduct('${esc(p.productId)}')">Eliminar</button></div></td></tr>`);
- const psnAction=hasPlayStation?'':`<div class="notice">PlayStation aún no está registrado en el catálogo seguro. Registra el producto y sus nueve precios oficiales para habilitar la verificación automática de pagos.</div><button class="btn" onclick="registerPlayStationCatalog()">＋ Registrar catálogo PlayStation</button>`;
+ const psnAction=`<div class="notice">${hasPlayStation?'Revisa y sincroniza los nueve precios PSN con el catálogo seguro del servidor.':'PlayStation aún no está registrado en el catálogo seguro. Registra el producto y sus nueve precios para habilitar la verificación automática de pagos.'}</div><button class="btn" onclick="registerPlayStationCatalog()">${hasPlayStation?'⚙ Configurar precios PSN':'＋ Registrar catálogo PlayStation'}</button>`;
  $('content').innerHTML=pageHead('Catálogo','Administra productos, imágenes, precios y paquetes',`<button class="btn" onclick="productModal()">＋ Nuevo producto</button>`)+
- (psnAction?`<div class="panel">${psnAction}</div>`:'')+
+ `<div class="panel">${psnAction}</div>`+
  `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar producto..." oninput="filterTable(this,'catalogTable')"><span class="muted">${list.length} productos</span></div><div id="catalogTable">${table(['Producto','Categoría','Valoración','Ventas','Visibilidad','Estado','Acciones'],rows)}</div></div>`;
 }
-function registerPlayStationCatalog(){
- const prices=[['ps-1','PSN Card 1
-function packageEditorRow(pkg={}){
- const row=document.createElement('div');row.className='package-editor-row';row.dataset.packageId=pkg.packageId||'';
- row.innerHTML=`<div class="package-editor-fields">
-  <div class="field"><label>Nombre del paquete</label><input class="pkg-name" maxlength="120" placeholder="Ej. 400 Robux" value="${esc(pkg.name||'')}"></div>
-  <div class="field"><label>Descripción</label><input class="pkg-description" maxlength="240" placeholder="Ej. Recibes 400 Robux" value="${esc(pkg.description||'')}"></div>
-  <div class="field"><label>Precio (Bs)</label><input class="pkg-price" type="number" min="0" step="0.01" placeholder="Ej. 2500" value="${pkg.priceBs??''}"></div>
-  <div class="field"><label>Stock (-1 ilimitado)</label><input class="pkg-stock" type="number" min="-1" step="1" value="${pkg.stock??-1}"></div>
-  <label class="pkg-active"><input class="pkg-soldout" type="checkbox" ${pkg.soldOut?'checked':''}> Agotado</label>
-  <label class="pkg-active"><input class="pkg-enabled" type="checkbox" ${pkg.active!==false?'checked':''}> Disponible</label>
-  <button type="button" class="btn danger small" onclick="this.closest('.package-editor-row').remove()">Eliminar</button>
- </div>`;
- return row;
+async function registerPlayStationCatalog(){
+ const prices=[['ps-1','PSN Card 1$','Saldo PlayStation de 1 USD',1648.08],['ps-2','PSN Card 2$','Saldo PlayStation de 2 USD',2943.00],['ps-5','PSN Card 5$','Saldo PlayStation de 5 USD',7946.64],['ps-10','PSN Card 10$','Saldo PlayStation de 10 USD',12949.20],['ps-20','PSN Card 20$','Saldo PlayStation de 20 USD',24599.12],['ps-25','PSN Card 25$','Saldo PlayStation de 25 USD',29235.52],['ps-50','PSN Card 50$','Saldo PlayStation de 50 USD',57257.70],['ps-75','PSN Card 75$','Saldo PlayStation de 75 USD',85325.20],['ps-100','PSN Card 100$','Saldo PlayStation de 100 USD',114515.40]];
+ try{
+  const list=arrayFrom(await api('/api/admin/catalogo'),'products'),existing=list.find(p=>p.productId==='playstation');
+  const packages=prices.map(([packageId,name,description,priceBs])=>{const old=existing?.packages?.find(x=>x.packageId===packageId);return {packageId,name,description,priceBs,stock:old?.stock??-1,soldOut:old?.soldOut??false,active:old?.active!==false}});
+  productModal({...existing,productId:'playstation',name:'PlayStation',category:'giftcards',rating:existing?.rating||'5.0',sales:existing?.sales||'',image:existing?.image||'images/giftcards/playstation.png',coverImage:existing?.coverImage||'images/giftcards/playstation.png',description:existing?.description||'Tarjetas digitales PSN. Código enviado al correo electrónico indicado.',active:existing?.active!==false,showStock:existing?.showStock!==false,soldOut:existing?.soldOut??false,popular:existing?.popular??false,maintenance:existing?.maintenance??false,packages});
+ }catch(e){toast(e.message||'No se pudo cargar el catálogo PlayStation.','error')}
 }
 function addPackageRow(pkg={}){$('packageEditorList').appendChild(packageEditorRow(pkg))}
 function productModal(p={}){
