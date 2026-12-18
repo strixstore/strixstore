@@ -498,9 +498,10 @@ function productJsonModal(){
   {productId:'ejemplo-3',name:'Producto 3',category:'giftcards',image:'images/giftcards/producto-3.png',rating:'5.0',sales:'0 vendidos',packages:[]},
   {productId:'ejemplo-4',name:'Producto 4',category:'subscriptions',image:'images/subscriptions/producto-4.png',rating:'5.0',sales:'0 vendidos',packages:[]}
  ];
+ window.productJsonExample=example;
  const body=`<div class="notice">Pega un array JSON con los productos. Categorías admitidas: <strong>games</strong>, <strong>giftcards</strong> y <strong>subscriptions</strong>. Los paquetes pueden incluir packageId, name, description, priceBs, stock, soldOut y active.</div>
  <div class="field full"><label>JSON de productos</label><textarea id="productsJson" rows="16" spellcheck="false" style="font-family:monospace;white-space:pre;min-height:280px" placeholder="Pega aquí el JSON de tus productos..."></textarea></div>
- <details class="field"><summary>Ver ejemplo de 4 productos</summary><pre style="white-space:pre-wrap;overflow:auto;max-height:260px;font-size:12px">${esc(JSON.stringify(example,null,2))}</pre><button class="btn small secondary" type="button" onclick="document.getElementById('productsJson').value=JSON.stringify(${JSON.stringify(example)},null,2)">Cargar ejemplo</button></details>`;
+ <details class="field"><summary>Ver ejemplo de 4 productos</summary><pre style="white-space:pre-wrap;overflow:auto;max-height:260px;font-size:12px">${esc(JSON.stringify(example,null,2))}</pre><button class="btn small secondary" type="button" onclick="document.getElementById('productsJson').value=JSON.stringify(window.productJsonExample,null,2)">Cargar ejemplo</button></details>`;
  modal('Importar productos con JSON',body,`<div class="modal-actions"><button class="btn secondary" onclick="addProductOptions()">Volver</button><button class="btn" id="importProductsBtn" onclick="importProductsJson()">＋ Importar productos</button></div>`);
 }
 async function importProductsJson(){
