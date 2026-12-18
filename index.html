@@ -835,6 +835,11 @@
       height: 100%;
       object-fit: cover;
     }
+    /* La marca PlayStation es horizontal: se contiene dentro del mismo marco cuadrado. */
+    .product-card[data-product-id="playstation"] .product-cover img {
+      object-fit: contain;
+      padding: 12%;
+    }
     .cover-wordmark {
       position: relative;
       z-index: 1;
