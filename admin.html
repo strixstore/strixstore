@@ -318,6 +318,12 @@ function selectField(label,name,options,value=''){
  return `<div class="field"><label>${label}</label><select name="${name}">${options.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(value)?'selected':''}>${esc(o[1])}</option>`).join('')}</select></div>`;
 }
 function formData(form){return Object.fromEntries(new FormData(form).entries())}
+function normalizeProductCategory(value){
+ const key=String(value||'games').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
+ if(['giftcard','giftcards','tarjetaregalo','tarjetasregalo'].includes(key))return 'giftcards';
+ if(['subscription','subscriptions','suscripcion','suscripciones'].includes(key))return 'subscriptions';
+ return 'games';
+}
 async function renderPage(){
  $('content').innerHTML='<div class="loading">Cargando información...</div>';
  try{
@@ -485,7 +491,7 @@ function productModal(p={}){
  const body=`<form id="productForm"><div class="form-grid">
  ${field('ID del producto','productId',p.productId||'')}
  ${field('Nombre','name',p.name||'')}
- ${field('Categoría','category',p.category||'games')}
+ ${selectField('Categoría','category',[['games','Recargas de juegos'],['giftcards','Gift Cards'],['subscriptions','Suscripciones']],normalizeProductCategory(p.category))}
  ${field('Valoración','rating',p.rating||'5.0')}
  ${field('Ventas','sales',p.sales||'')}
  ${field('Imagen (URL o ruta)','image',p.image||'')}
@@ -502,11 +508,11 @@ function productModal(p={}){
  modal(p.productId?'Editar producto':'Crear producto',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveProduct('${esc(p.productId||'')}')">Guardar producto</button></div>`);
  existingPackages.forEach(pkg=>addPackageRow(pkg));
 }
-async async function editProduct(id){const p=arrayFrom(await api('/api/admin/catalogo'),'products').find(x=>x.productId===id);if(p)productModal(p)}
+async function editProduct(id){const p=arrayFrom(await api('/api/admin/catalogo'),'products').find(x=>x.productId===id);if(p)productModal(p)}
 async function saveProduct(oldId){
  const f=$('productForm');const v=formData(f);
  try{
-  v.showStock=v.showStock!=='false';v.soldOut=v.soldOut==='true';v.active=v.active==='true';v.popular=v.popular==='true';v.maintenance=v.maintenance==='true';
+  v.showStock=v.showStock!=='false';v.soldOut=v.soldOut==='true';v.active=v.active==='true';v.popular=v.popular==='true';v.maintenance=v.maintenance==='true';v.category=normalizeProductCategory(v.category);
   v.pointsPer100Bs=v.pointsPer100Bs===''?null:Number(v.pointsPer100Bs);
   v.packages=[...document.querySelectorAll('#packageEditorList .package-editor-row')].map((row,index)=>{
    const name=row.querySelector('.pkg-name').value.trim();
