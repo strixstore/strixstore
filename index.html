@@ -1708,41 +1708,58 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
   </script>
 
   <script>
-  // STRIX: bloquear la tienda hasta confirmar servidor, base de datos y catálogo real.
+  // La disponibilidad depende del estado del servidor y MongoDB, no del catálogo.
   (() => {
-    const root=document.documentElement;
-    const loader=document.getElementById('strix-preloader');
-    const bar=document.getElementById('strix-loader-progress');
-    const track=loader.querySelector('[role="progressbar"]');
-    let ready=false, percent=0;
-    const timer=setInterval(()=>{
-      if(ready)return;
-      percent=Math.min(92,percent+(percent<60?1.1:.25));
-      bar.style.width=percent+'%';
-      track.setAttribute('aria-valuenow',String(Math.round(percent)));
-    },180);
-    const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-    async function check(){
-      while(!ready){
-        const controller=new AbortController();
-        const timeout=setTimeout(()=>controller.abort(),20000);
-        try{
-          const res=await fetch('https://jxseph-backend.onrender.com/api/health?_='+Date.now(),{cache:'no-store',signal:controller.signal});
-          if(!res.ok)throw new Error('Servidor no disponible');
-          const health=await res.json();
-          if(health.success!==true||health.status!=='ok'||health.database!=='connected')throw new Error('Base de datos no disponible');
-          if(typeof window.strixLoadRemoteCatalog!=='function')throw new Error('Catálogo aún no inicializado');
-          if(!await window.strixLoadRemoteCatalog())throw new Error('Catálogo no disponible');
-          ready=true;
-          clearInterval(timer);
-          bar.style.width='100%';
-          track.setAttribute('aria-valuenow','100');
-          root.classList.remove('strix-booting');
-          loader.remove();
-        }catch(_){
-          // Mantener el logo y la barra. Nunca abrir el catálogo local como respaldo.
-        }finally{clearTimeout(timeout);}
-        if(!ready)await sleep(5000);
+    const root = document.documentElement;
+    const loader = document.getElementById('strix-preloader');
+    const bar = document.getElementById('strix-loader-progress');
+    const track = loader.querySelector('[role="progressbar"]');
+    let ready = false, percent = 0;
+    const timer = setInterval(() => {
+      percent = Math.min(92, percent + (percent < 60 ? 1.1 : .25));
+      bar.style.width = percent + '%';
+      track.setAttribute('aria-valuenow', String(Math.round(percent)));
+    }, 180);
+    const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+    function unlock() {
+      if (ready) return;
+      ready = true;
+      clearInterval(timer);
+      bar.style.width = '100%';
+      track.setAttribute('aria-valuenow', '100');
+      root.classList.remove('strix-booting');
+      loader.remove();
+      // El catálogo se carga aparte: un fallo aquí no bloquea toda la página.
+      if (typeof window.strixLoadRemoteCatalog === 'function') {
+        window.strixLoadRemoteCatalog().catch(console.warn);
+      } else {
+        window.addEventListener('load', () => {
+          if (typeof window.strixLoadRemoteCatalog === 'function')
+            window.strixLoadRemoteCatalog().catch(console.warn);
+        }, { once: true });
+      }
+    }
+    async function check() {
+      while (!ready) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 30000);
+        try {
+          const res = await fetch('https://jxseph-backend.onrender.com/api/health?_=' + Date.now(), {
+            cache: 'no-store', signal: controller.signal
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const health = await res.json();
+          if (health.success === true && health.status === 'ok' && health.database === 'connected') {
+            unlock();
+            return;
+          }
+          console.warn('[STRIX] Estado de la base de datos:', health.database);
+        } catch (error) {
+          console.warn('[STRIX] No se pudo confirmar la conexión:', error);
+        } finally {
+          clearTimeout(timeout);
+        }
+        await sleep(5000);
       }
     }
     check();
@@ -1808,7 +1825,7 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
   })();
   </script>
 
-  <script src="app-optimizado.js?v=20261218-live-gate" defer></script>
+  <script src="app-optimizado.js?v=20261218-health-fix" defer></script>
 
 
 <style>
