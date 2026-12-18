@@ -469,7 +469,7 @@ async function catalog(){
  const rows=list.map(p=>`<tr><td><div class="product-cell">${p.image?`<img src="${esc(p.image)}" onerror="this.style.display='none'">`:''}<strong>${esc(p.name)}</strong></div><span class="muted">${esc(p.productId)}</span></td>
  <td>${esc(p.category)}</td><td>${esc(p.rating)} ★</td><td>${esc(p.sales||'—')}</td><td>${pill(p.active?'Activo':'Inactivo')}</td><td>${pill(p.maintenance?'Mantenimiento':'Disponible')}</td>
  <td><div class="actions"><button class="btn small secondary" onclick="editProduct('${esc(p.productId)}')">Editar</button><button class="btn small danger" onclick="deleteProduct('${esc(p.productId)}')">Eliminar</button></div></td></tr>`);
- $('content').innerHTML=pageHead('Catálogo','Administra productos, imágenes, precios y paquetes',`<button class="btn" onclick="productModal()">＋ Nuevo producto</button>`)+
+ $('content').innerHTML=pageHead('Catálogo','Administra productos, imágenes, precios y paquetes',`<button class="btn" onclick="addProductOptions()">＋ Nuevo producto</button>`)+
  `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar producto..." oninput="filterTable(this,'catalogTable')"><span class="muted">${list.length} productos</span></div><div id="catalogTable">${table(['Producto','Categoría','Valoración','Ventas','Visibilidad','Estado','Acciones'],rows)}</div></div>`;
 }
 function packageEditorRow(pkg={}){
@@ -486,6 +486,57 @@ function packageEditorRow(pkg={}){
  return row;
 }
 function addPackageRow(pkg={}){$('packageEditorList').appendChild(packageEditorRow(pkg))}
+function addProductOptions(){
+ const body=`<div class="panel" style="margin:0 0 12px"><h3>Crear producto sin código</h3><p class="muted">Abre el formulario habitual y rellena los datos y paquetes manualmente.</p><button class="btn" onclick="productModal()">＋ Usar formulario</button></div>
+ <div class="panel" style="margin:0"><h3>Importar productos con JSON</h3><p class="muted">Pega un array de productos. Puedes importar uno o varios a la vez, incluyendo sus paquetes.</p><button class="btn secondary" onclick="productJsonModal()">Abrir importador JSON</button></div>`;
+ modal('Añadir productos',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cerrar</button></div>`);
+}
+function productJsonModal(){
+ const example=[
+  {productId:'ejemplo-1',name:'Producto 1',category:'games',image:'images/games/producto-1.png',rating:'5.0',sales:'0 vendidos',packages:[{packageId:'p1-100',name:'100 unidades',description:'Paquete de 100 unidades',priceBs:1000,stock:-1,active:true}]},
+  {productId:'ejemplo-2',name:'Producto 2',category:'games',image:'images/games/producto-2.png',rating:'5.0',sales:'0 vendidos',packages:[]},
+  {productId:'ejemplo-3',name:'Producto 3',category:'giftcards',image:'images/giftcards/producto-3.png',rating:'5.0',sales:'0 vendidos',packages:[]},
+  {productId:'ejemplo-4',name:'Producto 4',category:'subscriptions',image:'images/subscriptions/producto-4.png',rating:'5.0',sales:'0 vendidos',packages:[]}
+ ];
+ const body=`<div class="notice">Pega un array JSON con los productos. Categorías admitidas: <strong>games</strong>, <strong>giftcards</strong> y <strong>subscriptions</strong>. Los paquetes pueden incluir packageId, name, description, priceBs, stock, soldOut y active.</div>
+ <div class="field full"><label>JSON de productos</label><textarea id="productsJson" rows="16" spellcheck="false" style="font-family:monospace;white-space:pre;min-height:280px" placeholder="Pega aquí el JSON de tus productos..."></textarea></div>
+ <details class="field"><summary>Ver ejemplo de 4 productos</summary><pre style="white-space:pre-wrap;overflow:auto;max-height:260px;font-size:12px">${esc(JSON.stringify(example,null,2))}</pre><button class="btn small secondary" type="button" onclick="document.getElementById('productsJson').value=JSON.stringify(${JSON.stringify(example)},null,2)">Cargar ejemplo</button></details>`;
+ modal('Importar productos con JSON',body,`<div class="modal-actions"><button class="btn secondary" onclick="addProductOptions()">Volver</button><button class="btn" id="importProductsBtn" onclick="importProductsJson()">＋ Importar productos</button></div>`);
+}
+async function importProductsJson(){
+ const button=$('importProductsBtn');
+ try{
+  let parsed;
+  try{parsed=JSON.parse($('productsJson').value)}catch(_){throw new Error('El JSON no es válido. Revisa comas, comillas y corchetes.')}
+  const products=Array.isArray(parsed)?parsed:parsed?.products;
+  if(!Array.isArray(products)||!products.length)throw new Error('El JSON debe contener un array de productos o una propiedad products con un array.');
+  if(products.length>100)throw new Error('Puedes importar un máximo de 100 productos por operación.');
+  const existing=arrayFrom(await api('/api/admin/catalogo'),'products');
+  const existingIds=new Set(existing.map(p=>String(p.productId||'').toLowerCase()));
+  const batchIds=new Set();
+  const normalized=products.map((p,index)=>{
+   if(!p||typeof p!=='object'||Array.isArray(p))throw new Error('El elemento '+(index+1)+' no es un producto válido.');
+   const productId=String(p.productId||'').trim().toLowerCase(),name=String(p.name||'').trim();
+   if(!productId||!name)throw new Error('El producto '+(index+1)+' necesita productId y name.');
+   if(existingIds.has(productId)||batchIds.has(productId))throw new Error('El ID "'+productId+'" ya existe o está repetido en el JSON. No se importó ningún producto.');
+   batchIds.add(productId);
+   const category=normalizeProductCategory(p.category);
+   const packages=Array.isArray(p.packages)?p.packages.map((pkg,j)=>{
+    const packageName=String(pkg?.name||'').trim(),priceBs=Number(pkg?.priceBs);
+    if(!packageName||!Number.isFinite(priceBs)||priceBs<0)throw new Error('Paquete '+(j+1)+' de "'+name+'": revisa name y priceBs.');
+    const stock=pkg.stock===undefined?-1:Number(pkg.stock);
+    if(!Number.isInteger(stock)||stock < -1)throw new Error('Stock inválido en "'+name+'", paquete '+(j+1)+'.');
+    return {packageId:String(pkg.packageId||('pkg-'+productId+'-'+(j+1)),name:packageName,description:String(pkg.description||''),priceBs,stock,soldOut:!!pkg.soldOut,active:pkg.active!==false,image:String(pkg.image||'')};
+   }):[];
+   return {productId,name,description:String(p.description||''),category,image:String(p.image||''),coverImage:String(p.coverImage||''),rating:String(p.rating??'5.0'),sales:String(p.sales||'0 vendidos'),popular:!!p.popular,active:p.active!==false,maintenance:!!p.maintenance,maintenanceMessage:String(p.maintenanceMessage||''),pointsPer100Bs:p.pointsPer100Bs===undefined||p.pointsPer100Bs===null?null:Number(p.pointsPer100Bs),showStock:p.showStock!==false,soldOut:!!p.soldOut,packages};
+  });
+  if(button){button.disabled=true;button.textContent='Importando...'}
+  let created=0;
+  for(const product of normalized){await api('/api/admin/catalogo','POST',product);created++}
+  toast(created+' producto(s) importado(s) correctamente.');closeModal();cache={};catalog();
+ }catch(e){toast(e.message,'error')}
+ finally{if(button){button.disabled=false;button.textContent='＋ Importar productos'}}
+}
 function productModal(p={}){
  const existingPackages=Array.isArray(p.packages)?p.packages:[];
  const body=`<form id="productForm"><div class="form-grid">
