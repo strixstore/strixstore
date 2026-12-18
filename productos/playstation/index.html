@@ -423,10 +423,10 @@
       text-align: center;
       text-shadow: 0 4px 20px rgba(0,0,0,.8);
     }
-    .product-card[data-product-id="free-fire"] .product-cover { --cover-glow: rgba(255,133,0,.62); background: radial-gradient(ellipse at 50% 35%, rgba(255,151,0,.55), transparent 65%), linear-gradient(145deg,#3b1608,#15100b 70%); }
+    .product-card[data-product-id="playstation"] .product-cover { --cover-glow: rgba(255,133,0,.62); background: radial-gradient(ellipse at 50% 35%, rgba(255,151,0,.55), transparent 65%), linear-gradient(145deg,#3b1608,#15100b 70%); }
     .product-card[data-product-id="roblox"] .product-cover { --cover-glow: rgba(210,220,230,.2); background: radial-gradient(ellipse at 50% 35%, #4b5058, transparent 65%), linear-gradient(145deg,#20242a,#08090b); }
     .product-card[data-product-id="bloodstrike"] .product-cover { --cover-glow: rgba(255,25,55,.4); background: radial-gradient(ellipse at 50% 35%, rgba(255,30,55,.4), transparent 65%), linear-gradient(145deg,#101e31,#160b13); }
-    .product-card[data-product-id="free-fire"] .cover-wordmark { color: #ffca42; }
+    .product-card[data-product-id="playstation"] .cover-wordmark { color: #ffca42; }
     .product-card[data-product-id="roblox"] .cover-wordmark { color: #fff; font-style: normal; }
     .product-card[data-product-id="bloodstrike"] .cover-wordmark { color: #fff; }
     .popular-badge {
@@ -958,7 +958,7 @@ footer{text-align:center;color:#687161;font-size:11px;padding:28px 16px;border-t
 .mobile-buy-points{position:absolute;right:39px;top:7px;display:inline-flex;align-items:center;gap:5px;justify-content:flex-end}
 .mobile-buy-points .points-coin{width:22px;height:22px;flex-basis:22px;font-size:10px}
 .mobile-buy-points>b{font-size:12px!important;color:#fff!important}
-</style>
+</style><script>document.documentElement.classList.add('strix-maintenance-check');</script>
 <style>
 html.strix-maintenance-check .detail-wrap{visibility:hidden}
 #strix-maintenance-screen{min-height:calc(100vh - 90px);display:grid;place-items:center;padding:38px 18px;background:radial-gradient(ellipse at 50% 0%,#1d2b0b 0%,transparent 52%),#080a08;color:#f5f7f2;font-family:Inter,Arial,sans-serif}
@@ -980,7 +980,7 @@ html.strix-maintenance-check .detail-wrap{visibility:hidden}
 </style>
 </head><body>
 <div class="wallpaper" aria-hidden="true"></div>
-<style>.ps-fallback{display:none;width:82px;height:82px;place-items:center;border-radius:16px;background:#123775;color:white;font-size:42px;flex-shrink:0}.ps-art{height:92px;border-radius:8px;background:linear-gradient(135deg,#1254a5,#081b43);display:grid;place-items:center;color:white;position:relative;font-size:38px}.ps-art span{position:absolute;bottom:5px;right:8px;font-size:13px;font-weight:800}.package:disabled{opacity:.45;cursor:not-allowed;transform:none}.field select{color-scheme:dark;border:1px solid #30382b;background:#080b08;color:white;padding:13px;border-radius:10px}@media(max-width:600px){.ps-fallback{width:62px;height:62px;font-size:32px}}</style><body><div class="wallpaper" aria-hidden="true"></div><header>
+<header>
     <div class="header-light-track" aria-hidden="true"><span class="header-light"></span></div>
     <a class="brand" href="../../index.html" aria-label="STRIX inicio">
       <span class="brand-logo-wrap">
@@ -1005,32 +1005,25 @@ html.strix-maintenance-check .detail-wrap{visibility:hidden}
     </div>
   </header>
 <main class="detail-wrap">
-<div class="breadcrumb"><a href="../../index.html">STRIX</a> / <a href="../../index.html">Gift Cards</a> / PlayStation</div>
-<div class="game-heading"><img class="game-icon" src="../../images/games/playstation.png" alt="PlayStation" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="ps-fallback"><i class="fa-brands fa-playstation"></i></div><div><h1>PlayStation</h1><p><i class="fa-solid fa-bolt" style="color:#c6ff00"></i> Gift Cards · Entrega digital</p></div></div>
-<div class="layout"><div>
-<section class="panel"><div class="step-heading"><span>1</span><h2>Datos de entrega</h2></div><p class="muted">Introduce tu correo para recibir el código de tu tarjeta.</p>
-<div class="field"><label for="delivery-email">Correo electrónico</label><div class="verify-row"><input id="delivery-email" type="email" placeholder="Ingresa tu correo" autocomplete="email"><button class="btn" id="verify-btn" type="button">Verificar</button></div></div>
-<div class="verify-result" id="verify-result" aria-live="polite">Introduce tu correo y pulsa Verificar.</div>
-<div class="player-found" id="player-found" aria-live="polite"></div>
-<div class="field"><label for="region">Región de la cuenta</label><select id="region"><option value="US">Estados Unidos (USD)</option></select></div></section>
-<div class="step-heading step-two"><span>2</span><h2>Selecciona tu paquete</h2></div>
-<div class="tabs-shell" role="tablist"><button class="tab active" role="tab" aria-selected="true"><i class="fa-regular fa-credit-card"></i> Gift Cards</button></div>
-<div class="coupon-under-tabs"><label for="coupon-code">¿Tienes un código de descuento?</label><div class="coupon-entry"><input id="coupon-code" placeholder="ESCRIBE TU CÓDIGO" autocapitalize="characters"><button class="btn" id="apply-coupon">Aplicar</button></div><div class="verify-result coupon-result" id="coupon-result" aria-live="polite"></div></div>
-<div class="section-title"><h2>Tarjetas PlayStation</h2><span>Precios en bolívares (Bs)</span></div>
-<div class="package-grid" id="package-grid"></div>
-<details class="info-details"><summary>Información del producto</summary><div class="info-body"><p>Recibirás un código digital por correo. La tarjeta debe coincidir con la región de tu cuenta PlayStation Network.</p><p>No compartas tu contraseña.</p></div></details>
-<section class="panel comments" id="comments"><h2><i class="fa-regular fa-comments" style="color:#c6ff00;margin-right:8px"></i>Comentarios de compradores</h2><div id="comment-area" class="muted">Cargando comentarios…</div></section>
-</div><aside class="side-stack"><section class="panel order-panel"><h2>Tu pedido</h2>
-<div class="summary-line"><span>Producto</span><strong id="selected-name">Ninguno</strong></div>
-<div class="summary-line summary-points-row"><span class="summary-points-label"><span class="points-coin"><i class="fa-solid fa-star"></i></span></span><strong id="summary-points">—</strong></div>
-<div class="summary-line"><span>Correo</span><strong id="summary-email">—</strong></div>
-<div class="summary-line"><span>Región</span><strong>Estados Unidos</strong></div>
-<div class="quantity-row"><span>Cantidad</span><div class="quantity-control"><button id="qty-minus">−</button><strong id="qty-value">1</strong><button id="qty-plus">+</button></div></div>
-<div class="summary-line"><span>Descuento</span><strong id="discount-label">—</strong></div>
-<div class="summary-line"><span>Subtotal</span><strong id="subtotal">Bs 0,00</strong></div>
-<div class="pay-total" id="total">Bs 0,00</div><button class="btn" id="checkout-btn" style="width:100%">Continuar al pago</button><p class="notice">Selecciona una tarjeta y verifica tu correo antes de continuar.</p>
-</section></aside></div>
-<section class="section-title" style="margin-top:42px"><h2>También te puede interesar</h2><span>Selección aleatoria</span></section><div class="recommend-grid" id="recommend-grid"></div></main><div class="mobile-buy-bar" id="mobile-buy-bar" aria-live="polite"><button class="mobile-buy-close" id="hide-mobile-buy" type="button" aria-label="Ocultar compra">×</button><div class="mobile-buy-product"><img id="mobile-product-image" src="" alt=""><div><strong id="mobile-product-name">Selecciona un paquete</strong><small id="mobile-product-price">—</small></div></div><span class="package-points mobile-buy-points" aria-label="Puntos STRIX que recibirás"><span class="points-coin"><i class="fa-solid fa-star" aria-hidden="true"></i></span><b id="mobile-points">+0</b></span><div class="mobile-buy-controls"><div class="quantity-control"><button type="button" id="mobile-qty-minus" aria-label="Disminuir">−</button><strong id="mobile-qty-value">1</strong><button type="button" id="mobile-qty-plus" aria-label="Aumentar">+</button></div><strong id="mobile-total">Bs 0,00</strong><button class="btn" id="mobile-checkout" type="button">Comprar</button></div></div>
+ <div class="breadcrumb"><a href="../../index.html">STRIX</a> / <a href="../../index.html">Juegos</a> / PlayStation</div>
+ <div class="game-heading"><div class="game-icon" style="display:grid;place-items:center;background:#123b83;font-size:36px"><i class="fa-brands fa-playstation"></i></div><div><h1>PlayStation</h1><p><i class="fa-solid fa-bolt" style="color:#c6ff00"></i> Recargas rápidas · Entrega digital</p></div></div>
+ <div class="layout">
+  <div>
+   <section class="panel" aria-labelledby="verify-title"><div class="step-heading"><span>1</span><h2 id="verify-title">Datos de la cuenta</h2></div><p class="muted">Introduce tu ID de PlayStation Network para asociar correctamente tu recarga.</p><div class="field"><label for="player-id">ID de PlayStation Network de PlayStation</label><div class="verify-row"><div class="player-id-wrap"><input id="player-id" maxlength="16" placeholder="Tu ID online de PSN" autocomplete="off"><button class="edit-player-id" id="edit-player-id" type="button" aria-label="Editar ID" title="Editar ID"><i class="fa-solid fa-pen"></i></button></div><button class="btn" id="verify-btn" type="button">Verificar</button></div></div><div class="verify-result" id="verify-result" aria-live="polite">Introduce tu ID y pulsa Verificar.</div><div class="player-found" id="player-found" aria-live="polite"></div></section>
+   <div class="step-heading step-two"><span>2</span><h2>Selecciona tu paquete</h2></div><div class="tabs-shell" role="tablist" aria-label="Tipo de producto"><button class="tab active" id="tab-packages" role="tab" aria-selected="true" type="button"> <i class="fa-solid fa-gem"></i> Paquetes</button><button class="tab" hidden style="display:none" id="tab-memberships" role="tab" aria-selected="false" type="button"><i class="fa-regular fa-credit-card"></i> Membresías</button></div>
+   <div class="coupon-under-tabs"><label for="coupon-code">¿Tienes un código de descuento?</label><div class="coupon-entry"><input id="coupon-code" type="text" placeholder="ESCRIBE TU CÓDIGO" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="apply-coupon" type="button">Aplicar</button></div><div class="verify-result coupon-result" id="coupon-result" aria-live="polite"></div></div>
+   <div class="section-title"><h2 id="products-title">Tarjetas PlayStation Store</h2><span>Precios en USD</span></div>
+   <div class="package-grid" id="package-grid"></div>
+   <details class="info-details"><summary>Información del producto</summary><div class="info-body"><p><strong>Antes de comprar:</strong> verifica que tu ID de PlayStation Network esté escrito correctamente. Las recargas se procesan al confirmar el pago.</p><p><strong>Entrega:</strong> digital, directamente a la cuenta indicada. El tiempo puede variar según la disponibilidad del servicio.</p><p><strong>Importante:</strong> no compartas tu contraseña. STRIX solo necesita tu ID de PlayStation Network y los datos requeridos para procesar el pedido.</p></div></details>
+   <section class="panel comments" id="comments"><h2><i class="fa-regular fa-comments" style="color:#c6ff00;margin-right:8px"></i>Comentarios de compradores</h2><div id="comment-area"></div></section>
+  </div>
+  <aside class="side-stack">
+   <section class="panel order-panel"><h2>Tu pedido</h2><div class="summary-line"><span>Producto</span><strong id="selected-name">Ninguno</strong></div><div class="summary-line summary-points-row"><span class="summary-points-label" aria-label="STRIX Points"><span class="points-coin"><i class="fa-solid fa-star" aria-hidden="true"></i></span></span><strong id="summary-points">—</strong></div><div class="summary-line"><span>ID de PlayStation Network</span><strong id="summary-id">—</strong></div><div class="summary-line"><span>Cuenta PSN</span><strong id="summary-player">—</strong></div><div class="quantity-row"><span>Cantidad</span><div class="quantity-control"><button type="button" id="qty-minus" aria-label="Disminuir">−</button><strong id="qty-value">1</strong><button type="button" id="qty-plus" aria-label="Aumentar">+</button></div></div><div class="summary-line"><span>Descuento</span><strong id="discount-label">—</strong></div><div class="summary-line"><span>Subtotal</span><strong id="subtotal">Bs 0,00</strong></div><div class="pay-total" id="total">Bs 0,00</div><button class="btn" id="checkout-btn" type="button" style="width:100%">Continuar al pago</button><p class="notice">Selecciona un paquete y verifica tu ID antes de continuar.</p></section>
+  </aside>
+ </div>
+ <section class="section-title" style="margin-top:42px"><h2>También te puede interesar</h2><span>Selección aleatoria</span></section><div class="recommend-grid" id="recommend-grid"></div>
+</main>
+<div class="mobile-buy-bar" id="mobile-buy-bar" aria-live="polite"><button class="mobile-buy-close" id="hide-mobile-buy" type="button" aria-label="Ocultar compra">×</button><div class="mobile-buy-product"><img id="mobile-product-image" src="" alt=""><div><strong id="mobile-product-name">Selecciona un paquete</strong><small id="mobile-product-price">—</small></div></div><span class="package-points mobile-buy-points" aria-label="Puntos STRIX que recibirás"><span class="points-coin"><i class="fa-solid fa-star" aria-hidden="true"></i></span><b id="mobile-points">+0</b></span><div class="mobile-buy-controls"><div class="quantity-control"><button type="button" id="mobile-qty-minus" aria-label="Disminuir">−</button><strong id="mobile-qty-value">1</strong><button type="button" id="mobile-qty-plus" aria-label="Aumentar">+</button></div><strong id="mobile-total">Bs 0,00</strong><button class="btn" id="mobile-checkout" type="button">Comprar</button></div></div>
 <footer class="site-footer">
     <div class="footer-main">
 
@@ -1084,41 +1077,843 @@ html.strix-maintenance-check .detail-wrap{visibility:hidden}
       <p>© 2026 STRIX Store. Todos los derechos reservados.</p>
     </div>
   </footer>
-<div class="modal-backdrop payment-backdrop" id="payment-modal" role="dialog" aria-modal="true"><div class="modal payment-modal"><div class="modal-head"><div><span class="payment-kicker">STRIX CHECKOUT</span><h2>Completar pago</h2></div><button class="close" id="close-payment">×</button></div><div class="payment-total-box"><span>Monto del pedido</span><strong id="checkout-amount"></strong></div><p class="notice">Correo de entrega: <strong id="checkout-email"></strong></p><p class="notice">El procesamiento del pago aún no está conectado para PlayStation.</p><button class="btn" id="back-payment">Volver al pedido</button></div></div><script>
-const $=id=>document.getElementById(id);
-const API='https://jxseph-backend.onrender.com';
-let cards=[1,2,5,10,20,25,50,75,100].map((usd,i)=>({usd,price:[1648.08,2943,7946.64,12949.20,24599.12,29235.52,57257.70,85325.20,114515.40][i],sold:usd===20}));
-let selected=null,quantity=1,discount=0,verifiedEmail='',dismissed=false;
-const money=n=>'Bs '+Number(n).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
-const totalAmount=()=>Math.round((selected?.price||0)*quantity*(1-discount/100)*100)/100;
-function renderProducts(){
-$('package-grid').innerHTML=cards.map((c,i)=>'<button class="package '+(selected===c?'selected':'')+'" data-i="'+i+'" '+(c.sold?'disabled':'')+'><div class="ps-art"><i class="fa-brands fa-playstation"></i><span>$'+c.usd+'</span></div><strong>PlayStation $'+c.usd+'</strong><span class="package-points"><span class="points-coin"><i class="fa-solid fa-star"></i></span><b>+'+(i+1)+'</b><small>STRIX POINTS</small></span><b>'+money(c.price)+'</b>'+(c.sold?'<small>Agotado</small>':'')+'</button>').join('');
-$('package-grid').querySelectorAll('button:not(:disabled)').forEach(b=>b.onclick=()=>{selected=cards[Number(b.dataset.i)];quantity=1;dismissed=false;renderProducts();updateSummary()});
+<!-- Panel de pago -->
+<div class="modal-backdrop payment-backdrop" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="payment-title"><div class="modal payment-modal"><div class="modal-head"><div><span class="payment-kicker">STRIX CHECKOUT</span><h2 id="payment-title">Completar pago</h2></div><button class="close" data-close="payment-modal" aria-label="Cerrar">×</button></div>
+<div class="payment-data" style="margin-bottom:15px"><strong><i class="fa-solid fa-building-columns"></i> Datos para Pago Móvil</strong><br>Banco: Banco del Caribe (Bancaribe)<br>Teléfono: 0412-7588201<br>Cédula: 32995732<br>Tipo: Pago móvil</div><div class="payment-total-box"><span>Monto exacto a pagar</span><strong id="checkout-amount">Bs 0,00</strong><small>Transfiere exactamente este monto para que el sistema pueda validar tu pago.</small></div>
+<form id="payment-form"><div class="field"><label for="buyer-phone">Número de teléfono</label><input id="buyer-phone" required inputmode="tel" placeholder="0412-0000000"></div><div class="field"><label for="buyer-email">Correo electrónico</label><input id="buyer-email" type="email" required placeholder="tucorreo@ejemplo.com"></div><div class="field"><label for="reference">Últimos 6 dígitos de la referencia</label><input id="reference" required inputmode="numeric" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="000000"></div><div class="field"><label for="payment-proof">Comprobante de pago</label><input id="payment-proof" type="file" accept="image/*" required><div class="proof-preview" id="proof-preview"><i class="fa-regular fa-image"></i><span>La vista previa del comprobante aparecerá aquí</span></div></div><button class="btn" type="submit" style="width:100%;margin-top:10px">Verificar pago</button><p class="notice payment-reminder">Asegúrate de pagar el monto correspondiente que aparece arriba antes de validar el pago.</p></form>
+<div class="payment-error" id="payment-error" role="alert" hidden></div>
+<div class="payment-success" id="payment-success" hidden aria-live="polite">
+ <div class="success-check"><i class="fa-solid fa-check"></i></div>
+ <h2>Pago Confirmado</h2>
+ <p class="success-message">¡Tu paquete está siendo enviado!</p>
+ <p class="success-time">Duración estimada: <strong>1-10 minutos</strong></p>
+ <div class="success-details">
+  <div><span>Pedido</span><strong id="success-order">—</strong></div>
+  <div><span>Paquete</span><strong id="success-package">—</strong></div>
+  <div><span>Cantidad</span><strong id="success-quantity">—</strong></div>
+  <div><span>ID de PlayStation Network</span><strong id="success-uid">—</strong></div>
+  <div><span>Cuenta PSN</span><strong id="success-player">—</strong></div>
+  <div><span>Total pagado</span><strong id="success-total">—</strong></div>
+ </div>
+</div>
+<div class="payment-progress" id="payment-progress" hidden><div class="progress-step active" id="progress-search"><span class="progress-icon"><span class="payment-spinner" aria-hidden="true"></span></span><span class="progress-label" id="progress-search-label" aria-live="polite">Buscando pago en el sistema... <small id="progress-search-time">00:30</small></span></div><div class="progress-step" id="progress-package"><span class="progress-icon"><i class="fa-regular fa-circle"></i></span><span class="progress-label">Comprobando paquete</span></div><div class="progress-final" id="progress-final">¡Tu recarga está siendo procesada!</div></div>
+<p class="notice">Introduce los datos del pago y adjunta el comprobante para que STRIX pueda comprobar la transacción.</p></div></div>
+<script>
+// EDITA AQUÍ LOS PRECIOS Y LAS IMÁGENES. Las imágenes se colocan en images/packages/playstation/.
+const PRODUCTS={packages:[
+...[1,5,10,20,25,50,100].map(n=>({id:'psn-'+n,name:'
+// Cupones de ejemplo. Cambia o elimina los códigos según tus promociones.
+const COUPONS={STRIX10:10,BIENVENIDO5:5};
+const GAMES=[
+ {id:'roblox',name:'Roblox',rating:'4.8',sales:'7K vendidos',image:'../../images/games/roblox.png',url:'../roblox/index.html'},
+ {id:'bloodstrike',name:'Blood Strike',rating:'4.8',sales:'4K vendidos',image:'../../images/games/bloodstrike.png',url:'../bloodstrike/index.html'},
+ {id:'minecraft',name:'Minecraft',rating:'4.8',sales:'2.6K vendidos',image:'../../images/games/minecraft-pc.webp',url:'../minecraft/index.html'},
+ {id:'clash-of-clans',name:'Clash of Clans',rating:'4.9',sales:'1.8K vendidos',image:'../../images/games/clash-of-clans.png',url:'../clash-of-clans/index.html'},
+ {id:'clash-royale',name:'Clash Royale',rating:'4.8',sales:'1.2K vendidos',image:'../../images/games/clash-royale.png',url:'../clash-royale/index.html'},
+ {id:'valorant-points',name:'Valorant Points',rating:'4.9',sales:'860 vendidos',image:'../../images/games/valorant-points.webp',url:'../valorant-points/index.html'},
+ {id:'mobile-legends',name:'Mobile Legends',rating:'4.9',sales:'1.5K vendidos',image:'../../images/games/mobile-legends.webp',url:'../mobile-legends/index.html'},
+ {id:'pubg-mobile',name:'PUBG Mobile',rating:'4.9',sales:'2K vendidos',image:'../../images/games/pubg-mobile.webp',url:'../pubg-mobile/index.html'},
+ {id:'brawl-stars',name:'Brawl Stars',rating:'4.8',sales:'1.1K vendidos',image:'../../images/games/brawl-stars.webp',url:'../brawl-stars/index.html'}
+];
+let activeType='packages',selected=null,discount=0,appliedCouponCode='',verified=false,quantity=1,mobileBarDismissed=false,playerName='';
+const $=id=>document.getElementById(id);const money=n=>';
+function totalAmount(){return (selected?.price||0)*quantity*(1-discount/100)}
+function renderProducts(){const items=PRODUCTS.packages;$('products-title').textContent='Tarjetas PlayStation Store';$('package-grid').innerHTML=items.map(p=>`<button type="button" class="package ${selected?.id===p.id?'selected':''}" data-id="${p.id}"><i class="fa-brands fa-playstation" style="font-size:44px;color:#c6ff00"></i><strong>${p.name}</strong><small>PlayStation Store</small><b>${p.price.toFixed(2)}</b></button>`).join('');document.querySelectorAll('.package').forEach(b=>b.onclick=()=>{selected=items.find(p=>p.id===b.dataset.id);quantity=1;mobileBarDismissed=false;renderProducts();updateSummary()})}
+function setQuantity(n){quantity=Math.max(1,Math.min(99,n));updateSummary()}
+function updateSummary(){const name=selected?.name||'Ninguno',sub=(selected?.price||0)*quantity,total=totalAmount();const currentItems=PRODUCTS[activeType]||[];const ranked=currentItems.slice().sort((a,b)=>Number(a.price)-Number(b.price));const position=selected?ranked.findIndex(item=>item.id===selected.id):-1;const points=position<0?0:(activeType==='memberships'?(position+1)*2-1:position+1);$('selected-name').textContent=name;$('mobile-points').textContent=selected?'+'+(points*quantity):'+0';$('summary-points').textContent=selected?'+'+(points*quantity):'—';$('summary-id').textContent=verified?$('player-id').value.trim():'—';$('summary-player').textContent=verified?(playerName||'Pendiente de API'):'—';$('discount-label').textContent=discount?discount+'%':'—';$('subtotal').textContent=money(sub);$('total').textContent=money(total);$('qty-value').textContent=quantity;$('mobile-qty-value').textContent=quantity;$('mobile-total').textContent=money(total);if($('checkout-amount'))$('checkout-amount').textContent=money(total);$('mobile-product-name').textContent=selected?selected.name:'Selecciona un paquete';$('mobile-product-price').textContent=selected?money(selected.price)+' c/u':'—';$('mobile-product-image').src=selected?.image||'';$('mobile-product-image').style.visibility=selected?'visible':'hidden';$('mobile-buy-bar').classList.toggle('visible',!!selected&&!mobileBarDismissed);}
+function switchTab(type){activeType=type;$('tab-packages').classList.toggle('active',type==='packages');$('tab-memberships').classList.toggle('active',type==='memberships');$('tab-packages').setAttribute('aria-selected',String(type==='packages'));$('tab-memberships').setAttribute('aria-selected',String(type==='memberships'));selected=null;quantity=1;mobileBarDismissed=false;renderProducts();updateSummary()}
+$('tab-packages').onclick=()=>switchTab('packages');$('tab-memberships').onclick=()=>switchTab('memberships');
+function resetPlayerVerification(){verified=false;playerName='';$('player-id').disabled=false;$('edit-player-id').classList.remove('visible');$('player-found').classList.remove('visible');$('player-found').textContent='';$('verify-result').textContent='Introduce tu ID y pulsa Verificar.';$('verify-result').style.color='#aab39f';updateSummary()}
+$('verify-btn').onclick=async()=>{const id=$('player-id').value.trim();if(!/^\d{6,20}$/.test(id)){resetPlayerVerification();$('verify-result').textContent='Introduce un ID de PSN numérico válido (entre 6 y 20 dígitos).';$('verify-result').style.color='#ff9b75';return;}const button=$('verify-btn');if(button.disabled)return;button.disabled=true;const originalText=button.innerHTML;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Verificando...';verified=false;playerName='';$('player-found').classList.remove('visible');$('edit-player-id').classList.remove('visible');$('player-id').disabled=true;$('verify-result').textContent='Consultando la cuenta de PlayStation...';$('verify-result').style.color='#aab39f';updateSummary();try{const response=await fetch('https://jxseph-backend.onrender.com/api/verificar-id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:id}),cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok||data.valid!==true||!String(data.playerName||data.AccountName||'').trim())throw new Error(data.error||data.message||'No se pudo encontrar esa cuenta. Comprueba el ID de PSN e inténtalo de nuevo.');playerName=String(data.playerName||data.AccountName).trim();verified=true;$('player-found').textContent='ID indicado: '+playerName;$('player-found').classList.add('visible');$('verify-result').textContent=data.cached?'Cuenta verificada correctamente.':'ID de PSN verificado correctamente.';$('verify-result').style.color='#c6ff00';$('edit-player-id').classList.add('visible');}catch(error){verified=false;playerName='';$('player-id').disabled=false;$('verify-result').textContent=error.message||'Error al verificar el ID de PSN.';$('verify-result').style.color='#ff9b75';$('player-found').classList.remove('visible');$('edit-player-id').classList.remove('visible');}finally{button.disabled=false;button.innerHTML=originalText;updateSummary();}};
+$('edit-player-id').onclick=()=>{resetPlayerVerification();$('player-id').focus()};$('player-id').addEventListener('input',()=>{if(verified)resetPlayerVerification()});
+function openModal(id){if(id==='payment-modal'){$('payment-modal').querySelector('.payment-modal').classList.remove('is-success');$('payment-success').hidden=true;$('payment-error').hidden=true;$('payment-progress').hidden=true;$('payment-form').hidden=false}$(id).classList.add('open');document.body.classList.add('modal-open')}function closeModal(id){$(id).classList.remove('open');if(!document.querySelector('.modal-backdrop.open'))document.body.classList.remove('modal-open')}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+$('coupon-code').addEventListener('input',e=>{const pos=e.target.selectionStart;e.target.value=e.target.value.toUpperCase();e.target.setSelectionRange(pos,pos)});async function validateCoupon(code){try{const allProducts=Object.values(PRODUCTS).flat();const validationAmount=Math.max(0,...allProducts.map(p=>Number(p.price)||0));const response=await fetch('https://jxseph-backend.onrender.com/api/cupones/validar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,amountBs:Number(validationAmount.toFixed(2)),productId:'playstation'})});const data=await response.json();if(!response.ok||!data.valid)throw new Error(data.error||'Cupón no válido o vencido.');const percent=Number(data.discountPercent)||0;if(!(percent>0&&percent<=100))throw new Error('Este cupón no tiene un descuento válido.');discount=percent;appliedCouponCode=code;$('coupon-result').textContent='¡Cupón aplicado! '+discount+'% de descuento en todos los paquetes.';$('coupon-result').style.color='#c6ff00';renderProducts();updateSummary();return true}catch(err){discount=0;appliedCouponCode='';$('coupon-result').textContent=err.message;$('coupon-result').style.color='#ff9b75';renderProducts();updateSummary();return false}}$('apply-coupon').onclick=async()=>{const code=$('coupon-code').value.trim().toUpperCase();if(!code){$('coupon-result').textContent='Escribe tu código de descuento.';$('coupon-result').style.color='#ff9b75';return}appliedCouponCode=code;const button=$('apply-coupon');button.disabled=true;button.textContent='Aplicando…';try{await validateCoupon(code)}finally{button.disabled=false;button.textContent='Aplicar'}};
+function checkout(){alert("El pago de PlayStation aún requiere configurar la conversión a Bs y el procesamiento de tarjetas en el servidor.");return;if(!selected){$('verify-result').textContent='Selecciona primero el paquete que deseas comprar.';$('verify-result').style.color='#ffb18f';return}if(!verified){$('verify-result').textContent='Verifica tu ID de PlayStation Network para continuar con la compra.';$('verify-result').style.color='#ffb18f';$('player-id').focus();$('player-id').scrollIntoView({behavior:'smooth',block:'center'});return}$('payment-error').hidden=true;$('payment-error').textContent='';openModal('payment-modal')}
+$('checkout-btn').onclick=checkout;$('mobile-checkout').onclick=checkout;$('qty-minus').onclick=()=>setQuantity(quantity-1);$('qty-plus').onclick=()=>setQuantity(quantity+1);$('mobile-qty-minus').onclick=()=>setQuantity(quantity-1);$('mobile-qty-plus').onclick=()=>setQuantity(quantity+1);$('hide-mobile-buy').onclick=()=>{mobileBarDismissed=true;$('mobile-buy-bar').classList.remove('visible')};
+$('payment-proof').addEventListener('change',e=>{const file=e.target.files?.[0],box=$('proof-preview');box.innerHTML='';if(!file){box.innerHTML='<i class="fa-regular fa-image"></i><span>La vista previa del comprobante aparecerá aquí</span>';return}if(!file.type.startsWith('image/')){box.textContent='Selecciona un archivo de imagen.';return}const img=document.createElement('img');img.alt='Vista previa del comprobante';img.src=URL.createObjectURL(file);box.append(img)});
+
+function showManualReview(orderId,order={}){
+ const root=$('payment-success');
+ root.innerHTML='<div class="success-check"><i class="fa-solid fa-check"></i></div><h2>Revisión manual</h2><p class="success-time">No se ha podido validar el pago automáticamente. Nuestro equipo revisará tu comprobante lo antes posible.</p><p class="success-time">Puedes consultar el estado de tu pedido desde tu cuenta si iniciaste sesión.</p><div class="success-details manual-details" style="display:block!important;text-align:center!important;padding:16px!important"><span>ID del pedido</span><strong id="manual-order-code" style="display:block;font-size:22px;color:#c6ff00;overflow-wrap:anywhere"></strong></div><p class="success-time" id="manual-email-note"></p><button type="button" class="manual-home-btn" id="manual-home-btn">Volver a la página principal</button>';
+ $('manual-order-code').textContent=orderId||order.orderId||'—';
+ $('manual-email-note').textContent='Te enviaremos la información del pedido a '+(order.email||$('buyer-email')?.value||'tu correo ingresado')+'. También recibirás un correo cuando tu pedido se complete exitosamente.';
+ $('manual-home-btn').onclick=()=>{window.location.href='/index.html'};
+ $('payment-modal').querySelector('.payment-modal').classList.add('is-success');root.hidden=false;
 }
-function updateSummary(){
-const name=selected?'PlayStation $'+selected.usd:'Ninguno';
-const points=selected?(cards.indexOf(selected)+1)*quantity:0;
-$('selected-name').textContent=name;$('summary-email').textContent=verifiedEmail||'—';$('summary-points').textContent=points?'+'+points:'—';
-$('discount-label').textContent=discount?discount+'%':'—';$('subtotal').textContent=money((selected?.price||0)*quantity);$('total').textContent=$('mobile-total').textContent=$('checkout-amount').textContent=money(totalAmount());
-$('qty-value').textContent=$('mobile-qty-value').textContent=quantity;$('mobile-product-name').textContent=name;$('mobile-product-price').textContent=selected?money(selected.price)+' c/u':'—';$('mobile-points').textContent='+'+points;
-$('mobile-product-image').style.display='none';$('mobile-buy-bar').classList.toggle('visible',!!selected&&!dismissed);
+async function waitForPaymentOrManualReview(fd,token){
+ const deadline=Date.now()+30000,searchLabel=$('progress-search-label'),searchTime=$('progress-search-time');let lastError='';
+ const updateClock=()=>{const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(searchTime)searchTime.textContent='00:'+String(remaining).padStart(2,'0')};
+ updateClock();const clock=setInterval(updateClock,200);
+ try{
+  while(Date.now()<deadline){
+   const remaining=deadline-Date.now();
+   try{
+    const response=await fetch('https://jxseph-backend.onrender.com/api/verificar-pago',{method:'POST',body:fd,headers:token?{Authorization:'Bearer '+token}:{},signal:AbortSignal.timeout(Math.min(8000,Math.max(1000,remaining)))});
+    const data=await response.json().catch(()=>({}));
+    if(response.ok&&data.ok===true)return {verified:true,data};
+    if(response.status>=400&&response.status<500&&response.status!==408&&response.status!==429){
+     throw new Error(data.mensaje||data.message||'No se puede verificar el pago. Revisa los datos e inténtalo nuevamente.');
+    }
+    lastError=data.mensaje||data.message||'Aún no se encuentra el pago. Seguimos buscando.';
+   }catch(error){
+    if(error.message&&error.message!=='Failed to fetch'&&error.name!=='AbortError'&&error.name!=='TimeoutError'&&error.name!=='TypeError')throw error;
+    lastError='El verificador está tardando en responder. Seguimos intentando.';
+   }
+   const pause=Math.min(2500,Math.max(0,deadline-Date.now()));if(pause)await new Promise(resolve=>setTimeout(resolve,pause));
+  }
+ }finally{clearInterval(clock);if(searchTime)searchTime.textContent='00:00'}
+ if(searchLabel)searchLabel.textContent='Tiempo agotado. Enviando tu pedido a revisión manual…';
+ const response=await fetch('https://jxseph-backend.onrender.com/api/pedidos/revision-manual',{method:'POST',body:fd,headers:token?{Authorization:'Bearer '+token}:{},signal:AbortSignal.timeout(20000)});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok||data.success!==true||!data.manualReview)throw new Error(data.error||lastError||'No se pudo enviar el pedido a revisión manual.');
+ return {manualReview:true,data};
 }
-$('verify-btn').onclick=()=>{const e=$('delivery-email');if(!e.value.trim()||!e.reportValidity())return;verifiedEmail=e.value.trim();$('player-found').textContent='Correo válido: '+verifiedEmail;$('player-found').classList.add('visible');$('verify-result').textContent='Formato de correo verificado.';updateSummary()};
-$('delivery-email').oninput=()=>{verifiedEmail='';$('player-found').classList.remove('visible');$('verify-result').textContent='Introduce tu correo y pulsa Verificar.';updateSummary()};
-function qty(n){quantity=Math.max(1,Math.min(99,quantity+n));updateSummary()}
-$('qty-minus').onclick=$('mobile-qty-minus').onclick=()=>qty(-1);$('qty-plus').onclick=$('mobile-qty-plus').onclick=()=>qty(1);
-$('hide-mobile-buy').onclick=()=>{dismissed=true;updateSummary()};
-$('coupon-code').oninput=e=>e.target.value=e.target.value.toUpperCase();
-$('apply-coupon').onclick=async()=>{const code=$('coupon-code').value.trim();if(!code)return;const b=$('apply-coupon');b.disabled=true;try{const r=await fetch(API+'/api/cupones/validar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,amountBs:selected?.price||Math.max(...cards.map(c=>c.price)),productId:'playstation'})});const d=await r.json();if(!r.ok||!d.valid||!(Number(d.discountPercent)>0&&Number(d.discountPercent)<=100))throw Error();discount=Number(d.discountPercent);$('coupon-result').textContent='Cupón aplicado: '+discount+'%'}catch(e){discount=0;$('coupon-result').textContent='No se pudo validar el cupón.'}finally{b.disabled=false;updateSummary()}};
-function checkout(){if(!selected){$('verify-result').textContent='Selecciona una tarjeta primero.';return}if(!verifiedEmail){$('delivery-email').focus();$('delivery-email').scrollIntoView({behavior:'smooth',block:'center'});return}$('checkout-email').textContent=verifiedEmail;$('payment-modal').classList.add('open');document.body.classList.add('modal-open')}
-$('checkout-btn').onclick=$('mobile-checkout').onclick=checkout;
-function close(){ $('payment-modal').classList.remove('open');document.body.classList.remove('modal-open') }
-$('close-payment').onclick=$('back-payment').onclick=close;$('payment-modal').onclick=e=>{if(e.target===$('payment-modal'))close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-const h=document.querySelector('header');function scrollHeader(){h.classList.toggle('is-scrolled',scrollY>24)}window.addEventListener('scroll',scrollHeader,{passive:true});scrollHeader();
-function initHeaderLight(){const track=document.querySelector('.header-light-track'),light=document.querySelector('.header-light');if(!track||!light?.animate)return;let animation;const start=()=>{animation?.cancel();const w=light.offsetWidth,t=track.offsetWidth;animation=light.animate([{transform:'translate3d('+(-w)+'px,0,0)',opacity:0},{transform:'translate3d('+(-w*.62)+'px,0,0)',opacity:.95,offset:.075},{transform:'translate3d('+(t-w*.38)+'px,0,0)',opacity:1,offset:.91},{transform:'translate3d('+t+'px,0,0)',opacity:0}],{duration:4600,iterations:Infinity,easing:'linear'})};start();window.addEventListener('resize',start)}initHeaderLight();
-renderProducts();updateSummary();
-async function catalog(){try{const r=await fetch(API+'/api/catalogo',{cache:'no-store'});if(!r.ok)return;const d=await r.json();const products=d.products||[];const ps=products.find(p=>p.productId==='playstation');if(ps?.maintenance){document.querySelector('.detail-wrap').textContent=ps.maintenanceMessage||'PlayStation en mantenimiento.';return}
-if(ps?.packages?.length){const mapped=ps.packages.filter(p=>p.active!==false&&Number(p.priceBs)>0).map(p=>({usd:Number(String(p.name).replace(/[^0-9]/g,'')),price:Number(p.priceBs),sold:false})).filter(p=>p.usd>0);if(mapped.length){cards=mapped;selected=null;renderProducts();updateSummary()}}
-const grid=$('recommend-grid');products.filter(p=>p.productId&&p.productId!=='playstation'&&p.active!==false&&!p.maintenance).sort(()=>Math.random()-.5).slice(0,7).forEach(p=>{const a=document.createElement('a');a.className='product-card';a.href='../'+encodeURIComponent(p.productId==='free-fire'?'freefire':p.productId)+'/index.html';const cover=document.createElement('div');cover.className='product-cover';const img=document.createElement('img');img.src='../../'+String(p.image||p.coverImage||'').replace(/^\.\//,'');img.alt=p.name||'';cover.append(img);const info=document.createElement('div');info.className='product-info';const title=document.createElement('h3');title.className='product-name';title.textContent=p.name||p.productId;const meta=document.createElement('div');meta.className='product-meta';meta.textContent='★ '+(p.rating||'—')+' · '+(p.sales||'');info.append(title,meta);a.append(cover,info);grid.append(a)})}catch(e){console.warn(e)}}catalog();
-async function reviews(){try{const r=await fetch(API+'/api/productos/playstation/comentarios');if(!r.ok)throw Error();const d=await r.json();const list=d.reviews||d.comments||[];const box=$('comment-area');box.textContent=list.length?'':'Todavía no hay comentarios.';list.forEach(c=>{const p=document.createElement('p');p.textContent=(c.userName||'Usuario STRIX')+' · '+Number(c.rating||0)+'/5 — '+(c.comment||c.text||'');box.append(p)})}catch(e){$('comment-area').textContent='Comentarios no disponibles por ahora.'}}reviews();
-</script><script src="../../profile-menu.js" defer></script><script src="../../freefire-header-search.js?v=20261216-search-fix2" defer></script></body></html>
+
+
+$('payment-form').onsubmit=async e=>{
+ e.preventDefault();if(!e.target.reportValidity()||!selected||!verified)return;
+ const submit=e.target.querySelector('[type="submit"]');if(submit){submit.disabled=true;submit.textContent='Verificando pago'}
+ $('payment-form').hidden=true;$('payment-progress').hidden=false;
+ const search=$('progress-search'),pack=$('progress-package');search.classList.add('active');search.classList.remove('done');search.querySelector('.progress-icon').innerHTML='<span class="payment-spinner" aria-hidden="true"></span>';if($('progress-search-time'))$('progress-search-time').textContent='00:30';pack.classList.remove('active','done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-circle"></i>';$('progress-final').classList.remove('show');
+ const fd=new FormData(),fields={productId:'playstation',productName:'PlayStation',category:'games',psnOnlineId:$('player-id').value.trim(),playerName:playerName,packageType:selected.name,packageId:selected.id,quantity,amountBs:Number(totalAmount().toFixed(2)),couponCode:$('coupon-code').value.trim().toUpperCase(),phone:$('buyer-phone').value.trim(),email:$('buyer-email').value.trim(),reference:$('reference').value.trim()};
+ Object.entries(fields).forEach(([k,v])=>fd.append(k,String(v)));const proof=$('payment-proof').files?.[0];if(proof)fd.append('comprobante',proof);
+ try{
+  const token=localStorage.getItem('strix.token')||localStorage.getItem('strix.auth.token')||'',result=await waitForPaymentOrManualReview(fd,token);
+  if(result.manualReview){showManualReview(result.data.orderId||result.data.order?.orderId,result.data.order||{});return}
+  const data=result.data;search.classList.remove('active');search.classList.add('done');search.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';pack.classList.add('active');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>';await new Promise(r=>setTimeout(r,650));pack.classList.remove('active');pack.classList.add('done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';$('progress-final').textContent='Pago confirmado. Tu recarga está siendo procesada.';$('progress-final').classList.add('show');
+  const order=data.order||{};$('success-order').textContent=data.orderId||order.orderId||'—';$('success-package').textContent=order.packageType||selected.name;$('success-quantity').textContent=String(order.quantity||quantity);$('success-uid').textContent=order.psnOnlineId||$('player-id').value.trim();$('success-player').textContent=order.playerName||playerName||'—';$('success-total').textContent=money(order.amountBs??totalAmount());$('payment-modal').querySelector('.payment-modal').classList.add('is-success');$('payment-success').hidden=false;
+ }catch(err){$('payment-progress').hidden=true;$('payment-form').hidden=false;$('payment-error').textContent=err.message||'No se pudo verificar el pago.';$('payment-error').hidden=false}
+ finally{if(submit){submit.disabled=false;submit.textContent='Verificar pago'}}
+};
+
+
+function timeAgo(value){const date=new Date(value);if(Number.isNaN(date.getTime()))return 'Fecha no disponible';const seconds=Math.max(0,Math.floor((Date.now()-date.getTime())/1000));if(seconds<60)return 'Hace unos segundos';const minutes=Math.floor(seconds/60);if(minutes<60)return 'Hace '+minutes+' min';const hours=Math.floor(minutes/60);if(hours<24)return 'Hace '+hours+' h';const days=Math.floor(hours/24);if(days<30)return 'Hace '+days+' día'+(days===1?'':'s');const months=Math.floor(days/30);if(months<12)return 'Hace '+months+' mes'+(months===1?'':'es');const years=Math.floor(months/12);return 'Hace '+years+' año'+(years===1?'':'s')}
+function renderComments(){
+ const area=$('comment-area');if(!area)return;
+ const token=localStorage.getItem('strix.auth.token')||'';
+ const user=(()=>{try{return JSON.parse(localStorage.getItem('strix.auth.user')||'{}')}catch(_){return {}}})();
+ const escapeComment=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const initials=name=>String(name||'U').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
+ const stars=n=>'<span class="review-stars" aria-label="'+Number(n||0)+' de 5 estrellas">'+[1,2,3,4,5].map(i=>'<i class="fa-'+(i<=Number(n||0)?'solid':'regular')+' fa-star"></i>').join('')+'</span>';
+ area.innerHTML='<div class="reviews-summary" id="reviews-summary">Cargando valoraciones…</div>'+(token?'<form id="comment-form" class="review-form"><div class="review-form-head"><strong>Cuéntanos tu experiencia</strong><span>Tu opinión ayuda a otros cuenta PSNes</span></div><label class="review-rating-label">Tu valoración</label><div class="rating-picker" role="radiogroup" aria-label="Selecciona de 1 a 5 estrellas">'+[1,2,3,4,5].map(i=>'<button type="button" class="rating-star" data-rating="'+i+'" aria-label="'+i+' estrellas" aria-pressed="false"><i class="fa-regular fa-star"></i></button>').join('')+'</div><input type="hidden" id="comment-rating" value="5"><div class="field"><label for="comment-text">Tu comentario</label><textarea id="comment-text" rows="3" required maxlength="1200" placeholder="Cuéntanos cómo fue tu experiencia…"></textarea></div><button class="btn" id="publish-comment" type="submit">Publicar comentario</button><p class="review-hint">Solo puedes valorar después de completar una compra de PlayStation. Una valoración por cuenta.</p></form>':'<div class="login-gate"><i class="fa-solid fa-lock" style="color:#c6ff00;font-size:20px"></i><p>Inicia sesión para publicar una valoración.</p><a href="../../cuenta/iniciar-sesion/index.html">Iniciar sesión</a></div>')+'<div id="comment-list" class="review-list"><p class="muted">Cargando comentarios…</p></div>';
+ const setRating=value=>{const input=$('comment-rating');if(input)input.value=String(value);area.querySelectorAll('.rating-star').forEach(btn=>{const active=Number(btn.dataset.rating)<=value;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(Number(btn.dataset.rating)===value));btn.innerHTML='<i class="fa-'+(active?'solid':'regular')+' fa-star"></i>'})};
+ if(token){area.querySelectorAll('.rating-star').forEach(btn=>btn.addEventListener('click',()=>setRating(Number(btn.dataset.rating))));setRating(5)}
+ let allReviews=[];let currentPage=1;const pageSize=5;
+ const paint=reviews=>{
+  allReviews=Array.isArray(reviews)?reviews:[];
+  const list=$('comment-list'),summary=$('reviews-summary');
+  const count=allReviews.length,avg=count?allReviews.reduce((sum,item)=>sum+Number(item.rating||0),0)/count:0;
+  if(summary)summary.innerHTML=count?'<strong>'+avg.toFixed(1)+'</strong> '+stars(Math.round(avg))+' <span>'+count+' valoración'+(count===1?'':'es')+'</span>':'Aún no hay valoraciones. ¡Sé el primero en opinar!';
+  if(!list)return;
+  if(!count){list.innerHTML='<div class="reviews-empty"><i class="fa-regular fa-comment-dots"></i><span>Todavía no hay comentarios para este producto.</span></div>';return}
+  const totalPages=Math.max(1,Math.ceil(count/pageSize));currentPage=Math.min(Math.max(1,currentPage),totalPages);
+  const visible=allReviews.slice((currentPage-1)*pageSize,currentPage*pageSize);
+  const cards=visible.map(c=>{
+   const name=escapeComment(c.userName||c.user||'Usuario STRIX'),avatar=String(c.avatarUrl||'').trim();
+   const avatarMarkup=avatar?'<span>'+escapeComment(initials(name))+'</span><img src="'+escapeComment(avatar)+'" alt="Foto de '+name+'" referrerpolicy="no-referrer" onerror="this.remove()">':'<span>'+escapeComment(initials(name))+'</span>';
+   return '<article class="review-card"><div class="review-top"><div class="review-user"><div class="review-avatar">'+avatarMarkup+'</div><div class="review-identity"><strong>'+name+'</strong><span>'+escapeComment(timeAgo(c.createdAt))+'</span></div></div>'+stars(c.rating)+'</div><p class="review-text">'+escapeComment(c.comment||c.text||'')+'</p></article>';
+  }).join('');
+  const pages=Array.from({length:totalPages},(_,i)=>i+1).map(page=>'<button type="button" class="review-page'+(page===currentPage?' active':'')+'" data-review-page="'+page+'" aria-label="Página '+page+'" aria-current="'+(page===currentPage?'page':'false')+'">'+page+'</button>').join('');
+  const pagination=totalPages>1?'<nav class="review-pagination" aria-label="Páginas de comentarios"><span>Mostrando '+((currentPage-1)*pageSize+1)+'–'+Math.min(currentPage*pageSize,count)+' de '+count+'</span><div><button type="button" class="review-page review-page-arrow" data-review-page="'+(currentPage-1)+'" '+(currentPage===1?'disabled':'')+' aria-label="Página anterior"><i class="fa-solid fa-chevron-left"></i></button>'+pages+'<button type="button" class="review-page review-page-arrow" data-review-page="'+(currentPage+1)+'" '+(currentPage===totalPages?'disabled':'')+' aria-label="Página siguiente"><i class="fa-solid fa-chevron-right"></i></button></div></nav>':'';
+  list.innerHTML=cards+pagination;
+ };
+ area.addEventListener('click',event=>{
+  const button=event.target.closest('[data-review-page]');
+  if(!button||button.disabled)return;
+  const next=Number(button.dataset.reviewPage);
+  const total=Math.max(1,Math.ceil(allReviews.length/pageSize));
+  if(Number.isInteger(next)&&next>=1&&next<=total){currentPage=next;paint(allReviews);$('comments')?.scrollIntoView({behavior:'smooth',block:'start'});}
+ });
+ const load=async()=>{try{const response=await fetch('https://jxseph-backend.onrender.com/api/productos/playstation/comentarios',{headers:{Accept:'application/json'},cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok||data.success===false)throw new Error(data.error||'No se pudieron cargar las valoraciones.');paint(Array.isArray(data.reviews)?data.reviews:Array.isArray(data.comments)?data.comments:[])}catch(error){const list=$('comment-list');if(list)list.innerHTML='<p class="review-error">No se pudieron cargar los comentarios. Inténtalo de nuevo más tarde.</p>';const summary=$('reviews-summary');if(summary)summary.textContent='Valoraciones no disponibles';console.warn('[STRIX] Error cargando comentarios:',error)}};
+ if(token){$('comment-form').onsubmit=async e=>{e.preventDefault();const text=$('comment-text').value.trim(),rating=Number($('comment-rating').value),button=$('publish-comment');if(text.length<3||!rating)return;button.disabled=true;button.textContent='Publicando…';try{const response=await fetch('https://jxseph-backend.onrender.com/api/productos/playstation/comentarios',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({rating,comment:text})});const data=await response.json().catch(()=>({}));if(!response.ok||!data.success)throw new Error(data.error||data.message||'No se pudo publicar tu comentario.');$('comment-text').value='';await load()}catch(error){alert(error.message||'No se pudo publicar tu comentario.')}finally{button.disabled=false;button.textContent='Publicar comentario'}}}
+ load();
+}
+renderComments();
+function recommendationEscape(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function recommendationUrl(id){const slug=id==='playstation'?'playstation':String(id||'').toLowerCase();return '../../productos/'+encodeURIComponent(slug)+'/index.html';}
+function recommendationMarkup(product){
+ const id=recommendationEscape(product.id),name=recommendationEscape(product.name),image=String(product.image||'');
+ const imageUrl=/^(https?:)?\//i.test(image)?image:'../../'+image.replace(/^\.\//,'');
+ const cover=image?'<img src="'+recommendationEscape(imageUrl)+'" alt="'+name+'" loading="lazy" onerror="this.style.opacity=\'.12\'">':'<span class="cover-wordmark">'+name+'</span>';
+ const popular=product.popular?'<span class="popular-badge">POPULAR</span>':'';
+ const maintenance=product.maintenance?'<div class="maintenance-overlay">En mantenimiento</div>':'';
+ const price=product.price!==null&&product.price!==undefined&&product.price!==''?'<div class="product-price">Desde '+recommendationEscape(product.currency||'Bs ')+recommendationEscape(product.price)+'</div>':'';
+ return '<a class="product-card'+(product.maintenance?' is-maintenance':'')+'" data-product-id="'+id+'" href="'+(product.maintenance?'#':recommendationUrl(product.id))+'" '+(product.maintenance?'aria-disabled="true" tabindex="-1"':'')+'><div class="product-cover">'+cover+popular+'</div><div class="product-info"><h3 class="product-name">'+name+'</h3><div class="product-meta"><span class="product-rating"><i class="fa-solid fa-star"></i>'+recommendationEscape(product.rating||'—')+'</span><span class="meta-divider"></span><span class="product-sales">'+recommendationEscape(product.sales||'0 vendidos')+'</span></div>'+price+'</div>'+maintenance+'</a>';
+}
+function renderRecommendations(products){const grid=$('recommend-grid');if(!grid)return;const eligible=products.filter(p=>p&&p.id!=='playstation'&&p.active!==false);const chosen=eligible.slice().sort(()=>Math.random()-.5).slice(0,7);grid.innerHTML=chosen.map(recommendationMarkup).join('');grid.querySelectorAll('.product-card.is-maintenance').forEach(card=>card.addEventListener('click',event=>event.preventDefault()));}
+async function loadRecommendations(){
+ try{
+  const response=await fetch('https://jxseph-backend.onrender.com/api/catalogo',{headers:{Accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('Catálogo HTTP '+response.status);
+  const data=await response.json();
+  const products=(Array.isArray(data.products)?data.products:[]).map(item=>{
+   const category=String(item.category||'games').toLowerCase();
+   const packages=Array.isArray(item.packages)?item.packages.filter(p=>p&&p.active!==false&&Number.isFinite(Number(p.priceBs))):[];
+   const prices=packages.map(p=>Number(p.priceBs)).filter(n=>n>=0);
+   return {id:String(item.productId||item.id||''),name:String(item.name||item.productId||'Producto'),category,rating:item.rating==null?'':String(item.rating),sales:String(item.sales||'0 vendidos'),image:String(item.image||item.coverImage||''),popular:Boolean(item.popular),maintenance:item.maintenance===true||item.maintenance===1||String(item.maintenance).toLowerCase()==='true',active:item.active!==false&&String(item.active).toLowerCase()!=='false',price:prices.length?Math.min(...prices):null,currency:'Bs '};
+  }).filter(p=>p.id);
+  if(products.length){renderRecommendations(products);return;}
+ }catch(error){console.warn('[STRIX] No se pudo cargar el catálogo para recomendaciones.',error);}
+ const grid=$('recommend-grid');if(grid)grid.innerHTML='<p class="notice">No se pudo sincronizar el catálogo. Inténtalo de nuevo en unos momentos.</p>';
+}
+loadRecommendations();
+async function loadRemotePackages(){
+ try{
+  const response=await fetch('https://jxseph-backend.onrender.com/api/catalogo',{cache:'no-store'});
+  if(!response.ok)return;
+  const data=await response.json();
+  const product=(data.products||[]).find(item=>item.productId==='playstation');
+  if(!product||!Array.isArray(product.packages)||!product.packages.length)return;
+  const local=[...PRODUCTS.packages,...PRODUCTS.memberships];
+  const mapped=product.packages.filter(p=>p.active!==false&&Number(p.priceBs)>0).map(p=>{
+   const old=local.find(x=>x.id===p.packageId);
+   return {id:p.packageId,name:p.name,amount:p.description||old?.amount||p.name,price:Number(p.priceBs),image:old?.image||'../../images/packages/playstation/diamante6.png',tag:old?.tag};
+  });
+  if(mapped.length){const remotePackages=mapped.filter(p=>/^ff-\d+$/.test(p.id));const remoteMemberships=mapped.filter(p=>!/^ff-\d+$/.test(p.id));if(remotePackages.length)PRODUCTS.packages=remotePackages;if(remoteMemberships.length)PRODUCTS.memberships=remoteMemberships;if(selected)selected=mapped.find(p=>p.id===selected.id)||null;}
+ }catch(error){console.warn('[STRIX PlayStation] Se mantienen los precios de respaldo.',error)}
+}
+const yearElement=$('year');if(yearElement)yearElement.textContent=new Date().getFullYear();
+// Render inicial tras el primer ciclo de pintado para evitar que la cuadrícula quede vacía al entrar directamente.
+function renderInitialProducts(){renderProducts();updateSummary();requestAnimationFrame(()=>{renderProducts();updateSummary()});}
+function ensureInitialProducts(){const grid=$('package-grid');if(grid&&!grid.children.length){renderProducts();updateSummary();}}
+renderInitialProducts();
+// pageshow también se ejecuta al volver desde la caché de navegación (bfcache), donde el script no se reinicia.
+window.addEventListener('pageshow',ensureInitialProducts);
+window.addEventListener('load',ensureInitialProducts,{once:true});
+loadRemotePackages().then(()=>{renderProducts();updateSummary()});
+// Header idéntico: transparencia al desplazarse y franja luminosa animada.
+(()=>{const h=document.querySelector('header');const update=()=>h?.classList.toggle('is-scrolled',window.scrollY>24);update();window.addEventListener('scroll',update,{passive:true});})();
+function initHeaderLight(){const track=document.querySelector('.header-light-track'),light=document.querySelector('.header-light');if(!track||!light||typeof light.animate!=='function')return;let animation;let resizeTimer;const start=()=>{if(animation)animation.cancel();const trackWidth=track.getBoundingClientRect().width;const beamWidth=light.getBoundingClientRect().width||320;if(!trackWidth)return;animation=light.animate([{transform:`translate3d(${-beamWidth}px,0,0)`,opacity:0,offset:0},{transform:`translate3d(${-beamWidth*.62}px,0,0)`,opacity:.95,offset:.075},{transform:`translate3d(${trackWidth-beamWidth*.38}px,0,0)`,opacity:1,offset:.91},{transform:`translate3d(${trackWidth}px,0,0)`,opacity:0,offset:1}],{duration:4600,iterations:Infinity,easing:'linear'})};start();window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(start,140)},{passive:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHeaderLight,{once:true});else initHeaderLight();
+</script><script src="../../profile-menu.js" defer></script><script src="../../playstation-header-search.js?v=20261216-search-fix2" defer></script><script>
+(async()=>{
+ const productId="playstation",label="PlayStation",API='https://jxseph-backend.onrender.com';
+ try{
+  const response=await fetch(API+'/api/catalogo',{cache:'no-store',headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('No se pudo consultar el estado del juego');
+  const data=await response.json(),product=(data.products||[]).find(item=>item.productId===productId);
+  if(!product||!product.maintenance)return;
+  let isAdmin=false;
+  const adminToken=sessionStorage.getItem('strix.admin.token')||localStorage.getItem('strix.admin.token')||'';
+  if(adminToken){
+   try{const auth=await fetch(API+'/api/auth/me',{headers:{Authorization:'Bearer '+adminToken},cache:'no-store'});if(auth.ok){const userData=await auth.json();isAdmin=userData.user?.role==='admin'||userData.role==='admin'}}catch(_){}
+  }
+  if(isAdmin)return;
+  const main=document.querySelector('.detail-wrap');if(main)main.style.display='none';
+  const screen=document.createElement('section');screen.id='strix-maintenance-screen';screen.setAttribute('role','status');
+  const message=String(product.maintenanceMessage||'Estamos realizando tareas de mantenimiento. Volveremos pronto.');
+  screen.innerHTML='<div class="maintenance-card"><div class="maintenance-mark">STRI<span>X</span></div><div class="maintenance-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div><div class="maintenance-kicker">SERVICIO TEMPORALMENTE NO DISPONIBLE</div><h1>Estamos mejorando <span>'+label+'</span></h1><p></p><a class="maintenance-home" href="../../index.html">Volver a STRIX</a></div>';
+  screen.querySelector('p').textContent=message;
+  const header=document.querySelector('header');if(header)header.insertAdjacentElement('afterend',screen);else document.body.prepend(screen);
+ }catch(error){console.warn('[STRIX mantenimiento]',error)}
+ finally{document.documentElement.classList.remove('strix-maintenance-check')}
+})();
+</script>
+</body></html>+n,amount:'PlayStation Store',price:n,image:'',icon:'fa-brands fa-playstation'}))
+],memberships:[]};
+// Cupones de ejemplo. Cambia o elimina los códigos según tus promociones.
+const COUPONS={STRIX10:10,BIENVENIDO5:5};
+const GAMES=[
+ {id:'roblox',name:'Roblox',rating:'4.8',sales:'7K vendidos',image:'../../images/games/roblox.png',url:'../roblox/index.html'},
+ {id:'bloodstrike',name:'Blood Strike',rating:'4.8',sales:'4K vendidos',image:'../../images/games/bloodstrike.png',url:'../bloodstrike/index.html'},
+ {id:'minecraft',name:'Minecraft',rating:'4.8',sales:'2.6K vendidos',image:'../../images/games/minecraft-pc.webp',url:'../minecraft/index.html'},
+ {id:'clash-of-clans',name:'Clash of Clans',rating:'4.9',sales:'1.8K vendidos',image:'../../images/games/clash-of-clans.png',url:'../clash-of-clans/index.html'},
+ {id:'clash-royale',name:'Clash Royale',rating:'4.8',sales:'1.2K vendidos',image:'../../images/games/clash-royale.png',url:'../clash-royale/index.html'},
+ {id:'valorant-points',name:'Valorant Points',rating:'4.9',sales:'860 vendidos',image:'../../images/games/valorant-points.webp',url:'../valorant-points/index.html'},
+ {id:'mobile-legends',name:'Mobile Legends',rating:'4.9',sales:'1.5K vendidos',image:'../../images/games/mobile-legends.webp',url:'../mobile-legends/index.html'},
+ {id:'pubg-mobile',name:'PUBG Mobile',rating:'4.9',sales:'2K vendidos',image:'../../images/games/pubg-mobile.webp',url:'../pubg-mobile/index.html'},
+ {id:'brawl-stars',name:'Brawl Stars',rating:'4.8',sales:'1.1K vendidos',image:'../../images/games/brawl-stars.webp',url:'../brawl-stars/index.html'}
+];
+let activeType='packages',selected=null,discount=0,appliedCouponCode='',verified=false,quantity=1,mobileBarDismissed=false,playerName='';
+const $=id=>document.getElementById(id);const money=n=>'Bs '+Number(n).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
+function totalAmount(){return (selected?.price||0)*quantity*(1-discount/100)}
+function renderProducts(){const items=PRODUCTS[activeType];const ranked=items.slice().sort((a,b)=>Number(a.price)-Number(b.price));const pointsFor=p=>{const position=ranked.findIndex(item=>item.id===p.id);return activeType==='memberships'?(position+1)*2-1:position+1};$('products-title').textContent=activeType==='packages'?'Tarjetas PlayStation Store':'Membresías';$('package-grid').innerHTML=items.map(p=>{const discounted=discount>0?p.price*(1-discount/100):p.price;const points=pointsFor(p);const extraDescription=activeType==='memberships'&&p.amount&&p.amount!==p.name?`<small>${p.amount}</small>`:'';return `<button type="button" class="package ${selected?.id===p.id?'selected':''}" data-id="${p.id}">${p.tag?`<span class="tag">${p.tag}</span>`:''}<i class="fa-brands fa-playstation" style="font-size:44px;color:#c6ff00"></i><strong>${p.name}</strong>${extraDescription}<span class="package-points"><span class="points-coin"><i class="fa-solid fa-star" aria-hidden="true"></i></span><b>+${points}</b><small>STRIX POINTS</small></span><b>${discount>0?`<del>${money(p.price)}</del><span class="discounted-price">${money(discounted)}</span>`:money(p.price)}</b></button>`}).join('');document.querySelectorAll('.package').forEach(b=>b.addEventListener('click',()=>{selected=items.find(p=>p.id===b.dataset.id);quantity=1;mobileBarDismissed=false;renderProducts();updateSummary()}));}
+function setQuantity(n){quantity=Math.max(1,Math.min(99,n));updateSummary()}
+function updateSummary(){const name=selected?.name||'Ninguno',sub=(selected?.price||0)*quantity,total=totalAmount();const currentItems=PRODUCTS[activeType]||[];const ranked=currentItems.slice().sort((a,b)=>Number(a.price)-Number(b.price));const position=selected?ranked.findIndex(item=>item.id===selected.id):-1;const points=position<0?0:(activeType==='memberships'?(position+1)*2-1:position+1);$('selected-name').textContent=name;$('mobile-points').textContent=selected?'+'+(points*quantity):'+0';$('summary-points').textContent=selected?'+'+(points*quantity):'—';$('summary-id').textContent=verified?$('player-id').value.trim():'—';$('summary-player').textContent=verified?(playerName||'Pendiente de API'):'—';$('discount-label').textContent=discount?discount+'%':'—';$('subtotal').textContent=money(sub);$('total').textContent=money(total);$('qty-value').textContent=quantity;$('mobile-qty-value').textContent=quantity;$('mobile-total').textContent=money(total);if($('checkout-amount'))$('checkout-amount').textContent=money(total);$('mobile-product-name').textContent=selected?selected.name:'Selecciona un paquete';$('mobile-product-price').textContent=selected?money(selected.price)+' c/u':'—';$('mobile-product-image').src=selected?.image||'';$('mobile-product-image').style.visibility=selected?'visible':'hidden';$('mobile-buy-bar').classList.toggle('visible',!!selected&&!mobileBarDismissed);}
+function switchTab(type){activeType=type;$('tab-packages').classList.toggle('active',type==='packages');$('tab-memberships').classList.toggle('active',type==='memberships');$('tab-packages').setAttribute('aria-selected',String(type==='packages'));$('tab-memberships').setAttribute('aria-selected',String(type==='memberships'));selected=null;quantity=1;mobileBarDismissed=false;renderProducts();updateSummary()}
+$('tab-packages').onclick=()=>switchTab('packages');$('tab-memberships').onclick=()=>switchTab('memberships');
+function resetPlayerVerification(){verified=false;playerName='';$('player-id').disabled=false;$('edit-player-id').classList.remove('visible');$('player-found').classList.remove('visible');$('player-found').textContent='';$('verify-result').textContent='Introduce tu ID y pulsa Verificar.';$('verify-result').style.color='#aab39f';updateSummary()}
+$('verify-btn').onclick=async()=>{const id=$('player-id').value.trim();if(!/^\d{6,20}$/.test(id)){resetPlayerVerification();$('verify-result').textContent='Introduce un ID de PSN numérico válido (entre 6 y 20 dígitos).';$('verify-result').style.color='#ff9b75';return;}const button=$('verify-btn');if(button.disabled)return;button.disabled=true;const originalText=button.innerHTML;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Verificando...';verified=false;playerName='';$('player-found').classList.remove('visible');$('edit-player-id').classList.remove('visible');$('player-id').disabled=true;$('verify-result').textContent='Consultando la cuenta de PlayStation...';$('verify-result').style.color='#aab39f';updateSummary();try{const response=await fetch('https://jxseph-backend.onrender.com/api/verificar-id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:id}),cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok||data.valid!==true||!String(data.playerName||data.AccountName||'').trim())throw new Error(data.error||data.message||'No se pudo encontrar esa cuenta. Comprueba el ID de PSN e inténtalo de nuevo.');playerName=String(data.playerName||data.AccountName).trim();verified=true;$('player-found').textContent='ID indicado: '+playerName;$('player-found').classList.add('visible');$('verify-result').textContent=data.cached?'Cuenta verificada correctamente.':'ID de PSN verificado correctamente.';$('verify-result').style.color='#c6ff00';$('edit-player-id').classList.add('visible');}catch(error){verified=false;playerName='';$('player-id').disabled=false;$('verify-result').textContent=error.message||'Error al verificar el ID de PSN.';$('verify-result').style.color='#ff9b75';$('player-found').classList.remove('visible');$('edit-player-id').classList.remove('visible');}finally{button.disabled=false;button.innerHTML=originalText;updateSummary();}};
+$('edit-player-id').onclick=()=>{resetPlayerVerification();$('player-id').focus()};$('player-id').addEventListener('input',()=>{if(verified)resetPlayerVerification()});
+function openModal(id){if(id==='payment-modal'){$('payment-modal').querySelector('.payment-modal').classList.remove('is-success');$('payment-success').hidden=true;$('payment-error').hidden=true;$('payment-progress').hidden=true;$('payment-form').hidden=false}$(id).classList.add('open');document.body.classList.add('modal-open')}function closeModal(id){$(id).classList.remove('open');if(!document.querySelector('.modal-backdrop.open'))document.body.classList.remove('modal-open')}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+$('coupon-code').addEventListener('input',e=>{const pos=e.target.selectionStart;e.target.value=e.target.value.toUpperCase();e.target.setSelectionRange(pos,pos)});async function validateCoupon(code){try{const allProducts=Object.values(PRODUCTS).flat();const validationAmount=Math.max(0,...allProducts.map(p=>Number(p.price)||0));const response=await fetch('https://jxseph-backend.onrender.com/api/cupones/validar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,amountBs:Number(validationAmount.toFixed(2)),productId:'playstation'})});const data=await response.json();if(!response.ok||!data.valid)throw new Error(data.error||'Cupón no válido o vencido.');const percent=Number(data.discountPercent)||0;if(!(percent>0&&percent<=100))throw new Error('Este cupón no tiene un descuento válido.');discount=percent;appliedCouponCode=code;$('coupon-result').textContent='¡Cupón aplicado! '+discount+'% de descuento en todos los paquetes.';$('coupon-result').style.color='#c6ff00';renderProducts();updateSummary();return true}catch(err){discount=0;appliedCouponCode='';$('coupon-result').textContent=err.message;$('coupon-result').style.color='#ff9b75';renderProducts();updateSummary();return false}}$('apply-coupon').onclick=async()=>{const code=$('coupon-code').value.trim().toUpperCase();if(!code){$('coupon-result').textContent='Escribe tu código de descuento.';$('coupon-result').style.color='#ff9b75';return}appliedCouponCode=code;const button=$('apply-coupon');button.disabled=true;button.textContent='Aplicando…';try{await validateCoupon(code)}finally{button.disabled=false;button.textContent='Aplicar'}};
+function checkout(){if(!selected){$('verify-result').textContent='Selecciona primero el paquete que deseas comprar.';$('verify-result').style.color='#ffb18f';return}if(!verified){$('verify-result').textContent='Verifica tu ID de PlayStation Network para continuar con la compra.';$('verify-result').style.color='#ffb18f';$('player-id').focus();$('player-id').scrollIntoView({behavior:'smooth',block:'center'});return}$('payment-error').hidden=true;$('payment-error').textContent='';openModal('payment-modal')}
+$('checkout-btn').onclick=checkout;$('mobile-checkout').onclick=checkout;$('qty-minus').onclick=()=>setQuantity(quantity-1);$('qty-plus').onclick=()=>setQuantity(quantity+1);$('mobile-qty-minus').onclick=()=>setQuantity(quantity-1);$('mobile-qty-plus').onclick=()=>setQuantity(quantity+1);$('hide-mobile-buy').onclick=()=>{mobileBarDismissed=true;$('mobile-buy-bar').classList.remove('visible')};
+$('payment-proof').addEventListener('change',e=>{const file=e.target.files?.[0],box=$('proof-preview');box.innerHTML='';if(!file){box.innerHTML='<i class="fa-regular fa-image"></i><span>La vista previa del comprobante aparecerá aquí</span>';return}if(!file.type.startsWith('image/')){box.textContent='Selecciona un archivo de imagen.';return}const img=document.createElement('img');img.alt='Vista previa del comprobante';img.src=URL.createObjectURL(file);box.append(img)});
+
+function showManualReview(orderId,order={}){
+ const root=$('payment-success');
+ root.innerHTML='<div class="success-check"><i class="fa-solid fa-check"></i></div><h2>Revisión manual</h2><p class="success-time">No se ha podido validar el pago automáticamente. Nuestro equipo revisará tu comprobante lo antes posible.</p><p class="success-time">Puedes consultar el estado de tu pedido desde tu cuenta si iniciaste sesión.</p><div class="success-details manual-details" style="display:block!important;text-align:center!important;padding:16px!important"><span>ID del pedido</span><strong id="manual-order-code" style="display:block;font-size:22px;color:#c6ff00;overflow-wrap:anywhere"></strong></div><p class="success-time" id="manual-email-note"></p><button type="button" class="manual-home-btn" id="manual-home-btn">Volver a la página principal</button>';
+ $('manual-order-code').textContent=orderId||order.orderId||'—';
+ $('manual-email-note').textContent='Te enviaremos la información del pedido a '+(order.email||$('buyer-email')?.value||'tu correo ingresado')+'. También recibirás un correo cuando tu pedido se complete exitosamente.';
+ $('manual-home-btn').onclick=()=>{window.location.href='/index.html'};
+ $('payment-modal').querySelector('.payment-modal').classList.add('is-success');root.hidden=false;
+}
+async function waitForPaymentOrManualReview(fd,token){
+ const deadline=Date.now()+30000,searchLabel=$('progress-search-label'),searchTime=$('progress-search-time');let lastError='';
+ const updateClock=()=>{const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(searchTime)searchTime.textContent='00:'+String(remaining).padStart(2,'0')};
+ updateClock();const clock=setInterval(updateClock,200);
+ try{
+  while(Date.now()<deadline){
+   const remaining=deadline-Date.now();
+   try{
+    const response=await fetch('https://jxseph-backend.onrender.com/api/verificar-pago',{method:'POST',body:fd,headers:token?{Authorization:'Bearer '+token}:{},signal:AbortSignal.timeout(Math.min(8000,Math.max(1000,remaining)))});
+    const data=await response.json().catch(()=>({}));
+    if(response.ok&&data.ok===true)return {verified:true,data};
+    if(response.status>=400&&response.status<500&&response.status!==408&&response.status!==429){
+     throw new Error(data.mensaje||data.message||'No se puede verificar el pago. Revisa los datos e inténtalo nuevamente.');
+    }
+    lastError=data.mensaje||data.message||'Aún no se encuentra el pago. Seguimos buscando.';
+   }catch(error){
+    if(error.message&&error.message!=='Failed to fetch'&&error.name!=='AbortError'&&error.name!=='TimeoutError'&&error.name!=='TypeError')throw error;
+    lastError='El verificador está tardando en responder. Seguimos intentando.';
+   }
+   const pause=Math.min(2500,Math.max(0,deadline-Date.now()));if(pause)await new Promise(resolve=>setTimeout(resolve,pause));
+  }
+ }finally{clearInterval(clock);if(searchTime)searchTime.textContent='00:00'}
+ if(searchLabel)searchLabel.textContent='Tiempo agotado. Enviando tu pedido a revisión manual…';
+ const response=await fetch('https://jxseph-backend.onrender.com/api/pedidos/revision-manual',{method:'POST',body:fd,headers:token?{Authorization:'Bearer '+token}:{},signal:AbortSignal.timeout(20000)});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok||data.success!==true||!data.manualReview)throw new Error(data.error||lastError||'No se pudo enviar el pedido a revisión manual.');
+ return {manualReview:true,data};
+}
+
+
+$('payment-form').onsubmit=async e=>{
+ e.preventDefault();if(!e.target.reportValidity()||!selected||!verified)return;
+ const submit=e.target.querySelector('[type="submit"]');if(submit){submit.disabled=true;submit.textContent='Verificando pago'}
+ $('payment-form').hidden=true;$('payment-progress').hidden=false;
+ const search=$('progress-search'),pack=$('progress-package');search.classList.add('active');search.classList.remove('done');search.querySelector('.progress-icon').innerHTML='<span class="payment-spinner" aria-hidden="true"></span>';if($('progress-search-time'))$('progress-search-time').textContent='00:30';pack.classList.remove('active','done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-circle"></i>';$('progress-final').classList.remove('show');
+ const fd=new FormData(),fields={productId:'playstation',productName:'PlayStation',category:'games',psnOnlineId:$('player-id').value.trim(),playerName:playerName,packageType:selected.name,packageId:selected.id,quantity,amountBs:Number(totalAmount().toFixed(2)),couponCode:$('coupon-code').value.trim().toUpperCase(),phone:$('buyer-phone').value.trim(),email:$('buyer-email').value.trim(),reference:$('reference').value.trim()};
+ Object.entries(fields).forEach(([k,v])=>fd.append(k,String(v)));const proof=$('payment-proof').files?.[0];if(proof)fd.append('comprobante',proof);
+ try{
+  const token=localStorage.getItem('strix.token')||localStorage.getItem('strix.auth.token')||'',result=await waitForPaymentOrManualReview(fd,token);
+  if(result.manualReview){showManualReview(result.data.orderId||result.data.order?.orderId,result.data.order||{});return}
+  const data=result.data;search.classList.remove('active');search.classList.add('done');search.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';pack.classList.add('active');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>';await new Promise(r=>setTimeout(r,650));pack.classList.remove('active');pack.classList.add('done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';$('progress-final').textContent='Pago confirmado. Tu recarga está siendo procesada.';$('progress-final').classList.add('show');
+  const order=data.order||{};$('success-order').textContent=data.orderId||order.orderId||'—';$('success-package').textContent=order.packageType||selected.name;$('success-quantity').textContent=String(order.quantity||quantity);$('success-uid').textContent=order.psnOnlineId||$('player-id').value.trim();$('success-player').textContent=order.playerName||playerName||'—';$('success-total').textContent=money(order.amountBs??totalAmount());$('payment-modal').querySelector('.payment-modal').classList.add('is-success');$('payment-success').hidden=false;
+ }catch(err){$('payment-progress').hidden=true;$('payment-form').hidden=false;$('payment-error').textContent=err.message||'No se pudo verificar el pago.';$('payment-error').hidden=false}
+ finally{if(submit){submit.disabled=false;submit.textContent='Verificar pago'}}
+};
+
+
+function timeAgo(value){const date=new Date(value);if(Number.isNaN(date.getTime()))return 'Fecha no disponible';const seconds=Math.max(0,Math.floor((Date.now()-date.getTime())/1000));if(seconds<60)return 'Hace unos segundos';const minutes=Math.floor(seconds/60);if(minutes<60)return 'Hace '+minutes+' min';const hours=Math.floor(minutes/60);if(hours<24)return 'Hace '+hours+' h';const days=Math.floor(hours/24);if(days<30)return 'Hace '+days+' día'+(days===1?'':'s');const months=Math.floor(days/30);if(months<12)return 'Hace '+months+' mes'+(months===1?'':'es');const years=Math.floor(months/12);return 'Hace '+years+' año'+(years===1?'':'s')}
+function renderComments(){
+ const area=$('comment-area');if(!area)return;
+ const token=localStorage.getItem('strix.auth.token')||'';
+ const user=(()=>{try{return JSON.parse(localStorage.getItem('strix.auth.user')||'{}')}catch(_){return {}}})();
+ const escapeComment=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const initials=name=>String(name||'U').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
+ const stars=n=>'<span class="review-stars" aria-label="'+Number(n||0)+' de 5 estrellas">'+[1,2,3,4,5].map(i=>'<i class="fa-'+(i<=Number(n||0)?'solid':'regular')+' fa-star"></i>').join('')+'</span>';
+ area.innerHTML='<div class="reviews-summary" id="reviews-summary">Cargando valoraciones…</div>'+(token?'<form id="comment-form" class="review-form"><div class="review-form-head"><strong>Cuéntanos tu experiencia</strong><span>Tu opinión ayuda a otros cuenta PSNes</span></div><label class="review-rating-label">Tu valoración</label><div class="rating-picker" role="radiogroup" aria-label="Selecciona de 1 a 5 estrellas">'+[1,2,3,4,5].map(i=>'<button type="button" class="rating-star" data-rating="'+i+'" aria-label="'+i+' estrellas" aria-pressed="false"><i class="fa-regular fa-star"></i></button>').join('')+'</div><input type="hidden" id="comment-rating" value="5"><div class="field"><label for="comment-text">Tu comentario</label><textarea id="comment-text" rows="3" required maxlength="1200" placeholder="Cuéntanos cómo fue tu experiencia…"></textarea></div><button class="btn" id="publish-comment" type="submit">Publicar comentario</button><p class="review-hint">Solo puedes valorar después de completar una compra de PlayStation. Una valoración por cuenta.</p></form>':'<div class="login-gate"><i class="fa-solid fa-lock" style="color:#c6ff00;font-size:20px"></i><p>Inicia sesión para publicar una valoración.</p><a href="../../cuenta/iniciar-sesion/index.html">Iniciar sesión</a></div>')+'<div id="comment-list" class="review-list"><p class="muted">Cargando comentarios…</p></div>';
+ const setRating=value=>{const input=$('comment-rating');if(input)input.value=String(value);area.querySelectorAll('.rating-star').forEach(btn=>{const active=Number(btn.dataset.rating)<=value;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(Number(btn.dataset.rating)===value));btn.innerHTML='<i class="fa-'+(active?'solid':'regular')+' fa-star"></i>'})};
+ if(token){area.querySelectorAll('.rating-star').forEach(btn=>btn.addEventListener('click',()=>setRating(Number(btn.dataset.rating))));setRating(5)}
+ let allReviews=[];let currentPage=1;const pageSize=5;
+ const paint=reviews=>{
+  allReviews=Array.isArray(reviews)?reviews:[];
+  const list=$('comment-list'),summary=$('reviews-summary');
+  const count=allReviews.length,avg=count?allReviews.reduce((sum,item)=>sum+Number(item.rating||0),0)/count:0;
+  if(summary)summary.innerHTML=count?'<strong>'+avg.toFixed(1)+'</strong> '+stars(Math.round(avg))+' <span>'+count+' valoración'+(count===1?'':'es')+'</span>':'Aún no hay valoraciones. ¡Sé el primero en opinar!';
+  if(!list)return;
+  if(!count){list.innerHTML='<div class="reviews-empty"><i class="fa-regular fa-comment-dots"></i><span>Todavía no hay comentarios para este producto.</span></div>';return}
+  const totalPages=Math.max(1,Math.ceil(count/pageSize));currentPage=Math.min(Math.max(1,currentPage),totalPages);
+  const visible=allReviews.slice((currentPage-1)*pageSize,currentPage*pageSize);
+  const cards=visible.map(c=>{
+   const name=escapeComment(c.userName||c.user||'Usuario STRIX'),avatar=String(c.avatarUrl||'').trim();
+   const avatarMarkup=avatar?'<span>'+escapeComment(initials(name))+'</span><img src="'+escapeComment(avatar)+'" alt="Foto de '+name+'" referrerpolicy="no-referrer" onerror="this.remove()">':'<span>'+escapeComment(initials(name))+'</span>';
+   return '<article class="review-card"><div class="review-top"><div class="review-user"><div class="review-avatar">'+avatarMarkup+'</div><div class="review-identity"><strong>'+name+'</strong><span>'+escapeComment(timeAgo(c.createdAt))+'</span></div></div>'+stars(c.rating)+'</div><p class="review-text">'+escapeComment(c.comment||c.text||'')+'</p></article>';
+  }).join('');
+  const pages=Array.from({length:totalPages},(_,i)=>i+1).map(page=>'<button type="button" class="review-page'+(page===currentPage?' active':'')+'" data-review-page="'+page+'" aria-label="Página '+page+'" aria-current="'+(page===currentPage?'page':'false')+'">'+page+'</button>').join('');
+  const pagination=totalPages>1?'<nav class="review-pagination" aria-label="Páginas de comentarios"><span>Mostrando '+((currentPage-1)*pageSize+1)+'–'+Math.min(currentPage*pageSize,count)+' de '+count+'</span><div><button type="button" class="review-page review-page-arrow" data-review-page="'+(currentPage-1)+'" '+(currentPage===1?'disabled':'')+' aria-label="Página anterior"><i class="fa-solid fa-chevron-left"></i></button>'+pages+'<button type="button" class="review-page review-page-arrow" data-review-page="'+(currentPage+1)+'" '+(currentPage===totalPages?'disabled':'')+' aria-label="Página siguiente"><i class="fa-solid fa-chevron-right"></i></button></div></nav>':'';
+  list.innerHTML=cards+pagination;
+ };
+ area.addEventListener('click',event=>{
+  const button=event.target.closest('[data-review-page]');
+  if(!button||button.disabled)return;
+  const next=Number(button.dataset.reviewPage);
+  const total=Math.max(1,Math.ceil(allReviews.length/pageSize));
+  if(Number.isInteger(next)&&next>=1&&next<=total){currentPage=next;paint(allReviews);$('comments')?.scrollIntoView({behavior:'smooth',block:'start'});}
+ });
+ const load=async()=>{try{const response=await fetch('https://jxseph-backend.onrender.com/api/productos/playstation/comentarios',{headers:{Accept:'application/json'},cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok||data.success===false)throw new Error(data.error||'No se pudieron cargar las valoraciones.');paint(Array.isArray(data.reviews)?data.reviews:Array.isArray(data.comments)?data.comments:[])}catch(error){const list=$('comment-list');if(list)list.innerHTML='<p class="review-error">No se pudieron cargar los comentarios. Inténtalo de nuevo más tarde.</p>';const summary=$('reviews-summary');if(summary)summary.textContent='Valoraciones no disponibles';console.warn('[STRIX] Error cargando comentarios:',error)}};
+ if(token){$('comment-form').onsubmit=async e=>{e.preventDefault();const text=$('comment-text').value.trim(),rating=Number($('comment-rating').value),button=$('publish-comment');if(text.length<3||!rating)return;button.disabled=true;button.textContent='Publicando…';try{const response=await fetch('https://jxseph-backend.onrender.com/api/productos/playstation/comentarios',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({rating,comment:text})});const data=await response.json().catch(()=>({}));if(!response.ok||!data.success)throw new Error(data.error||data.message||'No se pudo publicar tu comentario.');$('comment-text').value='';await load()}catch(error){alert(error.message||'No se pudo publicar tu comentario.')}finally{button.disabled=false;button.textContent='Publicar comentario'}}}
+ load();
+}
+renderComments();
+function recommendationEscape(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function recommendationUrl(id){const slug=id==='playstation'?'playstation':String(id||'').toLowerCase();return '../../productos/'+encodeURIComponent(slug)+'/index.html';}
+function recommendationMarkup(product){
+ const id=recommendationEscape(product.id),name=recommendationEscape(product.name),image=String(product.image||'');
+ const imageUrl=/^(https?:)?\//i.test(image)?image:'../../'+image.replace(/^\.\//,'');
+ const cover=image?'<img src="'+recommendationEscape(imageUrl)+'" alt="'+name+'" loading="lazy" onerror="this.style.opacity=\'.12\'">':'<span class="cover-wordmark">'+name+'</span>';
+ const popular=product.popular?'<span class="popular-badge">POPULAR</span>':'';
+ const maintenance=product.maintenance?'<div class="maintenance-overlay">En mantenimiento</div>':'';
+ const price=product.price!==null&&product.price!==undefined&&product.price!==''?'<div class="product-price">Desde '+recommendationEscape(product.currency||'Bs ')+recommendationEscape(product.price)+'</div>':'';
+ return '<a class="product-card'+(product.maintenance?' is-maintenance':'')+'" data-product-id="'+id+'" href="'+(product.maintenance?'#':recommendationUrl(product.id))+'" '+(product.maintenance?'aria-disabled="true" tabindex="-1"':'')+'><div class="product-cover">'+cover+popular+'</div><div class="product-info"><h3 class="product-name">'+name+'</h3><div class="product-meta"><span class="product-rating"><i class="fa-solid fa-star"></i>'+recommendationEscape(product.rating||'—')+'</span><span class="meta-divider"></span><span class="product-sales">'+recommendationEscape(product.sales||'0 vendidos')+'</span></div>'+price+'</div>'+maintenance+'</a>';
+}
+function renderRecommendations(products){const grid=$('recommend-grid');if(!grid)return;const eligible=products.filter(p=>p&&p.id!=='playstation'&&p.active!==false);const chosen=eligible.slice().sort(()=>Math.random()-.5).slice(0,7);grid.innerHTML=chosen.map(recommendationMarkup).join('');grid.querySelectorAll('.product-card.is-maintenance').forEach(card=>card.addEventListener('click',event=>event.preventDefault()));}
+async function loadRecommendations(){
+ try{
+  const response=await fetch('https://jxseph-backend.onrender.com/api/catalogo',{headers:{Accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('Catálogo HTTP '+response.status);
+  const data=await response.json();
+  const products=(Array.isArray(data.products)?data.products:[]).map(item=>{
+   const category=String(item.category||'games').toLowerCase();
+   const packages=Array.isArray(item.packages)?item.packages.filter(p=>p&&p.active!==false&&Number.isFinite(Number(p.priceBs))):[];
+   const prices=packages.map(p=>Number(p.priceBs)).filter(n=>n>=0);
+   return {id:String(item.productId||item.id||''),name:String(item.name||item.productId||'Producto'),category,rating:item.rating==null?'':String(item.rating),sales:String(item.sales||'0 vendidos'),image:String(item.image||item.coverImage||''),popular:Boolean(item.popular),maintenance:item.maintenance===true||item.maintenance===1||String(item.maintenance).toLowerCase()==='true',active:item.active!==false&&String(item.active).toLowerCase()!=='false',price:prices.length?Math.min(...prices):null,currency:'Bs '};
+  }).filter(p=>p.id);
+  if(products.length){renderRecommendations(products);return;}
+ }catch(error){console.warn('[STRIX] No se pudo cargar el catálogo para recomendaciones.',error);}
+ const grid=$('recommend-grid');if(grid)grid.innerHTML='<p class="notice">No se pudo sincronizar el catálogo. Inténtalo de nuevo en unos momentos.</p>';
+}
+loadRecommendations();
+async function loadRemotePackages(){
+ try{
+  const response=await fetch('https://jxseph-backend.onrender.com/api/catalogo',{cache:'no-store'});
+  if(!response.ok)return;
+  const data=await response.json();
+  const product=(data.products||[]).find(item=>item.productId==='playstation');
+  if(!product||!Array.isArray(product.packages)||!product.packages.length)return;
+  const local=[...PRODUCTS.packages,...PRODUCTS.memberships];
+  const mapped=product.packages.filter(p=>p.active!==false&&Number(p.priceBs)>0).map(p=>{
+   const old=local.find(x=>x.id===p.packageId);
+   return {id:p.packageId,name:p.name,amount:p.description||old?.amount||p.name,price:Number(p.priceBs),image:old?.image||'../../images/packages/playstation/diamante6.png',tag:old?.tag};
+  });
+  if(mapped.length){const remotePackages=mapped.filter(p=>/^ff-\d+$/.test(p.id));const remoteMemberships=mapped.filter(p=>!/^ff-\d+$/.test(p.id));if(remotePackages.length)PRODUCTS.packages=remotePackages;if(remoteMemberships.length)PRODUCTS.memberships=remoteMemberships;if(selected)selected=mapped.find(p=>p.id===selected.id)||null;}
+ }catch(error){console.warn('[STRIX PlayStation] Se mantienen los precios de respaldo.',error)}
+}
+const yearElement=$('year');if(yearElement)yearElement.textContent=new Date().getFullYear();
+// Render inicial tras el primer ciclo de pintado para evitar que la cuadrícula quede vacía al entrar directamente.
+function renderInitialProducts(){renderProducts();updateSummary();requestAnimationFrame(()=>{renderProducts();updateSummary()});}
+function ensureInitialProducts(){const grid=$('package-grid');if(grid&&!grid.children.length){renderProducts();updateSummary();}}
+renderInitialProducts();
+// pageshow también se ejecuta al volver desde la caché de navegación (bfcache), donde el script no se reinicia.
+window.addEventListener('pageshow',ensureInitialProducts);
+window.addEventListener('load',ensureInitialProducts,{once:true});
+loadRemotePackages().then(()=>{renderProducts();updateSummary()});
+// Header idéntico: transparencia al desplazarse y franja luminosa animada.
+(()=>{const h=document.querySelector('header');const update=()=>h?.classList.toggle('is-scrolled',window.scrollY>24);update();window.addEventListener('scroll',update,{passive:true});})();
+function initHeaderLight(){const track=document.querySelector('.header-light-track'),light=document.querySelector('.header-light');if(!track||!light||typeof light.animate!=='function')return;let animation;let resizeTimer;const start=()=>{if(animation)animation.cancel();const trackWidth=track.getBoundingClientRect().width;const beamWidth=light.getBoundingClientRect().width||320;if(!trackWidth)return;animation=light.animate([{transform:`translate3d(${-beamWidth}px,0,0)`,opacity:0,offset:0},{transform:`translate3d(${-beamWidth*.62}px,0,0)`,opacity:.95,offset:.075},{transform:`translate3d(${trackWidth-beamWidth*.38}px,0,0)`,opacity:1,offset:.91},{transform:`translate3d(${trackWidth}px,0,0)`,opacity:0,offset:1}],{duration:4600,iterations:Infinity,easing:'linear'})};start();window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(start,140)},{passive:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHeaderLight,{once:true});else initHeaderLight();
+</script><script src="../../profile-menu.js" defer></script><script src="../../playstation-header-search.js?v=20261216-search-fix2" defer></script><script>
+(async()=>{
+ const productId="playstation",label="PlayStation",API='https://jxseph-backend.onrender.com';
+ try{
+  const response=await fetch(API+'/api/catalogo',{cache:'no-store',headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('No se pudo consultar el estado del juego');
+  const data=await response.json(),product=(data.products||[]).find(item=>item.productId===productId);
+  if(!product||!product.maintenance)return;
+  let isAdmin=false;
+  const adminToken=sessionStorage.getItem('strix.admin.token')||localStorage.getItem('strix.admin.token')||'';
+  if(adminToken){
+   try{const auth=await fetch(API+'/api/auth/me',{headers:{Authorization:'Bearer '+adminToken},cache:'no-store'});if(auth.ok){const userData=await auth.json();isAdmin=userData.user?.role==='admin'||userData.role==='admin'}}catch(_){}
+  }
+  if(isAdmin)return;
+  const main=document.querySelector('.detail-wrap');if(main)main.style.display='none';
+  const screen=document.createElement('section');screen.id='strix-maintenance-screen';screen.setAttribute('role','status');
+  const message=String(product.maintenanceMessage||'Estamos realizando tareas de mantenimiento. Volveremos pronto.');
+  screen.innerHTML='<div class="maintenance-card"><div class="maintenance-mark">STRI<span>X</span></div><div class="maintenance-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div><div class="maintenance-kicker">SERVICIO TEMPORALMENTE NO DISPONIBLE</div><h1>Estamos mejorando <span>'+label+'</span></h1><p></p><a class="maintenance-home" href="../../index.html">Volver a STRIX</a></div>';
+  screen.querySelector('p').textContent=message;
+  const header=document.querySelector('header');if(header)header.insertAdjacentElement('afterend',screen);else document.body.prepend(screen);
+ }catch(error){console.warn('[STRIX mantenimiento]',error)}
+ finally{document.documentElement.classList.remove('strix-maintenance-check')}
+})();
+</script>
+</body></html>+Number(n).toFixed(2);
+function totalAmount(){return (selected?.price||0)*quantity*(1-discount/100)}
+function renderProducts(){const items=PRODUCTS.packages;$('products-title').textContent='Tarjetas PlayStation Store';$('package-grid').innerHTML=items.map(p=>`<button type="button" class="package ${selected?.id===p.id?'selected':''}" data-id="${p.id}"><i class="fa-brands fa-playstation" style="font-size:44px;color:#c6ff00"></i><strong>${p.name}</strong><small>PlayStation Store</small><b>${p.price.toFixed(2)}</b></button>`).join('');document.querySelectorAll('.package').forEach(b=>b.onclick=()=>{selected=items.find(p=>p.id===b.dataset.id);quantity=1;mobileBarDismissed=false;renderProducts();updateSummary()})}
+function setQuantity(n){quantity=Math.max(1,Math.min(99,n));updateSummary()}
+function updateSummary(){const name=selected?.name||'Ninguno',sub=(selected?.price||0)*quantity,total=totalAmount();const currentItems=PRODUCTS[activeType]||[];const ranked=currentItems.slice().sort((a,b)=>Number(a.price)-Number(b.price));const position=selected?ranked.findIndex(item=>item.id===selected.id):-1;const points=position<0?0:(activeType==='memberships'?(position+1)*2-1:position+1);$('selected-name').textContent=name;$('mobile-points').textContent=selected?'+'+(points*quantity):'+0';$('summary-points').textContent=selected?'+'+(points*quantity):'—';$('summary-id').textContent=verified?$('player-id').value.trim():'—';$('summary-player').textContent=verified?(playerName||'Pendiente de API'):'—';$('discount-label').textContent=discount?discount+'%':'—';$('subtotal').textContent=money(sub);$('total').textContent=money(total);$('qty-value').textContent=quantity;$('mobile-qty-value').textContent=quantity;$('mobile-total').textContent=money(total);if($('checkout-amount'))$('checkout-amount').textContent=money(total);$('mobile-product-name').textContent=selected?selected.name:'Selecciona un paquete';$('mobile-product-price').textContent=selected?money(selected.price)+' c/u':'—';$('mobile-product-image').src=selected?.image||'';$('mobile-product-image').style.visibility=selected?'visible':'hidden';$('mobile-buy-bar').classList.toggle('visible',!!selected&&!mobileBarDismissed);}
+function switchTab(type){activeType=type;$('tab-packages').classList.toggle('active',type==='packages');$('tab-memberships').classList.toggle('active',type==='memberships');$('tab-packages').setAttribute('aria-selected',String(type==='packages'));$('tab-memberships').setAttribute('aria-selected',String(type==='memberships'));selected=null;quantity=1;mobileBarDismissed=false;renderProducts();updateSummary()}
+$('tab-packages').onclick=()=>switchTab('packages');$('tab-memberships').onclick=()=>switchTab('memberships');
+function resetPlayerVerification(){verified=false;playerName='';$('player-id').disabled=false;$('edit-player-id').classList.remove('visible');$('player-found').classList.remove('visible');$('player-found').textContent='';$('verify-result').textContent='Introduce tu ID y pulsa Verificar.';$('verify-result').style.color='#aab39f';updateSummary()}
+$('verify-btn').onclick=async()=>{const id=$('player-id').value.trim();if(!/^\d{6,20}$/.test(id)){resetPlayerVerification();$('verify-result').textContent='Introduce un ID de PSN numérico válido (entre 6 y 20 dígitos).';$('verify-result').style.color='#ff9b75';return;}const button=$('verify-btn');if(button.disabled)return;button.disabled=true;const originalText=button.innerHTML;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Verificando...';verified=false;playerName='';$('player-found').classList.remove('visible');$('edit-player-id').classList.remove('visible');$('player-id').disabled=true;$('verify-result').textContent='Consultando la cuenta de PlayStation...';$('verify-result').style.color='#aab39f';updateSummary();try{const response=await fetch('https://jxseph-backend.onrender.com/api/verificar-id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:id}),cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok||data.valid!==true||!String(data.playerName||data.AccountName||'').trim())throw new Error(data.error||data.message||'No se pudo encontrar esa cuenta. Comprueba el ID de PSN e inténtalo de nuevo.');playerName=String(data.playerName||data.AccountName).trim();verified=true;$('player-found').textContent='ID indicado: '+playerName;$('player-found').classList.add('visible');$('verify-result').textContent=data.cached?'Cuenta verificada correctamente.':'ID de PSN verificado correctamente.';$('verify-result').style.color='#c6ff00';$('edit-player-id').classList.add('visible');}catch(error){verified=false;playerName='';$('player-id').disabled=false;$('verify-result').textContent=error.message||'Error al verificar el ID de PSN.';$('verify-result').style.color='#ff9b75';$('player-found').classList.remove('visible');$('edit-player-id').classList.remove('visible');}finally{button.disabled=false;button.innerHTML=originalText;updateSummary();}};
+$('edit-player-id').onclick=()=>{resetPlayerVerification();$('player-id').focus()};$('player-id').addEventListener('input',()=>{if(verified)resetPlayerVerification()});
+function openModal(id){if(id==='payment-modal'){$('payment-modal').querySelector('.payment-modal').classList.remove('is-success');$('payment-success').hidden=true;$('payment-error').hidden=true;$('payment-progress').hidden=true;$('payment-form').hidden=false}$(id).classList.add('open');document.body.classList.add('modal-open')}function closeModal(id){$(id).classList.remove('open');if(!document.querySelector('.modal-backdrop.open'))document.body.classList.remove('modal-open')}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+$('coupon-code').addEventListener('input',e=>{const pos=e.target.selectionStart;e.target.value=e.target.value.toUpperCase();e.target.setSelectionRange(pos,pos)});async function validateCoupon(code){try{const allProducts=Object.values(PRODUCTS).flat();const validationAmount=Math.max(0,...allProducts.map(p=>Number(p.price)||0));const response=await fetch('https://jxseph-backend.onrender.com/api/cupones/validar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,amountBs:Number(validationAmount.toFixed(2)),productId:'playstation'})});const data=await response.json();if(!response.ok||!data.valid)throw new Error(data.error||'Cupón no válido o vencido.');const percent=Number(data.discountPercent)||0;if(!(percent>0&&percent<=100))throw new Error('Este cupón no tiene un descuento válido.');discount=percent;appliedCouponCode=code;$('coupon-result').textContent='¡Cupón aplicado! '+discount+'% de descuento en todos los paquetes.';$('coupon-result').style.color='#c6ff00';renderProducts();updateSummary();return true}catch(err){discount=0;appliedCouponCode='';$('coupon-result').textContent=err.message;$('coupon-result').style.color='#ff9b75';renderProducts();updateSummary();return false}}$('apply-coupon').onclick=async()=>{const code=$('coupon-code').value.trim().toUpperCase();if(!code){$('coupon-result').textContent='Escribe tu código de descuento.';$('coupon-result').style.color='#ff9b75';return}appliedCouponCode=code;const button=$('apply-coupon');button.disabled=true;button.textContent='Aplicando…';try{await validateCoupon(code)}finally{button.disabled=false;button.textContent='Aplicar'}};
+function checkout(){if(!selected){$('verify-result').textContent='Selecciona primero el paquete que deseas comprar.';$('verify-result').style.color='#ffb18f';return}if(!verified){$('verify-result').textContent='Verifica tu ID de PlayStation Network para continuar con la compra.';$('verify-result').style.color='#ffb18f';$('player-id').focus();$('player-id').scrollIntoView({behavior:'smooth',block:'center'});return}$('payment-error').hidden=true;$('payment-error').textContent='';openModal('payment-modal')}
+$('checkout-btn').onclick=checkout;$('mobile-checkout').onclick=checkout;$('qty-minus').onclick=()=>setQuantity(quantity-1);$('qty-plus').onclick=()=>setQuantity(quantity+1);$('mobile-qty-minus').onclick=()=>setQuantity(quantity-1);$('mobile-qty-plus').onclick=()=>setQuantity(quantity+1);$('hide-mobile-buy').onclick=()=>{mobileBarDismissed=true;$('mobile-buy-bar').classList.remove('visible')};
+$('payment-proof').addEventListener('change',e=>{const file=e.target.files?.[0],box=$('proof-preview');box.innerHTML='';if(!file){box.innerHTML='<i class="fa-regular fa-image"></i><span>La vista previa del comprobante aparecerá aquí</span>';return}if(!file.type.startsWith('image/')){box.textContent='Selecciona un archivo de imagen.';return}const img=document.createElement('img');img.alt='Vista previa del comprobante';img.src=URL.createObjectURL(file);box.append(img)});
+
+function showManualReview(orderId,order={}){
+ const root=$('payment-success');
+ root.innerHTML='<div class="success-check"><i class="fa-solid fa-check"></i></div><h2>Revisión manual</h2><p class="success-time">No se ha podido validar el pago automáticamente. Nuestro equipo revisará tu comprobante lo antes posible.</p><p class="success-time">Puedes consultar el estado de tu pedido desde tu cuenta si iniciaste sesión.</p><div class="success-details manual-details" style="display:block!important;text-align:center!important;padding:16px!important"><span>ID del pedido</span><strong id="manual-order-code" style="display:block;font-size:22px;color:#c6ff00;overflow-wrap:anywhere"></strong></div><p class="success-time" id="manual-email-note"></p><button type="button" class="manual-home-btn" id="manual-home-btn">Volver a la página principal</button>';
+ $('manual-order-code').textContent=orderId||order.orderId||'—';
+ $('manual-email-note').textContent='Te enviaremos la información del pedido a '+(order.email||$('buyer-email')?.value||'tu correo ingresado')+'. También recibirás un correo cuando tu pedido se complete exitosamente.';
+ $('manual-home-btn').onclick=()=>{window.location.href='/index.html'};
+ $('payment-modal').querySelector('.payment-modal').classList.add('is-success');root.hidden=false;
+}
+async function waitForPaymentOrManualReview(fd,token){
+ const deadline=Date.now()+30000,searchLabel=$('progress-search-label'),searchTime=$('progress-search-time');let lastError='';
+ const updateClock=()=>{const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(searchTime)searchTime.textContent='00:'+String(remaining).padStart(2,'0')};
+ updateClock();const clock=setInterval(updateClock,200);
+ try{
+  while(Date.now()<deadline){
+   const remaining=deadline-Date.now();
+   try{
+    const response=await fetch('https://jxseph-backend.onrender.com/api/verificar-pago',{method:'POST',body:fd,headers:token?{Authorization:'Bearer '+token}:{},signal:AbortSignal.timeout(Math.min(8000,Math.max(1000,remaining)))});
+    const data=await response.json().catch(()=>({}));
+    if(response.ok&&data.ok===true)return {verified:true,data};
+    if(response.status>=400&&response.status<500&&response.status!==408&&response.status!==429){
+     throw new Error(data.mensaje||data.message||'No se puede verificar el pago. Revisa los datos e inténtalo nuevamente.');
+    }
+    lastError=data.mensaje||data.message||'Aún no se encuentra el pago. Seguimos buscando.';
+   }catch(error){
+    if(error.message&&error.message!=='Failed to fetch'&&error.name!=='AbortError'&&error.name!=='TimeoutError'&&error.name!=='TypeError')throw error;
+    lastError='El verificador está tardando en responder. Seguimos intentando.';
+   }
+   const pause=Math.min(2500,Math.max(0,deadline-Date.now()));if(pause)await new Promise(resolve=>setTimeout(resolve,pause));
+  }
+ }finally{clearInterval(clock);if(searchTime)searchTime.textContent='00:00'}
+ if(searchLabel)searchLabel.textContent='Tiempo agotado. Enviando tu pedido a revisión manual…';
+ const response=await fetch('https://jxseph-backend.onrender.com/api/pedidos/revision-manual',{method:'POST',body:fd,headers:token?{Authorization:'Bearer '+token}:{},signal:AbortSignal.timeout(20000)});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok||data.success!==true||!data.manualReview)throw new Error(data.error||lastError||'No se pudo enviar el pedido a revisión manual.');
+ return {manualReview:true,data};
+}
+
+
+$('payment-form').onsubmit=async e=>{
+ e.preventDefault();if(!e.target.reportValidity()||!selected||!verified)return;
+ const submit=e.target.querySelector('[type="submit"]');if(submit){submit.disabled=true;submit.textContent='Verificando pago'}
+ $('payment-form').hidden=true;$('payment-progress').hidden=false;
+ const search=$('progress-search'),pack=$('progress-package');search.classList.add('active');search.classList.remove('done');search.querySelector('.progress-icon').innerHTML='<span class="payment-spinner" aria-hidden="true"></span>';if($('progress-search-time'))$('progress-search-time').textContent='00:30';pack.classList.remove('active','done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-circle"></i>';$('progress-final').classList.remove('show');
+ const fd=new FormData(),fields={productId:'playstation',productName:'PlayStation',category:'games',psnOnlineId:$('player-id').value.trim(),playerName:playerName,packageType:selected.name,packageId:selected.id,quantity,amountBs:Number(totalAmount().toFixed(2)),couponCode:$('coupon-code').value.trim().toUpperCase(),phone:$('buyer-phone').value.trim(),email:$('buyer-email').value.trim(),reference:$('reference').value.trim()};
+ Object.entries(fields).forEach(([k,v])=>fd.append(k,String(v)));const proof=$('payment-proof').files?.[0];if(proof)fd.append('comprobante',proof);
+ try{
+  const token=localStorage.getItem('strix.token')||localStorage.getItem('strix.auth.token')||'',result=await waitForPaymentOrManualReview(fd,token);
+  if(result.manualReview){showManualReview(result.data.orderId||result.data.order?.orderId,result.data.order||{});return}
+  const data=result.data;search.classList.remove('active');search.classList.add('done');search.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';pack.classList.add('active');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>';await new Promise(r=>setTimeout(r,650));pack.classList.remove('active');pack.classList.add('done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';$('progress-final').textContent='Pago confirmado. Tu recarga está siendo procesada.';$('progress-final').classList.add('show');
+  const order=data.order||{};$('success-order').textContent=data.orderId||order.orderId||'—';$('success-package').textContent=order.packageType||selected.name;$('success-quantity').textContent=String(order.quantity||quantity);$('success-uid').textContent=order.psnOnlineId||$('player-id').value.trim();$('success-player').textContent=order.playerName||playerName||'—';$('success-total').textContent=money(order.amountBs??totalAmount());$('payment-modal').querySelector('.payment-modal').classList.add('is-success');$('payment-success').hidden=false;
+ }catch(err){$('payment-progress').hidden=true;$('payment-form').hidden=false;$('payment-error').textContent=err.message||'No se pudo verificar el pago.';$('payment-error').hidden=false}
+ finally{if(submit){submit.disabled=false;submit.textContent='Verificar pago'}}
+};
+
+
+function timeAgo(value){const date=new Date(value);if(Number.isNaN(date.getTime()))return 'Fecha no disponible';const seconds=Math.max(0,Math.floor((Date.now()-date.getTime())/1000));if(seconds<60)return 'Hace unos segundos';const minutes=Math.floor(seconds/60);if(minutes<60)return 'Hace '+minutes+' min';const hours=Math.floor(minutes/60);if(hours<24)return 'Hace '+hours+' h';const days=Math.floor(hours/24);if(days<30)return 'Hace '+days+' día'+(days===1?'':'s');const months=Math.floor(days/30);if(months<12)return 'Hace '+months+' mes'+(months===1?'':'es');const years=Math.floor(months/12);return 'Hace '+years+' año'+(years===1?'':'s')}
+function renderComments(){
+ const area=$('comment-area');if(!area)return;
+ const token=localStorage.getItem('strix.auth.token')||'';
+ const user=(()=>{try{return JSON.parse(localStorage.getItem('strix.auth.user')||'{}')}catch(_){return {}}})();
+ const escapeComment=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const initials=name=>String(name||'U').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
+ const stars=n=>'<span class="review-stars" aria-label="'+Number(n||0)+' de 5 estrellas">'+[1,2,3,4,5].map(i=>'<i class="fa-'+(i<=Number(n||0)?'solid':'regular')+' fa-star"></i>').join('')+'</span>';
+ area.innerHTML='<div class="reviews-summary" id="reviews-summary">Cargando valoraciones…</div>'+(token?'<form id="comment-form" class="review-form"><div class="review-form-head"><strong>Cuéntanos tu experiencia</strong><span>Tu opinión ayuda a otros cuenta PSNes</span></div><label class="review-rating-label">Tu valoración</label><div class="rating-picker" role="radiogroup" aria-label="Selecciona de 1 a 5 estrellas">'+[1,2,3,4,5].map(i=>'<button type="button" class="rating-star" data-rating="'+i+'" aria-label="'+i+' estrellas" aria-pressed="false"><i class="fa-regular fa-star"></i></button>').join('')+'</div><input type="hidden" id="comment-rating" value="5"><div class="field"><label for="comment-text">Tu comentario</label><textarea id="comment-text" rows="3" required maxlength="1200" placeholder="Cuéntanos cómo fue tu experiencia…"></textarea></div><button class="btn" id="publish-comment" type="submit">Publicar comentario</button><p class="review-hint">Solo puedes valorar después de completar una compra de PlayStation. Una valoración por cuenta.</p></form>':'<div class="login-gate"><i class="fa-solid fa-lock" style="color:#c6ff00;font-size:20px"></i><p>Inicia sesión para publicar una valoración.</p><a href="../../cuenta/iniciar-sesion/index.html">Iniciar sesión</a></div>')+'<div id="comment-list" class="review-list"><p class="muted">Cargando comentarios…</p></div>';
+ const setRating=value=>{const input=$('comment-rating');if(input)input.value=String(value);area.querySelectorAll('.rating-star').forEach(btn=>{const active=Number(btn.dataset.rating)<=value;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(Number(btn.dataset.rating)===value));btn.innerHTML='<i class="fa-'+(active?'solid':'regular')+' fa-star"></i>'})};
+ if(token){area.querySelectorAll('.rating-star').forEach(btn=>btn.addEventListener('click',()=>setRating(Number(btn.dataset.rating))));setRating(5)}
+ let allReviews=[];let currentPage=1;const pageSize=5;
+ const paint=reviews=>{
+  allReviews=Array.isArray(reviews)?reviews:[];
+  const list=$('comment-list'),summary=$('reviews-summary');
+  const count=allReviews.length,avg=count?allReviews.reduce((sum,item)=>sum+Number(item.rating||0),0)/count:0;
+  if(summary)summary.innerHTML=count?'<strong>'+avg.toFixed(1)+'</strong> '+stars(Math.round(avg))+' <span>'+count+' valoración'+(count===1?'':'es')+'</span>':'Aún no hay valoraciones. ¡Sé el primero en opinar!';
+  if(!list)return;
+  if(!count){list.innerHTML='<div class="reviews-empty"><i class="fa-regular fa-comment-dots"></i><span>Todavía no hay comentarios para este producto.</span></div>';return}
+  const totalPages=Math.max(1,Math.ceil(count/pageSize));currentPage=Math.min(Math.max(1,currentPage),totalPages);
+  const visible=allReviews.slice((currentPage-1)*pageSize,currentPage*pageSize);
+  const cards=visible.map(c=>{
+   const name=escapeComment(c.userName||c.user||'Usuario STRIX'),avatar=String(c.avatarUrl||'').trim();
+   const avatarMarkup=avatar?'<span>'+escapeComment(initials(name))+'</span><img src="'+escapeComment(avatar)+'" alt="Foto de '+name+'" referrerpolicy="no-referrer" onerror="this.remove()">':'<span>'+escapeComment(initials(name))+'</span>';
+   return '<article class="review-card"><div class="review-top"><div class="review-user"><div class="review-avatar">'+avatarMarkup+'</div><div class="review-identity"><strong>'+name+'</strong><span>'+escapeComment(timeAgo(c.createdAt))+'</span></div></div>'+stars(c.rating)+'</div><p class="review-text">'+escapeComment(c.comment||c.text||'')+'</p></article>';
+  }).join('');
+  const pages=Array.from({length:totalPages},(_,i)=>i+1).map(page=>'<button type="button" class="review-page'+(page===currentPage?' active':'')+'" data-review-page="'+page+'" aria-label="Página '+page+'" aria-current="'+(page===currentPage?'page':'false')+'">'+page+'</button>').join('');
+  const pagination=totalPages>1?'<nav class="review-pagination" aria-label="Páginas de comentarios"><span>Mostrando '+((currentPage-1)*pageSize+1)+'–'+Math.min(currentPage*pageSize,count)+' de '+count+'</span><div><button type="button" class="review-page review-page-arrow" data-review-page="'+(currentPage-1)+'" '+(currentPage===1?'disabled':'')+' aria-label="Página anterior"><i class="fa-solid fa-chevron-left"></i></button>'+pages+'<button type="button" class="review-page review-page-arrow" data-review-page="'+(currentPage+1)+'" '+(currentPage===totalPages?'disabled':'')+' aria-label="Página siguiente"><i class="fa-solid fa-chevron-right"></i></button></div></nav>':'';
+  list.innerHTML=cards+pagination;
+ };
+ area.addEventListener('click',event=>{
+  const button=event.target.closest('[data-review-page]');
+  if(!button||button.disabled)return;
+  const next=Number(button.dataset.reviewPage);
+  const total=Math.max(1,Math.ceil(allReviews.length/pageSize));
+  if(Number.isInteger(next)&&next>=1&&next<=total){currentPage=next;paint(allReviews);$('comments')?.scrollIntoView({behavior:'smooth',block:'start'});}
+ });
+ const load=async()=>{try{const response=await fetch('https://jxseph-backend.onrender.com/api/productos/playstation/comentarios',{headers:{Accept:'application/json'},cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok||data.success===false)throw new Error(data.error||'No se pudieron cargar las valoraciones.');paint(Array.isArray(data.reviews)?data.reviews:Array.isArray(data.comments)?data.comments:[])}catch(error){const list=$('comment-list');if(list)list.innerHTML='<p class="review-error">No se pudieron cargar los comentarios. Inténtalo de nuevo más tarde.</p>';const summary=$('reviews-summary');if(summary)summary.textContent='Valoraciones no disponibles';console.warn('[STRIX] Error cargando comentarios:',error)}};
+ if(token){$('comment-form').onsubmit=async e=>{e.preventDefault();const text=$('comment-text').value.trim(),rating=Number($('comment-rating').value),button=$('publish-comment');if(text.length<3||!rating)return;button.disabled=true;button.textContent='Publicando…';try{const response=await fetch('https://jxseph-backend.onrender.com/api/productos/playstation/comentarios',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({rating,comment:text})});const data=await response.json().catch(()=>({}));if(!response.ok||!data.success)throw new Error(data.error||data.message||'No se pudo publicar tu comentario.');$('comment-text').value='';await load()}catch(error){alert(error.message||'No se pudo publicar tu comentario.')}finally{button.disabled=false;button.textContent='Publicar comentario'}}}
+ load();
+}
+renderComments();
+function recommendationEscape(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function recommendationUrl(id){const slug=id==='playstation'?'playstation':String(id||'').toLowerCase();return '../../productos/'+encodeURIComponent(slug)+'/index.html';}
+function recommendationMarkup(product){
+ const id=recommendationEscape(product.id),name=recommendationEscape(product.name),image=String(product.image||'');
+ const imageUrl=/^(https?:)?\//i.test(image)?image:'../../'+image.replace(/^\.\//,'');
+ const cover=image?'<img src="'+recommendationEscape(imageUrl)+'" alt="'+name+'" loading="lazy" onerror="this.style.opacity=\'.12\'">':'<span class="cover-wordmark">'+name+'</span>';
+ const popular=product.popular?'<span class="popular-badge">POPULAR</span>':'';
+ const maintenance=product.maintenance?'<div class="maintenance-overlay">En mantenimiento</div>':'';
+ const price=product.price!==null&&product.price!==undefined&&product.price!==''?'<div class="product-price">Desde '+recommendationEscape(product.currency||'Bs ')+recommendationEscape(product.price)+'</div>':'';
+ return '<a class="product-card'+(product.maintenance?' is-maintenance':'')+'" data-product-id="'+id+'" href="'+(product.maintenance?'#':recommendationUrl(product.id))+'" '+(product.maintenance?'aria-disabled="true" tabindex="-1"':'')+'><div class="product-cover">'+cover+popular+'</div><div class="product-info"><h3 class="product-name">'+name+'</h3><div class="product-meta"><span class="product-rating"><i class="fa-solid fa-star"></i>'+recommendationEscape(product.rating||'—')+'</span><span class="meta-divider"></span><span class="product-sales">'+recommendationEscape(product.sales||'0 vendidos')+'</span></div>'+price+'</div>'+maintenance+'</a>';
+}
+function renderRecommendations(products){const grid=$('recommend-grid');if(!grid)return;const eligible=products.filter(p=>p&&p.id!=='playstation'&&p.active!==false);const chosen=eligible.slice().sort(()=>Math.random()-.5).slice(0,7);grid.innerHTML=chosen.map(recommendationMarkup).join('');grid.querySelectorAll('.product-card.is-maintenance').forEach(card=>card.addEventListener('click',event=>event.preventDefault()));}
+async function loadRecommendations(){
+ try{
+  const response=await fetch('https://jxseph-backend.onrender.com/api/catalogo',{headers:{Accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('Catálogo HTTP '+response.status);
+  const data=await response.json();
+  const products=(Array.isArray(data.products)?data.products:[]).map(item=>{
+   const category=String(item.category||'games').toLowerCase();
+   const packages=Array.isArray(item.packages)?item.packages.filter(p=>p&&p.active!==false&&Number.isFinite(Number(p.priceBs))):[];
+   const prices=packages.map(p=>Number(p.priceBs)).filter(n=>n>=0);
+   return {id:String(item.productId||item.id||''),name:String(item.name||item.productId||'Producto'),category,rating:item.rating==null?'':String(item.rating),sales:String(item.sales||'0 vendidos'),image:String(item.image||item.coverImage||''),popular:Boolean(item.popular),maintenance:item.maintenance===true||item.maintenance===1||String(item.maintenance).toLowerCase()==='true',active:item.active!==false&&String(item.active).toLowerCase()!=='false',price:prices.length?Math.min(...prices):null,currency:'Bs '};
+  }).filter(p=>p.id);
+  if(products.length){renderRecommendations(products);return;}
+ }catch(error){console.warn('[STRIX] No se pudo cargar el catálogo para recomendaciones.',error);}
+ const grid=$('recommend-grid');if(grid)grid.innerHTML='<p class="notice">No se pudo sincronizar el catálogo. Inténtalo de nuevo en unos momentos.</p>';
+}
+loadRecommendations();
+async function loadRemotePackages(){
+ try{
+  const response=await fetch('https://jxseph-backend.onrender.com/api/catalogo',{cache:'no-store'});
+  if(!response.ok)return;
+  const data=await response.json();
+  const product=(data.products||[]).find(item=>item.productId==='playstation');
+  if(!product||!Array.isArray(product.packages)||!product.packages.length)return;
+  const local=[...PRODUCTS.packages,...PRODUCTS.memberships];
+  const mapped=product.packages.filter(p=>p.active!==false&&Number(p.priceBs)>0).map(p=>{
+   const old=local.find(x=>x.id===p.packageId);
+   return {id:p.packageId,name:p.name,amount:p.description||old?.amount||p.name,price:Number(p.priceBs),image:old?.image||'../../images/packages/playstation/diamante6.png',tag:old?.tag};
+  });
+  if(mapped.length){const remotePackages=mapped.filter(p=>/^ff-\d+$/.test(p.id));const remoteMemberships=mapped.filter(p=>!/^ff-\d+$/.test(p.id));if(remotePackages.length)PRODUCTS.packages=remotePackages;if(remoteMemberships.length)PRODUCTS.memberships=remoteMemberships;if(selected)selected=mapped.find(p=>p.id===selected.id)||null;}
+ }catch(error){console.warn('[STRIX PlayStation] Se mantienen los precios de respaldo.',error)}
+}
+const yearElement=$('year');if(yearElement)yearElement.textContent=new Date().getFullYear();
+// Render inicial tras el primer ciclo de pintado para evitar que la cuadrícula quede vacía al entrar directamente.
+function renderInitialProducts(){renderProducts();updateSummary();requestAnimationFrame(()=>{renderProducts();updateSummary()});}
+function ensureInitialProducts(){const grid=$('package-grid');if(grid&&!grid.children.length){renderProducts();updateSummary();}}
+renderInitialProducts();
+// pageshow también se ejecuta al volver desde la caché de navegación (bfcache), donde el script no se reinicia.
+window.addEventListener('pageshow',ensureInitialProducts);
+window.addEventListener('load',ensureInitialProducts,{once:true});
+loadRemotePackages().then(()=>{renderProducts();updateSummary()});
+// Header idéntico: transparencia al desplazarse y franja luminosa animada.
+(()=>{const h=document.querySelector('header');const update=()=>h?.classList.toggle('is-scrolled',window.scrollY>24);update();window.addEventListener('scroll',update,{passive:true});})();
+function initHeaderLight(){const track=document.querySelector('.header-light-track'),light=document.querySelector('.header-light');if(!track||!light||typeof light.animate!=='function')return;let animation;let resizeTimer;const start=()=>{if(animation)animation.cancel();const trackWidth=track.getBoundingClientRect().width;const beamWidth=light.getBoundingClientRect().width||320;if(!trackWidth)return;animation=light.animate([{transform:`translate3d(${-beamWidth}px,0,0)`,opacity:0,offset:0},{transform:`translate3d(${-beamWidth*.62}px,0,0)`,opacity:.95,offset:.075},{transform:`translate3d(${trackWidth-beamWidth*.38}px,0,0)`,opacity:1,offset:.91},{transform:`translate3d(${trackWidth}px,0,0)`,opacity:0,offset:1}],{duration:4600,iterations:Infinity,easing:'linear'})};start();window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(start,140)},{passive:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHeaderLight,{once:true});else initHeaderLight();
+</script><script src="../../profile-menu.js" defer></script><script src="../../playstation-header-search.js?v=20261216-search-fix2" defer></script><script>
+(async()=>{
+ const productId="playstation",label="PlayStation",API='https://jxseph-backend.onrender.com';
+ try{
+  const response=await fetch(API+'/api/catalogo',{cache:'no-store',headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('No se pudo consultar el estado del juego');
+  const data=await response.json(),product=(data.products||[]).find(item=>item.productId===productId);
+  if(!product||!product.maintenance)return;
+  let isAdmin=false;
+  const adminToken=sessionStorage.getItem('strix.admin.token')||localStorage.getItem('strix.admin.token')||'';
+  if(adminToken){
+   try{const auth=await fetch(API+'/api/auth/me',{headers:{Authorization:'Bearer '+adminToken},cache:'no-store'});if(auth.ok){const userData=await auth.json();isAdmin=userData.user?.role==='admin'||userData.role==='admin'}}catch(_){}
+  }
+  if(isAdmin)return;
+  const main=document.querySelector('.detail-wrap');if(main)main.style.display='none';
+  const screen=document.createElement('section');screen.id='strix-maintenance-screen';screen.setAttribute('role','status');
+  const message=String(product.maintenanceMessage||'Estamos realizando tareas de mantenimiento. Volveremos pronto.');
+  screen.innerHTML='<div class="maintenance-card"><div class="maintenance-mark">STRI<span>X</span></div><div class="maintenance-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div><div class="maintenance-kicker">SERVICIO TEMPORALMENTE NO DISPONIBLE</div><h1>Estamos mejorando <span>'+label+'</span></h1><p></p><a class="maintenance-home" href="../../index.html">Volver a STRIX</a></div>';
+  screen.querySelector('p').textContent=message;
+  const header=document.querySelector('header');if(header)header.insertAdjacentElement('afterend',screen);else document.body.prepend(screen);
+ }catch(error){console.warn('[STRIX mantenimiento]',error)}
+ finally{document.documentElement.classList.remove('strix-maintenance-check')}
+})();
+</script>
+</body></html>+n,amount:'PlayStation Store',price:n,image:'',icon:'fa-brands fa-playstation'}))
+],memberships:[]};
+// Cupones de ejemplo. Cambia o elimina los códigos según tus promociones.
+const COUPONS={STRIX10:10,BIENVENIDO5:5};
+const GAMES=[
+ {id:'roblox',name:'Roblox',rating:'4.8',sales:'7K vendidos',image:'../../images/games/roblox.png',url:'../roblox/index.html'},
+ {id:'bloodstrike',name:'Blood Strike',rating:'4.8',sales:'4K vendidos',image:'../../images/games/bloodstrike.png',url:'../bloodstrike/index.html'},
+ {id:'minecraft',name:'Minecraft',rating:'4.8',sales:'2.6K vendidos',image:'../../images/games/minecraft-pc.webp',url:'../minecraft/index.html'},
+ {id:'clash-of-clans',name:'Clash of Clans',rating:'4.9',sales:'1.8K vendidos',image:'../../images/games/clash-of-clans.png',url:'../clash-of-clans/index.html'},
+ {id:'clash-royale',name:'Clash Royale',rating:'4.8',sales:'1.2K vendidos',image:'../../images/games/clash-royale.png',url:'../clash-royale/index.html'},
+ {id:'valorant-points',name:'Valorant Points',rating:'4.9',sales:'860 vendidos',image:'../../images/games/valorant-points.webp',url:'../valorant-points/index.html'},
+ {id:'mobile-legends',name:'Mobile Legends',rating:'4.9',sales:'1.5K vendidos',image:'../../images/games/mobile-legends.webp',url:'../mobile-legends/index.html'},
+ {id:'pubg-mobile',name:'PUBG Mobile',rating:'4.9',sales:'2K vendidos',image:'../../images/games/pubg-mobile.webp',url:'../pubg-mobile/index.html'},
+ {id:'brawl-stars',name:'Brawl Stars',rating:'4.8',sales:'1.1K vendidos',image:'../../images/games/brawl-stars.webp',url:'../brawl-stars/index.html'}
+];
+let activeType='packages',selected=null,discount=0,appliedCouponCode='',verified=false,quantity=1,mobileBarDismissed=false,playerName='';
+const $=id=>document.getElementById(id);const money=n=>'Bs '+Number(n).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
+function totalAmount(){return (selected?.price||0)*quantity*(1-discount/100)}
+function renderProducts(){const items=PRODUCTS[activeType];const ranked=items.slice().sort((a,b)=>Number(a.price)-Number(b.price));const pointsFor=p=>{const position=ranked.findIndex(item=>item.id===p.id);return activeType==='memberships'?(position+1)*2-1:position+1};$('products-title').textContent=activeType==='packages'?'Tarjetas PlayStation Store':'Membresías';$('package-grid').innerHTML=items.map(p=>{const discounted=discount>0?p.price*(1-discount/100):p.price;const points=pointsFor(p);const extraDescription=activeType==='memberships'&&p.amount&&p.amount!==p.name?`<small>${p.amount}</small>`:'';return `<button type="button" class="package ${selected?.id===p.id?'selected':''}" data-id="${p.id}">${p.tag?`<span class="tag">${p.tag}</span>`:''}<i class="fa-brands fa-playstation" style="font-size:44px;color:#c6ff00"></i><strong>${p.name}</strong>${extraDescription}<span class="package-points"><span class="points-coin"><i class="fa-solid fa-star" aria-hidden="true"></i></span><b>+${points}</b><small>STRIX POINTS</small></span><b>${discount>0?`<del>${money(p.price)}</del><span class="discounted-price">${money(discounted)}</span>`:money(p.price)}</b></button>`}).join('');document.querySelectorAll('.package').forEach(b=>b.addEventListener('click',()=>{selected=items.find(p=>p.id===b.dataset.id);quantity=1;mobileBarDismissed=false;renderProducts();updateSummary()}));}
+function setQuantity(n){quantity=Math.max(1,Math.min(99,n));updateSummary()}
+function updateSummary(){const name=selected?.name||'Ninguno',sub=(selected?.price||0)*quantity,total=totalAmount();const currentItems=PRODUCTS[activeType]||[];const ranked=currentItems.slice().sort((a,b)=>Number(a.price)-Number(b.price));const position=selected?ranked.findIndex(item=>item.id===selected.id):-1;const points=position<0?0:(activeType==='memberships'?(position+1)*2-1:position+1);$('selected-name').textContent=name;$('mobile-points').textContent=selected?'+'+(points*quantity):'+0';$('summary-points').textContent=selected?'+'+(points*quantity):'—';$('summary-id').textContent=verified?$('player-id').value.trim():'—';$('summary-player').textContent=verified?(playerName||'Pendiente de API'):'—';$('discount-label').textContent=discount?discount+'%':'—';$('subtotal').textContent=money(sub);$('total').textContent=money(total);$('qty-value').textContent=quantity;$('mobile-qty-value').textContent=quantity;$('mobile-total').textContent=money(total);if($('checkout-amount'))$('checkout-amount').textContent=money(total);$('mobile-product-name').textContent=selected?selected.name:'Selecciona un paquete';$('mobile-product-price').textContent=selected?money(selected.price)+' c/u':'—';$('mobile-product-image').src=selected?.image||'';$('mobile-product-image').style.visibility=selected?'visible':'hidden';$('mobile-buy-bar').classList.toggle('visible',!!selected&&!mobileBarDismissed);}
+function switchTab(type){activeType=type;$('tab-packages').classList.toggle('active',type==='packages');$('tab-memberships').classList.toggle('active',type==='memberships');$('tab-packages').setAttribute('aria-selected',String(type==='packages'));$('tab-memberships').setAttribute('aria-selected',String(type==='memberships'));selected=null;quantity=1;mobileBarDismissed=false;renderProducts();updateSummary()}
+$('tab-packages').onclick=()=>switchTab('packages');$('tab-memberships').onclick=()=>switchTab('memberships');
+function resetPlayerVerification(){verified=false;playerName='';$('player-id').disabled=false;$('edit-player-id').classList.remove('visible');$('player-found').classList.remove('visible');$('player-found').textContent='';$('verify-result').textContent='Introduce tu ID y pulsa Verificar.';$('verify-result').style.color='#aab39f';updateSummary()}
+$('verify-btn').onclick=async()=>{const id=$('player-id').value.trim();if(!/^\d{6,20}$/.test(id)){resetPlayerVerification();$('verify-result').textContent='Introduce un ID de PSN numérico válido (entre 6 y 20 dígitos).';$('verify-result').style.color='#ff9b75';return;}const button=$('verify-btn');if(button.disabled)return;button.disabled=true;const originalText=button.innerHTML;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Verificando...';verified=false;playerName='';$('player-found').classList.remove('visible');$('edit-player-id').classList.remove('visible');$('player-id').disabled=true;$('verify-result').textContent='Consultando la cuenta de PlayStation...';$('verify-result').style.color='#aab39f';updateSummary();try{const response=await fetch('https://jxseph-backend.onrender.com/api/verificar-id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:id}),cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok||data.valid!==true||!String(data.playerName||data.AccountName||'').trim())throw new Error(data.error||data.message||'No se pudo encontrar esa cuenta. Comprueba el ID de PSN e inténtalo de nuevo.');playerName=String(data.playerName||data.AccountName).trim();verified=true;$('player-found').textContent='ID indicado: '+playerName;$('player-found').classList.add('visible');$('verify-result').textContent=data.cached?'Cuenta verificada correctamente.':'ID de PSN verificado correctamente.';$('verify-result').style.color='#c6ff00';$('edit-player-id').classList.add('visible');}catch(error){verified=false;playerName='';$('player-id').disabled=false;$('verify-result').textContent=error.message||'Error al verificar el ID de PSN.';$('verify-result').style.color='#ff9b75';$('player-found').classList.remove('visible');$('edit-player-id').classList.remove('visible');}finally{button.disabled=false;button.innerHTML=originalText;updateSummary();}};
+$('edit-player-id').onclick=()=>{resetPlayerVerification();$('player-id').focus()};$('player-id').addEventListener('input',()=>{if(verified)resetPlayerVerification()});
+function openModal(id){if(id==='payment-modal'){$('payment-modal').querySelector('.payment-modal').classList.remove('is-success');$('payment-success').hidden=true;$('payment-error').hidden=true;$('payment-progress').hidden=true;$('payment-form').hidden=false}$(id).classList.add('open');document.body.classList.add('modal-open')}function closeModal(id){$(id).classList.remove('open');if(!document.querySelector('.modal-backdrop.open'))document.body.classList.remove('modal-open')}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+$('coupon-code').addEventListener('input',e=>{const pos=e.target.selectionStart;e.target.value=e.target.value.toUpperCase();e.target.setSelectionRange(pos,pos)});async function validateCoupon(code){try{const allProducts=Object.values(PRODUCTS).flat();const validationAmount=Math.max(0,...allProducts.map(p=>Number(p.price)||0));const response=await fetch('https://jxseph-backend.onrender.com/api/cupones/validar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,amountBs:Number(validationAmount.toFixed(2)),productId:'playstation'})});const data=await response.json();if(!response.ok||!data.valid)throw new Error(data.error||'Cupón no válido o vencido.');const percent=Number(data.discountPercent)||0;if(!(percent>0&&percent<=100))throw new Error('Este cupón no tiene un descuento válido.');discount=percent;appliedCouponCode=code;$('coupon-result').textContent='¡Cupón aplicado! '+discount+'% de descuento en todos los paquetes.';$('coupon-result').style.color='#c6ff00';renderProducts();updateSummary();return true}catch(err){discount=0;appliedCouponCode='';$('coupon-result').textContent=err.message;$('coupon-result').style.color='#ff9b75';renderProducts();updateSummary();return false}}$('apply-coupon').onclick=async()=>{const code=$('coupon-code').value.trim().toUpperCase();if(!code){$('coupon-result').textContent='Escribe tu código de descuento.';$('coupon-result').style.color='#ff9b75';return}appliedCouponCode=code;const button=$('apply-coupon');button.disabled=true;button.textContent='Aplicando…';try{await validateCoupon(code)}finally{button.disabled=false;button.textContent='Aplicar'}};
+function checkout(){if(!selected){$('verify-result').textContent='Selecciona primero el paquete que deseas comprar.';$('verify-result').style.color='#ffb18f';return}if(!verified){$('verify-result').textContent='Verifica tu ID de PlayStation Network para continuar con la compra.';$('verify-result').style.color='#ffb18f';$('player-id').focus();$('player-id').scrollIntoView({behavior:'smooth',block:'center'});return}$('payment-error').hidden=true;$('payment-error').textContent='';openModal('payment-modal')}
+$('checkout-btn').onclick=checkout;$('mobile-checkout').onclick=checkout;$('qty-minus').onclick=()=>setQuantity(quantity-1);$('qty-plus').onclick=()=>setQuantity(quantity+1);$('mobile-qty-minus').onclick=()=>setQuantity(quantity-1);$('mobile-qty-plus').onclick=()=>setQuantity(quantity+1);$('hide-mobile-buy').onclick=()=>{mobileBarDismissed=true;$('mobile-buy-bar').classList.remove('visible')};
+$('payment-proof').addEventListener('change',e=>{const file=e.target.files?.[0],box=$('proof-preview');box.innerHTML='';if(!file){box.innerHTML='<i class="fa-regular fa-image"></i><span>La vista previa del comprobante aparecerá aquí</span>';return}if(!file.type.startsWith('image/')){box.textContent='Selecciona un archivo de imagen.';return}const img=document.createElement('img');img.alt='Vista previa del comprobante';img.src=URL.createObjectURL(file);box.append(img)});
+
+function showManualReview(orderId,order={}){
+ const root=$('payment-success');
+ root.innerHTML='<div class="success-check"><i class="fa-solid fa-check"></i></div><h2>Revisión manual</h2><p class="success-time">No se ha podido validar el pago automáticamente. Nuestro equipo revisará tu comprobante lo antes posible.</p><p class="success-time">Puedes consultar el estado de tu pedido desde tu cuenta si iniciaste sesión.</p><div class="success-details manual-details" style="display:block!important;text-align:center!important;padding:16px!important"><span>ID del pedido</span><strong id="manual-order-code" style="display:block;font-size:22px;color:#c6ff00;overflow-wrap:anywhere"></strong></div><p class="success-time" id="manual-email-note"></p><button type="button" class="manual-home-btn" id="manual-home-btn">Volver a la página principal</button>';
+ $('manual-order-code').textContent=orderId||order.orderId||'—';
+ $('manual-email-note').textContent='Te enviaremos la información del pedido a '+(order.email||$('buyer-email')?.value||'tu correo ingresado')+'. También recibirás un correo cuando tu pedido se complete exitosamente.';
+ $('manual-home-btn').onclick=()=>{window.location.href='/index.html'};
+ $('payment-modal').querySelector('.payment-modal').classList.add('is-success');root.hidden=false;
+}
+async function waitForPaymentOrManualReview(fd,token){
+ const deadline=Date.now()+30000,searchLabel=$('progress-search-label'),searchTime=$('progress-search-time');let lastError='';
+ const updateClock=()=>{const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(searchTime)searchTime.textContent='00:'+String(remaining).padStart(2,'0')};
+ updateClock();const clock=setInterval(updateClock,200);
+ try{
+  while(Date.now()<deadline){
+   const remaining=deadline-Date.now();
+   try{
+    const response=await fetch('https://jxseph-backend.onrender.com/api/verificar-pago',{method:'POST',body:fd,headers:token?{Authorization:'Bearer '+token}:{},signal:AbortSignal.timeout(Math.min(8000,Math.max(1000,remaining)))});
+    const data=await response.json().catch(()=>({}));
+    if(response.ok&&data.ok===true)return {verified:true,data};
+    if(response.status>=400&&response.status<500&&response.status!==408&&response.status!==429){
+     throw new Error(data.mensaje||data.message||'No se puede verificar el pago. Revisa los datos e inténtalo nuevamente.');
+    }
+    lastError=data.mensaje||data.message||'Aún no se encuentra el pago. Seguimos buscando.';
+   }catch(error){
+    if(error.message&&error.message!=='Failed to fetch'&&error.name!=='AbortError'&&error.name!=='TimeoutError'&&error.name!=='TypeError')throw error;
+    lastError='El verificador está tardando en responder. Seguimos intentando.';
+   }
+   const pause=Math.min(2500,Math.max(0,deadline-Date.now()));if(pause)await new Promise(resolve=>setTimeout(resolve,pause));
+  }
+ }finally{clearInterval(clock);if(searchTime)searchTime.textContent='00:00'}
+ if(searchLabel)searchLabel.textContent='Tiempo agotado. Enviando tu pedido a revisión manual…';
+ const response=await fetch('https://jxseph-backend.onrender.com/api/pedidos/revision-manual',{method:'POST',body:fd,headers:token?{Authorization:'Bearer '+token}:{},signal:AbortSignal.timeout(20000)});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok||data.success!==true||!data.manualReview)throw new Error(data.error||lastError||'No se pudo enviar el pedido a revisión manual.');
+ return {manualReview:true,data};
+}
+
+
+$('payment-form').onsubmit=async e=>{
+ e.preventDefault();if(!e.target.reportValidity()||!selected||!verified)return;
+ const submit=e.target.querySelector('[type="submit"]');if(submit){submit.disabled=true;submit.textContent='Verificando pago'}
+ $('payment-form').hidden=true;$('payment-progress').hidden=false;
+ const search=$('progress-search'),pack=$('progress-package');search.classList.add('active');search.classList.remove('done');search.querySelector('.progress-icon').innerHTML='<span class="payment-spinner" aria-hidden="true"></span>';if($('progress-search-time'))$('progress-search-time').textContent='00:30';pack.classList.remove('active','done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-circle"></i>';$('progress-final').classList.remove('show');
+ const fd=new FormData(),fields={productId:'playstation',productName:'PlayStation',category:'games',psnOnlineId:$('player-id').value.trim(),playerName:playerName,packageType:selected.name,packageId:selected.id,quantity,amountBs:Number(totalAmount().toFixed(2)),couponCode:$('coupon-code').value.trim().toUpperCase(),phone:$('buyer-phone').value.trim(),email:$('buyer-email').value.trim(),reference:$('reference').value.trim()};
+ Object.entries(fields).forEach(([k,v])=>fd.append(k,String(v)));const proof=$('payment-proof').files?.[0];if(proof)fd.append('comprobante',proof);
+ try{
+  const token=localStorage.getItem('strix.token')||localStorage.getItem('strix.auth.token')||'',result=await waitForPaymentOrManualReview(fd,token);
+  if(result.manualReview){showManualReview(result.data.orderId||result.data.order?.orderId,result.data.order||{});return}
+  const data=result.data;search.classList.remove('active');search.classList.add('done');search.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';pack.classList.add('active');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>';await new Promise(r=>setTimeout(r,650));pack.classList.remove('active');pack.classList.add('done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';$('progress-final').textContent='Pago confirmado. Tu recarga está siendo procesada.';$('progress-final').classList.add('show');
+  const order=data.order||{};$('success-order').textContent=data.orderId||order.orderId||'—';$('success-package').textContent=order.packageType||selected.name;$('success-quantity').textContent=String(order.quantity||quantity);$('success-uid').textContent=order.psnOnlineId||$('player-id').value.trim();$('success-player').textContent=order.playerName||playerName||'—';$('success-total').textContent=money(order.amountBs??totalAmount());$('payment-modal').querySelector('.payment-modal').classList.add('is-success');$('payment-success').hidden=false;
+ }catch(err){$('payment-progress').hidden=true;$('payment-form').hidden=false;$('payment-error').textContent=err.message||'No se pudo verificar el pago.';$('payment-error').hidden=false}
+ finally{if(submit){submit.disabled=false;submit.textContent='Verificar pago'}}
+};
+
+
+function timeAgo(value){const date=new Date(value);if(Number.isNaN(date.getTime()))return 'Fecha no disponible';const seconds=Math.max(0,Math.floor((Date.now()-date.getTime())/1000));if(seconds<60)return 'Hace unos segundos';const minutes=Math.floor(seconds/60);if(minutes<60)return 'Hace '+minutes+' min';const hours=Math.floor(minutes/60);if(hours<24)return 'Hace '+hours+' h';const days=Math.floor(hours/24);if(days<30)return 'Hace '+days+' día'+(days===1?'':'s');const months=Math.floor(days/30);if(months<12)return 'Hace '+months+' mes'+(months===1?'':'es');const years=Math.floor(months/12);return 'Hace '+years+' año'+(years===1?'':'s')}
+function renderComments(){
+ const area=$('comment-area');if(!area)return;
+ const token=localStorage.getItem('strix.auth.token')||'';
+ const user=(()=>{try{return JSON.parse(localStorage.getItem('strix.auth.user')||'{}')}catch(_){return {}}})();
+ const escapeComment=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const initials=name=>String(name||'U').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
+ const stars=n=>'<span class="review-stars" aria-label="'+Number(n||0)+' de 5 estrellas">'+[1,2,3,4,5].map(i=>'<i class="fa-'+(i<=Number(n||0)?'solid':'regular')+' fa-star"></i>').join('')+'</span>';
+ area.innerHTML='<div class="reviews-summary" id="reviews-summary">Cargando valoraciones…</div>'+(token?'<form id="comment-form" class="review-form"><div class="review-form-head"><strong>Cuéntanos tu experiencia</strong><span>Tu opinión ayuda a otros cuenta PSNes</span></div><label class="review-rating-label">Tu valoración</label><div class="rating-picker" role="radiogroup" aria-label="Selecciona de 1 a 5 estrellas">'+[1,2,3,4,5].map(i=>'<button type="button" class="rating-star" data-rating="'+i+'" aria-label="'+i+' estrellas" aria-pressed="false"><i class="fa-regular fa-star"></i></button>').join('')+'</div><input type="hidden" id="comment-rating" value="5"><div class="field"><label for="comment-text">Tu comentario</label><textarea id="comment-text" rows="3" required maxlength="1200" placeholder="Cuéntanos cómo fue tu experiencia…"></textarea></div><button class="btn" id="publish-comment" type="submit">Publicar comentario</button><p class="review-hint">Solo puedes valorar después de completar una compra de PlayStation. Una valoración por cuenta.</p></form>':'<div class="login-gate"><i class="fa-solid fa-lock" style="color:#c6ff00;font-size:20px"></i><p>Inicia sesión para publicar una valoración.</p><a href="../../cuenta/iniciar-sesion/index.html">Iniciar sesión</a></div>')+'<div id="comment-list" class="review-list"><p class="muted">Cargando comentarios…</p></div>';
+ const setRating=value=>{const input=$('comment-rating');if(input)input.value=String(value);area.querySelectorAll('.rating-star').forEach(btn=>{const active=Number(btn.dataset.rating)<=value;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(Number(btn.dataset.rating)===value));btn.innerHTML='<i class="fa-'+(active?'solid':'regular')+' fa-star"></i>'})};
+ if(token){area.querySelectorAll('.rating-star').forEach(btn=>btn.addEventListener('click',()=>setRating(Number(btn.dataset.rating))));setRating(5)}
+ let allReviews=[];let currentPage=1;const pageSize=5;
+ const paint=reviews=>{
+  allReviews=Array.isArray(reviews)?reviews:[];
+  const list=$('comment-list'),summary=$('reviews-summary');
+  const count=allReviews.length,avg=count?allReviews.reduce((sum,item)=>sum+Number(item.rating||0),0)/count:0;
+  if(summary)summary.innerHTML=count?'<strong>'+avg.toFixed(1)+'</strong> '+stars(Math.round(avg))+' <span>'+count+' valoración'+(count===1?'':'es')+'</span>':'Aún no hay valoraciones. ¡Sé el primero en opinar!';
+  if(!list)return;
+  if(!count){list.innerHTML='<div class="reviews-empty"><i class="fa-regular fa-comment-dots"></i><span>Todavía no hay comentarios para este producto.</span></div>';return}
+  const totalPages=Math.max(1,Math.ceil(count/pageSize));currentPage=Math.min(Math.max(1,currentPage),totalPages);
+  const visible=allReviews.slice((currentPage-1)*pageSize,currentPage*pageSize);
+  const cards=visible.map(c=>{
+   const name=escapeComment(c.userName||c.user||'Usuario STRIX'),avatar=String(c.avatarUrl||'').trim();
+   const avatarMarkup=avatar?'<span>'+escapeComment(initials(name))+'</span><img src="'+escapeComment(avatar)+'" alt="Foto de '+name+'" referrerpolicy="no-referrer" onerror="this.remove()">':'<span>'+escapeComment(initials(name))+'</span>';
+   return '<article class="review-card"><div class="review-top"><div class="review-user"><div class="review-avatar">'+avatarMarkup+'</div><div class="review-identity"><strong>'+name+'</strong><span>'+escapeComment(timeAgo(c.createdAt))+'</span></div></div>'+stars(c.rating)+'</div><p class="review-text">'+escapeComment(c.comment||c.text||'')+'</p></article>';
+  }).join('');
+  const pages=Array.from({length:totalPages},(_,i)=>i+1).map(page=>'<button type="button" class="review-page'+(page===currentPage?' active':'')+'" data-review-page="'+page+'" aria-label="Página '+page+'" aria-current="'+(page===currentPage?'page':'false')+'">'+page+'</button>').join('');
+  const pagination=totalPages>1?'<nav class="review-pagination" aria-label="Páginas de comentarios"><span>Mostrando '+((currentPage-1)*pageSize+1)+'–'+Math.min(currentPage*pageSize,count)+' de '+count+'</span><div><button type="button" class="review-page review-page-arrow" data-review-page="'+(currentPage-1)+'" '+(currentPage===1?'disabled':'')+' aria-label="Página anterior"><i class="fa-solid fa-chevron-left"></i></button>'+pages+'<button type="button" class="review-page review-page-arrow" data-review-page="'+(currentPage+1)+'" '+(currentPage===totalPages?'disabled':'')+' aria-label="Página siguiente"><i class="fa-solid fa-chevron-right"></i></button></div></nav>':'';
+  list.innerHTML=cards+pagination;
+ };
+ area.addEventListener('click',event=>{
+  const button=event.target.closest('[data-review-page]');
+  if(!button||button.disabled)return;
+  const next=Number(button.dataset.reviewPage);
+  const total=Math.max(1,Math.ceil(allReviews.length/pageSize));
+  if(Number.isInteger(next)&&next>=1&&next<=total){currentPage=next;paint(allReviews);$('comments')?.scrollIntoView({behavior:'smooth',block:'start'});}
+ });
+ const load=async()=>{try{const response=await fetch('https://jxseph-backend.onrender.com/api/productos/playstation/comentarios',{headers:{Accept:'application/json'},cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok||data.success===false)throw new Error(data.error||'No se pudieron cargar las valoraciones.');paint(Array.isArray(data.reviews)?data.reviews:Array.isArray(data.comments)?data.comments:[])}catch(error){const list=$('comment-list');if(list)list.innerHTML='<p class="review-error">No se pudieron cargar los comentarios. Inténtalo de nuevo más tarde.</p>';const summary=$('reviews-summary');if(summary)summary.textContent='Valoraciones no disponibles';console.warn('[STRIX] Error cargando comentarios:',error)}};
+ if(token){$('comment-form').onsubmit=async e=>{e.preventDefault();const text=$('comment-text').value.trim(),rating=Number($('comment-rating').value),button=$('publish-comment');if(text.length<3||!rating)return;button.disabled=true;button.textContent='Publicando…';try{const response=await fetch('https://jxseph-backend.onrender.com/api/productos/playstation/comentarios',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({rating,comment:text})});const data=await response.json().catch(()=>({}));if(!response.ok||!data.success)throw new Error(data.error||data.message||'No se pudo publicar tu comentario.');$('comment-text').value='';await load()}catch(error){alert(error.message||'No se pudo publicar tu comentario.')}finally{button.disabled=false;button.textContent='Publicar comentario'}}}
+ load();
+}
+renderComments();
+function recommendationEscape(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function recommendationUrl(id){const slug=id==='playstation'?'playstation':String(id||'').toLowerCase();return '../../productos/'+encodeURIComponent(slug)+'/index.html';}
+function recommendationMarkup(product){
+ const id=recommendationEscape(product.id),name=recommendationEscape(product.name),image=String(product.image||'');
+ const imageUrl=/^(https?:)?\//i.test(image)?image:'../../'+image.replace(/^\.\//,'');
+ const cover=image?'<img src="'+recommendationEscape(imageUrl)+'" alt="'+name+'" loading="lazy" onerror="this.style.opacity=\'.12\'">':'<span class="cover-wordmark">'+name+'</span>';
+ const popular=product.popular?'<span class="popular-badge">POPULAR</span>':'';
+ const maintenance=product.maintenance?'<div class="maintenance-overlay">En mantenimiento</div>':'';
+ const price=product.price!==null&&product.price!==undefined&&product.price!==''?'<div class="product-price">Desde '+recommendationEscape(product.currency||'Bs ')+recommendationEscape(product.price)+'</div>':'';
+ return '<a class="product-card'+(product.maintenance?' is-maintenance':'')+'" data-product-id="'+id+'" href="'+(product.maintenance?'#':recommendationUrl(product.id))+'" '+(product.maintenance?'aria-disabled="true" tabindex="-1"':'')+'><div class="product-cover">'+cover+popular+'</div><div class="product-info"><h3 class="product-name">'+name+'</h3><div class="product-meta"><span class="product-rating"><i class="fa-solid fa-star"></i>'+recommendationEscape(product.rating||'—')+'</span><span class="meta-divider"></span><span class="product-sales">'+recommendationEscape(product.sales||'0 vendidos')+'</span></div>'+price+'</div>'+maintenance+'</a>';
+}
+function renderRecommendations(products){const grid=$('recommend-grid');if(!grid)return;const eligible=products.filter(p=>p&&p.id!=='playstation'&&p.active!==false);const chosen=eligible.slice().sort(()=>Math.random()-.5).slice(0,7);grid.innerHTML=chosen.map(recommendationMarkup).join('');grid.querySelectorAll('.product-card.is-maintenance').forEach(card=>card.addEventListener('click',event=>event.preventDefault()));}
+async function loadRecommendations(){
+ try{
+  const response=await fetch('https://jxseph-backend.onrender.com/api/catalogo',{headers:{Accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('Catálogo HTTP '+response.status);
+  const data=await response.json();
+  const products=(Array.isArray(data.products)?data.products:[]).map(item=>{
+   const category=String(item.category||'games').toLowerCase();
+   const packages=Array.isArray(item.packages)?item.packages.filter(p=>p&&p.active!==false&&Number.isFinite(Number(p.priceBs))):[];
+   const prices=packages.map(p=>Number(p.priceBs)).filter(n=>n>=0);
+   return {id:String(item.productId||item.id||''),name:String(item.name||item.productId||'Producto'),category,rating:item.rating==null?'':String(item.rating),sales:String(item.sales||'0 vendidos'),image:String(item.image||item.coverImage||''),popular:Boolean(item.popular),maintenance:item.maintenance===true||item.maintenance===1||String(item.maintenance).toLowerCase()==='true',active:item.active!==false&&String(item.active).toLowerCase()!=='false',price:prices.length?Math.min(...prices):null,currency:'Bs '};
+  }).filter(p=>p.id);
+  if(products.length){renderRecommendations(products);return;}
+ }catch(error){console.warn('[STRIX] No se pudo cargar el catálogo para recomendaciones.',error);}
+ const grid=$('recommend-grid');if(grid)grid.innerHTML='<p class="notice">No se pudo sincronizar el catálogo. Inténtalo de nuevo en unos momentos.</p>';
+}
+loadRecommendations();
+async function loadRemotePackages(){
+ try{
+  const response=await fetch('https://jxseph-backend.onrender.com/api/catalogo',{cache:'no-store'});
+  if(!response.ok)return;
+  const data=await response.json();
+  const product=(data.products||[]).find(item=>item.productId==='playstation');
+  if(!product||!Array.isArray(product.packages)||!product.packages.length)return;
+  const local=[...PRODUCTS.packages,...PRODUCTS.memberships];
+  const mapped=product.packages.filter(p=>p.active!==false&&Number(p.priceBs)>0).map(p=>{
+   const old=local.find(x=>x.id===p.packageId);
+   return {id:p.packageId,name:p.name,amount:p.description||old?.amount||p.name,price:Number(p.priceBs),image:old?.image||'../../images/packages/playstation/diamante6.png',tag:old?.tag};
+  });
+  if(mapped.length){const remotePackages=mapped.filter(p=>/^ff-\d+$/.test(p.id));const remoteMemberships=mapped.filter(p=>!/^ff-\d+$/.test(p.id));if(remotePackages.length)PRODUCTS.packages=remotePackages;if(remoteMemberships.length)PRODUCTS.memberships=remoteMemberships;if(selected)selected=mapped.find(p=>p.id===selected.id)||null;}
+ }catch(error){console.warn('[STRIX PlayStation] Se mantienen los precios de respaldo.',error)}
+}
+const yearElement=$('year');if(yearElement)yearElement.textContent=new Date().getFullYear();
+// Render inicial tras el primer ciclo de pintado para evitar que la cuadrícula quede vacía al entrar directamente.
+function renderInitialProducts(){renderProducts();updateSummary();requestAnimationFrame(()=>{renderProducts();updateSummary()});}
+function ensureInitialProducts(){const grid=$('package-grid');if(grid&&!grid.children.length){renderProducts();updateSummary();}}
+renderInitialProducts();
+// pageshow también se ejecuta al volver desde la caché de navegación (bfcache), donde el script no se reinicia.
+window.addEventListener('pageshow',ensureInitialProducts);
+window.addEventListener('load',ensureInitialProducts,{once:true});
+loadRemotePackages().then(()=>{renderProducts();updateSummary()});
+// Header idéntico: transparencia al desplazarse y franja luminosa animada.
+(()=>{const h=document.querySelector('header');const update=()=>h?.classList.toggle('is-scrolled',window.scrollY>24);update();window.addEventListener('scroll',update,{passive:true});})();
+function initHeaderLight(){const track=document.querySelector('.header-light-track'),light=document.querySelector('.header-light');if(!track||!light||typeof light.animate!=='function')return;let animation;let resizeTimer;const start=()=>{if(animation)animation.cancel();const trackWidth=track.getBoundingClientRect().width;const beamWidth=light.getBoundingClientRect().width||320;if(!trackWidth)return;animation=light.animate([{transform:`translate3d(${-beamWidth}px,0,0)`,opacity:0,offset:0},{transform:`translate3d(${-beamWidth*.62}px,0,0)`,opacity:.95,offset:.075},{transform:`translate3d(${trackWidth-beamWidth*.38}px,0,0)`,opacity:1,offset:.91},{transform:`translate3d(${trackWidth}px,0,0)`,opacity:0,offset:1}],{duration:4600,iterations:Infinity,easing:'linear'})};start();window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(start,140)},{passive:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHeaderLight,{once:true});else initHeaderLight();
+</script><script src="../../profile-menu.js" defer></script><script src="../../playstation-header-search.js?v=20261216-search-fix2" defer></script><script>
+(async()=>{
+ const productId="playstation",label="PlayStation",API='https://jxseph-backend.onrender.com';
+ try{
+  const response=await fetch(API+'/api/catalogo',{cache:'no-store',headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('No se pudo consultar el estado del juego');
+  const data=await response.json(),product=(data.products||[]).find(item=>item.productId===productId);
+  if(!product||!product.maintenance)return;
+  let isAdmin=false;
+  const adminToken=sessionStorage.getItem('strix.admin.token')||localStorage.getItem('strix.admin.token')||'';
+  if(adminToken){
+   try{const auth=await fetch(API+'/api/auth/me',{headers:{Authorization:'Bearer '+adminToken},cache:'no-store'});if(auth.ok){const userData=await auth.json();isAdmin=userData.user?.role==='admin'||userData.role==='admin'}}catch(_){}
+  }
+  if(isAdmin)return;
+  const main=document.querySelector('.detail-wrap');if(main)main.style.display='none';
+  const screen=document.createElement('section');screen.id='strix-maintenance-screen';screen.setAttribute('role','status');
+  const message=String(product.maintenanceMessage||'Estamos realizando tareas de mantenimiento. Volveremos pronto.');
+  screen.innerHTML='<div class="maintenance-card"><div class="maintenance-mark">STRI<span>X</span></div><div class="maintenance-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div><div class="maintenance-kicker">SERVICIO TEMPORALMENTE NO DISPONIBLE</div><h1>Estamos mejorando <span>'+label+'</span></h1><p></p><a class="maintenance-home" href="../../index.html">Volver a STRIX</a></div>';
+  screen.querySelector('p').textContent=message;
+  const header=document.querySelector('header');if(header)header.insertAdjacentElement('afterend',screen);else document.body.prepend(screen);
+ }catch(error){console.warn('[STRIX mantenimiento]',error)}
+ finally{document.documentElement.classList.remove('strix-maintenance-check')}
+})();
+</script>
+</body></html>
