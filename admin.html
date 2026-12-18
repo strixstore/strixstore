@@ -779,14 +779,83 @@ async function deleteChat(){
 }
 
 /* CORREOS */
+function emailFields(type){
+ const common=`
+  <div class="field"><label>Correo del cliente *</label><input name="email" type="email" required placeholder="cliente@correo.com"></div>
+  <div class="field"><label>Nombre del cliente</label><input name="nombre" placeholder="Nombre"></div>
+  <div class="field"><label>Número de pedido</label><input name="orderId" placeholder="STRIX-0001"></div>`;
+ const custom={
+  freefire:`
+   <div class="field"><label>UID de Free Fire</label><input name="uid" placeholder="UID del jugador"></div>
+   <div class="field"><label>Nombre del jugador</label><input name="playerName" placeholder="Nombre dentro del juego"></div>
+   <div class="field"><label>Paquete</label><input name="package" placeholder="Ej. 100 diamantes"></div>
+   <div class="field full"><label>Detalle / código de entrega</label><textarea name="code" placeholder="Código o detalle de la recarga"></textarea></div>`,
+  giftcard:`
+   <div class="field"><label>Producto / Gift Card</label><input name="product" placeholder="Ej. PlayStation $10"></div>
+   <div class="field"><label>Código de la Gift Card</label><input name="code" placeholder="Código digital"></div>
+   <div class="field full"><label>Instrucciones</label><textarea name="instructions" placeholder="Cómo canjear el código"></textarea></div>`,
+  subscription:`
+   <div class="field"><label>Servicio / producto</label><input name="product" placeholder="Ej. Spotify Premium"></div>
+   <div class="field"><label>Usuario / cuenta</label><input name="username" placeholder="Usuario o correo de acceso"></div>
+   <div class="field"><label>Contraseña / código</label><input name="password" placeholder="Contraseña o código"></div>
+   <div class="field"><label>Duración</label><input name="duration" placeholder="Ej. 1 mes"></div>
+   <div class="field full"><label>Instrucciones</label><textarea name="instructions" placeholder="Instrucciones para el cliente"></textarea></div>`,
+  generic:`
+   <div class="field full"><label>Asunto</label><input name="subject" placeholder="Información de tu pedido STRIX"></div>
+   <div class="field full"><label>Mensaje</label><textarea name="message" placeholder="Escribe el mensaje que recibirá el cliente..."></textarea></div>`
+ };
+ return common+(custom[type]||custom.generic);
+}
+function updateEmailFields(){
+ const type=$('emailType')?.value||'generic';
+ $('emailFields').innerHTML=emailFields(type);
+}
+async function sendAdminEmail(mode){
+ const form=$('adminEmailForm');
+ if(!form||!form.reportValidity())return;
+ const data=Object.fromEntries(new FormData(form).entries());
+ data.type=$('emailType').value;
+ const endpoint=mode==='deliver'?'/api/admin/deliver':'/api/admin/send-manual';
+ const buttons=[...$('emailActions').querySelectorAll('button')];
+ buttons.forEach(b=>b.disabled=true);
+ try{
+  const result=await api(endpoint,'POST',data);
+  toast(mode==='deliver'?'Entrega enviada al correo del cliente.':'Correo enviado correctamente.');
+  form.reset();
+  $('emailType').value='generic';
+  updateEmailFields();
+  delete cache.emails;
+  await emails();
+ }catch(e){toast(e.message,'error')}
+ finally{buttons.forEach(b=>b.disabled=false)}
+}
 async function emails(){
  const d=await load('/api/admin/history','emails');
  const list=arrayFrom(d,'emails','history','historyEmails','logs');
  const rows=list.map(m=>`<tr><td>${esc(m.to||m.email||m.recipient||'—')}</td><td>${esc(m.subject||m.asunto||'—')}</td><td>${pill(m.status||m.estado||'Registrado')}</td><td>${date(m.createdAt||m.timestamp||m.date)}</td><td>${esc(m.error||m.message||'—')}</td></tr>`);
- $('content').innerHTML=pageHead('Correos','Historial de envíos registrados por el backend')+
- `<div class="panel"><div class="notice">El historial se consulta directamente desde el servidor. Los reintentos de correos de pedidos completados se realizan desde el apartado Pedidos.</div>${table(['Destinatario','Asunto','Estado','Fecha','Detalle'],rows)}</div>`;
+ $('content').innerHTML=pageHead('Correos','Envía manualmente notificaciones y entregas digitales a tus clientes')+
+ `<div class="panel">
+  <div class="panel-head"><h3>Enviar correo / entregar producto</h3></div>
+  <div class="notice">Los mensajes se envían mediante Resend usando las plantillas oficiales de STRIX. Para que funcionen, el backend debe tener configurados RESEND_API_KEY y EMAIL_FROM.</div>
+  <form id="adminEmailForm" onsubmit="event.preventDefault()">
+   <div class="form-grid">
+    <div class="field full"><label>Tipo de correo</label><select id="emailType" name="type" onchange="updateEmailFields()">
+     <option value="freefire">Recarga Free Fire</option><option value="giftcard">Gift Card</option><option value="subscription">Suscripción</option><option value="generic" selected>Correo personalizado</option>
+    </select></div>
+    <div id="emailFields" class="form-grid full">${emailFields('generic')}</div>
+   </div>
+   <div class="modal-actions" id="emailActions">
+    <button class="btn secondary" type="button" onclick="sendAdminEmail('manual')">Enviar correo manual</button>
+    <button class="btn" type="button" onclick="sendAdminEmail('deliver')">Enviar entrega al cliente</button>
+   </div>
+  </form>
+ </div>
+ <div class="panel">
+  <div class="panel-head"><h3>Historial de correos</h3><button class="btn secondary small" onclick="delete cache.emails;emails()">↻ Actualizar historial</button></div>
+  ${table(['Destinatario','Asunto','Estado','Fecha','Detalle'],rows)}
+ </div>`;
 }
-
+ 
 /* VERIFICACIONES UID */
 async function verifications(){
  const d=await load('/api/admin/verificaciones','verifications'),list=arrayFrom(d,'logs');
