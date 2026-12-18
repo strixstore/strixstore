@@ -1144,8 +1144,8 @@ async function waitForPaymentOrManualReview(fd,token){
     const data=await response.json().catch(()=>({}));
     if(response.ok&&data.ok===true)return {verified:true,data};
      const responseMessage=data.mensaje||data.message||'';
-     const packagePriceNotConfigured=response.status===409&&/precio de este paquete aún no está configurado/i.test(responseMessage);
-     if(response.status>=400&&response.status<500&&response.status!==408&&response.status!==429&&!packagePriceNotConfigured)throw new Error(responseMessage||'No se puede verificar el pago. Revisa los datos e inténtalo nuevamente.');
+     const needsManualPriceReview=/precio de este paquete aún no está configurado|monto no coincide con el precio oficial/i.test(responseMessage);
+     if(response.status>=400&&response.status<500&&response.status!==408&&response.status!==429&&!needsManualPriceReview)throw new Error(responseMessage||'No se puede verificar el pago. Revisa los datos e inténtalo nuevamente.');
      lastError=responseMessage||'Aún no se encuentra el pago. Seguimos buscando.';
    }catch(error){
     if(error.message&&error.message!=='Failed to fetch'&&error.name!=='AbortError'&&error.name!=='TimeoutError'&&error.name!=='TypeError')throw error;
