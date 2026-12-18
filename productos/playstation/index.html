@@ -1113,7 +1113,7 @@ const PRODUCTS={packages:[
 {id:'ps-25',name:'PSN Card 25$',amount:'Saldo PlayStation de 25 USD',price:29235.52},
 {id:'ps-50',name:'PSN Card 50$',amount:'Saldo PlayStation de 50 USD',price:57257.70,tag:'MÁS VENDIDA'},
 {id:'ps-75',name:'PSN Card 75$',amount:'Saldo PlayStation de 75 USD',price:85325.20},
-{id:'ps-100',name:'PSN Card 10$0',amount:'Saldo PlayStation de 100 USD',price:114515.40,tag:'MEJOR VALOR'}
+{id:'ps-100',name:'PSN Card 100$',amount:'Saldo PlayStation de 100 USD',price:114515.40,tag:'MEJOR VALOR'}
 ]};
 const $=id=>document.getElementById(id),money=n=>'Bs '+Number(n).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
 let selected=null,discount=0,appliedCouponCode='',quantity=1,mobileBarDismissed=false;
@@ -1275,7 +1275,7 @@ async function loadRemotePackages(){
     const local=PRODUCTS.packages;
     PRODUCTS.packages=remote.map((item,index)=>{
      const old=local.find(p=>p.id===item.packageId)||local.find(p=>p.name.toLowerCase()===String(item.name||'').toLowerCase())||local[index];
-     return {id:item.packageId||old?.id||'ps-remote-'+index,name:item.name||old?.name||'Gift Card PlayStation',amount:item.description||old?.amount||item.name,price:old?.price??Number(item.priceBs),tag:old?.tag||'',active:true,stock:item.stock??-1,soldOut:!!item.soldOut};
+     return {id:item.packageId||old?.id||'ps-remote-'+index,name:item.name||old?.name||'Gift Card PlayStation',amount:item.description||old?.amount||item.name,price:Number(item.priceBs),tag:old?.tag||'',active:true,stock:item.stock??-1,soldOut:!!item.soldOut};
     });
     productSoldOut=!!product.soldOut||!!product.maintenance||product.active===false;
     showStock=product.showStock===true;
