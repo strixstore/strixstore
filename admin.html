@@ -222,6 +222,7 @@ let visitorsTimer=null;
 
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jsArg=value=>esc(JSON.stringify(String(value??'')));
 const money=value=>'Bs '+Number(value||0).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
 const date=value=>value?new Date(value).toLocaleString('es-VE'):'—';
 const idOf=x=>x?String(x._id||x.id||''):'';
@@ -390,15 +391,15 @@ async function orders(){
  <td>${esc(o.uidFreeFire||'—')}<br><span class="muted">${esc(o.playerName)}</span></td>
  <td><strong>${money(o.amountBs)}</strong></td><td>${pill(o.status)}${o.manualReview&&o.status==='Pendiente'?'<br><span class="pill" style="background:#3a2b12;color:#ffd27a;margin-top:5px">Revisión manual</span>':''}</td>
  <td><div class="order-menu-wrap">
- <button class="order-menu-trigger" type="button" aria-label="Opciones del pedido" aria-expanded="false" onclick="toggleOrderMenu(event,'${o._id}')">⋮</button>
+ <button class="order-menu-trigger" type="button" aria-label="Opciones del pedido" aria-expanded="false" onclick="toggleOrderMenu(event,${jsArg(o._id)})">⋮</button>
  <div class="order-menu hidden" id="order-menu-${o._id}">
-  <button onclick="orderDetail('${o._id}');closeOrderMenus()">◉ Ver detalles</button>
+  <button onclick="orderDetail(${jsArg(o._id)});closeOrderMenus()">◉ Ver detalles</button>
   <div class="menu-separator"></div>
   ${o.status!=='Completado'?'<button onclick="changeOrder(\''+o._id+'\',\'Completado\');closeOrderMenus()">✓ Completar pedido</button>':''}
   ${o.status!=='Pendiente'?'<button onclick="changeOrder(\''+o._id+'\',\'Pendiente\');closeOrderMenus()">◷ Marcar pendiente</button>':''}
   ${o.status!=='Cancelado'?'<button onclick="changeOrder(\''+o._id+'\',\'Cancelado\');closeOrderMenus()">⊘ Cancelar pedido</button>':''}
   <div class="menu-separator"></div>
-  <button class="danger" onclick="deleteOrder('${o._id}','${esc(o.orderId)}');closeOrderMenus()">⌫ Eliminar pedido</button>
+  <button class="danger" onclick="deleteOrder(${jsArg(o._id)},${jsArg(o.orderId)});closeOrderMenus()">⌫ Eliminar pedido</button>
  </div>
  </div></td></tr>`).reverse();
  $('content').innerHTML=pageHead('Pedidos','Gestiona compras, estados y entregas')+
@@ -448,7 +449,7 @@ async function orderDetail(id){
   ${[['Número',o.orderId],['Estado',o.status],['Producto',o.productName],['ID producto',o.productId],['Paquete',o.packageType],['Cantidad',o.quantity],['Correo',o.email||o.identifier],['Teléfono',o.phone],['UID Free Fire',o.uidFreeFire],['Jugador',o.playerName],['Referencia',o.reference],['Método',o.paymentMethod],['Pago verificado',o.paymentVerified?'Sí':'No'],['Tipo de verificación',o.paymentVerificationStatus==='manual_verified'?'Revisión manual confirmada':(o.paymentVerificationStatus==='verified'?'Automática confirmada':(o.manualReview?'Pendiente de revisión manual':'Sin confirmar'))],['Motivo de revisión',o.manualReviewReason||'—'],['Descuento',money(o.discountBs)],['Total',money(o.amountBs)],['Puntos asignados',o.pointsAwarded?'Sí':'No'],['IP',o.ipAddress],['Fecha',date(o.createdAt)]].map(x=>`<div><small class="muted">${x[0]}</small><p>${esc(x[1]??'—')}</p></div>`).join('')}</div>
   ${o.receiptImage?`<div class="field"><label>Comprobante</label><img src="${o.receiptImage}" style="max-width:100%;max-height:350px;object-fit:contain;border-radius:10px"></div>`:''}
   <p class="muted">Correo: ${esc(o.emailDelivery?.status||'sin información')} ${esc(o.emailDelivery?.lastError||'')}</p>`;
-  modal('Detalle del pedido',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cerrar</button><button class="btn" onclick="retryEmail('${id}')">Reintentar correo</button></div>`);
+  modal('Detalle del pedido',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cerrar</button><button class="btn" onclick="retryEmail(${jsArg(id)})">Reintentar correo</button></div>`);
  }catch(e){toast(e.message,'error')}
 }
 async function retryEmail(id){
@@ -469,7 +470,7 @@ async function catalog(){
  const d=await load('/api/admin/catalogo','catalog'),list=arrayFrom(d,'products');
  const rows=list.map(p=>`<tr><td><div class="product-cell">${p.image?`<img src="${esc(p.image)}" onerror="this.style.display='none'">`:''}<strong>${esc(p.name)}</strong></div><span class="muted">${esc(p.productId)}</span></td>
  <td>${esc(p.category)}</td><td>${esc(p.rating)} ★</td><td>${esc(p.sales||'—')}</td><td>${pill(p.active?'Activo':'Inactivo')}</td><td>${pill(p.maintenance?'Mantenimiento':'Disponible')}</td>
- <td><div class="actions"><button class="btn small secondary" onclick="editProduct('${esc(p.productId)}')">Editar</button><button class="btn small danger" onclick="deleteProduct('${esc(p.productId)}')">Eliminar</button></div></td></tr>`);
+ <td><div class="actions"><button class="btn small secondary" onclick="editProduct(${jsArg(p.productId)})">Editar</button><button class="btn small danger" onclick="deleteProduct(${jsArg(p.productId)})">Eliminar</button></div></td></tr>`);
  $('content').innerHTML=pageHead('Catálogo','Administra productos, imágenes, precios y paquetes',`<button class="btn" onclick="addProductOptions()">＋ Nuevo producto</button>`)+
  `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar producto..." oninput="filterTable(this,'catalogTable')"><span class="muted">${list.length} productos</span></div><div id="catalogTable">${table(['Producto','Categoría','Valoración','Ventas','Visibilidad','Estado','Acciones'],rows)}</div></div>`;
 }
@@ -507,6 +508,7 @@ function productJsonModal(){
 }
 async function importProductsJson(){
  const button=$('importProductsBtn');
+ const createdIds=[];
  try{
   let parsed;
   try{parsed=JSON.parse($('productsJson').value)}catch(_){throw new Error('El JSON no es válido. Revisa comas, comillas y corchetes.')}
@@ -519,27 +521,41 @@ async function importProductsJson(){
   const normalized=products.map((p,index)=>{
    if(!p||typeof p!=='object'||Array.isArray(p))throw new Error('El elemento '+(index+1)+' no es un producto válido.');
    const productId=String(p.productId||'').trim().toLowerCase(),name=String(p.name||'').trim();
-   if(!productId||!name)throw new Error('El producto '+(index+1)+' necesita productId y name.');
+   if(!/^[a-z0-9][a-z0-9_-]{0,99}$/.test(productId)||!name)throw new Error('El producto '+(index+1)+' necesita un productId válido (letras, números, guiones) y name.');
    if(existingIds.has(productId)||batchIds.has(productId))throw new Error('El ID "'+productId+'" ya existe o está repetido en el JSON. No se importó ningún producto.');
    batchIds.add(productId);
    const category=normalizeProductCategory(p.category);
+   if(p.packages!==undefined&&!Array.isArray(p.packages))throw new Error('Los paquetes de "'+name+'" deben ser un array.');
    const packages=Array.isArray(p.packages)?p.packages.map((pkg,j)=>{
-    const packageName=String(pkg?.name||'').trim(),priceBs=Number(pkg?.priceBs);
+    if(!pkg||typeof pkg!=='object'||Array.isArray(pkg))throw new Error('Paquete '+(j+1)+' de "'+name+'" no válido.');
+    const packageName=String(pkg.name||'').trim(),priceBs=Number(pkg.priceBs);
     if(!packageName||!Number.isFinite(priceBs)||priceBs<0)throw new Error('Paquete '+(j+1)+' de "'+name+'": revisa name y priceBs.');
     const stock=pkg.stock===undefined?-1:Number(pkg.stock);
     if(!Number.isInteger(stock)||stock < -1)throw new Error('Stock inválido en "'+name+'", paquete '+(j+1)+'.');
     return {packageId:String(pkg.packageId||('pkg-'+productId+'-'+(j+1))),name:packageName,description:String(pkg.description||''),priceBs,stock,soldOut:!!pkg.soldOut,active:pkg.active!==false,image:String(pkg.image||'')};
    }):[];
-   return {productId,name,description:String(p.description||''),category,image:String(p.image||''),coverImage:String(p.coverImage||''),rating:String(p.rating??'5.0'),sales:String(p.sales||'0 vendidos'),popular:!!p.popular,active:p.active!==false,maintenance:!!p.maintenance,maintenanceMessage:String(p.maintenanceMessage||''),pointsPer100Bs:p.pointsPer100Bs===undefined||p.pointsPer100Bs===null?null:Number(p.pointsPer100Bs),showStock:p.showStock!==false,soldOut:!!p.soldOut,packages};
+   const pointsPer100Bs=p.pointsPer100Bs===undefined||p.pointsPer100Bs===null||p.pointsPer100Bs===''?null:Number(p.pointsPer100Bs);
+   if(pointsPer100Bs!==null&&(!Number.isFinite(pointsPer100Bs)||pointsPer100Bs<0))throw new Error('Puntos por cada 100 Bs inválidos en "'+name+'".');
+   return {productId,name,description:String(p.description||''),category,image:String(p.image||''),coverImage:String(p.coverImage||''),rating:String(p.rating??'5.0'),sales:String(p.sales||'0 vendidos'),popular:!!p.popular,active:p.active!==false,maintenance:!!p.maintenance,maintenanceMessage:String(p.maintenanceMessage||''),pointsPer100Bs,showStock:p.showStock!==false,soldOut:!!p.soldOut,packages};
   });
   if(button){button.disabled=true;button.textContent='Importando...'}
-  let created=0;
-  for(const product of normalized){await api('/api/admin/catalogo','POST',product);created++}
-  toast(created+' producto(s) importado(s) correctamente.');closeModal();cache={};catalog();
- }catch(e){toast(e.message,'error')}
- finally{if(button){button.disabled=false;button.textContent='＋ Importar productos'}}
-}
-function productModal(p={}){
+  for(const product of normalized){
+   await api('/api/admin/catalogo','POST',product);
+   createdIds.push(product.productId);
+  }
+  toast(createdIds.length+' producto(s) importado(s) correctamente.');closeModal();cache={};catalog();
+ }catch(e){
+  if(createdIds.length){
+   const rollbackErrors=[];
+   for(const productId of [...createdIds].reverse()){
+    try{await api('/api/admin/catalogo/'+encodeURIComponent(productId),'DELETE')}
+    catch(rollbackError){rollbackErrors.push(productId)}
+   }
+   if(rollbackErrors.length)toast('La importación falló. Se crearon '+createdIds.length+' producto(s); no se pudieron revertir: '+rollbackErrors.join(', ')+'. Revisa el catálogo. Error: '+e.message,'error');
+   else toast('La importación falló y se revirtieron los '+createdIds.length+' producto(s) creados. No quedó ningún producto de esta carga. Error: '+e.message,'error');
+  }else toast(e.message,'error');
+ }finally{if(button){button.disabled=false;button.textContent='＋ Importar productos'}}
+}function productModal(p={}){
  const existingPackages=Array.isArray(p.packages)?p.packages:[];
  const body=`<form id="productForm"><div class="form-grid">
  ${field('ID del producto','productId',p.productId||'')}
@@ -558,7 +574,7 @@ function productModal(p={}){
  ${selectField('Popular','popular',[['true','Sí'],['false','No']],String(!!p.popular))}
  ${selectField('En mantenimiento','maintenance',[['true','Sí'],['false','No']],String(!!p.maintenance))}
  </div></form>`;
- modal(p.productId?'Editar producto':'Crear producto',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveProduct('${esc(p.productId||'')}')">Guardar producto</button></div>`);
+ modal(p.productId?'Editar producto':'Crear producto',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveProduct(${jsArg(p.productId||'')})">Guardar producto</button></div>`);
  existingPackages.forEach(pkg=>addPackageRow(pkg));
 }
 async function editProduct(id){const p=arrayFrom(await api('/api/admin/catalogo'),'products').find(x=>x.productId===id);if(p)productModal(p)}
@@ -590,7 +606,7 @@ async function deleteProduct(id){
 /* MANTENIMIENTO */
 async function games(){
  const d=await load('/api/admin/games-status','games'),list=arrayFrom(d,'games');
- const rows=list.map(g=>`<tr><td><strong>${esc(g.name)}</strong></td><td>${esc(g.gameId)}</td><td>${pill(g.maintenance?'En mantenimiento':'Disponible')}</td><td><textarea id="maintenance-message-${esc(g.gameId)}" rows="3" maxlength="500" style="min-width:250px;min-height:72px">${esc(g.maintenanceMessage||'Estamos realizando tareas de mantenimiento. Volveremos pronto.')}</textarea><button class="btn small secondary" style="margin-top:6px" onclick="saveMaintenanceMessage('${esc(g.gameId)}',${!!g.maintenance})">Guardar mensaje</button></td><td><button class="btn small ${g.maintenance?'':'secondary'}" onclick="setMaintenance('${esc(g.gameId)}',${!g.maintenance})">${g.maintenance?'Desactivar mantenimiento':'Activar mantenimiento'}</button></td></tr>`);
+ const rows=list.map(g=>`<tr><td><strong>${esc(g.name)}</strong></td><td>${esc(g.gameId)}</td><td>${pill(g.maintenance?'En mantenimiento':'Disponible')}</td><td><textarea id="maintenance-message-${esc(g.gameId)}" rows="3" maxlength="500" style="min-width:250px;min-height:72px">${esc(g.maintenanceMessage||'Estamos realizando tareas de mantenimiento. Volveremos pronto.')}</textarea><button class="btn small secondary" style="margin-top:6px" onclick="saveMaintenanceMessage(${jsArg(g.gameId)},${!!g.maintenance})">Guardar mensaje</button></td><td><button class="btn small ${g.maintenance?'':'secondary'}" onclick="setMaintenance(${jsArg(g.gameId)},${!g.maintenance})">${g.maintenance?'Desactivar mantenimiento':'Activar mantenimiento'}</button></td></tr>`);
  $('content').innerHTML=pageHead('Mantenimiento','Activa o desactiva cada juego por separado')+`<div class="panel"><div class="notice">Cada juego tiene su propio interruptor. El mensaje personalizado solo se muestra cuando ese juego está en mantenimiento. El servidor también bloquea UID, pedidos y pagos mientras esté activo.</div>${table(['Juego','ID','Estado','Mensaje para clientes','Acción'],rows)}</div>`;
 }
 async function setMaintenance(id,value){
@@ -605,7 +621,7 @@ async function saveMaintenanceMessage(id,maintenance){
 /* USUARIOS */
 async function users(){
  const d=await load('/api/admin/usuarios','users'),list=arrayFrom(d,'users');
- const rows=list.map(u=>`<tr><td><strong>${esc(u.nombre)}</strong><br><span class="muted">${esc(u.email)}</span></td><td>${esc(u.telefono||'—')}</td><td>${Number(u.points||0).toLocaleString()}</td><td>${u.totalCompras||0}</td><td>${pill(u.role)}</td><td>${pill(u.active?'Activo':'Deshabilitado')}</td><td><div class="actions"><button class="btn small secondary" onclick="toggleUser('${u._id}',${!u.active})">${u.active?'Deshabilitar':'Activar'}</button><button class="btn small secondary" onclick="changeRole('${u._id}','${u.role==='admin'?'user':'admin'}')">${u.role==='admin'?'Hacer usuario':'Hacer admin'}</button></div></td></tr>`);
+ const rows=list.map(u=>`<tr><td><strong>${esc(u.nombre)}</strong><br><span class="muted">${esc(u.email)}</span></td><td>${esc(u.telefono||'—')}</td><td>${Number(u.points||0).toLocaleString()}</td><td>${u.totalCompras||0}</td><td>${pill(u.role)}</td><td>${pill(u.active?'Activo':'Deshabilitado')}</td><td><div class="actions"><button class="btn small secondary" onclick="toggleUser(${jsArg(u._id)},${!u.active})">${u.active?'Deshabilitar':'Activar'}</button><button class="btn small secondary" onclick="changeRole(${jsArg(u._id)},${jsArg(u.role==='admin'?'user':'admin')})">${u.role==='admin'?'Hacer usuario':'Hacer admin'}</button></div></td></tr>`);
  $('content').innerHTML=pageHead('Usuarios','Cuentas registradas y permisos de acceso')+
  `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar por nombre o correo..." oninput="filterTable(this,'usersTable')"><span class="muted">${list.length} usuarios</span></div><div id="usersTable">${table(['Usuario','Teléfono','Puntos','Compras','Rol','Estado','Acciones'],rows)}</div></div>`;
 }
@@ -623,7 +639,7 @@ async function changeRole(id,role){
 /* CUPONES */
 async function coupons(){
  const d=await load('/api/admin/cupones','coupons'),list=arrayFrom(d,'coupons');
- const rows=list.map(c=>`<tr><td><strong>${esc(c.code)}</strong></td><td>${c.discountPercent}%</td><td>${c.usedCount||0} / ${c.usageLimit||'∞'}</td><td>${date(c.expiresAt)}</td><td>${pill(c.active?'Activo':'Inactivo')}</td><td><div class="actions"><button class="btn small secondary" onclick="editCoupon('${c._id}')">Editar</button><button class="btn small danger" onclick="deleteCoupon('${c._id}')">Eliminar</button></div></td></tr>`);
+ const rows=list.map(c=>`<tr><td><strong>${esc(c.code)}</strong></td><td>${c.discountPercent}%</td><td>${c.usedCount||0} / ${c.usageLimit||'∞'}</td><td>${date(c.expiresAt)}</td><td>${pill(c.active?'Activo':'Inactivo')}</td><td><div class="actions"><button class="btn small secondary" onclick="editCoupon(${jsArg(c._id)})">Editar</button><button class="btn small danger" onclick="deleteCoupon(${jsArg(c._id)})">Eliminar</button></div></td></tr>`);
  $('content').innerHTML=pageHead('Cupones','Crea descuentos y limita su uso',`<button class="btn" onclick="couponModal()">＋ Crear cupón</button>`)+
  `<div class="panel">${table(['Código','Descuento','Usos','Vencimiento','Estado','Acciones'],rows)}</div>`;
 }
@@ -637,7 +653,7 @@ function couponModal(c={}){
  ${field('IDs de productos separados por coma','productIds',(c.productIds||[]).join(','))}
  ${selectField('Estado','active',[['true','Activo'],['false','Inactivo']],String(c.active!==false))}
  </div></form>`;
- modal(c._id?'Editar cupón':'Crear cupón',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveCoupon('${c._id||''}')">Guardar</button></div>`);
+ modal(c._id?'Editar cupón':'Crear cupón',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveCoupon(${jsArg(c._id||'')})">Guardar</button></div>`);
 }
 async function editCoupon(id){const c=arrayFrom(await api('/api/admin/cupones'),'coupons').find(x=>x._id===id);if(c)couponModal(c)}
 async function saveCoupon(id){
@@ -658,7 +674,7 @@ async function deleteCoupon(id){
 /* CÓDIGOS DE CANJE */
 async function redeem(){
  const d=await load('/api/admin/redeem/todos','redeem'),list=arrayFrom(d,'codigos');
- const rows=list.map(c=>`<tr><td><strong style="letter-spacing:1px">${esc(c.code)}</strong><button class="btn small secondary" onclick="copyText('${esc(c.code)}')">Copiar</button></td><td>${esc(c.game)}</td><td>${esc(c.packageType)}</td><td>${pill(c.estado)}</td><td>${esc(c.canjeadoPor?.uid||'—')}<br><span class="muted">${esc(c.canjeadoPor?.playerName||'')}</span></td><td>${date(c.fechaCreacion)}</td><td><button class="btn small danger" onclick="deleteRedeem('${esc(c.id)}')">Eliminar</button></td></tr>`);
+ const rows=list.map(c=>`<tr><td><strong style="letter-spacing:1px">${esc(c.code)}</strong><button class="btn small secondary" onclick="copyText(${jsArg(c.code)})">Copiar</button></td><td>${esc(c.game)}</td><td>${esc(c.packageType)}</td><td>${pill(c.estado)}</td><td>${esc(c.canjeadoPor?.uid||'—')}<br><span class="muted">${esc(c.canjeadoPor?.playerName||'')}</span></td><td>${date(c.fechaCreacion)}</td><td><button class="btn small danger" onclick="deleteRedeem(${jsArg(c.id)})">Eliminar</button></td></tr>`);
  $('content').innerHTML=pageHead('Códigos de canje','Genera códigos únicos y consulta si ya fueron utilizados',`<button class="btn" onclick="redeemModal()">＋ Generar código</button>`)+
  `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar código..." oninput="filterTable(this,'redeemTable')"><span class="muted">${list.length} códigos</span></div><div id="redeemTable">${table(['Código','Juego','Paquete','Estado','Canjeado por','Creación','Acciones'],rows)}</div></div>`;
 }
@@ -671,7 +687,7 @@ function redeemModal(){
 }
 async function generateRedeem(){
  const v=formData($('redeemForm'));
- try{const d=await api('/api/admin/redeem/generar','POST',v);closeModal();modal('Código generado',`<div class="notice">Tu código se ha creado correctamente.</div><h2 style="text-align:center;letter-spacing:2px">${esc(d.code)}</h2>`,`<div class="modal-actions"><button class="btn secondary" onclick="copyText('${esc(d.code)}')">Copiar código</button><button class="btn" onclick="closeModal();cache={};redeem()">Listo</button></div>`)}
+ try{const d=await api('/api/admin/redeem/generar','POST',v);closeModal();modal('Código generado',`<div class="notice">Tu código se ha creado correctamente.</div><h2 style="text-align:center;letter-spacing:2px">${esc(d.code)}</h2>`,`<div class="modal-actions"><button class="btn secondary" onclick="copyText(${jsArg(d.code)})">Copiar código</button><button class="btn" onclick="closeModal();cache={};redeem()">Listo</button></div>`)}
  catch(e){toast(e.message,'error')}
 }
 async function deleteRedeem(id){
@@ -689,7 +705,7 @@ async function points(){
   load('/api/admin/points/redemptions','redemptions')
  ]);
  const rewards=arrayFrom(rd,'rewards'),usersList=arrayFrom(ud,'users'),redemptions=arrayFrom(red,'redemptions');
- const rewardRows=rewards.map(r=>`<tr><td><strong>${esc(r.name)}</strong><br><span class="muted">${esc(r.rewardId)}</span></td><td>${Number(r.pointsCost).toLocaleString()} pts</td><td>${esc(r.type)}</td><td>${r.stock===-1?'∞':r.stock}</td><td>${pill(r.active?'Activa':'Inactiva')}</td><td><div class="actions"><button class="btn small secondary" onclick="editReward('${esc(r.rewardId)}')">Editar</button><button class="btn small danger" onclick="deleteReward('${esc(r.rewardId)}')">Eliminar</button></div></td></tr>`);
+ const rewardRows=rewards.map(r=>`<tr><td><strong>${esc(r.name)}</strong><br><span class="muted">${esc(r.rewardId)}</span></td><td>${Number(r.pointsCost).toLocaleString()} pts</td><td>${esc(r.type)}</td><td>${r.stock===-1?'∞':r.stock}</td><td>${pill(r.active?'Activa':'Inactiva')}</td><td><div class="actions"><button class="btn small secondary" onclick="editReward(${jsArg(r.rewardId)})">Editar</button><button class="btn small danger" onclick="deleteReward(${jsArg(r.rewardId)})">Eliminar</button></div></td></tr>`);
  const redemptionRows=redemptions.map(r=>`<tr><td>${esc(r.redemptionCode)}</td><td>${esc(r.email)}</td><td>${esc(r.rewardName)}</td><td>${r.pointsSpent} pts</td><td>${pill(r.status)}</td><td><select onchange="updateRedemption('${r._id}',this.value)"><option ${r.status==='Pendiente'?'selected':''}>Pendiente</option><option ${r.status==='Entregado'?'selected':''}>Entregado</option><option ${r.status==='Cancelado'?'selected':''}>Cancelado</option></select></td></tr>`);
  const userRows=usersList.map(u=>`<tr><td>${esc(u.nombre)}</td><td>${esc(u.email)}</td><td><strong>${Number(u.points||0).toLocaleString()}</strong></td><td>${u.totalCompras||0}</td></tr>`);
  $('content').innerHTML=pageHead('Strix Points','Recompensas, canjes y movimientos de puntos',`<button class="btn" onclick="rewardModal()">＋ Nueva recompensa</button>`)+
@@ -713,7 +729,7 @@ function rewardModal(r={}){
  ${selectField('Estado','active',[['true','Activa'],['false','Inactiva']],String(r.active!==false))}
  <div class="field full"><label>Descripción</label><textarea name="description">${esc(r.description||'')}</textarea></div>
  </div></form>`;
- modal(r.rewardId?'Editar recompensa':'Crear recompensa',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveReward('${esc(r.rewardId||'')}')">Guardar</button></div>`);
+ modal(r.rewardId?'Editar recompensa':'Crear recompensa',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveReward(${jsArg(r.rewardId||'')})">Guardar</button></div>`);
 }
 async function editReward(id){const r=arrayFrom(await api('/api/admin/points/rewards'),'rewards').find(x=>x.rewardId===id);if(r)rewardModal(r)}
 async function saveReward(id){
@@ -735,7 +751,7 @@ async function updateRedemption(id,status){
 /* COMENTARIOS */
 async function comments(){
  const d=await load('/api/admin/comentarios','comments'),list=arrayFrom(d,'reviews');
- const rows=list.map(r=>`<tr><td>${esc(r.userName)} ${r.isTest?'<span class="pill" style="background:#23310d;color:#c6ff00">PRUEBA</span>':''}</td><td>${esc(r.productId)}</td><td>${'★'.repeat(Number(r.rating||0))}</td><td style="max-width:360px">${esc(r.comment)}</td><td>${date(r.createdAt)}</td><td><button class="btn small danger" onclick="deleteComment('${r._id}')">Eliminar</button></td></tr>`);
+ const rows=list.map(r=>`<tr><td>${esc(r.userName)} ${r.isTest?'<span class="pill" style="background:#23310d;color:#c6ff00">PRUEBA</span>':''}</td><td>${esc(r.productId)}</td><td>${'★'.repeat(Number(r.rating||0))}</td><td style="max-width:360px">${esc(r.comment)}</td><td>${date(r.createdAt)}</td><td><button class="btn small danger" onclick="deleteComment(${jsArg(r._id)})">Eliminar</button></td></tr>`);
  $('content').innerHTML=pageHead('Comentarios','Valoraciones y opiniones de clientes')+`<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar comentario..." oninput="filterTable(this,'commentsTable')"></div><div id="commentsTable">${table(['Cliente','Producto','Valoración','Comentario','Fecha','Acción'],rows)}</div></div>`;
 }
 async function deleteComment(id){
@@ -748,7 +764,7 @@ async function deleteComment(id){
 async function support(){
  const d=await load('/api/admin/support/chats','chats'),list=arrayFrom(d,'chats');
  $('content').innerHTML=pageHead('Soporte','Conversaciones de clientes')+
- `<div class="panel"><div class="support-layout"><div class="chat-list" id="chatList">${list.map(c=>`<div class="chat-item ${activeChat===c._id?'selected':''}" onclick="openChat('${c._id}')"><strong>${esc(c.userName||'Cliente')}</strong><small>${esc(c.userEmail||'Sin correo')} · Chat #${esc(c.chatNumber||'')}</small><small>${date(c.lastActivity)}</small></div>`).join('')||'<div class="empty">No hay conversaciones.</div>'}</div>
+ `<div class="panel"><div class="support-layout"><div class="chat-list" id="chatList">${list.map(c=>`<div class="chat-item ${activeChat===c._id?'selected':''}" onclick="openChat(${jsArg(c._id)})"><strong>${esc(c.userName||'Cliente')}</strong><small>${esc(c.userEmail||'Sin correo')} · Chat #${esc(c.chatNumber||'')}</small><small>${date(c.lastActivity)}</small></div>`).join('')||'<div class="empty">No hay conversaciones.</div>'}</div>
  <div class="chat-box"><div class="panel-head" style="padding:12px 14px;margin:0;border-bottom:1px solid var(--line)"><h3 id="chatTitle">Selecciona una conversación</h3><button class="btn small danger" id="deleteChatBtn" onclick="deleteChat()" disabled>Eliminar chat</button></div><div class="chat-messages" id="chatMessages"><div class="empty">Selecciona un chat para ver los mensajes.</div></div><form class="chat-send" id="chatSend"><input id="chatText" placeholder="Escribe una respuesta..." autocomplete="off" disabled><button class="btn" id="chatSendBtn" disabled>Enviar</button></form></div></div></div>`;
  $('chatSend').onsubmit=async e=>{
   e.preventDefault();if(!activeChat)return;
@@ -872,7 +888,7 @@ async function clearVerifications(){
 /* SEGURIDAD IP */
 async function security(){
  const d=await load('/api/admin/ips-bloqueadas','ips'),list=arrayFrom(d,'ips');
- const rows=list.map(i=>`<tr><td><strong>${esc(i.ip)}</strong></td><td>${esc(i.reason||'—')}</td><td>${date(i.createdAt)}</td><td><button class="btn small secondary" onclick="unblockIp('${esc(i.ip)}')">Desbloquear</button></td></tr>`);
+ const rows=list.map(i=>`<tr><td><strong>${esc(i.ip)}</strong></td><td>${esc(i.reason||'—')}</td><td>${date(i.createdAt)}</td><td><button class="btn small secondary" onclick="unblockIp(${jsArg(i.ip)})">Desbloquear</button></td></tr>`);
  $('content').innerHTML=pageHead('Seguridad IP','Administra direcciones IP bloqueadas')+
  `<div class="grid-two"><div class="panel"><div class="panel-head"><h3>Bloquear una IP</h3></div><form id="blockIpForm"><div class="field"><label>Dirección IP</label><input name="ip" required placeholder="Ej. 192.168.1.10"></div><div class="field"><label>Motivo</label><input name="reason" placeholder="Motivo del bloqueo"></div><button class="btn">Bloquear IP</button></form></div><div class="panel"><div class="panel-head"><h3>IPs bloqueadas</h3><span class="pill">${list.length}</span></div>${table(['Dirección IP','Motivo','Fecha','Acción'],rows)}</div></div>`;
  $('blockIpForm').onsubmit=async e=>{
