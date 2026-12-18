@@ -378,7 +378,7 @@ async function dashboard(){
  <div class="panel"><div class="panel-head"><h3>Conexión</h3>${pill('API conectada')}</div><p class="muted">Servidor: jxseph-backend.onrender.com</p><p class="muted">Base de datos: estadísticas recibidas del backend.</p></div></div>`;
 }
 function stat(label,value,sub){return `<div class="stat"><small>${label}</small><strong>${value??'—'}</strong><em>${sub}</em></div>`}
-function quick(label,page){return `<button class="btn secondary" onclick="navigate('${page}')">${label} ↗</button>`}
+function quick(label,page){return `<button class="btn secondary" onclick="navigate(${jsArg(page)})">${label} ↗</button>`}
 
 /* PEDIDOS */
 async function orders(){
