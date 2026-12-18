@@ -205,15 +205,16 @@
       if(!response.ok)throw new Error('Catálogo API HTTP '+response.status);
       const data=await response.json();
       const remote=Array.isArray(data.products)?data.products.map(mapApiProduct).filter(p=>p.id):[];
-      if(remote.length){products=remote;renderProducts();}
+      if(data.success!==true || !Array.isArray(data.products)) throw new Error('Catálogo inválido');
+      products=remote;renderProducts();return true;
     }catch(error){
-      console.warn('[STRIX] No se pudo cargar el catálogo remoto; se conserva el catálogo de respaldo.',error);
+      console.warn('[STRIX] Catálogo no disponible',error); return false;
     }finally{
       window.clearTimeout(timeout);
       window.dispatchEvent(new CustomEvent('strix:catalog-ready'));
     }
   }
-  loadRemoteCatalog();
+  window.strixLoadRemoteCatalog=loadRemoteCatalog;
 
   // La IP se detecta exclusivamente en el backend; aquí solo enviamos un ID temporal.
   function initVisitorTracking(){
