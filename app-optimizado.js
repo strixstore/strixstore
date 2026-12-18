@@ -18,7 +18,7 @@
     { id: 'minecraft-pc', name: 'Minecraft (PC)', category: 'games', rating: '4.8', sales: '2.6K vendidos', price: null, image: 'images/games/minecraft-pc.webp', popular: false, maintenance: false, active: true, coverLabel: 'MINECRAFT (PC)', coverAlt: 'Minecraft PC' },
     { id: 'brawl-stars', name: 'Brawl Stars', category: 'games', rating: '', sales: '0 vendidos', price: null, image: 'images/games/brawl-stars.webp', popular: false, maintenance: false, active: true, coverLabel: 'BRAWL STARS', coverAlt: 'Brawl Stars' },
     // Gift cards
-    { id: 'playstation', name: 'PlayStation', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/giftcards/playstation.png', popular: false, maintenance: false, active: true, coverLabel: 'PLAYSTATION', coverAlt: 'PlayStation' },
+    { id: 'playstation', name: 'PlayStation', category: 'giftcards', rating: '', sales: '0 vendidos', price: 1648.08, currency: 'Bs ', image: 'images/giftcards/playstation.png', popular: false, maintenance: false, active: true, coverLabel: 'PLAYSTATION', coverAlt: 'PlayStation' },
     { id: 'xbox', name: 'Xbox', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/giftcards/xbox.png', popular: false, maintenance: false, active: true, coverLabel: 'XBOX', coverAlt: 'Xbox' },
     { id: 'nintendo', name: 'Nintendo', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/giftcards/nintendo.png', popular: false, maintenance: false, active: true, coverLabel: 'NINTENDO', coverAlt: 'Nintendo' },
     { id: 'steam', name: 'Steam', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/giftcards/steam.png', popular: false, maintenance: false, active: true, coverLabel: 'STEAM', coverAlt: 'Steam' },
@@ -182,19 +182,34 @@
   // Catálogo local de respaldo inmediato; después MongoDB será la fuente principal.
   renderProducts();
 
+  function normalizeCatalogCategory(value){
+    const key=String(value||'games').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'');
+    if(['giftcard','giftcards','tarjetaregalo','tarjetasregalo'].includes(key))return 'giftcards';
+    if(['subscription','subscriptions','suscripcion','suscripciones'].includes(key))return 'subscriptions';
+    return 'games';
+  }
+
   function mapApiProduct(item){
-    const raw=String(item.category||'games').toLowerCase();
-    const category=raw==='gift-cards'||raw==='gift_cards'?'giftcards':raw==='subscription'||raw==='suscripciones'?'subscriptions':raw;
-    const packages=Array.isArray(item.packages)?item.packages.filter(p=>p&&p.active!==false&&Number.isFinite(Number(p.priceBs))):[];
-    const prices=packages.map(p=>Number(p.priceBs)).filter(n=>n>=0);
+    const id=String(item.productId||item.id||'').trim().toLowerCase();
+    const base=DEFAULT_PRODUCTS.find(product=>product.id===id);
+    const packages=Array.isArray(item.packages)?item.packages.filter(p=>p&&p.active!==false&&p.priceBs!==null&&p.priceBs!==undefined&&p.priceBs!==''&&Number.isFinite(Number(p.priceBs))&&Number(p.priceBs)>0):[];
+    const prices=packages.map(p=>Number(p.priceBs));
+    const directRaw=item.priceBs??item.startingPrice??item.price;
+    const directPrice=directRaw===null||directRaw===undefined||directRaw===''?NaN:Number(directRaw);
+    const fallbackPrice=Number.isFinite(directPrice)&&directPrice>0?directPrice:(base?.price??null);
     return {
-      id:String(item.productId||item.id||''),name:String(item.name||item.productId||'Producto'),
-      category:['games','giftcards','subscriptions'].includes(category)?category:'games',
-      rating:item.rating==null?'':String(item.rating),sales:String(item.sales||'0 vendidos'),
-      price:prices.length?Math.min(...prices):null,currency:'Bs ',
-      image:String(item.image||item.coverImage||''),popular:Boolean(item.popular),
-      maintenance:Boolean(item.maintenance),active:item.active!==false,
-      coverLabel:String(item.name||item.productId||''),coverAlt:String(item.name||'')
+      id,name:String(item.name||base?.name||item.productId||'Producto'),
+      category:normalizeCatalogCategory(item.category||base?.category||'games'),
+      rating:item.rating==null?String(base?.rating||''):String(item.rating),
+      sales:String(item.sales||base?.sales||'0 vendidos'),
+      price:prices.length?Math.min(...prices):fallbackPrice,
+      currency:String(item.currency||base?.currency||'Bs '),
+      image:String(item.image||item.coverImage||base?.image||''),
+      popular:item.popular===undefined?Boolean(base?.popular):Boolean(item.popular),
+      maintenance:Boolean(item.maintenance),
+      active:item.active!==false,
+      coverLabel:String(item.name||base?.coverLabel||item.productId||''),
+      coverAlt:String(item.name||base?.coverAlt||'')
     };
   }
 
@@ -204,11 +219,14 @@
       const response=await fetch(API_BASE+'/api/catalogo',{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});
       if(!response.ok)throw new Error('Catálogo API HTTP '+response.status);
       const data=await response.json();
-      const remote=Array.isArray(data.products)?data.products.map(mapApiProduct).filter(p=>p.id):[];
-      if(data.success!==true || !Array.isArray(data.products)) throw new Error('Catálogo inválido');
-      products=remote;renderProducts();return true;
+      if(data.success!==true||!Array.isArray(data.products))throw new Error('Catálogo inválido');
+      const remote=data.products.map(mapApiProduct).filter(product=>product.id);
+      // Una respuesta vacía no debe borrar de golpe el catálogo local de respaldo.
+      if(remote.length){products=remote;renderProducts();return true;}
+      console.warn('[STRIX] La API devolvió un catálogo vacío; se conserva el catálogo local.');
+      return false;
     }catch(error){
-      console.warn('[STRIX] Catálogo no disponible',error); return false;
+      console.warn('[STRIX] Catálogo no disponible',error);return false;
     }finally{
       window.clearTimeout(timeout);
       window.dispatchEvent(new CustomEvent('strix:catalog-ready'));
