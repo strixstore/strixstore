@@ -3,7 +3,7 @@
   "name": "STRIX Store",
   "short_name": "STRIX",
   "description": "Tienda oficial STRIX",
-  "start_url": "/inicio2028.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
