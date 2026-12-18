@@ -392,12 +392,12 @@ async function orders(){
  <td><strong>${money(o.amountBs)}</strong></td><td>${pill(o.status)}${o.manualReview&&o.status==='Pendiente'?'<br><span class="pill" style="background:#3a2b12;color:#ffd27a;margin-top:5px">Revisión manual</span>':''}</td>
  <td><div class="order-menu-wrap">
  <button class="order-menu-trigger" type="button" aria-label="Opciones del pedido" aria-expanded="false" onclick="toggleOrderMenu(event,${jsArg(o._id)})">⋮</button>
- <div class="order-menu hidden" id="order-menu-${o._id}">
+ <div class="order-menu hidden" id="order-menu-${esc(o._id)}">
   <button onclick="orderDetail(${jsArg(o._id)});closeOrderMenus()">◉ Ver detalles</button>
   <div class="menu-separator"></div>
-  ${o.status!=='Completado'?'<button onclick="changeOrder(\''+o._id+'\',\'Completado\');closeOrderMenus()">✓ Completar pedido</button>':''}
-  ${o.status!=='Pendiente'?'<button onclick="changeOrder(\''+o._id+'\',\'Pendiente\');closeOrderMenus()">◷ Marcar pendiente</button>':''}
-  ${o.status!=='Cancelado'?'<button onclick="changeOrder(\''+o._id+'\',\'Cancelado\');closeOrderMenus()">⊘ Cancelar pedido</button>':''}
+  ${o.status!=='Completado'?'<button onclick="changeOrder('+jsArg(o._id)+','+jsArg('Completado')+');closeOrderMenus()">✓ Completar pedido</button>':''}
+  ${o.status!=='Pendiente'?'<button onclick="changeOrder('+jsArg(o._id)+','+jsArg('Pendiente')+');closeOrderMenus()">◷ Marcar pendiente</button>':''}
+  ${o.status!=='Cancelado'?'<button onclick="changeOrder('+jsArg(o._id)+','+jsArg('Cancelado')+');closeOrderMenus()">⊘ Cancelar pedido</button>':''}
   <div class="menu-separator"></div>
   <button class="danger" onclick="deleteOrder(${jsArg(o._id)},${jsArg(o.orderId)});closeOrderMenus()">⌫ Eliminar pedido</button>
  </div>
