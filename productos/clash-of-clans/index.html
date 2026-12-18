@@ -1143,8 +1143,10 @@ async function waitForPaymentOrManualReview(fd,token){
     const response=await fetch('https://jxseph-backend.onrender.com/api/verificar-pago',{method:'POST',body:fd,headers:token?{Authorization:'Bearer '+token}:{},signal:AbortSignal.timeout(Math.min(8000,Math.max(1000,remaining)))});
     const data=await response.json().catch(()=>({}));
     if(response.ok&&data.ok===true)return {verified:true,data};
-    if(response.status>=400&&response.status<500&&response.status!==408&&response.status!==429)throw new Error(data.mensaje||data.message||'No se puede verificar el pago. Revisa los datos e inténtalo nuevamente.');
-    lastError=data.mensaje||data.message||'Aún no se encuentra el pago. Seguimos buscando.';
+     const responseMessage=data.mensaje||data.message||'';
+     const packagePriceNotConfigured=response.status===409&&/precio de este paquete aún no está configurado/i.test(responseMessage);
+     if(response.status>=400&&response.status<500&&response.status!==408&&response.status!==429&&!packagePriceNotConfigured)throw new Error(responseMessage||'No se puede verificar el pago. Revisa los datos e inténtalo nuevamente.');
+     lastError=responseMessage||'Aún no se encuentra el pago. Seguimos buscando.';
    }catch(error){
     if(error.message&&error.message!=='Failed to fetch'&&error.name!=='AbortError'&&error.name!=='TimeoutError'&&error.name!=='TypeError')throw error;
     lastError='El verificador está tardando en responder. Seguimos intentando.';
