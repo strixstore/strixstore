@@ -1119,7 +1119,7 @@ const $=id=>document.getElementById(id),money=n=>'Bs '+Number(n).toLocaleString(
 let selected=null,discount=0,appliedCouponCode='',quantity=1,mobileBarDismissed=false;
 function totalAmount(){return (selected?.price||0)*quantity*(1-discount/100)}
 function pointsFor(p){const ranked=PRODUCTS.packages.slice().sort((a,b)=>Number(a.price)-Number(b.price));return Math.max(1,ranked.findIndex(x=>x.id===p.id)+1)}
-function updatePackageCount(){const n=PRODUCTS.packages.filter(p=>available(p)).length,l=$('package-count');if(l)l.textContent=n+' paquete'+(n===1?'':'s')+' disponible'+(n===1?'':'s')}
+function updatePackageCount(){const n=PRODUCTS.packages.filter(p=>available(p)).length,l=$('package-count');if(l)l.textContent=n+' tarjeta'+(n===1?'':'s')+' disponible'+(n===1?'':'s')}
 let catalogReady=false,productSoldOut=false,showStock=true;
 function available(p){return catalogReady&&!productSoldOut&&p&&p.active!==false&&!p.soldOut&&(p.stock==null||Number(p.stock)<0||Number(p.stock)>0)}
 function maxQty(){return selected&&available(selected)?Math.min(99,selected.stock==null||Number(selected.stock)<0?99:Number(selected.stock)):0}
@@ -1272,7 +1272,7 @@ async function loadRemotePackages(){
   if(!product||!Array.isArray(product.packages))throw new Error('Producto no disponible');
   showStock=product.showStock!==false;productSoldOut=!!product.soldOut||!!product.maintenance||product.active===false;
   const local=PRODUCTS.packages;
-  PRODUCTS.packages=product.packages.filter(p=>p.active!==false&&Number(p.priceBs)>0).map(p=>{
+  PRODUCTS.packages=remotePackages.map(p=>{
    const old=local.find(x=>x.id===p.packageId);
    return {id:p.packageId,name:p.name,amount:p.description||old?.amount||p.name,price:Number(p.priceBs),tag:old?.tag,active:p.active!==false,stock:p.stock??-1,soldOut:!!p.soldOut};
   });
