@@ -62,7 +62,10 @@
       esc(ago(item.createdAt)) + '</time></article>';
     list.innerHTML = html;
     const card = list.querySelector('.live-purchase');
-    if (animate && card) requestAnimationFrame(() => card.classList.add('is-visible'));
+    if (card) {
+      if (animate) requestAnimationFrame(() => card.classList.add('is-visible'));
+      else card.classList.add('is-visible');
+    }
   };
 
   const showNext = () => {
@@ -101,6 +104,8 @@
       const demos = makeDemoItems(data.demoProducts);
       // Las compras reales siempre aparecen primero; los ejemplos mantienen el carrusel activo.
       items = real.slice(0, 8).concat(demos.slice(0, Math.max(0, 5 - Math.min(real.length, 5))));
+      // Si no hay pedidos reales, el carrusel sigue girando con productos activos del catálogo.
+      if (!items.length && demos.length) items = demos;
       if (!items.length) {
         status.textContent = 'Actividad reciente';
         note.textContent = 'Los correos se muestran parcialmente ocultos para proteger la privacidad.';
@@ -108,7 +113,7 @@
         return;
       }
       status.textContent = 'Actividad reciente';
-      note.textContent = 'Los pedidos reales aparecen primero. Cuando no hay suficientes compras, se muestran ejemplos visuales para mantener activo el carrusel. Los correos están parcialmente ocultos.';
+      note.textContent = 'Los correos se muestran parcialmente ocultos. El carrusel puede incluir actividad de muestra cuando hay pocas compras recientes.';
       activeIndex = 0;
       paint(items[activeIndex], false);
       startRotation();
