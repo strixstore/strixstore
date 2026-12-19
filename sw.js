@@ -10,7 +10,7 @@ self.addEventListener('fetch',event=>{
 self.addEventListener('push',event=>{
  let data={};try{data=event.data?event.data.json():{};}catch(_){data={body:event.data?.text()||'Tienes una novedad en STRIX.'};}
  const title=data.title||'STRIX Store';
- const options={body:data.body||'Tienes una nueva notificación.',icon:data.icon||'/favicon.png',badge:data.badge||'/favicon.png',tag:data.tag||'strix-notification',renotify:true,data:{url:data.url||'/admin.html'}};
+ const options={body:data.body||'Tienes una nueva notificación.',icon:data.icon||'/favicon.png',badge:data.badge||'/favicon.png',tag:data.tag||'strix-notification',renotify:true,data:{url:data.url||'/'}};
  event.waitUntil(self.registration.showNotification(title,options));
 });
 self.addEventListener('notificationclick',event=>{
