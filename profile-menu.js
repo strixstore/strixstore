@@ -3,7 +3,7 @@
   const API = 'https://jxseph-backend.onrender.com';
   const style = document.createElement('style');
   style.textContent = `
-    .strix-profile-wrap{position:relative;display:inline-flex;flex:0 0 auto}
+    .login-prompt[hidden]{display:none!important}\n    .strix-profile-wrap{position:relative;display:inline-flex;flex:0 0 auto}
     .strix-profile-wrap .profile-button{overflow:hidden;padding:0;position:relative}
     .strix-profile-wrap .profile-button img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
     .strix-profile-initial{width:100%;height:100%;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:850;letter-spacing:-.03em}
@@ -82,7 +82,12 @@
   let user = {};
   try { user = JSON.parse(localStorage.getItem('strix.auth.user') || '{}') || {}; } catch (_) {}
   const loginPrompt = document.querySelector('.login-prompt');
-  if (loginPrompt) loginPrompt.hidden = Boolean(token);
+  // El atributo hidden debe prevalecer sobre el display:flex de .login-prompt.
+  if (loginPrompt) {
+    const signedIn = Boolean(token);
+    loginPrompt.hidden = signedIn;
+    loginPrompt.style.display = signedIn ? 'none' : '';
+  }
   if (!token || !user || !(user.nombre || user.name || user.email)) {
     profile.addEventListener('click', event => { if (profile.tagName === 'A') event.preventDefault(); location.assign('/cuenta/iniciar-sesion/'); });
     return;
