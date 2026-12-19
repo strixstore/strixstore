@@ -1480,6 +1480,25 @@ html.strix-booting,html.strix-booting body{overflow:hidden!important}
 html.strix-booting #strix-preloader{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibility:hidden!important}
 </style>
+<style>
+  /* Compras recientes STRIX */
+  .live-purchases{width:100%;margin:18px 0 30px;padding:19px 20px;border:1px solid rgba(198,255,0,.15);border-radius:15px;background:rgba(9,12,9,.88);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+  .live-purchases-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .live-purchases-title{display:flex;align-items:center;gap:9px;margin:0;color:#f5f7f2;font-size:15px;font-weight:850;letter-spacing:.01em}
+  .live-purchases-title i{color:#c6ff00;font-size:14px}
+  .live-purchases-status{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:5px 8px;border:1px solid rgba(198,255,0,.18);border-radius:999px;color:#c6ff00;font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+  .live-purchases-status::before{content:"";width:6px;height:6px;border-radius:50%;background:#c6ff00;box-shadow:0 0 8px rgba(198,255,0,.7)}
+  .live-purchases-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .live-purchase{display:flex;align-items:center;gap:11px;min-width:0;padding:11px 12px;border:1px solid rgba(255,255,255,.065);border-radius:11px;background:rgba(255,255,255,.025)}
+  .live-purchase-icon{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;overflow:hidden;border-radius:9px;background:#141a12;border:1px solid rgba(198,255,0,.13)}
+  .live-purchase-icon img{width:23px;height:23px;object-fit:contain}
+  .live-purchase-copy{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+  .live-purchase-email{overflow:hidden;color:#e8ede4;font-size:11px;font-weight:750;text-overflow:ellipsis;white-space:nowrap}
+  .live-purchase-product{overflow:hidden;color:#a6afa0;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+  .live-purchase-time{flex:0 0 auto;color:#778071;font-size:9px;white-space:nowrap}
+  .live-purchases-note{margin:12px 0 0;color:#70796d;font-size:9px;line-height:1.45}
+  @media(max-width:700px){.live-purchases{margin:15px 0 25px;padding:15px 13px}.live-purchases-list{grid-template-columns:1fr;gap:7px}.live-purchase{padding:10px}.live-purchases-title{font-size:14px}.live-purchase-time{font-size:9px}}
+</style>
 </head>
 
 <body>
@@ -1595,6 +1614,16 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
             Iniciar sesión con correo
           </a>
         </div>
+      </section>
+      <section class="live-purchases" id="strix-live-purchases" aria-labelledby="live-purchases-title">
+        <div class="live-purchases-head">
+          <h2 class="live-purchases-title" id="live-purchases-title"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Compras en vivo</h2>
+          <span class="live-purchases-status" id="live-purchases-status">Conectando</span>
+        </div>
+        <div class="live-purchases-list" id="live-purchases-list" aria-live="polite">
+          <div class="live-purchase"><span class="live-purchase-icon"><img src="/favicon.png" alt=""></span><span class="live-purchase-copy"><strong class="live-purchase-email">Cargando actividad…</strong><span class="live-purchase-product">Pedidos recientes de STRIX</span></span></div>
+        </div>
+        <p class="live-purchases-note" id="live-purchases-note">Los correos se muestran parcialmente ocultos para proteger la privacidad.</p>
       </section>
     </div>
 
@@ -1825,6 +1854,7 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
   })();
   </script>
 
+  <script src="/live-purchases.js?v=20261219-1" defer></script>
   <script src="app-optimizado.js?v=20261218-health-fix" defer></script>
 <script src="/profile-menu.js?v=20261219-avatar" defer></script>
 
