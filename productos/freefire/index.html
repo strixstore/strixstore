@@ -1145,10 +1145,27 @@ function checkout(){if(!selected){$('verify-result').textContent='Selecciona pri
 $('checkout-btn').onclick=checkout;$('mobile-checkout').onclick=checkout;$('qty-minus').onclick=()=>setQuantity(quantity-1);$('qty-plus').onclick=()=>setQuantity(quantity+1);$('mobile-qty-minus').onclick=()=>setQuantity(quantity-1);$('mobile-qty-plus').onclick=()=>setQuantity(quantity+1);$('hide-mobile-buy').onclick=()=>{mobileBarDismissed=true;$('mobile-buy-bar').classList.remove('visible')};
 $('payment-proof').addEventListener('change',e=>{const file=e.target.files?.[0],box=$('proof-preview');box.innerHTML='';if(!file){box.innerHTML='<i class="fa-regular fa-image"></i><span>La vista previa del comprobante aparecerá aquí</span>';return}if(!file.type.startsWith('image/')){box.textContent='Selecciona un archivo de imagen.';return}const img=document.createElement('img');img.alt='Vista previa del comprobante';img.src=URL.createObjectURL(file);box.append(img)});
 
-function showManualReview(orderId,order={}){
+async function offerOrderPush(container,orderId,pushToken){
+ if(!container||!orderId||!pushToken)return;
+ const wrap=document.createElement('div');wrap.style.cssText='margin:18px 0 4px;padding:14px;border:1px solid rgba(198,255,0,.24);border-radius:12px;background:rgba(198,255,0,.045);text-align:left';
+ const title=document.createElement('strong');title.textContent='¿Quieres recibir avisos de este pedido?';title.style.cssText='display:block;color:#f5f7f2;font-size:13px;margin-bottom:5px';
+ const note=document.createElement('p');note.textContent='Es opcional. Te avisaremos cuando tu recarga esté completada, aunque hayas comprado sin iniciar sesión.';note.style.cssText='margin:0 0 11px;color:#aab39f;font-size:11px;line-height:1.5';
+ const button=document.createElement('button');button.type='button';button.textContent='Activar notificaciones';button.style.cssText='min-height:38px;padding:0 14px;border:0;border-radius:9px;background:#c6ff00;color:#080a05;font-weight:850;font-size:11px;cursor:pointer';
+ const status=document.createElement('p');status.setAttribute('role','status');status.style.cssText='margin:9px 0 0;color:#aab39f;font-size:11px;line-height:1.45';
+ button.onclick=async()=>{if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window)){status.textContent='Este navegador no admite notificaciones push. Tu pedido y los correos siguen funcionando.';return}button.disabled=true;button.textContent='Activando…';try{
+ const kr=await fetch(API+'/api/push/public-key',{cache:'no-store'}),kd=await kr.json();if(!kr.ok||!kd.enabled||!kd.publicKey)throw new Error(kd.error||'Las notificaciones aún no están disponibles.');
+ const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();if(permission!=='granted')throw new Error('No diste permiso. Puedes seguir comprando y recibirás tus correos habituales.');
+ await navigator.serviceWorker.register('/sw.js');const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+ if(!sub){const v=kd.publicKey,pad='='.repeat((4-v.length%4)%4),raw=atob((v+pad).replace(/-/g,'+').replace(/_/g,'/'));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))})}
+ const response=await fetch(API+'/api/push/orders/'+encodeURIComponent(orderId)+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pushToken,subscription:sub.toJSON()})});const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||'No se pudo activar la notificación.');
+ status.textContent='¡Listo! Recibirás avisos únicamente sobre este pedido.';button.textContent='Notificaciones activadas';button.disabled=true;
+ }catch(error){status.textContent=error.message||'No se pudo activar la notificación.';button.disabled=false;button.textContent='Intentar de nuevo'}};
+ wrap.append(title,note,button,status);container.appendChild(wrap);
+}
+function showManualReview(orderId,order={},pushToken=''){
  const root=$('payment-success');
  root.innerHTML='<div class="success-check"><i class="fa-solid fa-check"></i></div><h2>Revisión manual</h2><p class="success-time">No se ha podido validar el pago automáticamente. Nuestro equipo revisará tu comprobante lo antes posible.</p><p class="success-time">Puedes consultar el estado de tu pedido desde tu cuenta si iniciaste sesión.</p><div class="success-details manual-details" style="display:block!important;text-align:center!important;padding:16px!important"><span>ID del pedido</span><strong id="manual-order-code" style="display:block;font-size:22px;color:#c6ff00;overflow-wrap:anywhere"></strong></div><p class="success-time" id="manual-email-note"></p><button type="button" class="manual-home-btn" id="manual-home-btn">Volver a la página principal</button>';
- $('manual-order-code').textContent=orderId||order.orderId||'—';
+ $('manual-order-code').textContent=orderId||order.orderId||'—';offerOrderPush(root,orderId||order.orderId,pushToken);
  $('manual-email-note').textContent='Te enviaremos la información del pedido a '+(order.email||$('buyer-email')?.value||'tu correo ingresado')+'. También recibirás un correo cuando tu pedido se complete exitosamente.';
  $('manual-home-btn').onclick=()=>{window.location.href='/index.html'};
  $('payment-modal').querySelector('.payment-modal').classList.add('is-success');root.hidden=false;
@@ -1192,9 +1209,9 @@ $('payment-form').onsubmit=async e=>{
  Object.entries(fields).forEach(([k,v])=>fd.append(k,String(v)));const proof=$('payment-proof').files?.[0];if(proof)fd.append('comprobante',proof);
  try{
   const token=localStorage.getItem('strix.token')||localStorage.getItem('strix.auth.token')||'',result=await waitForPaymentOrManualReview(fd,token);
-  if(result.manualReview){showManualReview(result.data.orderId||result.data.order?.orderId,result.data.order||{});return}
+  if(result.manualReview){showManualReview(result.data.orderId||result.data.order?.orderId,result.data.order||{},result.data.pushToken||"");return}
   const data=result.data;search.classList.remove('active');search.classList.add('done');search.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';pack.classList.add('active');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>';await new Promise(r=>setTimeout(r,650));pack.classList.remove('active');pack.classList.add('done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';$('progress-final').textContent='Pago confirmado. Tu recarga está siendo procesada.';$('progress-final').classList.add('show');
-  const order=data.order||{};$('success-order').textContent=data.orderId||order.orderId||'—';$('success-package').textContent=order.packageType||selected.name;$('success-quantity').textContent=String(order.quantity||quantity);$('success-uid').textContent=order.uidFreeFire||$('player-id').value.trim();$('success-player').textContent=order.playerName||playerName||'—';$('success-total').textContent=money(order.amountBs??totalAmount());$('payment-modal').querySelector('.payment-modal').classList.add('is-success');$('payment-success').hidden=false;
+  const order=data.order||{};$('success-order').textContent=data.orderId||order.orderId||'—';$('success-package').textContent=order.packageType||selected.name;$('success-quantity').textContent=String(order.quantity||quantity);$('success-uid').textContent=order.uidFreeFire||$('player-id').value.trim();$('success-player').textContent=order.playerName||playerName||'—';$('success-total').textContent=money(order.amountBs??totalAmount());$('payment-modal').querySelector('.payment-modal').classList.add('is-success');$('payment-success').hidden=false;offerOrderPush($('payment-success'),data.orderId||order.orderId,data.pushToken||'');
  }catch(err){$('payment-progress').hidden=true;$('payment-form').hidden=false;$('payment-error').textContent=err.message||'No se pudo verificar el pago.';$('payment-error').hidden=false}
  finally{if(submit){submit.disabled=false;submit.textContent='Verificar pago'}}
 };
