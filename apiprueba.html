@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a08">
+<title>STRIX | Prueba HL Gaming</title>
+<style>
+:root{color-scheme:dark;--bg:#070907;--panel:#101410;--line:#293126;--green:#c6ff00;--muted:#9ba394;--white:#f4f7ef}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#26321a 0,transparent 48%),var(--bg);color:var(--white);font:15px Inter,system-ui,Segoe UI,sans-serif;padding:28px 16px}
+main{width:min(760px,100%);margin:0 auto}.brand{font-size:25px;font-weight:900;letter-spacing:5px;margin:4px 0 28px}.brand span{color:var(--green)}h1{font-size:clamp(24px,5vw,34px);margin:0 0 8px}p{color:var(--muted);line-height:1.6}.panel{background:rgba(16,20,16,.94);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:20px;box-shadow:0 20px 60px #0005}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field.full{grid-column:1/-1}label{font-size:12px;color:#c2cbb9;font-weight:700}input,select{width:100%;height:46px;border:1px solid #384334;border-radius:10px;background:#090d09;color:white;padding:0 12px;outline:none}input:focus,select:focus{border-color:var(--green)}button{width:100%;height:48px;margin-top:10px;border:0;border-radius:11px;background:var(--green);color:#101500;font-weight:900;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.hint{font-size:12px}.notice{padding:12px 14px;border-radius:10px;background:#252817;color:#dce9b9;font-size:12px;line-height:1.55;margin-top:15px}.result{display:none;margin-top:18px}.result.show{display:block}.status{padding:12px;border-radius:10px;background:#0a0e0a;border:1px solid var(--line);margin-bottom:12px}.status.good{border-color:#6b8e16}.status.bad{border-color:#9a493d}.keyvals{display:grid;grid-template-columns:140px 1fr;gap:9px;font-size:13px}.keyvals span:nth-child(odd){color:var(--muted)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080b08;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:11px;line-height:1.5;max-height:360px;overflow:auto}.small{font-size:11px;color:#7f8978}@media(max-width:560px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:17px}.keyvals{grid-template-columns:110px 1fr}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">STRI<span>X</span></div>
+  <h1>Diagnóstico de HL Gaming</h1>
+  <p>Prueba independiente del endpoint de información de cuenta. No modifica el verificador de STRIX ni realiza compras.</p>
+  <section class="panel">
+    <form id="testForm">
+      <div class="grid">
+        <div class="field full"><label for="uid">UID de Free Fire</label><input id="uid" inputmode="numeric" autocomplete="off" placeholder="Introduce tu UID" required pattern="[0-9]{6,20}"></div>
+        <div class="field"><label for="region">Región que quieres consultar</label><select id="region"><option value="us" selected>US — Estados Unidos</option><option value="br">BR — Brasil</option><option value="ind">IND — India</option><option value="sg">SG — Singapur</option><option value="id">ID — Indonesia</option><option value="ru">RU — Rusia</option><option value="me">ME — Medio Oriente</option><option value="pk">PK — Pakistán</option><option value="bd">BD — Bangladesh</option><option value="cis">CIS</option><option value="tw">TW — Taiwán</option><option value="vn">VN — Vietnam</option><option value="th">TH — Tailandia</option></select></div>
+        <div class="field"><label for="useruid">HL Gaming User UID</label><input id="useruid" autocomplete="off" placeholder="Tu User UID de HL Gaming" required></div>
+        <div class="field full"><label for="api">HL Gaming API Key</label><input id="api" type="password" autocomplete="new-password" placeholder="Tu API Key" required></div>
+      </div>
+      <button id="submit" type="submit">Consultar información de cuenta</button>
+      <div class="notice"><b>Importante:</b> esta prueba hace una sola consulta al endpoint AccountInfo. Puede consumir una petición de tu cuota. Las credenciales se escriben solo en este formulario; no las compartas ni envíes capturas donde aparezcan. No las guardamos en esta página.</div>
+    </form>
+    <div id="result" class="result" aria-live="polite">
+      <div id="status" class="status"></div>
+      <div id="details" class="keyvals"></div>
+      <h3>Respuesta completa de HL Gaming</h3>
+      <pre id="raw"></pre>
+    </div>
+  </section>
+  <p class="small">Endpoint documentado: /main/games/freefire/account/api · sectionName=AccountInfo. La respuesta debe incluir AccountName y AccountRegion.</p>
+</main>
+<script>
+const form=document.getElementById('testForm');
+const btn=document.getElementById('submit');
+const result=document.getElementById('result');
+const statusBox=document.getElementById('status');
+const details=document.getElementById('details');
+const raw=document.getElementById('raw');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const uid=document.getElementById('uid').value.trim();
+  const region=document.getElementById('region').value;
+  const useruid=document.getElementById('useruid').value.trim();
+  const api=document.getElementById('api').value.trim();
+  if(!/^\d{6,20}$/.test(uid)){alert('Introduce un UID numérico válido.');return;}
+  const url=new URL('https://proapis.hlgamingofficial.com/main/games/freefire/account/api');
+  url.searchParams.set('sectionName','AccountInfo');
+  url.searchParams.set('PlayerUid',uid);
+  url.searchParams.set('region',region);
+  url.searchParams.set('useruid',useruid);
+  url.searchParams.set('api',api);
+  btn.disabled=true;btn.textContent='Consultando HL Gaming…';
+  result.classList.add('show');statusBox.className='status';statusBox.textContent='Enviando una consulta al endpoint AccountInfo…';details.innerHTML='';raw.textContent='';
+  try{
+    const response=await fetch(url.toString(),{method:'GET',cache:'no-store'});
+    const body=await response.text();
+    let data;try{data=JSON.parse(body)}catch{throw new Error('HL Gaming no devolvió JSON. HTTP '+response.status+' · '+body.slice(0,700));}
+    raw.textContent=JSON.stringify(data,null,2);
+    const account=data.result||{};
+    const name=account.AccountName||'No devuelto';
+    const actualRegion=account.AccountRegion||'No devuelta';
+    const ok=response.ok&&!!account.AccountName;
+    statusBox.className='status '+(ok?'good':'bad');
+    statusBox.textContent=ok?'Respuesta recibida: HL Gaming encontró información de la cuenta.':'La respuesta no contiene AccountName. Revisa el detalle y el error devuelto por HL Gaming.';
+    const rows=[['HTTP',response.status],['UID consultado',uid],['Región enviada',region.toUpperCase()],['Nombre del jugador',name],['Región devuelta',actualRegion],['Cuota restante',data.usage?.remainingToday??'No informado']];
+    for(const [k,v] of rows){const a=document.createElement('span'),b=document.createElement('strong');a.textContent=k;b.textContent=String(v);details.append(a,b);}
+  }catch(err){
+    statusBox.className='status bad';
+    const msg=String(err&&err.message||err);
+    statusBox.textContent=msg.includes('Failed to fetch')||msg.includes('NetworkError')?'El navegador bloqueó la conexión o HL Gaming no permitió la petición desde esta página (posible CORS). Esto no confirma que el UID sea inválido.':'No se pudo completar la consulta: '+msg;
+    raw.textContent='Diagnóstico del navegador: '+msg+'\n\nSi aparece un error CORS/Failed to fetch, necesitaremos hacer la misma consulta desde el backend para evitar exponer credenciales y restricciones del navegador.';
+  }finally{btn.disabled=false;btn.textContent='Consultar información de cuenta';}
+});
+</script>
+</body>
+</html>
