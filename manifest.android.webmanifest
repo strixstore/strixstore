@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "STRIX Store",
+  "short_name": "STRIX",
+  "description": "Tienda oficial STRIX",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050605",
+  "theme_color": "#080a08",
+  "icons": [
+    {
+      "src": "/icons/strix-app-icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
