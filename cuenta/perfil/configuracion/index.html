@@ -33,7 +33,7 @@
       height: 100dvh;
       z-index: 0;
       pointer-events: none;
-      background: #050605 url("images/logo/fondo.png") center center / cover no-repeat;
+      background: #050605 url("/images/logo/fondo.png") center center / cover no-repeat;
     }
 
     .wallpaper::after {
@@ -1508,10 +1508,12 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
 @media(max-width:850px){.account-shell{grid-template-columns:1fr}.account-sidebar{position:static}.account-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.account-nav .nav-divider{display:none}}
 @media(max-width:600px){.account-main{width:calc(100% - 28px);padding:24px 0 42px}.account-welcome{align-items:flex-start;flex-direction:column}.account-shell{gap:13px}.account-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.account-nav a{min-height:40px;padding:0 8px;font-size:10px}.account-nav a i{width:14px}.account-stats{grid-template-columns:1fr}.account-stat{display:flex;align-items:center;justify-content:space-between;padding:13px 15px}.account-stat strong{margin:0;font-size:20px}.account-quick-grid,.account-rewards{grid-template-columns:1fr}.account-form{grid-template-columns:1fr}.account-field.full{grid-column:auto}.account-panel{padding:16px}.account-table th,.account-table td{padding:11px 10px}}
 </style></head><body><div class="strix-preloader" id="strix-preloader" role="status" aria-live="polite" aria-label="Cargando STRIX Store">
-    <img class="strix-preloader-logo" src="images/logos/strix.png" alt="STRIX">
+    <img class="strix-preloader-logo" src="/images/logos/strix.png" alt="STRIX">
     <div class="strix-loader-track" role="progressbar" aria-label="Conexión con el servidor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
       <span class="strix-loader-progress" id="strix-loader-progress"></span>
-    </div><div class="wallpaper" aria-hidden="true"></div><header>
+    </div>
+  </div>
+  <div class="wallpaper" aria-hidden="true"></div><header>
     <div class="header-light-track" aria-hidden="true">
       <span class="header-light"></span>
     </div>
