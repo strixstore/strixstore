@@ -5,75 +5,121 @@
   const status = document.getElementById('live-purchases-status');
   const note = document.getElementById('live-purchases-note');
   if (!list || !status) return;
-  let demoTimer = null;
-  let currentItems = [];
-  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  let items = [];
+  let activeIndex = 0;
+  let rotationTimer = null;
+  let refreshTimer = null;
+  let transitionBusy = false;
+
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+
   const ago = value => {
-    const seconds = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 1000));
+    const date = new Date(value);
+    if (!Number.isFinite(date.getTime())) return '';
+    const seconds = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
     if (seconds < 60) return 'hace ' + Math.max(1, seconds) + ' s';
     const minutes = Math.floor(seconds / 60);
     if (minutes < 60) return 'hace ' + minutes + ' min';
     const hours = Math.floor(minutes / 60);
-    return 'hace ' + hours + ' h';
+    if (hours < 24) return 'hace ' + hours + ' h';
+    return 'hace ' + Math.floor(hours / 24) + ' d';
   };
-  const render = items => {
-    list.innerHTML = items.map(item => {
-      const product = item.package ? item.product + ' · ' + item.package : item.product;
-      return '<article class="live-purchase"><span class="live-purchase-icon"><img src="/favicon.png" alt="" loading="lazy"></span><span class="live-purchase-copy"><strong class="live-purchase-email">' + esc(item.email) + '</strong><span class="live-purchase-product">' + esc(product) + '</span></span><time class="live-purchase-time" datetime="' + esc(item.createdAt) + '">' + esc(ago(item.createdAt)) + '</time></article>';
-    }).join('');
-  };
+
   const random = arr => arr[Math.floor(Math.random() * arr.length)];
-  const demo = products => {
+
+  const makeDemoItems = products => {
     const pool = (products || []).filter(p => p && p.name && p.id);
     if (!pool.length) return [];
     const domains = ['gmail.com','outlook.com','hotmail.com','gmail.com','icloud.com'];
     const names = ['jsnajs','jsoasj','luzmar','diegox','mariav','alexr','nexusr','valen'];
     const rows = [];
-    const count = Math.min(5, pool.length);
-    const used = new Set();
-    while (rows.length < count) {
+    const count = Math.min(5, Math.max(3, pool.length));
+    for (let i = 0; i < count; i++) {
       const product = random(pool);
-      if (used.has(product.id) && pool.length > count) continue;
-      used.add(product.id);
       const pkg = random(product.packages || []);
       const seconds = 35 + Math.floor(Math.random() * 2700);
       rows.push({
         email: random(names) + '***@' + random(domains),
         product: product.name,
         package: pkg || '',
-        createdAt: new Date(Date.now() - seconds * 1000).toISOString()
+        createdAt: new Date(Date.now() - seconds * 1000).toISOString(),
+        demo: true
       });
     }
     return rows;
   };
-  const updateTimes = () => list.querySelectorAll('time[datetime]').forEach(el => { el.textContent = ago(el.dateTime); });
+
+  const paint = (item, animate) => {
+    const product = item.package ? item.product + ' · ' + item.package : item.product;
+    const html = '<article class="live-purchase' + (animate ? ' is-entering' : '') + '">' +
+      '<span class="live-purchase-icon"><img src="/favicon.png" alt="" loading="lazy"></span>' +
+      '<span class="live-purchase-copy"><strong class="live-purchase-email">' + esc(item.email) +
+      '</strong><span class="live-purchase-product">' + esc(product) + '</span></span>' +
+      '<time class="live-purchase-time" datetime="' + esc(item.createdAt) + '">' +
+      esc(ago(item.createdAt)) + '</time></article>';
+    list.innerHTML = html;
+    const card = list.querySelector('.live-purchase');
+    if (animate && card) requestAnimationFrame(() => card.classList.add('is-visible'));
+  };
+
+  const showNext = () => {
+    if (items.length < 2 || transitionBusy) return;
+    transitionBusy = true;
+    const current = list.querySelector('.live-purchase');
+    if (current) {
+      current.classList.remove('is-visible');
+      current.classList.add('is-leaving');
+    }
+    window.setTimeout(() => {
+      activeIndex = (activeIndex + 1) % items.length;
+      paint(items[activeIndex], true);
+      window.setTimeout(() => { transitionBusy = false; }, 650);
+    }, 350);
+  };
+
+  const startRotation = () => {
+    if (rotationTimer) window.clearInterval(rotationTimer);
+    rotationTimer = items.length > 1
+      ? window.setInterval(showNext, 4200)
+      : null;
+  };
+
+  const updateTimes = () => {
+    const time = list.querySelector('time[datetime]');
+    if (time) time.textContent = ago(time.dateTime);
+  };
+
   async function load() {
     try {
       const response = await fetch(API + '/api/public/live-purchases', { cache: 'no-store' });
       if (!response.ok) throw new Error('feed unavailable');
       const data = await response.json();
       const real = Array.isArray(data.items) ? data.items : [];
-      if (real.length) {
-        currentItems = real;
-        status.textContent = 'En tiempo real';
-        note.textContent = 'Actividad de pedidos verificados o completados. Los correos están parcialmente ocultos para proteger la privacidad.';
-      } else {
-        currentItems = demo(data.demoProducts);
-        status.textContent = 'Actividad de ejemplo';
-        note.textContent = 'No hay compras recientes para mostrar. Estos registros son ejemplos visuales y no representan transacciones reales.';
-      }
-      if (!currentItems.length) {
-        list.innerHTML = '<div class="live-purchase"><span class="live-purchase-icon"><img src="/favicon.png" alt=""></span><span class="live-purchase-copy"><strong class="live-purchase-email">STRIX Store</strong><span class="live-purchase-product">Muy pronto verás aquí la actividad reciente.</span></span></div>';
+      const demos = makeDemoItems(data.demoProducts);
+      // Las compras reales siempre aparecen primero; los ejemplos mantienen el carrusel activo.
+      items = real.slice(0, 8).concat(demos.slice(0, Math.max(0, 5 - Math.min(real.length, 5))));
+      if (!items.length) {
+        status.textContent = 'Actividad reciente';
+        note.textContent = 'Los correos se muestran parcialmente ocultos para proteger la privacidad.';
+        list.innerHTML = '<article class="live-purchase"><span class="live-purchase-icon"><img src="/favicon.png" alt=""></span><span class="live-purchase-copy"><strong class="live-purchase-email">STRIX Store</strong><span class="live-purchase-product">Muy pronto verás aquí la actividad reciente.</span></span></article>';
         return;
       }
-      render(currentItems);
+      status.textContent = 'Actividad reciente';
+      note.textContent = 'Los pedidos reales aparecen primero. Cuando no hay suficientes compras, se muestran ejemplos visuales para mantener activo el carrusel. Los correos están parcialmente ocultos.';
+      activeIndex = 0;
+      paint(items[activeIndex], false);
+      startRotation();
     } catch (_) {
       status.textContent = 'Sin conexión';
       note.textContent = 'No pudimos actualizar la actividad. Inténtalo más tarde.';
-      list.innerHTML = '<div class="live-purchase"><span class="live-purchase-icon"><img src="/favicon.png" alt=""></span><span class="live-purchase-copy"><strong class="live-purchase-email">Actividad temporalmente no disponible</strong><span class="live-purchase-product">No mostramos compras inventadas como si fueran reales.</span></span></div>';
+      list.innerHTML = '<article class="live-purchase"><span class="live-purchase-icon"><img src="/favicon.png" alt=""></span><span class="live-purchase-copy"><strong class="live-purchase-email">STRIX Store</strong><span class="live-purchase-product">Actividad temporalmente no disponible.</span></span></article>';
     }
   }
+
   load();
-  setInterval(updateTimes, 15000);
-  setInterval(load, 45000);
+  window.setInterval(updateTimes, 15000);
+  refreshTimer = window.setInterval(load, 45000);
 })();
