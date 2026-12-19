@@ -1147,17 +1147,18 @@ $('payment-proof').addEventListener('change',e=>{const file=e.target.files?.[0],
 
 async function offerOrderPush(container,orderId,pushToken){
  if(!container||!orderId||!pushToken)return;
+ const PUSH_API='https://jxseph-backend.onrender.com';
  const wrap=document.createElement('div');wrap.style.cssText='margin:18px 0 4px;padding:14px;border:1px solid rgba(198,255,0,.24);border-radius:12px;background:rgba(198,255,0,.045);text-align:left';
  const title=document.createElement('strong');title.textContent='¿Quieres recibir avisos de este pedido?';title.style.cssText='display:block;color:#f5f7f2;font-size:13px;margin-bottom:5px';
  const note=document.createElement('p');note.textContent='Es opcional. Te avisaremos cuando tu recarga esté completada, aunque hayas comprado sin iniciar sesión.';note.style.cssText='margin:0 0 11px;color:#aab39f;font-size:11px;line-height:1.5';
  const button=document.createElement('button');button.type='button';button.textContent='Activar notificaciones';button.style.cssText='min-height:38px;padding:0 14px;border:0;border-radius:9px;background:#c6ff00;color:#080a05;font-weight:850;font-size:11px;cursor:pointer';
  const status=document.createElement('p');status.setAttribute('role','status');status.style.cssText='margin:9px 0 0;color:#aab39f;font-size:11px;line-height:1.45';
  button.onclick=async()=>{if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window)){status.textContent='Este navegador no admite notificaciones push. Tu pedido y los correos siguen funcionando.';return}button.disabled=true;button.textContent='Activando…';try{
- const kr=await fetch(API+'/api/push/public-key',{cache:'no-store'}),kd=await kr.json();if(!kr.ok||!kd.enabled||!kd.publicKey)throw new Error(kd.error||'Las notificaciones aún no están disponibles.');
+ const kr=await fetch(PUSH_API+'/api/push/public-key',{cache:'no-store'}),kd=await kr.json();if(!kr.ok||!kd.enabled||!kd.publicKey)throw new Error(kd.error||'Las notificaciones aún no están disponibles.');
  const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();if(permission!=='granted')throw new Error('No diste permiso. Puedes seguir comprando y recibirás tus correos habituales.');
  await navigator.serviceWorker.register('/sw.js');const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
  if(!sub){const v=kd.publicKey,pad='='.repeat((4-v.length%4)%4),raw=atob((v+pad).replace(/-/g,'+').replace(/_/g,'/'));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))})}
- const response=await fetch(API+'/api/push/orders/'+encodeURIComponent(orderId)+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pushToken,subscription:sub.toJSON()})});const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||'No se pudo activar la notificación.');
+ const response=await fetch(PUSH_API+'/api/push/orders/'+encodeURIComponent(orderId)+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pushToken,subscription:sub.toJSON()})});const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||'No se pudo activar la notificación.');
  status.textContent='¡Listo! Recibirás avisos únicamente sobre este pedido.';button.textContent='Notificaciones activadas';button.disabled=true;
  }catch(error){status.textContent=error.message||'No se pudo activar la notificación.';button.disabled=false;button.textContent='Intentar de nuevo'}};
  wrap.append(title,note,button,status);container.appendChild(wrap);
