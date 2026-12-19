@@ -113,9 +113,11 @@
   menu.innerHTML = `
     <div class="strix-profile-user">${avatar}<div class="strix-profile-user-copy"><strong>${name.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</strong><span>${email.replace(/[&<>"']/g, '')}</span></div></div>
     <div class="strix-profile-points"><span><i class="fa-solid fa-star"></i> STRIX POINTS</span><strong>${Number(user.strixPoints ?? user.points ?? 0).toLocaleString('es')}</strong></div>
-    <button type="button" class="is-coming" title="Disponible próximamente"><i class="fa-solid fa-gauge-high"></i>Mi panel <span style="margin-left:auto;font-size:9px;color:#8f9988">Próximamente</span></button>
-    <button type="button" class="is-coming" title="Disponible próximamente"><i class="fa-solid fa-receipt"></i>Mis compras <span style="margin-left:auto;font-size:9px;color:#8f9988">Próximamente</span></button>
-    <button type="button" class="is-coming" title="Disponible próximamente"><i class="fa-regular fa-user"></i>Mis datos <span style="margin-left:auto;font-size:9px;color:#8f9988">Próximamente</span></button>
+    <a href="/cuenta/perfil/"><i class="fa-solid fa-gauge-high"></i>Mi panel</a>
+    <a href="/cuenta/perfil/mis-compras/"><i class="fa-solid fa-receipt"></i>Mis compras</a>
+    <a href="/cuenta/perfil/mis-datos/"><i class="fa-regular fa-user"></i>Mis datos</a>
+    <a href="/cuenta/perfil/strixpoints/"><i class="fa-solid fa-star"></i>STRIX Points</a>
+    <a href="/cuenta/perfil/configuracion/"><i class="fa-solid fa-gear"></i>Configuración</a>
     <div class="strix-profile-divider"></div>
     <button type="button" class="strix-logout"><i class="fa-solid fa-right-from-bracket"></i>Cerrar sesión</button>`;
   wrap.append(button, menu);
