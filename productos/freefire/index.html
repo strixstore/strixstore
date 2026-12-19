@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#050605"><title>Free Fire | STRIX Store</title><meta name="description" content="Recarga diamantes y membresías de Free Fire en STRIX Store."><link rel="preconnect" href="https://cdnjs.cloudflare.com"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"><style>
+<html lang="es"><head>
+    <link rel="icon" type="image/png" href="/favicon.png"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#050605"><title>Free Fire | STRIX Store</title><meta name="description" content="Recarga diamantes y membresías de Free Fire en STRIX Store."><link rel="preconnect" href="https://cdnjs.cloudflare.com"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"><style>
     :root {
       --bg: #050605;
       --panel: #090b09;
@@ -485,15 +486,18 @@
       align-items: center;
       justify-content: center;
       padding: 15px;
-      color: #fff;
-      background: rgba(0,0,0,.72);
-      font-size: 14px;
-      font-weight: 850;
-      letter-spacing: .1em;
+      color: #ff7777;
+      background: rgba(8,10,8,.88);
+      border: 1px solid #653030;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .06em;
       text-align: center;
       text-transform: uppercase;
-      backdrop-filter: blur(3px);
+      backdrop-filter: none;
     }
+    @media(max-width:700px){.maintenance-overlay,#recommend-grid .maintenance-overlay{font-size:clamp(8px,2.15vw,10px);letter-spacing:.025em;padding:4px 3px;line-height:1.2;backdrop-filter:none;-webkit-backdrop-filter:none}.product-card.is-maintenance .maintenance-overlay,#recommend-grid .maintenance-overlay{display:flex;align-items:center;justify-content:center}}@media(max-width:360px){.maintenance-overlay,#recommend-grid .maintenance-overlay{font-size:8px;letter-spacing:0;padding:3px 2px}}
+
     .product-card[hidden] { display: none !important; }
     @media (max-width: 900px) {
       .catalog-section { width: calc(100% - 40px); padding-top: 38px; }
@@ -599,15 +603,36 @@ header.is-scrolled{background:rgba(5,6,5,.72);border-bottom-color:rgba(198,255,0
 .package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.package{position:relative;text-align:left;border:1px solid #293225;background:linear-gradient(145deg,#101610,#080b08);border-radius:13px;padding:10px;cursor:pointer;color:white;transition:.2s;min-width:0}.package:hover,.package.selected{border-color:#c6ff00;transform:translateY(-3px);box-shadow:0 10px 28px #c6ff0012}.package img{display:block;width:72%;height:92px;margin:0 auto;object-fit:contain;border-radius:8px;background:transparent}.package strong{display:block;font-size:13px;margin:10px 0 5px}.package small{color:#899184;font-size:10px}.package b{display:block;color:#c6ff00;font-size:15px;margin-top:9px}.tag{position:absolute;top:8px;right:8px;background:#c6ff00;color:#080a05;font-size:9px;font-weight:900;padding:5px 7px;border-radius:6px}
 .info-details{margin-top:22px;border:1px solid #293225;border-radius:12px;background:#0a0d0a;overflow:hidden}.info-details summary{padding:16px;cursor:pointer;font-weight:800;font-size:13px;list-style:none}.info-details summary:after{content:'＋';float:right;color:#c6ff00}.info-details[open] summary:after{content:'−'}.info-body{padding:0 16px 16px;color:#aab39f;font-size:12px;line-height:1.8}
 .side-stack{display:grid;gap:16px}.summary-line{display:flex;justify-content:space-between;gap:10px;color:#9da596;font-size:12px;padding:9px 0;border-bottom:1px solid #20271d}.summary-line strong{color:white}.coupon-link{background:none;border:0;color:#c6ff00;text-decoration:underline;cursor:pointer;font-size:12px;padding:12px 0}.pay-total{font-size:23px;color:#c6ff00;font-weight:950;margin:15px 0}.comments{margin-top:22px}.comment{border-top:1px solid #222a1f;padding:14px 0}.comment strong{font-size:12px}.comment p{font-size:12px;color:#aab39f;line-height:1.6;margin:7px 0 0}.login-gate{border:1px dashed #45513a;border-radius:12px;padding:18px;text-align:center;color:#9ca594;font-size:12px}.login-gate a{color:#c6ff00;font-weight:800}
-.recommend-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.recommend{display:block;text-decoration:none;color:white;border:1px solid #293225;background:#0b0f0b;border-radius:12px;overflow:hidden;transition:.2s}.recommend:hover{border-color:#c6ff00;transform:translateY(-3px)}.recommend img{width:100%;aspect-ratio:1.5;object-fit:cover;background:#111}.recommend span{display:block;padding:11px;font-size:12px;font-weight:800}
+.recommend-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+#recommend-grid .product-card{position:relative;display:block;min-width:0;overflow:hidden;border:1px solid #252d25;border-radius:14px;background:#101410;box-shadow:none;transition:border-color .16s ease,background .16s ease;cursor:pointer;text-decoration:none;color:inherit}
+#recommend-grid .product-card:hover{transform:none;border-color:#46513f;background:#121812;box-shadow:none}
+#recommend-grid .product-card.is-maintenance{cursor:not-allowed;opacity:.78}
+#recommend-grid .product-cover{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1;overflow:hidden;border-radius:13px 13px 0 0;background:#151b15;border-bottom:1px solid #252d25}
+#recommend-grid .product-cover::before{content:none}
+#recommend-grid .product-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#recommend-grid .cover-wordmark{position:relative;z-index:1;padding:12px;color:#f5f7f2;font-size:clamp(25px,3vw,42px);font-weight:900;letter-spacing:-.05em;text-align:center;text-shadow:none}
+#recommend-grid .popular-badge{position:absolute;z-index:3;top:0;right:0;overflow:hidden;padding:7px 11px 7px 12px;color:#fff;background:#1769e8;border:0;border-radius:0 13px 0 12px;font-size:10px;line-height:1;font-weight:800;letter-spacing:.05em;box-shadow:none;isolation:isolate}
+#recommend-grid .popular-badge::after{content:"";position:absolute;z-index:1;top:-35%;bottom:-35%;left:-65%;width:48%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent 0%,rgba(95,190,255,.35) 28%,rgba(255,255,255,.98) 50%,rgba(95,190,255,.45) 72%,transparent 100%);animation:popularShine 8s linear infinite;pointer-events:none}
+#recommend-grid .product-info{min-height:82px;padding:13px 12px 14px;text-align:center;background:#101410;border-radius:0 0 13px 13px}
+#recommend-grid .product-name{margin:0 0 9px;color:#f5f7f2;font-size:13px;font-weight:700;text-align:center}
+#recommend-grid .product-meta{display:flex;align-items:center;justify-content:center;gap:7px;color:#899187;font-size:11px;white-space:nowrap}
+#recommend-grid .product-rating{display:inline-flex;align-items:center;gap:5px}
+#recommend-grid .product-rating i{color:#c6ff00;font-size:10px}
+#recommend-grid .meta-divider{width:1px;height:13px;background:#303a30}
+#recommend-grid .product-sales{color:#899187}
+#recommend-grid .product-price{margin-top:10px;color:#c6ff00;font-size:12px;font-weight:700;text-align:center}
+#recommend-grid .maintenance-overlay{position:absolute;z-index:4;inset:0;display:flex;align-items:center;justify-content:center;padding:15px;color:#ff7777;background:rgba(8,10,8,.88);border:1px solid #653030;font-size:12px;font-weight:800;letter-spacing:.06em;text-align:center;text-transform:uppercase;backdrop-filter:none}
+@media(max-width:900px){.recommend-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#recommend-grid .product-info{min-height:76px;padding:9px 4px 10px}#recommend-grid .product-name{font-size:clamp(11px,2vw,15px);margin-bottom:7px}#recommend-grid .product-meta{gap:5px;font-size:clamp(9px,1.5vw,11px)}#recommend-grid .popular-badge{padding:6px 8px;font-size:9px}}
+@media(max-width:600px){.recommend-grid{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:2px 1px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}.recommend-grid::-webkit-scrollbar{display:none;width:0;height:0}#recommend-grid .product-card{flex:0 0 calc((100% - 20px)/3);width:calc((100% - 20px)/3);scroll-snap-align:start}#recommend-grid .product-info{padding:9px 4px 10px;min-height:74px}#recommend-grid .product-name{font-size:10px;margin-bottom:7px}#recommend-grid .product-meta{font-size:8px;gap:3px}#recommend-grid .product-rating{gap:3px}#recommend-grid .product-rating i{font-size:9px}#recommend-grid .meta-divider{height:13px}}
+
 .modal-backdrop{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.88);backdrop-filter:none;-webkit-backdrop-filter:none}.modal-backdrop.open{display:flex}.modal{width:min(500px,100%);max-height:90vh;overflow:auto;background:#0b0f0b;border:1px solid #526333;border-radius:17px;padding:22px;box-shadow:0 10px 28px #0009;position:relative;contain:layout paint}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h2{margin:0;font-size:18px}.close{border:0;background:#1a2116;color:#c6ff00;width:34px;height:34px;border-radius:9px;font-size:20px;cursor:pointer}.modal-actions{display:flex;gap:10px;margin-top:18px}.modal-actions>*{flex:1}.notice{font-size:11px;color:#8e9886;line-height:1.6;margin-top:12px}.payment-data{background:#11170e;border:1px solid #303d26;border-radius:10px;padding:13px;font-size:12px;line-height:1.8;color:#c7d0bd}.payment-data strong{color:#c6ff00}.payment-total-box{display:flex;flex-direction:column;gap:5px;margin:0 0 15px;padding:15px;border:1px solid rgba(198,255,0,.45);border-radius:11px;background:linear-gradient(110deg,rgba(198,255,0,.10),rgba(198,255,0,.025))}.payment-total-box>span{color:#b8c2ad;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.payment-total-box>strong{color:#c6ff00;font-size:25px;line-height:1.2;font-weight:950;font-variant-numeric:tabular-nums}.payment-total-box>small{color:#929b8a;font-size:10px;line-height:1.45}.payment-reminder{margin:10px 0 0;color:#c6ff00;font-weight:700}
 footer{text-align:center;color:#687161;font-size:11px;padding:28px 16px;border-top:1px solid #20271d;position:relative;z-index:1}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.detail-wrap{width:calc(100% - 28px);padding-top:23px}.game-icon{width:62px;height:62px}.game-heading{gap:12px}.panel{padding:16px}.package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.package img{width:68%;height:80px;margin:0 auto}.recommend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.side-stack{grid-template-columns:1fr}.verify-row{grid-template-columns:1fr}.verify-row .btn{width:100%}.section-title{align-items:flex-end}}
 
 /* Pasos y resumen de compra */
-.step-heading{display:flex;align-items:center;gap:11px;margin:0 0 12px}.step-heading>span{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(198,255,0,.55);border-radius:9px;color:var(--green);font-weight:900}.step-heading h2{margin:0;font-size:17px}.step-heading .subheading{margin:0}.step-two{margin-top:24px}.coupon-under-tabs{display:block;margin:3px 0 8px;padding:10px 2px}.quantity-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #20271d;color:#9da596;font-size:12px}.quantity-control{display:inline-flex;align-items:center;gap:14px;padding:5px 7px;border:1px solid #34402a;border-radius:9px;background:#090d08}.quantity-control button{width:26px;height:26px;border:0;border-radius:6px;background:#1a2412;color:var(--green);font-size:18px;font-weight:800;cursor:pointer}.quantity-control strong{min-width:12px;text-align:center;color:#fff;font-size:13px}.mobile-buy-bar{display:none}.proof-preview{min-height:105px;border:1px dashed #46523b;border-radius:11px;background:#080c08;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;color:#899184;font-size:11px;text-align:center;overflow:hidden}.proof-preview i{font-size:22px;color:var(--green)}.proof-preview img{max-width:100%;max-height:190px;object-fit:contain;border-radius:7px}.payment-backdrop{justify-content:flex-end;padding:0}.payment-modal{width:min(520px,100%);height:100%;max-height:100vh;border-radius:18px 0 0 18px;padding:26px;overflow-y:auto}.payment-kicker{display:block;color:var(--green);font-size:9px;font-weight:900;letter-spacing:.18em;margin-bottom:5px}.payment-error{margin:12px 0;padding:12px 14px;border:1px solid rgba(255,126,104,.42);border-radius:10px;background:rgba(255,92,70,.09);color:#ffad9b;font-size:12px;line-height:1.5}.payment-progress{padding:16px 0 5px}.progress-step{display:flex;align-items:center;gap:12px;color:#929b8a;font-size:13px;padding:12px 0}.progress-icon{width:27px;height:27px;display:grid;place-items:center;color:#717b68}.progress-step.active{color:#fff}.progress-step.active .progress-icon{color:var(--green)}.progress-step.done{color:#c6ff00}.progress-final{display:none;margin-top:15px;padding:16px;border:1px solid rgba(198,255,0,.35);border-radius:10px;background:rgba(198,255,0,.07);color:var(--green);font-weight:900;text-align:center}.progress-final.show{display:block}
-@media(max-width:600px){body{padding-bottom:92px}.detail-wrap{padding-bottom:30px}.layout{display:block}.side-stack{display:none}.coupon-under-tabs{margin-top:2px;margin-bottom:8px}.mobile-buy-bar{position:fixed;z-index:80;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:8px;padding:11px 12px calc(11px + env(safe-area-inset-bottom));background:rgba(7,9,7,.98);border-top:1px solid rgba(198,255,0,.45);box-shadow:0 -12px 32px rgba(0,0,0,.5);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility .25s}.mobile-buy-bar.visible{transform:translateY(0);visibility:visible}.mobile-buy-close{position:absolute;right:9px;top:7px;width:23px;height:23px;border:0;border-radius:0;background:transparent;color:#9da596;font-size:20px;line-height:1;cursor:pointer}.mobile-buy-product{display:flex;align-items:center;gap:10px;min-width:0;padding-right:25px}.mobile-buy-product img{width:42px;height:42px;object-fit:contain;border-radius:7px;background:#111}.mobile-buy-product div{display:flex;flex-direction:column;gap:3px;min-width:0}.mobile-buy-product strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mobile-buy-product small{font-size:11px;color:var(--green)}.mobile-buy-controls{display:flex;align-items:center;justify-content:space-between;gap:9px}.mobile-buy-controls .quantity-control{gap:8px;padding:3px 5px}.mobile-buy-controls .quantity-control button{width:25px;height:25px}.mobile-buy-controls>strong{font-size:13px;color:var(--green);white-space:nowrap}.mobile-buy-controls .btn{padding:10px 14px;white-space:nowrap}.payment-backdrop{align-items:flex-end;justify-content:center;padding:0}.payment-modal{width:100%;height:auto;max-height:92dvh;border-radius:18px 18px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));border-bottom:0}.modal-backdrop:not(.payment-backdrop){align-items:flex-end;padding:0}.modal-backdrop:not(.payment-backdrop) .modal{border-radius:17px 17px 0 0;max-height:85dvh}.step-two{margin-top:20px}}
+.step-heading{display:flex;align-items:center;gap:11px;margin:0 0 12px}.step-heading>span{width:30px;height:30px;display:grid;place-items:center;border:1px solid rgba(198,255,0,.55);border-radius:9px;color:var(--green);font-weight:900}.step-heading h2{margin:0;font-size:17px}.step-heading .subheading{margin:0}.step-two{margin-top:24px}.coupon-under-tabs{display:block;margin:3px 0 8px;padding:10px 2px}.quantity-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #20271d;color:#9da596;font-size:12px}.quantity-control{display:inline-flex;align-items:center;gap:14px;padding:5px 7px;border:1px solid #34402a;border-radius:9px;background:#090d08}.quantity-control button{width:26px;height:26px;border:0;border-radius:6px;background:#1a2412;color:var(--green);font-size:18px;font-weight:800;cursor:pointer}.quantity-control strong{min-width:12px;text-align:center;color:#fff;font-size:13px}.mobile-buy-bar{display:none}.proof-preview{min-height:105px;border:1px dashed #46523b;border-radius:11px;background:#080c08;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;color:#899184;font-size:11px;text-align:center;overflow:hidden}.proof-preview i{font-size:22px;color:var(--green)}.proof-preview img{max-width:100%;max-height:190px;object-fit:contain;border-radius:7px}.payment-backdrop{justify-content:flex-end;padding:0}.payment-modal{width:min(520px,100%);height:100%;max-height:100vh;border-radius:18px 0 0 18px;padding:26px;overflow-y:auto}.payment-kicker{display:block;color:var(--green);font-size:9px;font-weight:900;letter-spacing:.18em;margin-bottom:5px}.payment-error{margin:12px 0;padding:12px 14px;border:1px solid rgba(255,126,104,.42);border-radius:10px;background:rgba(255,92,70,.09);color:#ffad9b;font-size:12px;line-height:1.5}.payment-progress{padding:16px 0 5px}.progress-icon .payment-spinner{display:inline-block;width:17px;height:17px;border:2px solid rgba(198,255,0,.2);border-top-color:var(--green);border-right-color:var(--green);border-radius:50%;animation:strixSpin .75s linear infinite}@keyframes strixSpin{to{transform:rotate(360deg)}}.progress-label{display:inline-flex;align-items:center;gap:9px}.progress-label small{color:#a9b49f;font-size:11px;font-variant-numeric:tabular-nums;letter-spacing:.06em}.progress-step.done .progress-label small{display:none}.payment-modal.is-success{display:flex;flex-direction:column;justify-content:center;min-height:100%;background:radial-gradient(ellipse at 50% 0%,rgba(198,255,0,.075),transparent 48%),linear-gradient(155deg,#10150d,#080b08 72%);border:1px solid rgba(198,255,0,.48);box-shadow:0 0 42px rgba(0,0,0,.5),0 0 26px rgba(198,255,0,.07)}.payment-modal.is-success .modal-head,.payment-modal.is-success .payment-data,.payment-modal.is-success .payment-total-box,.payment-modal.is-success #payment-form,.payment-modal.is-success #payment-progress,.payment-modal.is-success #payment-error,.payment-modal.is-success>.notice{display:none!important}.payment-success{text-align:center;width:100%;animation:successReveal .55s cubic-bezier(.2,.8,.2,1) both}.payment-success h2{font-size:27px;color:#b8ffc5;margin:14px 0 7px}.success-check{width:88px;height:88px;margin:0 auto;border:3px solid #73ff91;border-radius:50%;display:grid;place-items:center;color:#08210f;background:linear-gradient(145deg,#b7ffc4,#45df70);box-shadow:0 0 0 10px rgba(91,255,128,.09),0 0 45px rgba(80,255,120,.4);animation:successPop .65s cubic-bezier(.16,1.4,.4,1) both}.success-check i{font-size:42px}.manual-kicker{display:block;margin:15px 0 0;color:var(--green);font-size:9px;font-weight:900;letter-spacing:.2em}.manual-details{margin-top:17px;border-color:rgba(198,255,0,.24);background:rgba(0,0,0,.28)}.manual-details span{color:#a6b18e}.manual-details strong{color:#f4f7ef}.manual-notice{margin:14px 0!important;color:#aeb8a5!important}.manual-home-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;margin-top:7px;border:1px solid rgba(198,255,0,.55);border-radius:11px;background:var(--green);color:#101407;font:inherit;font-size:13px;font-weight:900;cursor:pointer;transition:transform .2s,box-shadow .2s}.manual-home-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(198,255,0,.18)}.success-message{color:#effff1;font-size:16px;font-weight:800;margin:0 0 7px}.success-time{color:#b9d9bf;font-size:12px;margin:0 0 23px}.success-time strong{color:#a7ffb5}.success-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;padding:14px;border:1px solid rgba(139,255,159,.24);border-radius:14px;background:rgba(0,0,0,.2)}.success-details div{min-width:0}.success-details span{display:block;color:#a2c4a9;font-size:10px;margin-bottom:4px}.success-details strong{display:block;color:#f0fff2;font-size:12px;overflow-wrap:anywhere}@keyframes successPop{0%{transform:scale(.45);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}@keyframes successReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.progress-step{display:flex;align-items:center;gap:12px;color:#929b8a;font-size:13px;padding:12px 0}.progress-icon{width:27px;height:27px;display:grid;place-items:center;color:#717b68}.progress-step.active{color:#fff}.progress-step.active .progress-icon{color:var(--green)}.progress-step.done{color:#c6ff00}.progress-final{display:none;margin-top:15px;padding:16px;border:1px solid rgba(198,255,0,.35);border-radius:10px;background:rgba(198,255,0,.07);color:var(--green);font-weight:900;text-align:center}.progress-final.show{display:block}
+@media(max-width:600px){body{padding-bottom:0!important}.detail-wrap{padding-bottom:0!important}.layout{display:block}.side-stack{display:none}.coupon-under-tabs{margin-top:2px;margin-bottom:8px}.mobile-buy-bar{position:fixed;z-index:80;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:8px;padding:11px 12px calc(11px + env(safe-area-inset-bottom));background:rgba(7,9,7,.98);border-top:1px solid rgba(198,255,0,.45);box-shadow:0 -12px 32px rgba(0,0,0,.5);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility .25s}.mobile-buy-bar.visible{transform:translateY(0);visibility:visible}.mobile-buy-close{position:absolute;right:9px;top:7px;width:23px;height:23px;border:0;border-radius:0;background:transparent;color:#9da596;font-size:20px;line-height:1;cursor:pointer}.mobile-buy-product{display:flex;align-items:center;gap:10px;min-width:0;padding-right:25px}.mobile-buy-product img{width:42px;height:42px;object-fit:contain;border-radius:7px;background:#111}.mobile-buy-product div{display:flex;flex-direction:column;gap:3px;min-width:0}.mobile-buy-product strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mobile-buy-product small{font-size:11px;color:var(--green)}.mobile-buy-controls{display:flex;align-items:center;justify-content:space-between;gap:9px}.mobile-buy-controls .quantity-control{gap:8px;padding:3px 5px}.mobile-buy-controls .quantity-control button{width:25px;height:25px}.mobile-buy-controls>strong{font-size:13px;color:var(--green);white-space:nowrap}.mobile-buy-points{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;white-space:nowrap}.mobile-buy-points .points-coin{width:24px;height:24px;flex-basis:24px;font-size:11px}.mobile-buy-points>b{font-size:12px!important;line-height:1}.summary-points-display{margin:0;justify-content:flex-start}.summary-points-display .points-coin{width:24px;height:24px;flex-basis:24px;font-size:11px}.mobile-buy-controls .btn{padding:10px 14px;white-space:nowrap}.payment-backdrop{align-items:flex-end;justify-content:center;padding:0}.payment-modal{width:100%;height:auto;max-height:92dvh;border-radius:18px 18px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));border-bottom:0}.modal-backdrop:not(.payment-backdrop){align-items:flex-end;padding:0}.modal-backdrop:not(.payment-backdrop) .modal{border-radius:17px 17px 0 0;max-height:85dvh}.step-two{margin-top:20px}}
 
 /* Cupón de texto y recomendaciones con el diseño del catálogo STRIX */
 .coupon-under-tabs{display:block;margin:4px 0 14px;padding:0}
@@ -617,7 +642,7 @@ footer{text-align:center;color:#687161;font-size:11px;padding:28px 16px;border-t
 .coupon-entry input:focus{border-color:#c6ff00;box-shadow:0 0 0 3px rgba(198,255,0,.08)}
 .coupon-entry input::placeholder{color:#778070}
 .coupon-entry .btn{min-width:92px}
-.coupon-result{min-height:0;margin-top:5px}
+.coupon-result{min-height:0;margin-top:5px}.package b del{display:block;margin-bottom:3px;color:#7f8879;font-size:10px;font-weight:600;text-decoration:line-through}.package b .discounted-price{display:block;color:#c6ff00;font-size:14px;font-weight:900}
 .recommend-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
 .recommend-card{text-decoration:none;color:inherit;min-width:0}
 .recommend-card .product-cover{aspect-ratio:1/1}
@@ -630,7 +655,330 @@ footer{text-align:center;color:#687161;font-size:11px;padding:28px 16px;border-t
 @media(max-width:850px){.side-stack{position:static}}
 .player-id-wrap input:disabled{opacity:1;color:#f5f7f2;cursor:not-allowed}
 @media(max-width:600px){.player-found{font-size:12px}.recommend-grid{scrollbar-width:none}.recommend-grid::-webkit-scrollbar{display:none}}
-</style></head><body>
+
+/* Footer STRIX: replica del pie de página de inicio */
+.site-footer{position:relative;z-index:2;margin-top:50px;padding:52px clamp(24px,7vw,100px) 22px;border-top:1px solid rgba(198,255,0,.2);background:rgba(4,6,4,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);text-align:left}
+.footer-main{width:min(1360px,100%);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:42px;padding-bottom:38px}
+.footer-brand img{display:block;width:auto;height:34px;max-width:180px;object-fit:contain;object-position:left center}
+.footer-tagline{margin:13px 0 0;color:#858e7e;font-size:12px;line-height:1.6;letter-spacing:.025em}
+.footer-column h3{margin:0 0 19px;color:#fff;font-size:13px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.footer-links a{color:#9da397;text-decoration:none;font-size:13px;transition:color .2s ease,transform .2s ease}
+.footer-links a:hover{color:var(--green);transform:translateX(3px)}
+.footer-socials{display:flex;align-items:center;gap:11px}
+.footer-socials a{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(255,255,255,.12);border-radius:12px;color:#d9ded4;background:rgba(255,255,255,.045);text-decoration:none;font-size:17px;transition:.2s ease}
+.footer-socials a:hover{color:#080a05;border-color:var(--green);background:var(--green);transform:translateY(-3px)}
+.footer-bottom{width:min(1360px,100%);margin:0 auto;padding-top:20px;border-top:1px solid rgba(255,255,255,.09);text-align:center}
+.footer-bottom p{margin:0;color:#777f72;font-size:12px;line-height:1.6}
+/* Tarjetas de recomendaciones: mismo sistema visual del catálogo principal */
+.recommend-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.recommend-grid .product-card{position:relative;display:block;min-width:0;overflow:hidden;border:1px solid rgba(198,255,0,.24);border-radius:14px;background:rgba(7,10,7,.88);box-shadow:0 12px 35px rgba(0,0,0,.22);color:var(--white);text-decoration:none;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;cursor:pointer}
+.recommend-grid .product-card:hover{transform:translateY(-5px);border-color:rgba(198,255,0,.72);box-shadow:0 15px 38px rgba(0,0,0,.38),0 0 22px rgba(198,255,0,.07)}
+.recommend-grid .product-card.is-maintenance{cursor:not-allowed;opacity:.78}
+.recommend-grid .product-cover{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;overflow:hidden;border-radius:13px 13px 0 0;background:radial-gradient(ellipse at 50% 35%,rgba(198,255,0,.2),transparent 62%),#111510;border-bottom:1px solid rgba(198,255,0,.32)}
+.recommend-grid .product-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.recommend-grid .cover-wordmark{position:relative;z-index:1;padding:12px;color:#fff;font-size:clamp(18px,2vw,30px);font-weight:950;letter-spacing:-.06em;text-align:center}
+.recommend-grid .product-info{min-height:82px;padding:10px 5px 12px;text-align:center;background:linear-gradient(180deg,rgba(10,13,10,.98),rgba(5,7,5,.98));border-radius:0 0 13px 13px}
+.recommend-grid .product-name{margin:0 0 8px;color:var(--white);font-size:14px;font-weight:750}
+.recommend-grid .product-meta{display:flex;align-items:center;justify-content:center;gap:5px;color:#d4d8d0;font-size:10px;white-space:nowrap}
+.recommend-grid .product-rating{display:inline-flex;align-items:center;gap:6px}
+.recommend-grid .product-rating i{color:var(--green);font-size:11px}
+.recommend-grid .meta-divider{width:1px;height:18px;background:rgba(255,255,255,.45)}
+.recommend-grid .product-sales{color:#c7cbc2}
+.recommend-grid .popular-badge{position:absolute;z-index:3;top:0;right:0;overflow:hidden;padding:7px 10px 8px;color:#f4f8ff;background:linear-gradient(110deg,#0756bd 0%,#168bff 48%,#0756bd 100%);border:1px solid rgba(91,174,255,.9);border-radius:0 13px 0 12px;font-size:10px;line-height:1;font-weight:900;letter-spacing:.07em;box-shadow:0 0 18px rgba(18,120,255,.32)}
+.recommend-grid .maintenance-overlay{position:absolute;z-index:4;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;font-weight:900;letter-spacing:.06em;text-align:center;text-transform:uppercase;pointer-events:none}
+.recommend-grid .product-price{margin-top:10px;color:var(--green);font-size:13px;font-weight:700}
+@media(max-width:1100px){.footer-main{grid-template-columns:1.2fr 1fr 1fr}.footer-brand{grid-column:1/-1}}
+@media(max-width:900px){.recommend-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.recommend-grid .product-info{min-height:76px;padding:9px 4px 10px}.recommend-grid .product-name{font-size:clamp(11px,2vw,15px);margin-bottom:7px}.recommend-grid .product-meta{gap:5px;font-size:clamp(9px,1.5vw,11px)}}
+@media(max-width:700px){.site-footer{margin-top:35px;padding:36px 22px 20px}.footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}.footer-brand{grid-column:1/-1}.footer-brand img{height:32px}.footer-column h3{font-size:11px;margin-bottom:14px}.footer-links{gap:11px}.footer-links a{font-size:12px}.footer-socials{gap:8px}.footer-socials a{width:36px;height:36px}.recommend-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.recommend-grid .product-name{font-size:11px}.recommend-grid .product-info{padding:8px 3px 9px}.recommend-grid .product-meta{font-size:9px;gap:3px}.recommend-grid .product-rating{gap:3px}}
+
+
+/* Corrección definitiva: carrusel móvil de recomendaciones, tres tarjetas visibles. */
+@media (max-width: 600px){
+  #recommend-grid.recommend-grid{display:flex!important;flex-wrap:nowrap!important;gap:10px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-padding-inline:1px;padding:2px 1px 14px!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none!important}
+  #recommend-grid.recommend-grid::-webkit-scrollbar{display:none!important}
+  #recommend-grid.recommend-grid>.product-card{display:block!important;flex:0 0 calc((100% - 20px)/3)!important;width:calc((100% - 20px)/3)!important;max-width:calc((100% - 20px)/3)!important;min-width:calc((100% - 20px)/3)!important;scroll-snap-align:start!important;scroll-snap-stop:always}
+  #recommend-grid .product-info{padding:9px 4px 10px!important;min-height:74px!important}
+  #recommend-grid .product-name{font-size:10px!important;margin-bottom:7px!important}
+  #recommend-grid .product-meta{font-size:8px!important;gap:3px!important}
+  #recommend-grid .product-rating{gap:3px!important}
+  #recommend-grid .product-rating i{font-size:9px!important}
+  #recommend-grid .meta-divider{height:13px!important}
+}
+/* Valoraciones de compradores */
+.reviews-summary{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 16px;color:#aab39f;font-size:12px}
+.reviews-summary>strong{font-size:22px;color:#fff;letter-spacing:-.04em}
+.reviews-summary>span:last-child{color:#899184}
+.review-stars{display:inline-flex;align-items:center;gap:3px;color:#c6ff00;white-space:nowrap}
+.review-stars i{font-size:11px}
+.review-form{padding:17px;margin:0 0 20px;border:1px solid rgba(198,255,0,.2);border-radius:13px;background:rgba(198,255,0,.025)}
+.review-form-head{display:flex;flex-direction:column;gap:4px;margin-bottom:13px}
+.review-form-head strong{font-size:14px;color:#fff}
+.review-form-head span,.review-hint{font-size:11px;color:#899184}
+.review-rating-label{display:block;margin-bottom:7px;color:#cbd1c5;font-size:12px;font-weight:700}
+.rating-picker{display:flex;gap:7px;margin-bottom:14px}
+.rating-star{width:34px;height:34px;padding:0;border:1px solid #30382b;border-radius:9px;background:#080b08;color:#78816f;cursor:pointer}
+.rating-star.active{color:#c6ff00;border-color:rgba(198,255,0,.4);background:rgba(198,255,0,.08)}
+.rating-star i{font-size:15px}
+.review-hint{margin:10px 0 0;line-height:1.5}
+.review-list{display:grid;gap:0}
+.review-card{padding:16px 0;border-top:1px solid #222a1f}
+.review-top,.review-user{display:flex;align-items:center}
+.review-top{justify-content:space-between;gap:12px}
+.review-user{gap:11px;min-width:0}
+.review-avatar{position:relative;width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(145deg,#28351b,#10150d);border:1px solid rgba(198,255,0,.28);color:#c6ff00;font-size:13px;font-weight:850}
+.review-avatar>span{position:absolute;inset:0;display:grid;place-items:center}.review-avatar img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.review-identity{display:flex;flex-direction:column;gap:4px;min-width:0}
+.review-identity strong{overflow:hidden;color:#f5f7f2;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
+.review-identity span{color:#899184;font-size:10px}
+.review-text{margin:12px 0 0 53px;color:#c0c7ba;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.reviews-empty{display:flex;align-items:center;gap:10px;padding:20px 0;color:#899184;font-size:12px}
+.reviews-empty i{color:#c6ff00;font-size:18px}
+.review-error{color:#ff9b75;font-size:12px}
+@media(max-width:600px){.review-form{padding:14px}.review-text{margin-left:0}.review-top{align-items:flex-start}.review-card{padding:14px 0}}
+
+/* Ajustes móviles alineados exactamente con el footer y wallpaper del inicio. */
+@media (max-width:700px){
+  .site-footer{margin-top:35px!important;padding:38px clamp(24px,7vw,100px) 22px!important}
+  .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:32px 22px!important;padding-bottom:30px!important}
+  .footer-brand{grid-column:1/-1!important}
+  .footer-column h3{margin-bottom:15px!important;font-size:12px!important}
+  .footer-links{gap:12px!important}
+  .footer-links a{font-size:12px!important}
+  .footer-socials{gap:8px!important}
+  .footer-socials a{width:37px!important;height:37px!important}
+}
+@media (max-width:480px){
+  .footer-main{gap:28px 16px!important}
+  .footer-brand img{height:30px!important}
+  .footer-socials{flex-wrap:wrap!important}
+  .footer-bottom p{font-size:11px!important}
+}
+/* En móvil usa el mismo encuadre cover y el mismo viewport estable que la home. */
+@media (max-width:768px){
+  .wallpaper{
+    position:fixed!important;inset:0!important;width:100%!important;
+    height:100vh!important;height:100svh!important;min-height:0!important;
+    background-position:center top!important;background-size:cover!important;
+    background-repeat:no-repeat!important;background-attachment:scroll!important;
+    z-index:0!important;opacity:.65!important;
+  }
+}
+
+/* FOOTER: sincronizado exactamente con index.html */
+.site-footer{position:relative!important;z-index:2!important;margin-top:50px!important;padding:52px clamp(24px,7vw,100px) 22px!important;border-top:1px solid rgba(198,255,0,.2)!important;background:rgba(4,6,4,.94)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;text-align:left!important}
+.footer-main{width:min(1360px,100%)!important;margin:0 auto!important;display:grid!important;grid-template-columns:1.4fr 1fr 1fr 1fr!important;gap:42px!important;padding-bottom:38px!important}
+.footer-brand img{display:block!important;width:auto!important;height:34px!important;max-width:180px!important;object-fit:contain!important;object-position:left center!important}
+.footer-column h3{margin:0 0 19px!important;color:#fff!important;font-size:13px!important;font-weight:850!important;letter-spacing:.1em!important;text-transform:uppercase!important}
+.footer-links{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:13px!important}
+.footer-links a{color:#9da397!important;text-decoration:none!important;font-size:13px!important;transition:color .2s ease,transform .2s ease!important}
+.footer-links a:hover{color:var(--green)!important;transform:translateX(3px)!important}
+.footer-socials{display:flex!important;align-items:center!important;gap:11px!important}
+.footer-socials a{display:grid!important;place-items:center!important;width:40px!important;height:40px!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:12px!important;color:#d9ded4!important;background:rgba(255,255,255,.045)!important;text-decoration:none!important;font-size:17px!important;transition:.2s ease!important}
+.footer-socials a:hover{color:#080a05!important;border-color:var(--green)!important;background:var(--green)!important;transform:translateY(-3px)!important}
+.footer-bottom{width:min(1360px,100%)!important;margin:0 auto!important;padding-top:20px!important;border-top:1px solid rgba(255,255,255,.09)!important;text-align:center!important}
+.footer-bottom p{margin:0!important;color:#777f72!important;font-size:12px!important;line-height:1.6!important}
+@media(max-width:900px){.footer-main{grid-template-columns:1.2fr 1fr 1fr!important}.footer-brand{grid-column:1/-1!important}}
+@media(max-width:700px){
+.site-footer{margin-top:35px!important;padding:38px clamp(24px,7vw,100px) 22px!important}
+.footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:32px 22px!important;padding-bottom:30px!important}
+.footer-brand{grid-column:1/-1!important}
+.footer-column h3{margin-bottom:15px!important;font-size:12px!important}
+.footer-links{gap:12px!important}
+.footer-links a{font-size:12px!important}
+.footer-socials{gap:8px!important}
+.footer-socials a{width:37px!important;height:37px!important}
+}
+@media(max-width:480px){
+.footer-main{gap:28px 16px!important}
+.footer-brand img{height:30px!important}
+.footer-socials{flex-wrap:wrap!important}
+.footer-bottom p{font-size:11px!important}
+}
+
+.review-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 4px;padding-top:14px;border-top:1px solid #252d25;color:#899187;font-size:11px}.review-pagination>div{display:flex;align-items:center;gap:5px}.review-page{min-width:31px;height:31px;padding:0 8px;border:1px solid #293327;border-radius:8px;background:#101510;color:#c5cdbd;font:inherit;font-size:11px;cursor:pointer}.review-page.active{border-color:#c6ff00;background:rgba(198,255,0,.12);color:#c6ff00;font-weight:800}.review-page:disabled{opacity:.35;cursor:not-allowed}.review-page-arrow{min-width:31px}
+@media(max-width:700px){header.search-open .brand,header.search-open .profile-button,header.search-open .action-button{visibility:hidden!important;pointer-events:none!important}header.search-open .search-box{position:absolute!important;left:12px!important;right:12px!important;top:10px!important;width:auto!important;max-width:none!important;height:40px!important;z-index:95!important;display:flex!important;justify-content:flex-start!important;padding:0 12px!important;margin:0!important;background:#101510!important;border-color:rgba(198,255,0,.5)!important}header.search-open .search-box input{display:block!important;width:100%!important;font-size:13px!important}}
+  
+
+/* STRIX MOBILE SYNC: mismo footer y mantenimiento que inicio2028.
+   Solo afecta a móvil; el diseño de escritorio permanece intacto. */
+@media (max-width:700px){
+  .site-footer{
+    margin-top:35px!important;
+    padding:36px 22px 20px!important;
+    background:#080a08!important;
+    border-top:1px solid #252d25!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  .footer-main{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:30px 22px!important;
+    padding-bottom:30px!important;
+  }
+  .footer-brand{grid-column:1/-1!important}
+  .footer-brand img{height:32px!important}
+  .footer-column h3{
+    margin:0 0 14px!important;
+    font-size:11px!important;
+  }
+  .footer-links{gap:11px!important}
+  .footer-links a{font-size:12px!important}
+  .footer-socials{gap:8px!important}
+  .footer-socials a{width:36px!important;height:36px!important}
+}
+@media (max-width:480px){
+  .footer-main{gap:28px 16px!important}
+  .footer-brand img{height:30px!important}
+  .footer-socials{flex-wrap:wrap!important}
+  .footer-bottom p{font-size:11px!important}
+}
+
+/* Mantenimiento móvil: mismo velo oscuro y texto rojo que las tarjetas de inicio2028. */
+@media (max-width:700px){
+  .product-card.is-maintenance .maintenance-overlay,
+  .recommend-grid .maintenance-overlay,
+  #recommend-grid .maintenance-overlay{
+    position:absolute!important;
+    z-index:4!important;
+    inset:0!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:4px 3px!important;
+    color:#ff7777!important;
+    background:rgba(8,10,8,.88)!important;
+    border:1px solid #653030!important;
+    font-size:clamp(8px,2.15vw,10px)!important;
+    font-weight:800!important;
+    letter-spacing:.025em!important;
+    line-height:1.2!important;
+    text-align:center!important;
+    text-transform:uppercase!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+    text-wrap:balance!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+    pointer-events:none!important;
+  }
+}
+@media (max-width:360px){
+  .product-card.is-maintenance .maintenance-overlay,
+  .recommend-grid .maintenance-overlay,
+  #recommend-grid .maintenance-overlay{
+    font-size:8px!important;
+    letter-spacing:0!important;
+    padding:3px 2px!important;
+  }
+}
+
+/* Recompensa visible en cada paquete, también en escritorio. */
+.package-points{display:flex;align-items:center;gap:6px;margin-top:8px;min-width:0}
+.package-points .points-coin{
+  display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;
+  border:1px solid rgba(255,232,104,.8);border-radius:50%;
+  color:#171707;background:linear-gradient(145deg,#fff5a8,#e3b928 58%,#9f7410);
+  box-shadow:0 0 10px rgba(255,210,45,.16),inset 0 0 0 2px rgba(255,255,255,.2);
+  font-size:11px;
+}
+.package-points>b{display:inline!important;margin:0!important;color:#c6ff00!important;font-size:12px!important;line-height:1}
+.package-points>small{color:#899184!important;font-size:9px!important;letter-spacing:.035em;line-height:1.1}
+/* Buscador Free Fire: mismo aspecto y expansión móvil que inicio2028. */
+.search-box input[type="search"]::-webkit-search-cancel-button,
+.search-box input[type="search"]::-webkit-search-decoration,
+.search-box input[type="search"]::-webkit-search-results-button,
+.search-box input[type="search"]::-webkit-search-results-decoration{
+  -webkit-appearance:none;appearance:none;display:none;
+}
+.search-box input[type="search"]::-ms-clear{display:none;width:0;height:0}
+.search-box .search-clear{
+  display:none;align-items:center;justify-content:center;flex:0 0 24px;
+  width:24px;height:24px;min-width:24px;margin:0 0 0 6px;padding:0;
+  border:0;border-radius:6px;background:transparent;color:#92988c;
+  font-size:14px;line-height:1;cursor:pointer;
+}
+.search-box.has-query .search-clear{display:flex}
+.search-box .search-clear:hover,.search-box .search-clear:focus-visible{
+  background:rgba(198,255,0,.08);color:#c6ff00;outline:none;
+}
+@keyframes strixSearchReveal{
+  0%{opacity:0;transform:translateX(-50%) scaleX(.88);box-shadow:0 0 0 rgba(198,255,0,0)}
+  65%{opacity:1;transform:translateX(-50%) scaleX(1.015);box-shadow:0 0 22px rgba(198,255,0,.22)}
+  100%{opacity:1;transform:translateX(-50%) scaleX(1);box-shadow:0 0 0 rgba(198,255,0,0)}
+}
+@media(max-width:700px){
+  header.search-open{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  header.search-open .brand,header.search-open .profile-button,header.search-open .action-button{
+    visibility:hidden!important;pointer-events:none!important;
+  }
+  header.search-open .search-box.is-open{
+    position:fixed!important;top:10px!important;left:50%!important;right:auto!important;
+    width:calc(100vw - 32px)!important;max-width:560px!important;min-width:0!important;
+    height:44px!important;margin:0!important;padding:0 14px!important;display:flex!important;
+    align-items:center!important;justify-content:flex-start!important;gap:10px!important;
+    box-sizing:border-box!important;z-index:10000!important;transform:translateX(-50%)!important;
+    overflow:visible!important;background:#101510!important;
+    border:1px solid rgba(198,255,0,.5)!important;border-radius:12px!important;
+    will-change:opacity,transform,box-shadow;
+    animation:strixSearchReveal .52s cubic-bezier(.16,1,.3,1) both;
+  }
+  header.search-open .search-box.is-open>i{display:inline-block!important;flex:0 0 auto!important;font-size:15px!important}
+  header.search-open .search-box.is-open input{display:block!important;flex:1 1 auto!important;width:0!important;min-width:0!important;font-size:13px!important}
+  header.search-open .search-box .strix-search-results{
+    position:absolute!important;top:calc(100% + 9px)!important;left:0!important;right:0!important;
+    width:100%!important;max-width:none!important;box-sizing:border-box!important;
+    max-height:min(65vh,520px)!important;overflow:auto!important;z-index:10001!important;
+  }
+  .search-box:not(.is-open) .search-clear{display:none!important}
+}
+@media(max-width:700px){
+  .strix-search-results{left:0!important;width:100%!important}
+}
+@media(max-width:700px){
+  .package-points{display:flex;align-items:center;gap:5px;margin-top:8px;min-width:0}
+  .package-points .points-coin{
+    display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;
+    border:1px solid rgba(255,232,104,.8);border-radius:50%;
+    color:#171707;background:linear-gradient(145deg,#fff5a8,#e3b928 58%,#9f7410);
+    box-shadow:0 0 10px rgba(255,210,45,.16),inset 0 0 0 2px rgba(255,255,255,.2);
+    font-size:10px;
+  }
+  .package-points>b{display:inline!important;margin:0!important;color:#c6ff00!important;font-size:11px!important;line-height:1}
+  .package-points>small{color:#899184!important;font-size:8px!important;letter-spacing:.035em;line-height:1.1}
+}
+
+/* STRIX Points: icono a la izquierda y cantidad alineada a la derecha */
+.summary-points-row{justify-content:space-between!important;align-items:center}
+.summary-points-label{display:inline-flex;align-items:center}
+.summary-points-label .points-coin{width:24px;height:24px;flex:0 0 24px;font-size:11px}
+.summary-points-row>#summary-points{margin-left:auto;color:#fff;font-size:12px}
+.mobile-buy-bar{position:fixed}
+.mobile-buy-points{position:absolute;right:39px;top:7px;display:inline-flex;align-items:center;gap:5px;justify-content:flex-end}
+.mobile-buy-points .points-coin{width:22px;height:22px;flex-basis:22px;font-size:10px}
+.mobile-buy-points>b{font-size:12px!important;color:#fff!important}
+</style><script>document.documentElement.classList.add('strix-maintenance-check');</script>
+<style>
+html.strix-maintenance-check .detail-wrap{visibility:hidden}
+#strix-maintenance-screen{min-height:calc(100vh - 90px);display:grid;place-items:center;padding:38px 18px;background:radial-gradient(ellipse at 50% 0%,#1d2b0b 0%,transparent 52%),#080a08;color:#f5f7f2;font-family:Inter,Arial,sans-serif}
+#strix-maintenance-screen .maintenance-card{width:min(620px,100%);text-align:center;padding:clamp(25px,5vw,48px);border:1px solid #303a30;border-radius:22px;background:linear-gradient(145deg,#121812,#0c100c);box-shadow:0 24px 80px #0008}
+#strix-maintenance-screen .maintenance-mark{font-size:27px;font-weight:900;letter-spacing:.14em;margin-bottom:28px}
+#strix-maintenance-screen .maintenance-mark span,#strix-maintenance-screen h1 span{color:#c6ff00}
+#strix-maintenance-screen .maintenance-icon{width:76px;height:76px;border:1px solid #526d19;border-radius:22px;background:#1d290d;color:#c6ff00;display:grid;place-items:center;font-size:30px;margin:0 auto 22px}
+#strix-maintenance-screen .maintenance-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:#c6ff00}
+#strix-maintenance-screen h1{font-size:clamp(27px,5vw,40px);line-height:1.12;letter-spacing:-1.4px;margin:13px 0}
+#strix-maintenance-screen p{color:#aab4a5;font-size:14px;line-height:1.75;margin:0 auto;max-width:460px}
+#strix-maintenance-screen .maintenance-home{display:inline-flex;margin-top:26px;padding:12px 18px;border-radius:10px;background:#c6ff00;color:#10140a;text-decoration:none;font-weight:800;font-size:12px}
+</style><style>
+.payment-modal.is-success .manual-details,.payment-modal.is-success .success-details{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;text-align:left!important;border:1px solid #30362a!important;border-radius:14px!important;background:#11150e!important;overflow:hidden!important;margin:20px 0!important;padding:0!important}
+.payment-modal.is-success .success-details>div{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:6px!important;padding:14px!important;min-width:0!important;border-bottom:1px solid #30362a!important}
+.payment-modal.is-success .success-details span{font-size:12px!important;color:#a5ad9c!important;font-weight:500!important}
+.payment-modal.is-success .success-details strong{font-size:14px!important;color:#f4f7ef!important;overflow-wrap:anywhere!important}
+.manual-home-btn{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;margin:16px 0 0!important;min-height:46px!important;border-radius:12px!important;background:#c6ff00!important;color:#101500!important;font-weight:750!important;border:0!important;cursor:pointer}
+@media(max-width:420px){.payment-modal.is-success .success-details{grid-template-columns:1fr!important}}
+</style>
+</head><body>
 <div class="wallpaper" aria-hidden="true"></div>
 <header>
     <div class="header-light-track" aria-hidden="true"><span class="header-light"></span></div>
@@ -644,20 +992,21 @@ footer{text-align:center;color:#687161;font-size:11px;padding:28px 16px;border-t
     <div class="header-actions">
       <label class="search-box" aria-label="Buscar">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input type="search" placeholder="Buscar..." aria-label="Buscar en STRIX">
+        <input type="search" id="store-search" placeholder="Buscar..." aria-label="Buscar en STRIX">
+        <button class="search-clear" type="button" aria-label="Borrar búsqueda" title="Borrar búsqueda"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </label>
       <button class="action-button" type="button" aria-label="Redeem">
         <i class="fa-solid fa-ticket" aria-hidden="true"></i>
         <span>Redeem</span>
       </button>
-      <button class="profile-button" type="button" aria-label="Mi cuenta">
+      <button class="profile-button" type="button" aria-label="Mi cuenta" onclick="window.location.href='../../cuenta/iniciar-sesion/index.html'">
         <i class="fa-solid fa-user" aria-hidden="true"></i>
       </button>
     </div>
   </header>
 <main class="detail-wrap">
  <div class="breadcrumb"><a href="../../index.html">STRIX</a> / <a href="../../index.html">Juegos</a> / Free Fire</div>
- <div class="game-heading"><img class="game-icon" src="../../images/games/free-fire.png" alt="Free Fire" onerror="this.src='../../images/games/free-fire.webp'"><div><h1>Free Fire</h1><p><i class="fa-solid fa-bolt" style="color:#c6ff00"></i> Recargas rápidas · Entrega digital</p></div></div>
+ <div class="game-heading"><img class="game-icon" src="../../images/games/free-fire.webp" alt="Free Fire"><div><h1>Free Fire</h1><p><i class="fa-solid fa-bolt" style="color:#c6ff00"></i> Recargas rápidas · Entrega digital</p></div></div>
  <div class="layout">
   <div>
    <section class="panel" aria-labelledby="verify-title"><div class="step-heading"><span>1</span><h2 id="verify-title">Datos del jugador</h2></div><p class="muted">Introduce tu ID de jugador para asociar correctamente tu recarga.</p><div class="field"><label for="player-id">ID de jugador de Free Fire</label><div class="verify-row"><div class="player-id-wrap"><input id="player-id" inputmode="numeric" maxlength="20" placeholder="Ej. 1234567890" autocomplete="off"><button class="edit-player-id" id="edit-player-id" type="button" aria-label="Editar ID" title="Editar ID"><i class="fa-solid fa-pen"></i></button></div><button class="btn" id="verify-btn" type="button">Verificar</button></div></div><div class="verify-result" id="verify-result" aria-live="polite">Introduce tu ID y pulsa Verificar.</div><div class="player-found" id="player-found" aria-live="polite"></div></section>
@@ -669,19 +1018,85 @@ footer{text-align:center;color:#687161;font-size:11px;padding:28px 16px;border-t
    <section class="panel comments" id="comments"><h2><i class="fa-regular fa-comments" style="color:#c6ff00;margin-right:8px"></i>Comentarios de compradores</h2><div id="comment-area"></div></section>
   </div>
   <aside class="side-stack">
-   <section class="panel order-panel"><h2>Tu pedido</h2><div class="summary-line"><span>Producto</span><strong id="selected-name">Ninguno</strong></div><div class="summary-line"><span>ID de jugador</span><strong id="summary-id">—</strong></div><div class="summary-line"><span>Jugador</span><strong id="summary-player">—</strong></div><div class="quantity-row"><span>Cantidad</span><div class="quantity-control"><button type="button" id="qty-minus" aria-label="Disminuir">−</button><strong id="qty-value">1</strong><button type="button" id="qty-plus" aria-label="Aumentar">+</button></div></div><div class="summary-line"><span>Descuento</span><strong id="discount-label">—</strong></div><div class="summary-line"><span>Subtotal</span><strong id="subtotal">Bs 0,00</strong></div><div class="pay-total" id="total">Bs 0,00</div><button class="btn" id="checkout-btn" type="button" style="width:100%">Continuar al pago</button><p class="notice">Selecciona un paquete y verifica tu ID antes de continuar.</p></section>
+   <section class="panel order-panel"><h2>Tu pedido</h2><div class="summary-line"><span>Producto</span><strong id="selected-name">Ninguno</strong></div><div class="summary-line summary-points-row"><span class="summary-points-label" aria-label="STRIX Points"><span class="points-coin"><i class="fa-solid fa-star" aria-hidden="true"></i></span></span><strong id="summary-points">—</strong></div><div class="summary-line"><span>ID de jugador</span><strong id="summary-id">—</strong></div><div class="summary-line"><span>Jugador</span><strong id="summary-player">—</strong></div><div class="quantity-row"><span>Cantidad</span><div class="quantity-control"><button type="button" id="qty-minus" aria-label="Disminuir">−</button><strong id="qty-value">1</strong><button type="button" id="qty-plus" aria-label="Aumentar">+</button></div></div><div class="summary-line"><span>Descuento</span><strong id="discount-label">—</strong></div><div class="summary-line"><span>Subtotal</span><strong id="subtotal">Bs 0,00</strong></div><div class="pay-total" id="total">Bs 0,00</div><button class="btn" id="checkout-btn" type="button" style="width:100%">Continuar al pago</button><p class="notice">Selecciona un paquete y verifica tu ID antes de continuar.</p></section>
   </aside>
  </div>
  <section class="section-title" style="margin-top:42px"><h2>También te puede interesar</h2><span>Selección aleatoria</span></section><div class="recommend-grid" id="recommend-grid"></div>
 </main>
-<div class="mobile-buy-bar" id="mobile-buy-bar" aria-live="polite"><button class="mobile-buy-close" id="hide-mobile-buy" type="button" aria-label="Ocultar compra">×</button><div class="mobile-buy-product"><img id="mobile-product-image" src="" alt=""><div><strong id="mobile-product-name">Selecciona un paquete</strong><small id="mobile-product-price">—</small></div></div><div class="mobile-buy-controls"><div class="quantity-control"><button type="button" id="mobile-qty-minus" aria-label="Disminuir">−</button><strong id="mobile-qty-value">1</strong><button type="button" id="mobile-qty-plus" aria-label="Aumentar">+</button></div><strong id="mobile-total">Bs 0,00</strong><button class="btn" id="mobile-checkout" type="button">Comprar</button></div></div>
-<footer>© <span id="year"></span> STRIX Store. Todos los derechos reservados.</footer>
+<div class="mobile-buy-bar" id="mobile-buy-bar" aria-live="polite"><button class="mobile-buy-close" id="hide-mobile-buy" type="button" aria-label="Ocultar compra">×</button><div class="mobile-buy-product"><img id="mobile-product-image" src="" alt=""><div><strong id="mobile-product-name">Selecciona un paquete</strong><small id="mobile-product-price">—</small></div></div><span class="package-points mobile-buy-points" aria-label="Puntos STRIX que recibirás"><span class="points-coin"><i class="fa-solid fa-star" aria-hidden="true"></i></span><b id="mobile-points">+0</b></span><div class="mobile-buy-controls"><div class="quantity-control"><button type="button" id="mobile-qty-minus" aria-label="Disminuir">−</button><strong id="mobile-qty-value">1</strong><button type="button" id="mobile-qty-plus" aria-label="Aumentar">+</button></div><strong id="mobile-total">Bs 0,00</strong><button class="btn" id="mobile-checkout" type="button">Comprar</button></div></div>
+<footer class="site-footer">
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a href="../../index.html" aria-label="STRIX inicio">
+          <img src="../../images/logos/strix.png" alt="STRIX Store">
+        </a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Navegación</h3>
+        <nav class="footer-links" aria-label="Navegación del pie de página">
+          <a href="../../index.html">Inicio</a>
+          <a href="../../cuenta/iniciar-sesion/index.html">Mi cuenta</a>
+          <a href="../../redeem/index.html">Redeem</a>
+        </nav>
+      </div>
+
+      <div class="footer-column">
+        <h3>Ayuda</h3>
+        <nav class="footer-links" aria-label="Ayuda">
+          <a href="../../soporte/index.html">Soporte</a>
+          <a href="../../contacto/index.html">Contacto</a>
+          <a href="../../contacto/index.html#preguntas-frecuentes">Preguntas frecuentes</a>
+        </nav>
+      </div>
+
+      <div class="footer-column">
+        <h3>Legal y redes</h3>
+        <nav class="footer-links" aria-label="Información legal">
+          <a href="../../terminos-y-condiciones/index.html">Términos y condiciones</a>
+          <a href="../../politica-de-privacidad/index.html">Política de privacidad</a>
+        </nav>
+
+        <div class="footer-socials" style="margin-top:20px">
+          <a href="#" data-social="facebook" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#" data-social="tiktok" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+          <a href="#" data-social="instagram" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 STRIX Store. Todos los derechos reservados.</p>
+    </div>
+  </footer>
 <!-- Panel de pago -->
 <div class="modal-backdrop payment-backdrop" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="payment-title"><div class="modal payment-modal"><div class="modal-head"><div><span class="payment-kicker">STRIX CHECKOUT</span><h2 id="payment-title">Completar pago</h2></div><button class="close" data-close="payment-modal" aria-label="Cerrar">×</button></div>
 <div class="payment-data" style="margin-bottom:15px"><strong><i class="fa-solid fa-building-columns"></i> Datos para Pago Móvil</strong><br>Banco: Banco del Caribe (Bancaribe)<br>Teléfono: 0412-7588201<br>Cédula: 32995732<br>Tipo: Pago móvil</div><div class="payment-total-box"><span>Monto exacto a pagar</span><strong id="checkout-amount">Bs 0,00</strong><small>Transfiere exactamente este monto para que el sistema pueda validar tu pago.</small></div>
 <form id="payment-form"><div class="field"><label for="buyer-phone">Número de teléfono</label><input id="buyer-phone" required inputmode="tel" placeholder="0412-0000000"></div><div class="field"><label for="buyer-email">Correo electrónico</label><input id="buyer-email" type="email" required placeholder="tucorreo@ejemplo.com"></div><div class="field"><label for="reference">Últimos 6 dígitos de la referencia</label><input id="reference" required inputmode="numeric" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="000000"></div><div class="field"><label for="payment-proof">Comprobante de pago</label><input id="payment-proof" type="file" accept="image/*" required><div class="proof-preview" id="proof-preview"><i class="fa-regular fa-image"></i><span>La vista previa del comprobante aparecerá aquí</span></div></div><button class="btn" type="submit" style="width:100%;margin-top:10px">Verificar pago</button><p class="notice payment-reminder">Asegúrate de pagar el monto correspondiente que aparece arriba antes de validar el pago.</p></form>
 <div class="payment-error" id="payment-error" role="alert" hidden></div>
-<div class="payment-progress" id="payment-progress" hidden><div class="progress-step active" id="progress-search"><span class="progress-icon"><i class="fa-solid fa-spinner fa-spin"></i></span><span>Buscando pago en el sistema...</span></div><div class="progress-step" id="progress-package"><span class="progress-icon"><i class="fa-solid fa-circle"></i></span><span>Comprobando paquete</span></div><div class="progress-final" id="progress-final">¡Tu recarga está siendo procesada!</div></div>
+<div class="payment-success" id="payment-success" hidden aria-live="polite">
+ <div class="success-check"><i class="fa-solid fa-check"></i></div>
+ <h2>Pago Confirmado</h2>
+ <p class="success-message">¡Tu paquete está siendo enviado!</p>
+ <p class="success-time">Duración estimada: <strong>1-10 minutos</strong></p>
+ <div class="success-details">
+  <div><span>Pedido</span><strong id="success-order">—</strong></div>
+  <div><span>Paquete</span><strong id="success-package">—</strong></div>
+  <div><span>Cantidad</span><strong id="success-quantity">—</strong></div>
+  <div><span>ID de jugador</span><strong id="success-uid">—</strong></div>
+  <div><span>Jugador</span><strong id="success-player">—</strong></div>
+  <div><span>Total pagado</span><strong id="success-total">—</strong></div>
+ </div>
+</div>
+<div class="payment-progress" id="payment-progress" hidden><div class="progress-step active" id="progress-search"><span class="progress-icon"><span class="payment-spinner" aria-hidden="true"></span></span><span class="progress-label" id="progress-search-label" aria-live="polite">Buscando pago en el sistema... <small id="progress-search-time">00:30</small></span></div><div class="progress-step" id="progress-package"><span class="progress-icon"><i class="fa-regular fa-circle"></i></span><span class="progress-label">Comprobando paquete</span></div><div class="progress-final" id="progress-final">¡Tu recarga está siendo procesada!</div></div>
 <p class="notice">Introduce los datos del pago y adjunta el comprobante para que STRIX pueda comprobar la transacción.</p></div></div>
 <script>
 // EDITA AQUÍ LOS PRECIOS Y LAS IMÁGENES. Las imágenes se colocan en images/packages/freefire/.
@@ -713,25 +1128,148 @@ const GAMES=[
  {id:'pubg-mobile',name:'PUBG Mobile',rating:'4.9',sales:'2K vendidos',image:'../../images/games/pubg-mobile.webp',url:'../pubg-mobile/index.html'},
  {id:'brawl-stars',name:'Brawl Stars',rating:'4.8',sales:'1.1K vendidos',image:'../../images/games/brawl-stars.webp',url:'../brawl-stars/index.html'}
 ];
-let activeType='packages',selected=null,discount=0,verified=false,quantity=1,mobileBarDismissed=false,playerName='';
+let activeType='packages',selected=null,discount=0,appliedCouponCode='',verified=false,quantity=1,mobileBarDismissed=false,playerName='';
 const $=id=>document.getElementById(id);const money=n=>'Bs '+Number(n).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
 function totalAmount(){return (selected?.price||0)*quantity*(1-discount/100)}
-function renderProducts(){const items=PRODUCTS[activeType];$('products-title').textContent=activeType==='packages'?'Paquetes de diamantes':'Membresías';$('package-grid').innerHTML=items.map(p=>`<button type="button" class="package ${selected?.id===p.id?'selected':''}" data-id="${p.id}">${p.tag?`<span class="tag">${p.tag}</span>`:''}<img src="${p.image}" alt="${p.name}" onerror="this.style.opacity='.12'"><strong>${p.name}</strong><small>${p.amount}</small><b>${money(p.price)}</b></button>`).join('');document.querySelectorAll('.package').forEach(b=>b.addEventListener('click',()=>{selected=items.find(p=>p.id===b.dataset.id);quantity=1;mobileBarDismissed=false;renderProducts();updateSummary()}));}
+function renderProducts(){const items=PRODUCTS[activeType];const ranked=items.slice().sort((a,b)=>Number(a.price)-Number(b.price));const pointsFor=p=>{const position=ranked.findIndex(item=>item.id===p.id);return activeType==='memberships'?(position+1)*2-1:position+1};$('products-title').textContent=activeType==='packages'?'Paquetes de diamantes':'Membresías';$('package-grid').innerHTML=items.map(p=>{const discounted=discount>0?p.price*(1-discount/100):p.price;const points=pointsFor(p);const extraDescription=activeType==='memberships'&&p.amount&&p.amount!==p.name?`<small>${p.amount}</small>`:'';return `<button type="button" class="package ${selected?.id===p.id?'selected':''}" data-id="${p.id}">${p.tag?`<span class="tag">${p.tag}</span>`:''}<img src="${p.image}" alt="${p.name}" onerror="this.style.opacity='.12'"><strong>${p.name}</strong>${extraDescription}<span class="package-points"><span class="points-coin"><i class="fa-solid fa-star" aria-hidden="true"></i></span><b>+${points}</b><small>STRIX POINTS</small></span><b>${discount>0?`<del>${money(p.price)}</del><span class="discounted-price">${money(discounted)}</span>`:money(p.price)}</b></button>`}).join('');document.querySelectorAll('.package').forEach(b=>b.addEventListener('click',()=>{selected=items.find(p=>p.id===b.dataset.id);quantity=1;mobileBarDismissed=false;renderProducts();updateSummary()}));}
 function setQuantity(n){quantity=Math.max(1,Math.min(99,n));updateSummary()}
-function updateSummary(){const name=selected?.name||'Ninguno',sub=(selected?.price||0)*quantity,total=totalAmount();$('selected-name').textContent=name;$('summary-id').textContent=verified?$('player-id').value.trim():'—';$('summary-player').textContent=verified?(playerName||'Pendiente de API'):'—';$('discount-label').textContent=discount?discount+'%':'—';$('subtotal').textContent=money(sub);$('total').textContent=money(total);$('qty-value').textContent=quantity;$('mobile-qty-value').textContent=quantity;$('mobile-total').textContent=money(total);if($('checkout-amount'))$('checkout-amount').textContent=money(total);$('mobile-product-name').textContent=selected?selected.name:'Selecciona un paquete';$('mobile-product-price').textContent=selected?money(selected.price)+' c/u':'—';$('mobile-product-image').src=selected?.image||'';$('mobile-product-image').style.visibility=selected?'visible':'hidden';$('mobile-buy-bar').classList.toggle('visible',!!selected&&!mobileBarDismissed);}
+function updateSummary(){const name=selected?.name||'Ninguno',sub=(selected?.price||0)*quantity,total=totalAmount();const currentItems=PRODUCTS[activeType]||[];const ranked=currentItems.slice().sort((a,b)=>Number(a.price)-Number(b.price));const position=selected?ranked.findIndex(item=>item.id===selected.id):-1;const points=position<0?0:(activeType==='memberships'?(position+1)*2-1:position+1);$('selected-name').textContent=name;$('mobile-points').textContent=selected?'+'+(points*quantity):'+0';$('summary-points').textContent=selected?'+'+(points*quantity):'—';$('summary-id').textContent=verified?$('player-id').value.trim():'—';$('summary-player').textContent=verified?(playerName||'Pendiente de API'):'—';$('discount-label').textContent=discount?discount+'%':'—';$('subtotal').textContent=money(sub);$('total').textContent=money(total);$('qty-value').textContent=quantity;$('mobile-qty-value').textContent=quantity;$('mobile-total').textContent=money(total);if($('checkout-amount'))$('checkout-amount').textContent=money(total);$('mobile-product-name').textContent=selected?selected.name:'Selecciona un paquete';$('mobile-product-price').textContent=selected?money(selected.price)+' c/u':'—';$('mobile-product-image').src=selected?.image||'';$('mobile-product-image').style.visibility=selected?'visible':'hidden';$('mobile-buy-bar').classList.toggle('visible',!!selected&&!mobileBarDismissed);}
 function switchTab(type){activeType=type;$('tab-packages').classList.toggle('active',type==='packages');$('tab-memberships').classList.toggle('active',type==='memberships');$('tab-packages').setAttribute('aria-selected',String(type==='packages'));$('tab-memberships').setAttribute('aria-selected',String(type==='memberships'));selected=null;quantity=1;mobileBarDismissed=false;renderProducts();updateSummary()}
 $('tab-packages').onclick=()=>switchTab('packages');$('tab-memberships').onclick=()=>switchTab('memberships');
 function resetPlayerVerification(){verified=false;playerName='';$('player-id').disabled=false;$('edit-player-id').classList.remove('visible');$('player-found').classList.remove('visible');$('player-found').textContent='';$('verify-result').textContent='Introduce tu ID y pulsa Verificar.';$('verify-result').style.color='#aab39f';updateSummary()}
-$('verify-btn').onclick=async()=>{const id=$('player-id').value.trim();if(!/^\d{6,20}$/.test(id)){resetPlayerVerification();$('verify-result').textContent='Introduce un UID numérico válido (entre 6 y 20 dígitos).';$('verify-result').style.color='#ff9b75';return;}const button=$('verify-btn');if(button.disabled)return;button.disabled=true;const originalText=button.innerHTML;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Verificando...';verified=false;playerName='';$('player-found').classList.remove('visible');$('edit-player-id').classList.remove('visible');$('player-id').disabled=true;$('verify-result').textContent='Consultando la cuenta de Free Fire...';$('verify-result').style.color='#aab39f';updateSummary();try{const response=await fetch('https://jxseph-backend.onrender.com/api/verificar-id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:id}),cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok||data.valid!==true||!String(data.playerName||data.AccountName||'').trim())throw new Error(data.error||data.message||'No se pudo encontrar esa cuenta. Comprueba el UID e inténtalo de nuevo.');playerName=String(data.playerName||data.AccountName).trim();verified=true;$('player-found').textContent='Jugador encontrado: '+playerName;$('player-found').classList.add('visible');$('verify-result').textContent=data.cached?'Cuenta verificada correctamente.':'UID verificado correctamente.';$('verify-result').style.color='#c6ff00';$('edit-player-id').classList.add('visible');}catch(error){verified=false;playerName='';$('player-id').disabled=false;$('verify-result').textContent=error.message||'Error al verificar el UID.';$('verify-result').style.color='#ff9b75';$('player-found').classList.remove('visible');$('edit-player-id').classList.remove('visible');}finally{button.disabled=false;button.innerHTML=originalText;updateSummary();}};
+$('verify-btn').onclick=()=>{const id=$('player-id').value.trim();if(!/^\\d{6,20}$/.test(id)){verified=false;playerName='';$('player-found').classList.remove('visible');$('verify-result').textContent='Introduce un UID numérico válido (entre 6 y 20 dígitos).';$('verify-result').style.color='#ff9b75';updateSummary();return;}verified=true;playerName='';$('player-id').disabled=true;$('edit-player-id').classList.add('visible');$('verify-result').textContent='Formato de UID correcto. Comprueba que el número sea el de tu cuenta antes de pagar.';$('verify-result').style.color='#c6ff00';$('player-found').textContent='UID listo para la recarga: '+id;$('player-found').classList.add('visible');updateSummary()};
 $('edit-player-id').onclick=()=>{resetPlayerVerification();$('player-id').focus()};$('player-id').addEventListener('input',()=>{if(verified)resetPlayerVerification()});
-function openModal(id){$(id).classList.add('open');document.body.classList.add('modal-open')}function closeModal(id){$(id).classList.remove('open');if(!document.querySelector('.modal-backdrop.open'))document.body.classList.remove('modal-open')}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
-$('coupon-code').addEventListener('input',e=>{const pos=e.target.selectionStart;e.target.value=e.target.value.toUpperCase();e.target.setSelectionRange(pos,pos)});$('apply-coupon').onclick=async()=>{const code=$('coupon-code').value.trim().toUpperCase();if(!code||!selected){$('coupon-result').textContent='Selecciona un paquete y escribe tu código.';$('coupon-result').style.color='#ff9b75';return}try{const response=await fetch('https://jxseph-backend.onrender.com/api/cupones/validar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,amountBs:Number((selected.price*quantity).toFixed(2)),productId:'free-fire'})});const data=await response.json();if(!response.ok||!data.valid)throw new Error(data.error||'Cupón no válido o vencido.');discount=Number(data.discountPercent)||0;$('coupon-result').textContent='¡Cupón aplicado! '+discount+'% de descuento.';$('coupon-result').style.color='#c6ff00';updateSummary()}catch(err){discount=0;$('coupon-result').textContent=err.message;$('coupon-result').style.color='#ff9b75';updateSummary()}};
+function openModal(id){if(id==='payment-modal'){$('payment-modal').querySelector('.payment-modal').classList.remove('is-success');$('payment-success').hidden=true;$('payment-error').hidden=true;$('payment-progress').hidden=true;$('payment-form').hidden=false}$(id).classList.add('open');document.body.classList.add('modal-open')}function closeModal(id){$(id).classList.remove('open');if(!document.querySelector('.modal-backdrop.open'))document.body.classList.remove('modal-open')}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+$('coupon-code').addEventListener('input',e=>{const pos=e.target.selectionStart;e.target.value=e.target.value.toUpperCase();e.target.setSelectionRange(pos,pos)});async function validateCoupon(code){try{const allProducts=Object.values(PRODUCTS).flat();const validationAmount=Math.max(0,...allProducts.map(p=>Number(p.price)||0));const response=await fetch('https://jxseph-backend.onrender.com/api/cupones/validar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,amountBs:Number(validationAmount.toFixed(2)),productId:'free-fire'})});const data=await response.json();if(!response.ok||!data.valid)throw new Error(data.error||'Cupón no válido o vencido.');const percent=Number(data.discountPercent)||0;if(!(percent>0&&percent<=100))throw new Error('Este cupón no tiene un descuento válido.');discount=percent;appliedCouponCode=code;$('coupon-result').textContent='¡Cupón aplicado! '+discount+'% de descuento en todos los paquetes.';$('coupon-result').style.color='#c6ff00';renderProducts();updateSummary();return true}catch(err){discount=0;appliedCouponCode='';$('coupon-result').textContent=err.message;$('coupon-result').style.color='#ff9b75';renderProducts();updateSummary();return false}}$('apply-coupon').onclick=async()=>{const code=$('coupon-code').value.trim().toUpperCase();if(!code){$('coupon-result').textContent='Escribe tu código de descuento.';$('coupon-result').style.color='#ff9b75';return}appliedCouponCode=code;const button=$('apply-coupon');button.disabled=true;button.textContent='Aplicando…';try{await validateCoupon(code)}finally{button.disabled=false;button.textContent='Aplicar'}};
 function checkout(){if(!selected){$('verify-result').textContent='Selecciona primero el paquete que deseas comprar.';$('verify-result').style.color='#ffb18f';return}if(!verified){$('verify-result').textContent='Verifica tu ID de jugador para continuar con la compra.';$('verify-result').style.color='#ffb18f';$('player-id').focus();$('player-id').scrollIntoView({behavior:'smooth',block:'center'});return}$('payment-error').hidden=true;$('payment-error').textContent='';openModal('payment-modal')}
 $('checkout-btn').onclick=checkout;$('mobile-checkout').onclick=checkout;$('qty-minus').onclick=()=>setQuantity(quantity-1);$('qty-plus').onclick=()=>setQuantity(quantity+1);$('mobile-qty-minus').onclick=()=>setQuantity(quantity-1);$('mobile-qty-plus').onclick=()=>setQuantity(quantity+1);$('hide-mobile-buy').onclick=()=>{mobileBarDismissed=true;$('mobile-buy-bar').classList.remove('visible')};
 $('payment-proof').addEventListener('change',e=>{const file=e.target.files?.[0],box=$('proof-preview');box.innerHTML='';if(!file){box.innerHTML='<i class="fa-regular fa-image"></i><span>La vista previa del comprobante aparecerá aquí</span>';return}if(!file.type.startsWith('image/')){box.textContent='Selecciona un archivo de imagen.';return}const img=document.createElement('img');img.alt='Vista previa del comprobante';img.src=URL.createObjectURL(file);box.append(img)});
-$('payment-form').onsubmit=async e=>{e.preventDefault();if(!e.target.reportValidity()||!selected||!verified)return;const submit=e.target.querySelector('[type="submit"]');if(submit){submit.disabled=true;submit.textContent='Validando pago'}$('payment-form').hidden=true;$('payment-progress').hidden=false;const search=$('progress-search'),pack=$('progress-package');search.classList.add('active');search.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>';$('progress-final').classList.remove('show');const fd=new FormData();const fields={productId:'free-fire',productName:'Free Fire',category:'games',uidFreeFire:$('player-id').value.trim(),playerName:playerName,packageType:selected.name,packageId:selected.id,quantity,amountBs:Number(totalAmount().toFixed(2)),couponCode:$('coupon-code').value.trim().toUpperCase(),phone:$('buyer-phone').value.trim(),email:$('buyer-email').value.trim(),reference:$('reference').value.trim()};Object.entries(fields).forEach(([k,v])=>fd.append(k,String(v)));const proof=$('payment-proof').files?.[0];if(proof)fd.append('comprobante',proof);try{const token=localStorage.getItem('strix.token');const response=await fetch('https://jxseph-backend.onrender.com/api/verificar-pago',{method:'POST',body:fd,headers:token?{Authorization:'Bearer '+token}:{}});const data=await response.json().catch(()=>({}));if(!response.ok||data.ok!==true)throw new Error(data.mensaje||data.message||'No se pudo confirmar el pago.');search.classList.remove('active');search.classList.add('done');search.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';pack.classList.add('active');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>';await new Promise(r=>setTimeout(r,650));pack.classList.remove('active');pack.classList.add('done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';$('progress-final').textContent='¡Pago verificado! Pedido '+(data.orderId||'registrado')+'. Tu recarga está siendo procesada.';$('progress-final').classList.add('show')}catch(err){$('payment-progress').hidden=true;$('payment-form').hidden=false;$('payment-error').textContent=err.message;$('payment-error').hidden=false}finally{if(submit){submit.disabled=false;submit.textContent='Verificar pago'}}};
-function renderComments(){const logged=localStorage.getItem('strix.loggedIn')==='true';const area=$('comment-area');if(!logged){area.innerHTML='<div class="login-gate"><i class="fa-solid fa-lock" style="color:#c6ff00;font-size:20px"></i><p>Debes iniciar sesión para dejar un comentario o valorar tu compra.</p><a href="../../login.html">Iniciar sesión</a></div>';return}area.innerHTML='<form id="comment-form"><div class="field"><label for="comment-text">Tu comentario</label><textarea id="comment-text" rows="3" required placeholder="Cuéntanos cómo fue tu experiencia..."></textarea></div><button class="btn" type="submit">Publicar comentario</button></form><div id="comment-list"></div>';const list=JSON.parse(localStorage.getItem('strix.freefire.comments')||'[]');$('comment-list').innerHTML=list.map(c=>`<div class="comment"><strong>${c.user}</strong><p>${c.text}</p></div>`).join('');$('comment-form').onsubmit=e=>{e.preventDefault();const comments=JSON.parse(localStorage.getItem('strix.freefire.comments')||'[]');comments.unshift({user:'Usuario STRIX',text:$('comment-text').value});localStorage.setItem('strix.freefire.comments',JSON.stringify(comments));renderComments()}}renderComments();
-const shuffled=GAMES.slice().sort(()=>Math.random()-.5).slice(0,7);$('recommend-grid').innerHTML=shuffled.map(g=>`<a class="product-card recommend-card" data-product-id="${g.id}" href="${g.url}"><div class="product-cover"><img src="${g.image}" alt="${g.name}" onerror="this.style.opacity='.12'"></div><div class="product-info"><h3 class="product-name">${g.name}</h3><div class="product-meta"><span class="product-rating"><i class="fa-solid fa-star"></i>${g.rating}</span><span class="meta-divider"></span><span class="product-sales">${g.sales}</span></div></div></a>`).join('');
+
+function showManualReview(orderId,order={}){
+ const root=$('payment-success');
+ root.innerHTML='<div class="success-check"><i class="fa-solid fa-check"></i></div><h2>Revisión manual</h2><p class="success-time">No se ha podido validar el pago automáticamente. Nuestro equipo revisará tu comprobante lo antes posible.</p><p class="success-time">Puedes consultar el estado de tu pedido desde tu cuenta si iniciaste sesión.</p><div class="success-details manual-details" style="display:block!important;text-align:center!important;padding:16px!important"><span>ID del pedido</span><strong id="manual-order-code" style="display:block;font-size:22px;color:#c6ff00;overflow-wrap:anywhere"></strong></div><p class="success-time" id="manual-email-note"></p><button type="button" class="manual-home-btn" id="manual-home-btn">Volver a la página principal</button>';
+ $('manual-order-code').textContent=orderId||order.orderId||'—';
+ $('manual-email-note').textContent='Te enviaremos la información del pedido a '+(order.email||$('buyer-email')?.value||'tu correo ingresado')+'. También recibirás un correo cuando tu pedido se complete exitosamente.';
+ $('manual-home-btn').onclick=()=>{window.location.href='/index.html'};
+ $('payment-modal').querySelector('.payment-modal').classList.add('is-success');root.hidden=false;
+}
+async function waitForPaymentOrManualReview(fd,token){
+ const deadline=Date.now()+30000,searchLabel=$('progress-search-label'),searchTime=$('progress-search-time');let lastError='';
+ const updateClock=()=>{const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));if(searchTime)searchTime.textContent='00:'+String(remaining).padStart(2,'0')};
+ updateClock();const clock=setInterval(updateClock,200);
+ try{
+  while(Date.now()<deadline){
+   const remaining=deadline-Date.now();
+   try{
+    const response=await fetch('https://jxseph-backend.onrender.com/api/verificar-pago',{method:'POST',body:fd,headers:token?{Authorization:'Bearer '+token}:{},signal:AbortSignal.timeout(Math.min(8000,Math.max(1000,remaining)))});
+    const data=await response.json().catch(()=>({}));
+    if(response.ok&&data.ok===true)return {verified:true,data};
+    if(response.status>=400&&response.status<500&&response.status!==408&&response.status!==429){
+     throw new Error(data.mensaje||data.message||'No se puede verificar el pago. Revisa los datos e inténtalo nuevamente.');
+    }
+    lastError=data.mensaje||data.message||'Aún no se encuentra el pago. Seguimos buscando.';
+   }catch(error){
+    if(error.message&&error.message!=='Failed to fetch'&&error.name!=='AbortError'&&error.name!=='TimeoutError'&&error.name!=='TypeError')throw error;
+    lastError='El verificador está tardando en responder. Seguimos intentando.';
+   }
+   const pause=Math.min(2500,Math.max(0,deadline-Date.now()));if(pause)await new Promise(resolve=>setTimeout(resolve,pause));
+  }
+ }finally{clearInterval(clock);if(searchTime)searchTime.textContent='00:00'}
+ if(searchLabel)searchLabel.textContent='Tiempo agotado. Enviando tu pedido a revisión manual…';
+ const response=await fetch('https://jxseph-backend.onrender.com/api/pedidos/revision-manual',{method:'POST',body:fd,headers:token?{Authorization:'Bearer '+token}:{},signal:AbortSignal.timeout(20000)});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok||data.success!==true||!data.manualReview)throw new Error(data.error||lastError||'No se pudo enviar el pedido a revisión manual.');
+ return {manualReview:true,data};
+}
+
+
+$('payment-form').onsubmit=async e=>{
+ e.preventDefault();if(!e.target.reportValidity()||!selected||!verified)return;
+ const submit=e.target.querySelector('[type="submit"]');if(submit){submit.disabled=true;submit.textContent='Verificando pago'}
+ $('payment-form').hidden=true;$('payment-progress').hidden=false;
+ const search=$('progress-search'),pack=$('progress-package');search.classList.add('active');search.classList.remove('done');search.querySelector('.progress-icon').innerHTML='<span class="payment-spinner" aria-hidden="true"></span>';if($('progress-search-time'))$('progress-search-time').textContent='00:30';pack.classList.remove('active','done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-circle"></i>';$('progress-final').classList.remove('show');
+ const fd=new FormData(),fields={productId:'free-fire',productName:'Free Fire',category:'games',uidFreeFire:$('player-id').value.trim(),packageType:selected.name,packageId:selected.id,quantity,amountBs:Number(totalAmount().toFixed(2)),couponCode:$('coupon-code').value.trim().toUpperCase(),phone:$('buyer-phone').value.trim(),email:$('buyer-email').value.trim(),reference:$('reference').value.trim()};
+ Object.entries(fields).forEach(([k,v])=>fd.append(k,String(v)));const proof=$('payment-proof').files?.[0];if(proof)fd.append('comprobante',proof);
+ try{
+  const token=localStorage.getItem('strix.token')||localStorage.getItem('strix.auth.token')||'',result=await waitForPaymentOrManualReview(fd,token);
+  if(result.manualReview){showManualReview(result.data.orderId||result.data.order?.orderId,result.data.order||{});return}
+  const data=result.data;search.classList.remove('active');search.classList.add('done');search.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';pack.classList.add('active');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>';await new Promise(r=>setTimeout(r,650));pack.classList.remove('active');pack.classList.add('done');pack.querySelector('.progress-icon').innerHTML='<i class="fa-solid fa-check"></i>';$('progress-final').textContent='Pago confirmado. Tu recarga está siendo procesada.';$('progress-final').classList.add('show');
+  const order=data.order||{};$('success-order').textContent=data.orderId||order.orderId||'—';$('success-package').textContent=order.packageType||selected.name;$('success-quantity').textContent=String(order.quantity||quantity);$('success-uid').textContent=order.uidFreeFire||$('player-id').value.trim();$('success-player').textContent=order.playerName||playerName||'—';$('success-total').textContent=money(order.amountBs??totalAmount());$('payment-modal').querySelector('.payment-modal').classList.add('is-success');$('payment-success').hidden=false;
+ }catch(err){$('payment-progress').hidden=true;$('payment-form').hidden=false;$('payment-error').textContent=err.message||'No se pudo verificar el pago.';$('payment-error').hidden=false}
+ finally{if(submit){submit.disabled=false;submit.textContent='Verificar pago'}}
+};
+
+
+function timeAgo(value){const date=new Date(value);if(Number.isNaN(date.getTime()))return 'Fecha no disponible';const seconds=Math.max(0,Math.floor((Date.now()-date.getTime())/1000));if(seconds<60)return 'Hace unos segundos';const minutes=Math.floor(seconds/60);if(minutes<60)return 'Hace '+minutes+' min';const hours=Math.floor(minutes/60);if(hours<24)return 'Hace '+hours+' h';const days=Math.floor(hours/24);if(days<30)return 'Hace '+days+' día'+(days===1?'':'s');const months=Math.floor(days/30);if(months<12)return 'Hace '+months+' mes'+(months===1?'':'es');const years=Math.floor(months/12);return 'Hace '+years+' año'+(years===1?'':'s')}
+function renderComments(){
+ const area=$('comment-area');if(!area)return;
+ const token=localStorage.getItem('strix.auth.token')||'';
+ const user=(()=>{try{return JSON.parse(localStorage.getItem('strix.auth.user')||'{}')}catch(_){return {}}})();
+ const escapeComment=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const initials=name=>String(name||'U').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();
+ const stars=n=>'<span class="review-stars" aria-label="'+Number(n||0)+' de 5 estrellas">'+[1,2,3,4,5].map(i=>'<i class="fa-'+(i<=Number(n||0)?'solid':'regular')+' fa-star"></i>').join('')+'</span>';
+ area.innerHTML='<div class="reviews-summary" id="reviews-summary">Cargando valoraciones…</div>'+(token?'<form id="comment-form" class="review-form"><div class="review-form-head"><strong>Cuéntanos tu experiencia</strong><span>Tu opinión ayuda a otros jugadores</span></div><label class="review-rating-label">Tu valoración</label><div class="rating-picker" role="radiogroup" aria-label="Selecciona de 1 a 5 estrellas">'+[1,2,3,4,5].map(i=>'<button type="button" class="rating-star" data-rating="'+i+'" aria-label="'+i+' estrellas" aria-pressed="false"><i class="fa-regular fa-star"></i></button>').join('')+'</div><input type="hidden" id="comment-rating" value="5"><div class="field"><label for="comment-text">Tu comentario</label><textarea id="comment-text" rows="3" required maxlength="1200" placeholder="Cuéntanos cómo fue tu experiencia…"></textarea></div><button class="btn" id="publish-comment" type="submit">Publicar comentario</button><p class="review-hint">Solo puedes valorar después de completar una compra de Free Fire. Una valoración por cuenta.</p></form>':'<div class="login-gate"><i class="fa-solid fa-lock" style="color:#c6ff00;font-size:20px"></i><p>Inicia sesión para publicar una valoración.</p><a href="../../cuenta/iniciar-sesion/index.html">Iniciar sesión</a></div>')+'<div id="comment-list" class="review-list"><p class="muted">Cargando comentarios…</p></div>';
+ const setRating=value=>{const input=$('comment-rating');if(input)input.value=String(value);area.querySelectorAll('.rating-star').forEach(btn=>{const active=Number(btn.dataset.rating)<=value;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(Number(btn.dataset.rating)===value));btn.innerHTML='<i class="fa-'+(active?'solid':'regular')+' fa-star"></i>'})};
+ if(token){area.querySelectorAll('.rating-star').forEach(btn=>btn.addEventListener('click',()=>setRating(Number(btn.dataset.rating))));setRating(5)}
+ let allReviews=[];let currentPage=1;const pageSize=5;
+ const paint=reviews=>{
+  allReviews=Array.isArray(reviews)?reviews:[];
+  const list=$('comment-list'),summary=$('reviews-summary');
+  const count=allReviews.length,avg=count?allReviews.reduce((sum,item)=>sum+Number(item.rating||0),0)/count:0;
+  if(summary)summary.innerHTML=count?'<strong>'+avg.toFixed(1)+'</strong> '+stars(Math.round(avg))+' <span>'+count+' valoración'+(count===1?'':'es')+'</span>':'Aún no hay valoraciones. ¡Sé el primero en opinar!';
+  if(!list)return;
+  if(!count){list.innerHTML='<div class="reviews-empty"><i class="fa-regular fa-comment-dots"></i><span>Todavía no hay comentarios para este producto.</span></div>';return}
+  const totalPages=Math.max(1,Math.ceil(count/pageSize));currentPage=Math.min(Math.max(1,currentPage),totalPages);
+  const visible=allReviews.slice((currentPage-1)*pageSize,currentPage*pageSize);
+  const cards=visible.map(c=>{
+   const name=escapeComment(c.userName||c.user||'Usuario STRIX'),avatar=String(c.avatarUrl||'').trim();
+   const avatarMarkup=avatar?'<span>'+escapeComment(initials(name))+'</span><img src="'+escapeComment(avatar)+'" alt="Foto de '+name+'" referrerpolicy="no-referrer" onerror="this.remove()">':'<span>'+escapeComment(initials(name))+'</span>';
+   return '<article class="review-card"><div class="review-top"><div class="review-user"><div class="review-avatar">'+avatarMarkup+'</div><div class="review-identity"><strong>'+name+'</strong><span>'+escapeComment(timeAgo(c.createdAt))+'</span></div></div>'+stars(c.rating)+'</div><p class="review-text">'+escapeComment(c.comment||c.text||'')+'</p></article>';
+  }).join('');
+  const pages=Array.from({length:totalPages},(_,i)=>i+1).map(page=>'<button type="button" class="review-page'+(page===currentPage?' active':'')+'" data-review-page="'+page+'" aria-label="Página '+page+'" aria-current="'+(page===currentPage?'page':'false')+'">'+page+'</button>').join('');
+  const pagination=totalPages>1?'<nav class="review-pagination" aria-label="Páginas de comentarios"><span>Mostrando '+((currentPage-1)*pageSize+1)+'–'+Math.min(currentPage*pageSize,count)+' de '+count+'</span><div><button type="button" class="review-page review-page-arrow" data-review-page="'+(currentPage-1)+'" '+(currentPage===1?'disabled':'')+' aria-label="Página anterior"><i class="fa-solid fa-chevron-left"></i></button>'+pages+'<button type="button" class="review-page review-page-arrow" data-review-page="'+(currentPage+1)+'" '+(currentPage===totalPages?'disabled':'')+' aria-label="Página siguiente"><i class="fa-solid fa-chevron-right"></i></button></div></nav>':'';
+  list.innerHTML=cards+pagination;
+ };
+ area.addEventListener('click',event=>{
+  const button=event.target.closest('[data-review-page]');
+  if(!button||button.disabled)return;
+  const next=Number(button.dataset.reviewPage);
+  const total=Math.max(1,Math.ceil(allReviews.length/pageSize));
+  if(Number.isInteger(next)&&next>=1&&next<=total){currentPage=next;paint(allReviews);$('comments')?.scrollIntoView({behavior:'smooth',block:'start'});}
+ });
+ const load=async()=>{try{const response=await fetch('https://jxseph-backend.onrender.com/api/productos/free-fire/comentarios',{headers:{Accept:'application/json'},cache:'no-store'});const data=await response.json().catch(()=>({}));if(!response.ok||data.success===false)throw new Error(data.error||'No se pudieron cargar las valoraciones.');paint(Array.isArray(data.reviews)?data.reviews:Array.isArray(data.comments)?data.comments:[])}catch(error){const list=$('comment-list');if(list)list.innerHTML='<p class="review-error">No se pudieron cargar los comentarios. Inténtalo de nuevo más tarde.</p>';const summary=$('reviews-summary');if(summary)summary.textContent='Valoraciones no disponibles';console.warn('[STRIX] Error cargando comentarios:',error)}};
+ if(token){$('comment-form').onsubmit=async e=>{e.preventDefault();const text=$('comment-text').value.trim(),rating=Number($('comment-rating').value),button=$('publish-comment');if(text.length<3||!rating)return;button.disabled=true;button.textContent='Publicando…';try{const response=await fetch('https://jxseph-backend.onrender.com/api/productos/free-fire/comentarios',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({rating,comment:text})});const data=await response.json().catch(()=>({}));if(!response.ok||!data.success)throw new Error(data.error||data.message||'No se pudo publicar tu comentario.');$('comment-text').value='';await load()}catch(error){alert(error.message||'No se pudo publicar tu comentario.')}finally{button.disabled=false;button.textContent='Publicar comentario'}}}
+ load();
+}
+renderComments();
+function recommendationEscape(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function recommendationUrl(id){const slug=id==='free-fire'?'freefire':String(id||'').toLowerCase();return '../../productos/'+encodeURIComponent(slug)+'/index.html';}
+function recommendationMarkup(product){
+ const id=recommendationEscape(product.id),name=recommendationEscape(product.name),image=String(product.image||'');
+ const imageUrl=/^(https?:)?\//i.test(image)?image:'../../'+image.replace(/^\.\//,'');
+ const cover=image?'<img src="'+recommendationEscape(imageUrl)+'" alt="'+name+'" loading="lazy" onerror="this.style.opacity=\'.12\'">':'<span class="cover-wordmark">'+name+'</span>';
+ const popular=product.popular?'<span class="popular-badge">POPULAR</span>':'';
+ const maintenance=product.maintenance?'<div class="maintenance-overlay">En mantenimiento</div>':'';
+ const price=product.price!==null&&product.price!==undefined&&product.price!==''?'<div class="product-price">Desde '+recommendationEscape(product.currency||'Bs ')+recommendationEscape(product.price)+'</div>':'';
+ return '<a class="product-card'+(product.maintenance?' is-maintenance':'')+'" data-product-id="'+id+'" href="'+(product.maintenance?'#':recommendationUrl(product.id))+'" '+(product.maintenance?'aria-disabled="true" tabindex="-1"':'')+'><div class="product-cover">'+cover+popular+'</div><div class="product-info"><h3 class="product-name">'+name+'</h3><div class="product-meta"><span class="product-rating"><i class="fa-solid fa-star"></i>'+recommendationEscape(product.rating||'—')+'</span><span class="meta-divider"></span><span class="product-sales">'+recommendationEscape(product.sales||'0 vendidos')+'</span></div>'+price+'</div>'+maintenance+'</a>';
+}
+function renderRecommendations(products){const grid=$('recommend-grid');if(!grid)return;const eligible=products.filter(p=>p&&p.id!=='free-fire'&&p.active!==false);const chosen=eligible.slice().sort(()=>Math.random()-.5).slice(0,7);grid.innerHTML=chosen.map(recommendationMarkup).join('');grid.querySelectorAll('.product-card.is-maintenance').forEach(card=>card.addEventListener('click',event=>event.preventDefault()));}
+async function loadRecommendations(){
+ try{
+  const response=await fetch('https://jxseph-backend.onrender.com/api/catalogo',{headers:{Accept:'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('Catálogo HTTP '+response.status);
+  const data=await response.json();
+  const products=(Array.isArray(data.products)?data.products:[]).map(item=>{
+   const category=String(item.category||'games').toLowerCase();
+   const packages=Array.isArray(item.packages)?item.packages.filter(p=>p&&p.active!==false&&Number.isFinite(Number(p.priceBs))):[];
+   const prices=packages.map(p=>Number(p.priceBs)).filter(n=>n>=0);
+   return {id:String(item.productId||item.id||''),name:String(item.name||item.productId||'Producto'),category,rating:item.rating==null?'':String(item.rating),sales:String(item.sales||'0 vendidos'),image:String(item.image||item.coverImage||''),popular:Boolean(item.popular),maintenance:item.maintenance===true||item.maintenance===1||String(item.maintenance).toLowerCase()==='true',active:item.active!==false&&String(item.active).toLowerCase()!=='false',price:prices.length?Math.min(...prices):null,currency:'Bs '};
+  }).filter(p=>p.id);
+  if(products.length){renderRecommendations(products);return;}
+ }catch(error){console.warn('[STRIX] No se pudo cargar el catálogo para recomendaciones.',error);}
+ const grid=$('recommend-grid');if(grid)grid.innerHTML='<p class="notice">No se pudo sincronizar el catálogo. Inténtalo de nuevo en unos momentos.</p>';
+}
+loadRecommendations();
 async function loadRemotePackages(){
  try{
   const response=await fetch('https://jxseph-backend.onrender.com/api/catalogo',{cache:'no-store'});
@@ -744,11 +1282,43 @@ async function loadRemotePackages(){
    const old=local.find(x=>x.id===p.packageId);
    return {id:p.packageId,name:p.name,amount:p.description||old?.amount||p.name,price:Number(p.priceBs),image:old?.image||'../../images/packages/freefire/diamante6.png',tag:old?.tag};
   });
-  if(mapped.length){PRODUCTS.packages=mapped.filter(p=>/^ff-\d+$/.test(p.id));PRODUCTS.memberships=mapped.filter(p=>!/^ff-\d+$/.test(p.id));if(selected)selected=mapped.find(p=>p.id===selected.id)||null;}
+  if(mapped.length){const remotePackages=mapped.filter(p=>/^ff-\d+$/.test(p.id));const remoteMemberships=mapped.filter(p=>!/^ff-\d+$/.test(p.id));if(remotePackages.length)PRODUCTS.packages=remotePackages;if(remoteMemberships.length)PRODUCTS.memberships=remoteMemberships;if(selected)selected=mapped.find(p=>p.id===selected.id)||null;}
  }catch(error){console.warn('[STRIX Free Fire] Se mantienen los precios de respaldo.',error)}
 }
-$('year').textContent=new Date().getFullYear();renderProducts();updateSummary();loadRemotePackages().then(()=>{renderProducts();updateSummary()});
+const yearElement=$('year');if(yearElement)yearElement.textContent=new Date().getFullYear();
+// Render inicial tras el primer ciclo de pintado para evitar que la cuadrícula quede vacía al entrar directamente.
+function renderInitialProducts(){renderProducts();updateSummary();requestAnimationFrame(()=>{renderProducts();updateSummary()});}
+function ensureInitialProducts(){const grid=$('package-grid');if(grid&&!grid.children.length){renderProducts();updateSummary();}}
+renderInitialProducts();
+// pageshow también se ejecuta al volver desde la caché de navegación (bfcache), donde el script no se reinicia.
+window.addEventListener('pageshow',ensureInitialProducts);
+window.addEventListener('load',ensureInitialProducts,{once:true});
+loadRemotePackages().then(()=>{renderProducts();updateSummary()});
 // Header idéntico: transparencia al desplazarse y franja luminosa animada.
 (()=>{const h=document.querySelector('header');const update=()=>h?.classList.toggle('is-scrolled',window.scrollY>24);update();window.addEventListener('scroll',update,{passive:true});})();
 function initHeaderLight(){const track=document.querySelector('.header-light-track'),light=document.querySelector('.header-light');if(!track||!light||typeof light.animate!=='function')return;let animation;let resizeTimer;const start=()=>{if(animation)animation.cancel();const trackWidth=track.getBoundingClientRect().width;const beamWidth=light.getBoundingClientRect().width||320;if(!trackWidth)return;animation=light.animate([{transform:`translate3d(${-beamWidth}px,0,0)`,opacity:0,offset:0},{transform:`translate3d(${-beamWidth*.62}px,0,0)`,opacity:.95,offset:.075},{transform:`translate3d(${trackWidth-beamWidth*.38}px,0,0)`,opacity:1,offset:.91},{transform:`translate3d(${trackWidth}px,0,0)`,opacity:0,offset:1}],{duration:4600,iterations:Infinity,easing:'linear'})};start();window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(start,140)},{passive:true})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initHeaderLight,{once:true});else initHeaderLight();
-</script></body></html>
+</script><script src="../../profile-menu.js" defer></script><script src="../../freefire-header-search.js?v=20261216-search-fix2" defer></script><script>
+(async()=>{
+ const productId="free-fire",label="Free Fire",API='https://jxseph-backend.onrender.com';
+ try{
+  const response=await fetch(API+'/api/catalogo',{cache:'no-store',headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('No se pudo consultar el estado del juego');
+  const data=await response.json(),product=(data.products||[]).find(item=>item.productId===productId);
+  if(!product||!product.maintenance)return;
+  let isAdmin=false;
+  const adminToken=sessionStorage.getItem('strix.admin.token')||localStorage.getItem('strix.admin.token')||'';
+  if(adminToken){
+   try{const auth=await fetch(API+'/api/auth/me',{headers:{Authorization:'Bearer '+adminToken},cache:'no-store'});if(auth.ok){const userData=await auth.json();isAdmin=userData.user?.role==='admin'||userData.role==='admin'}}catch(_){}
+  }
+  if(isAdmin)return;
+  const main=document.querySelector('.detail-wrap');if(main)main.style.display='none';
+  const screen=document.createElement('section');screen.id='strix-maintenance-screen';screen.setAttribute('role','status');
+  const message=String(product.maintenanceMessage||'Estamos realizando tareas de mantenimiento. Volveremos pronto.');
+  screen.innerHTML='<div class="maintenance-card"><div class="maintenance-mark">STRI<span>X</span></div><div class="maintenance-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div><div class="maintenance-kicker">SERVICIO TEMPORALMENTE NO DISPONIBLE</div><h1>Estamos mejorando <span>'+label+'</span></h1><p></p><a class="maintenance-home" href="../../index.html">Volver a STRIX</a></div>';
+  screen.querySelector('p').textContent=message;
+  const header=document.querySelector('header');if(header)header.insertAdjacentElement('afterend',screen);else document.body.prepend(screen);
+ }catch(error){console.warn('[STRIX mantenimiento]',error)}
+ finally{document.documentElement.classList.remove('strix-maintenance-check')}
+})();
+</script>
+</body></html>
