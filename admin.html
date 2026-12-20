@@ -508,7 +508,18 @@ function packagePointsModal(button){
  const current=Math.max(0,Math.floor(Number(row.dataset.pointsPerPurchase??1)||0));
  const packageName=row.querySelector('.pkg-name')?.value.trim()||'Paquete';
  const body=`<div class="notice">Configura los STRIX Points que entregará <strong>${esc(packageName)}</strong> cuando se complete una compra de este paquete.</div><div class="field"><label>STRIX Points de este paquete</label><input id="packagePointsInput" type="number" min="0" step="1" required value="${current}"><small class="muted">Esta cantidad solo se aplica a este paquete. Usa 0 para desactivarlos.</small></div>`;
- modal('STRIX Points · '+packageName,body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="savePackagePoints()">Guardar puntos</button></div>`);
+ const overlay=document.createElement('div');
+ overlay.id='packagePointsOverlay';
+ overlay.className='modal-backdrop';
+ overlay.style.zIndex='10001';
+ overlay.innerHTML=`<div class="modal" onclick="event.stopPropagation()"><div class="modal-head"><h2>STRIX Points · ${esc(packageName)}</h2><button class="close" onclick="closePackagePointsModal()">✕</button></div>${body}<div class="modal-actions"><button class="btn secondary" onclick="closePackagePointsModal()">Cancelar</button><button class="btn" onclick="savePackagePoints()">Guardar puntos</button></div></div>`;
+ overlay.addEventListener('click',event=>{if(event.target===overlay)closePackagePointsModal()});
+ $('modalRoot').appendChild(overlay);
+}
+function closePackagePointsModal(){
+ const overlay=$('packagePointsOverlay');
+ if(overlay)overlay.remove();
+ window.activePackagePointsRow=null;
 }
 function savePackagePoints(){
  const row=window.activePackagePointsRow;
@@ -517,8 +528,7 @@ function savePackagePoints(){
  if(!row||!Number.isInteger(value)||value<0){toast('Introduce un número entero igual o mayor que 0.','error');return}
  row.dataset.pointsPerPurchase=String(value);
  const button=row.querySelector('.pkg-points-btn');if(button)button.textContent='✦ '+value+' Points';
- window.activePackagePointsRow=null;
- closeModal();
+ closePackagePointsModal();
 }
 function addProductOptions(){
  const body=`<div class="panel" style="margin:0 0 12px"><h3>Crear producto sin código</h3><p class="muted">Abre el formulario habitual y rellena los datos y paquetes manualmente.</p><button class="btn" onclick="productModal()">＋ Usar formulario</button></div>
