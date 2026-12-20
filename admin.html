@@ -147,6 +147,9 @@ tr:last-child td{border-bottom:0}
  .chat-list{max-height:210px}
  .page-head{align-items:center}
 }
+
+.catalog-edit-btn{width:36px;height:34px;min-width:36px;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center;line-height:1}
+.catalog-edit-icon{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 </style>
 </head>
 <body>
@@ -479,7 +482,7 @@ async function catalog(){
  const d=await load('/api/admin/catalogo','catalog'),list=arrayFrom(d,'products');
  const rows=list.map(p=>`<tr><td><div class="product-cell">${p.image?`<img src="${esc(p.image)}" onerror="this.style.display='none'">`:''}<strong>${esc(p.name)}</strong></div><span class="muted">${esc(p.productId)}</span></td>
  <td>${esc(p.category)}</td><td>${esc(p.rating)} ★</td><td>${esc(p.sales||'—')}</td><td>${pill(p.active?'Activo':'Inactivo')}</td><td>${pill(p.maintenance?'Mantenimiento':'Disponible')}</td>
- <td><div class="actions"><button class="btn small secondary" title="Editar producto" aria-label="Editar producto" onclick="editProduct(${jsArg(p.productId)})"><i class="fa-solid fa-pen"></i></button><button class="btn small danger" onclick="deleteProduct(${jsArg(p.productId)})">Eliminar</button></div></td></tr>`);
+ <td><div class="actions"><button class="btn small secondary catalog-edit-btn" title="Editar producto" aria-label="Editar producto" onclick="editProduct(${jsArg(p.productId)})"><svg class="catalog-edit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button><button class="btn small danger" onclick="deleteProduct(${jsArg(p.productId)})">Eliminar</button></div></td></tr>`);
  $('content').innerHTML=pageHead('Catálogo','Administra productos, imágenes, precios y paquetes',`<button class="btn" onclick="addProductOptions()">＋ Nuevo producto</button>`)+
  `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar producto..." oninput="filterTable(this,'catalogTable')"><span class="muted">${list.length} productos</span></div><div id="catalogTable">${table(['Producto','Categoría','Valoración','Ventas','Visibilidad','Estado','Acciones'],rows)}</div></div>`;
 }
@@ -569,12 +572,12 @@ async function importProductsJson(){
  const body=`<form id="productForm"><div class="form-grid">
  ${field('ID del producto','productId',p.productId||'')}
  ${field('Nombre','name',p.name||'')}
+ <div class="field"><label>STRIX Points por compra</label><input name="pointsPerPurchase" type="number" min="0" step="1" value="${esc(p.pointsPerPurchase??1)}"><small class="muted">Puntos que recibirá el cliente cuando se complete una compra de este producto. Usa 0 para desactivarlos.</small></div>
  ${selectField('Categoría','category',[['games','Recargas de juegos'],['giftcards','Gift Cards'],['subscriptions','Suscripciones']],normalizeProductCategory(p.category))}
  ${field('Valoración','rating',p.rating||'5.0')}
  ${field('Ventas','sales',p.sales||'')}
  ${field('Imagen (URL o ruta)','image',p.image||'')}
  ${field('Imagen de portada','coverImage',p.coverImage||'')}
- <div class="field"><label>STRIX Points por compra</label><input name="pointsPerPurchase" type="number" min="0" step="1" value="${esc(p.pointsPerPurchase??1)}"><small class="muted">Puntos que recibirá el cliente cuando se complete una compra de este producto. Usa 0 para desactivarlos.</small></div>
  <div class="field full"><label>Descripción</label><textarea name="description">${esc(p.description||'')}</textarea></div>
  <div class="field full package-editor"><div class="package-editor-heading"><div><strong>Paquetes del producto</strong><small class="muted">Añade, modifica o desactiva los paquetes sin escribir código.</small></div><button type="button" class="btn small" onclick="addPackageRow()">+ Añadir paquete</button></div><div id="packageEditorList"></div></div>
  ${selectField('Producto visible','active', [['true','Sí'],['false','No']],String(p.active!==false))}
