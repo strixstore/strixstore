@@ -503,18 +503,21 @@ function packageEditorRow(pkg={}){
 function addPackageRow(pkg={}){$('packageEditorList').appendChild(packageEditorRow(pkg))}
 function packagePointsModal(button){
  const row=button.closest('.package-editor-row');
+ if(!row)return;
+ window.activePackagePointsRow=row;
  const current=Math.max(0,Math.floor(Number(row.dataset.pointsPerPurchase??1)||0));
  const packageName=row.querySelector('.pkg-name')?.value.trim()||'Paquete';
- const body=`<form id="packagePointsForm"><div class="notice">Configura los STRIX Points que entregará <strong>${esc(packageName)}</strong> cuando se complete una compra de este paquete.</div><div class="field"><label>STRIX Points de este paquete</label><input name="pointsPerPurchase" type="number" min="0" step="1" required value="${current}"><small class="muted">Esta cantidad solo se aplica a este paquete. Usa 0 para desactivarlos.</small></div></form>`;
+ const body=`<div class="notice">Configura los STRIX Points que entregará <strong>${esc(packageName)}</strong> cuando se complete una compra de este paquete.</div><div class="field"><label>STRIX Points de este paquete</label><input id="packagePointsInput" type="number" min="0" step="1" required value="${current}"><small class="muted">Esta cantidad solo se aplica a este paquete. Usa 0 para desactivarlos.</small></div>`;
  modal('STRIX Points · '+packageName,body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="savePackagePoints()">Guardar puntos</button></div>`);
- $('packagePointsForm').dataset.rowIndex=[...document.querySelectorAll('#packageEditorList .package-editor-row')].indexOf(row);
 }
 function savePackagePoints(){
- const row=document.querySelectorAll('#packageEditorList .package-editor-row')[Number($('packagePointsForm')?.dataset.rowIndex)];
- const value=Number($('packagePointsForm')?.elements.namedItem('pointsPerPurchase')?.value);
+ const row=window.activePackagePointsRow;
+ const raw=$('packagePointsInput')?.value.trim();
+ const value=raw===''?NaN:Number(raw);
  if(!row||!Number.isInteger(value)||value<0){toast('Introduce un número entero igual o mayor que 0.','error');return}
  row.dataset.pointsPerPurchase=String(value);
  const button=row.querySelector('.pkg-points-btn');if(button)button.textContent='✦ '+value+' Points';
+ window.activePackagePointsRow=null;
  closeModal();
 }
 function addProductOptions(){
