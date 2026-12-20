@@ -543,9 +543,9 @@ async function importProductsJson(){
     if(!Number.isInteger(stock)||stock < -1)throw new Error('Stock inválido en "'+name+'", paquete '+(j+1)+'.');
     return {packageId:String(pkg.packageId||('pkg-'+productId+'-'+(j+1))),name:packageName,description:String(pkg.description||''),priceBs,stock,soldOut:!!pkg.soldOut,active:pkg.active!==false,image:String(pkg.image||'')};
    }):[];
-   const pointsPer100Bs=p.pointsPer100Bs===undefined||p.pointsPer100Bs===null||p.pointsPer100Bs===''?null:Number(p.pointsPer100Bs);
-   if(pointsPer100Bs!==null&&(!Number.isFinite(pointsPer100Bs)||pointsPer100Bs<0))throw new Error('Puntos por cada 100 Bs inválidos en "'+name+'".');
-   return {productId,name,description:String(p.description||''),category,image:String(p.image||''),coverImage:String(p.coverImage||''),rating:String(p.rating??'5.0'),sales:String(p.sales||'0 vendidos'),popular:!!p.popular,active:p.active!==false,maintenance:!!p.maintenance,maintenanceMessage:String(p.maintenanceMessage||''),pointsPer100Bs,showStock:p.showStock!==false,soldOut:!!p.soldOut,packages};
+   const pointsPerPurchase=p.pointsPerPurchase===undefined||p.pointsPerPurchase===null||p.pointsPerPurchase===''?1:Number(p.pointsPerPurchase);
+   if(!Number.isInteger(pointsPerPurchase)||pointsPerPurchase<0)throw new Error('STRIX Points por compra inválidos en "'+name+'". Debe ser un entero igual o mayor que 0.');
+   return {productId,name,description:String(p.description||''),category,image:String(p.image||''),coverImage:String(p.coverImage||''),rating:String(p.rating??'5.0'),sales:String(p.sales||'0 vendidos'),popular:!!p.popular,active:p.active!==false,maintenance:!!p.maintenance,maintenanceMessage:String(p.maintenanceMessage||''),pointsPerPurchase,showStock:p.showStock!==false,soldOut:!!p.soldOut,packages};
   });
   if(button){button.disabled=true;button.textContent='Importando...'}
   for(const product of normalized){
@@ -574,7 +574,7 @@ async function importProductsJson(){
  ${field('Ventas','sales',p.sales||'')}
  ${field('Imagen (URL o ruta)','image',p.image||'')}
  ${field('Imagen de portada','coverImage',p.coverImage||'')}
- ${field('Puntos por cada 100 Bs','pointsPer100Bs',p.pointsPer100Bs??'','number')}
+ <div class="field"><label>STRIX Points por compra</label><input name="pointsPerPurchase" type="number" min="0" step="1" value="${esc(p.pointsPerPurchase??1)}"><small class="muted">Puntos que recibirá el cliente cuando se complete una compra de este producto. Usa 0 para desactivarlos.</small></div>
  <div class="field full"><label>Descripción</label><textarea name="description">${esc(p.description||'')}</textarea></div>
  <div class="field full package-editor"><div class="package-editor-heading"><div><strong>Paquetes del producto</strong><small class="muted">Añade, modifica o desactiva los paquetes sin escribir código.</small></div><button type="button" class="btn small" onclick="addPackageRow()">+ Añadir paquete</button></div><div id="packageEditorList"></div></div>
  ${selectField('Producto visible','active', [['true','Sí'],['false','No']],String(p.active!==false))}
@@ -591,7 +591,8 @@ async function saveProduct(oldId){
  const f=$('productForm');const v=formData(f);
  try{
   v.showStock=v.showStock!=='false';v.soldOut=v.soldOut==='true';v.active=v.active==='true';v.popular=v.popular==='true';v.maintenance=v.maintenance==='true';v.category=normalizeProductCategory(v.category);
-  v.pointsPer100Bs=v.pointsPer100Bs===''?null:Number(v.pointsPer100Bs);
+  v.pointsPerPurchase=v.pointsPerPurchase===''?1:Number(v.pointsPerPurchase);
+  if(!Number.isInteger(v.pointsPerPurchase)||v.pointsPerPurchase<0)throw new Error('STRIX Points por compra debe ser un entero igual o mayor que 0.');
   v.packages=[...document.querySelectorAll('#packageEditorList .package-editor-row')].map((row,index)=>{
    const name=row.querySelector('.pkg-name').value.trim();
    const description=row.querySelector('.pkg-description').value.trim();
