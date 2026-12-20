@@ -482,7 +482,7 @@ async function catalog(){
  const d=await load('/api/admin/catalogo','catalog'),list=arrayFrom(d,'products');
  const rows=list.map(p=>`<tr><td><div class="product-cell">${p.image?`<img src="${esc(p.image)}" onerror="this.style.display='none'">`:''}<strong>${esc(p.name)}</strong></div><span class="muted">${esc(p.productId)}</span></td>
  <td>${esc(p.category)}</td><td>${esc(p.rating)} ★</td><td>${esc(p.sales||'—')}</td><td>${pill(p.active?'Activo':'Inactivo')}</td><td>${pill(p.maintenance?'Mantenimiento':'Disponible')}</td>
- <td><div class="actions"><button class="btn small secondary catalog-edit-btn" title="Editar producto" aria-label="Editar producto" onclick="editProduct(${jsArg(p.productId)})"><svg class="catalog-edit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button><button class="btn small danger" onclick="deleteProduct(${jsArg(p.productId)})">Eliminar</button></div></td></tr>`);
+ <td><div class="actions"><button class="btn small secondary" onclick="productPointsModal(${jsArg(p.productId)})">✦ Points</button><button class="btn small secondary catalog-edit-btn" title="Editar producto" aria-label="Editar producto" onclick="editProduct(${jsArg(p.productId)})"><svg class="catalog-edit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l1-4Z"/></svg></button><button class="btn small danger" onclick="deleteProduct(${jsArg(p.productId)})">Eliminar</button></div></td></tr>`);
  $('content').innerHTML=pageHead('Catálogo','Administra productos, imágenes, precios y paquetes',`<button class="btn" onclick="addProductOptions()">＋ Nuevo producto</button>`)+
  `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar producto..." oninput="filterTable(this,'catalogTable')"><span class="muted">${list.length} productos</span></div><div id="catalogTable">${table(['Producto','Categoría','Valoración','Ventas','Visibilidad','Estado','Acciones'],rows)}</div></div>`;
 }
@@ -546,9 +546,7 @@ async function importProductsJson(){
     if(!Number.isInteger(stock)||stock < -1)throw new Error('Stock inválido en "'+name+'", paquete '+(j+1)+'.');
     return {packageId:String(pkg.packageId||('pkg-'+productId+'-'+(j+1))),name:packageName,description:String(pkg.description||''),priceBs,stock,soldOut:!!pkg.soldOut,active:pkg.active!==false,image:String(pkg.image||'')};
    }):[];
-   const pointsPerPurchase=p.pointsPerPurchase===undefined||p.pointsPerPurchase===null||p.pointsPerPurchase===''?1:Number(p.pointsPerPurchase);
-   if(!Number.isInteger(pointsPerPurchase)||pointsPerPurchase<0)throw new Error('STRIX Points por compra inválidos en "'+name+'". Debe ser un entero igual o mayor que 0.');
-   return {productId,name,description:String(p.description||''),category,image:String(p.image||''),coverImage:String(p.coverImage||''),rating:String(p.rating??'5.0'),sales:String(p.sales||'0 vendidos'),popular:!!p.popular,active:p.active!==false,maintenance:!!p.maintenance,maintenanceMessage:String(p.maintenanceMessage||''),pointsPerPurchase,showStock:p.showStock!==false,soldOut:!!p.soldOut,packages};
+   return {productId,name,description:String(p.description||''),category,image:String(p.image||''),coverImage:String(p.coverImage||''),rating:String(p.rating??'5.0'),sales:String(p.sales||'0 vendidos'),popular:!!p.popular,active:p.active!==false,maintenance:!!p.maintenance,maintenanceMessage:String(p.maintenanceMessage||''),showStock:p.showStock!==false,soldOut:!!p.soldOut,packages};
   });
   if(button){button.disabled=true;button.textContent='Importando...'}
   for(const product of normalized){
@@ -572,7 +570,6 @@ async function importProductsJson(){
  const body=`<form id="productForm"><div class="form-grid">
  ${field('ID del producto','productId',p.productId||'')}
  ${field('Nombre','name',p.name||'')}
- <div class="field"><label>STRIX Points por compra</label><input name="pointsPerPurchase" type="number" min="0" step="1" value="${esc(p.pointsPerPurchase??1)}"><small class="muted">Puntos que recibirá el cliente cuando se complete una compra de este producto. Usa 0 para desactivarlos.</small></div>
  ${selectField('Categoría','category',[['games','Recargas de juegos'],['giftcards','Gift Cards'],['subscriptions','Suscripciones']],normalizeProductCategory(p.category))}
  ${field('Valoración','rating',p.rating||'5.0')}
  ${field('Ventas','sales',p.sales||'')}
@@ -590,12 +587,28 @@ async function importProductsJson(){
  existingPackages.forEach(pkg=>addPackageRow(pkg));
 }
 async function editProduct(id){const p=arrayFrom(await api('/api/admin/catalogo'),'products').find(x=>x.productId===id);if(p)productModal(p)}
+async function productPointsModal(id){
+ try{
+  const p=arrayFrom(await api('/api/admin/catalogo'),'products').find(x=>x.productId===id);
+  if(!p)throw new Error('No se encontró el producto.');
+  const current=Number.isInteger(Number(p.pointsPerPurchase))?Math.max(0,Number(p.pointsPerPurchase)):1;
+  const body=`<form id="productPointsForm"><div class="notice">Configura cuántos STRIX Points recibirá el cliente cuando se complete una compra de <strong>${esc(p.name)}</strong>.</div><div class="field"><label>STRIX Points por compra</label><input name="pointsPerPurchase" type="number" min="0" step="1" required value="${current}"><small class="muted">Usa 0 para desactivar los puntos de este producto.</small></div></form>`;
+  modal('STRIX Points · '+p.name,body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveProductPoints(${jsArg(id)})">Guardar puntos</button></div>`);
+ }catch(e){toast(e.message,'error')}
+}
+async function saveProductPoints(id){
+ const input=$('productPointsForm')?.elements.namedItem('pointsPerPurchase');
+ const pointsPerPurchase=Number(input?.value);
+ if(!Number.isInteger(pointsPerPurchase)||pointsPerPurchase<0){toast('Introduce un número entero igual o mayor que 0.','error');return}
+ try{
+  await api('/api/admin/catalogo/'+encodeURIComponent(id),'PUT',{pointsPerPurchase});
+  toast('STRIX Points actualizados.');closeModal();cache={};await catalog();
+ }catch(e){toast(e.message,'error')}
+}
 async function saveProduct(oldId){
  const f=$('productForm');const v=formData(f);
  try{
   v.showStock=v.showStock!=='false';v.soldOut=v.soldOut==='true';v.active=v.active==='true';v.popular=v.popular==='true';v.maintenance=v.maintenance==='true';v.category=normalizeProductCategory(v.category);
-  v.pointsPerPurchase=v.pointsPerPurchase===''?1:Number(v.pointsPerPurchase);
-  if(!Number.isInteger(v.pointsPerPurchase)||v.pointsPerPurchase<0)throw new Error('STRIX Points por compra debe ser un entero igual o mayor que 0.');
   v.packages=[...document.querySelectorAll('#packageEditorList .package-editor-row')].map((row,index)=>{
    const name=row.querySelector('.pkg-name').value.trim();
    const description=row.querySelector('.pkg-description').value.trim();
