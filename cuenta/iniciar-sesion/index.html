@@ -805,7 +805,7 @@
       try{
         const r=await fetch(API+'/api/auth/google/access-token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accessToken:response.access_token})});
         const d=await r.json();if(!r.ok||!d.success)throw new Error(d.message||'No se pudo iniciar sesión con Google.');
-        localStorage.setItem('strix.auth.token',d.token);localStorage.setItem('strix.auth.user',JSON.stringify(d.user));location.assign('/');
+        localStorage.setItem('strix.auth.token',d.token);localStorage.setItem('strix.auth.user',JSON.stringify(d.user));const returnTo=sessionStorage.getItem('strix.auth.redirect');sessionStorage.removeItem('strix.auth.redirect');location.assign(returnTo&&returnTo.startsWith('/')&&!returnTo.startsWith('//')?returnTo:'/');
       }catch(e){button.title=e.message;button.disabled=false;try{say(e.message,true);}catch(_){}}
     }
     async function init(){
