@@ -86,7 +86,7 @@
         const open = () => {
           const product = products.find(item => item.id === card.dataset.productId);
           if (!product || product.maintenance) return;
-          const slug=product.id==='free-fire'?'freefire':String(product.id||'').toLowerCase();
+          const slug=product.id==='free-fire'?'freefire':(['discord-nitro','discord-basic'].includes(String(product.id||'').toLowerCase())?'discord':String(product.id||'').toLowerCase());
           window.location.href='productos/'+slug+'/index.html';
         };
         card.addEventListener('click', open);
@@ -131,7 +131,7 @@
   if(searchBox&&searchInput){
     const results=document.createElement('div');results.className='strix-search-results';results.hidden=true;searchBox.appendChild(results);
     const norm=v=>String(v||'').normalize('NFD').split('').filter(ch=>{const n=ch.charCodeAt(0);return n<768||n>879}).join('').toLowerCase();
-    const url=id=>'productos/'+(id==='free-fire'?'freefire':String(id||'').toLowerCase())+'/index.html';
+    const url=id=>'productos/'+(id==='free-fire'?'freefire':(['discord-nitro','discord-basic'].includes(String(id||'').toLowerCase())?'discord':String(id||'').toLowerCase()))+'/index.html';
     const show=q=>{
       const term=norm(q.trim());if(!term){results.hidden=true;return}
       const found=products.filter(p=>p.active!==false&&norm(p.name+' '+p.id+' '+p.category).includes(term)).slice(0,8);
