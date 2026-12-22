@@ -482,7 +482,7 @@ async function catalog(){
  const d=await load('/api/admin/catalogo','catalog'),list=arrayFrom(d,'products');
  const rows=list.map(p=>`<tr><td><div class="product-cell">${p.image?`<img src="${esc(p.image)}" onerror="this.style.display='none'">`:''}<strong>${esc(p.name)}</strong></div><span class="muted">${esc(p.productId)}</span></td>
  <td>${esc(p.category)}</td><td>${esc(p.rating)} ★</td><td>${esc(p.sales||'—')}</td><td>${pill(p.active?'Activo':'Inactivo')}</td><td>${pill(p.maintenance?'Mantenimiento':'Disponible')}</td>
- <td><div class="actions"><button class="btn small secondary catalog-edit-btn" title="Editar producto" aria-label="Editar producto" onclick="editProduct(${jsArg(p.productId)})"><svg class="catalog-edit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button><button class="btn small danger" onclick="deleteProduct(${jsArg(p.productId)})">Eliminar</button></div></td></tr>`);
+ <td><div class="actions"><button class="btn small secondary catalog-edit-btn" title="Editar producto" aria-label="Editar producto" onclick="editProduct(${jsArg(p.productId)})"><svg class="catalog-edit-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button>${p.productId==='discord'?'':`<button class="btn small danger" onclick="deleteProduct(${jsArg(p.productId)})">Eliminar</button>`}</div></td></tr>`);
  $('content').innerHTML=pageHead('Catálogo','Administra productos, imágenes, precios y paquetes',`<button class="btn" onclick="addProductOptions()">＋ Nuevo producto</button>`)+
  `<div class="panel"><div class="toolbar"><input class="search" placeholder="Buscar producto..." oninput="filterTable(this,'catalogTable')"><span class="muted">${list.length} productos</span></div><div id="catalogTable">${table(['Producto','Categoría','Valoración','Ventas','Visibilidad','Estado','Acciones'],rows)}</div></div>`;
 }
@@ -616,7 +616,60 @@ async function importProductsJson(){
  modal(p.productId?'Editar producto':'Crear producto',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveProduct(${jsArg(p.productId||'')})">Guardar producto</button></div>`);
  existingPackages.forEach(pkg=>addPackageRow({...pkg,pointsPerPurchase:pkg.pointsPerPurchase??p.pointsPerPurchase??1}));
 }
-async function editProduct(id){const p=arrayFrom(await api('/api/admin/catalogo'),'products').find(x=>x.productId===id);if(p)productModal(p)}
+async function editProduct(id){
+ const list=arrayFrom(await api('/api/admin/catalogo'),'products');
+ const p=list.find(x=>x.productId===id);
+ if(!p)return;
+ if(id==='discord'){discordProductModal(p);return}
+ productModal(p)
+}
+function discordProductModal(p){
+ const options=Array.isArray(p.discordOptions)?p.discordOptions:[];
+ const nitro=options.find(x=>x.productId==='discord-nitro')||{};
+ const basic=options.find(x=>x.productId==='discord-basic')||{};
+ const commonBody=`<form id="discordProductForm"><div class="form-grid">
+ ${field('Nombre','name',p.name||'Discord')}
+ ${selectField('Categoría','category',[['games','Recargas de juegos'],['giftcards','Gift Cards'],['subscriptions','Suscripciones']],normalizeProductCategory(p.category||'giftcards'))}
+ ${field('Valoración','rating',p.rating||'5.0')}
+ ${field('Ventas','sales',p.sales||'')}
+ ${field('Imagen (URL o ruta)','image',p.image||'images/giftcards/discord-nitro.webp')}
+ ${field('Imagen de portada','coverImage',p.coverImage||'')}
+ <div class="field full"><label>Descripción</label><textarea name="description">${esc(p.description||'')}</textarea></div>
+ ${selectField('Popular','popular',[['true','Sí'],['false','No']],String(!!p.popular))}
+ </div></form>`;
+ const variant=(title,id,item)=>`<section class="panel" style="margin:14px 0 0"><div class="panel-head"><h3>${title}</h3><span class="muted">${id}</span></div>
+ <div class="form-grid">
+ ${selectField('Disponible','active-'+id,[['true','Sí'],['false','No']],String(item.active!==false))}
+ ${selectField('En mantenimiento','maintenance-'+id,[['true','Sí'],['false','No']],String(!!item.maintenance))}
+ </div>
+ <div class="package-editor" style="margin-top:14px"><div class="package-editor-heading"><div><strong>Paquetes de ${title}</strong><small class="muted">Precios, stock, disponibilidad y STRIX Points de esta opción.</small></div><button type="button" class="btn small" onclick="addDiscordPackageRow('${id}')">+ Añadir paquete</button></div><div id="discordPackages-${id}"></div></div>
+ </section>`;
+ const body=commonBody+variant('Discord Nitro','discord-nitro',nitro)+variant('Discord Basic','discord-basic',basic);
+ modal('Editar Discord',body,`<div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveDiscordProduct()">Guardar Discord</button></div>`);
+ for(const [id,item] of [['discord-nitro',nitro],['discord-basic',basic]]){
+  const target=$('discordPackages-'+id);
+  (Array.isArray(item.packages)?item.packages:[]).forEach(pkg=>target.appendChild(packageEditorRow(pkg)));
+ }
+}
+function addDiscordPackageRow(id){const target=$('discordPackages-'+id);if(target)target.appendChild(packageEditorRow())}
+function readDiscordPackages(id){
+ return [...document.querySelectorAll('#discordPackages-'+id+' .package-editor-row')].map((row,index)=>{
+  const name=row.querySelector('.pkg-name').value.trim(),description=row.querySelector('.pkg-description').value.trim(),priceBs=Number(row.querySelector('.pkg-price').value);
+  if(!name||!Number.isFinite(priceBs)||priceBs<0)throw new Error('Revisa el nombre y el precio de cada paquete de '+(id==='discord-nitro'?'Nitro':'Basic')+'.');
+  const packageId=row.dataset.packageId||('pkg-'+id+'-'+name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+(index+1));
+  const stock=Number(row.querySelector('.pkg-stock').value);if(!Number.isInteger(stock)||stock < -1)throw new Error('Stock inválido en '+name+'.');
+  return {packageId,name,description,priceBs,stock,soldOut:row.querySelector('.pkg-soldout').checked,active:row.querySelector('.pkg-enabled').checked,pointsPerPurchase:Math.max(0,Math.floor(Number(row.dataset.pointsPerPurchase??1)))};
+ });
+}
+async function saveDiscordProduct(){
+ try{
+  const v=formData($('discordProductForm'));
+  const discordOptions=['discord-nitro','discord-basic'].map(id=>({productId:id,active:$('active-'+id).value==='true',maintenance:$('maintenance-'+id).value==='true',packages:readDiscordPackages(id)}));
+  const updates={name:v.name,description:v.description,category:normalizeProductCategory(v.category),rating:v.rating,sales:v.sales,image:v.image,coverImage:v.coverImage,popular:v.popular==='true',discordOptions};
+  await api('/api/admin/catalogo/discord','PUT',updates);
+  toast('Discord guardado.');closeModal();cache={};catalog();
+ }catch(e){toast(e.message,'error')}
+}
 async function saveProduct(oldId){
  const f=$('productForm');const v=formData(f);
  try{
