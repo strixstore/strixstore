@@ -23,8 +23,7 @@
     { id: 'nintendo', name: 'Nintendo', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/giftcards/nintendo.png', popular: false, maintenance: false, active: true, coverLabel: 'NINTENDO', coverAlt: 'Nintendo' },
     { id: 'steam', name: 'Steam', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/giftcards/steam.png', popular: false, maintenance: false, active: true, coverLabel: 'STEAM', coverAlt: 'Steam' },
     { id: 'eneba', name: 'Eneba', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/giftcards/eneba.png', popular: false, maintenance: false, active: true, coverLabel: 'ENEBA', coverAlt: 'Eneba' },
-    { id: 'discord-nitro', name: 'Discord Nitro', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/packages/discord/Discord-nitro.webp', popular: false, maintenance: false, active: true, coverLabel: 'DISCORD NITRO', coverAlt: 'Discord Nitro' },
-    { id: 'discord-basic', name: 'Discord Basic', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/packages/discord/Discord-nitro-basic.webp', popular: false, maintenance: false, active: true, coverLabel: 'DISCORD BASIC', coverAlt: 'Discord Basic' },
+    { id: 'discord', name: 'Discord', category: 'giftcards', rating: '', sales: '0 vendidos', price: null, image: 'images/giftcards/discord-nitro.webp', popular: false, maintenance: false, active: true, coverLabel: 'DISCORD', coverAlt: 'Discord' },
     // Suscripciones
     { id: 'spotify', name: 'Spotify', category: 'subscriptions', rating: '', sales: '0 vendidos', price: null, image: 'images/subscriptions/spotify.png', popular: false, maintenance: false, active: true, coverLabel: 'SPOTIFY', coverAlt: 'Spotify' },
     { id: 'canva', name: 'Canva', category: 'subscriptions', rating: '', sales: '0 vendidos', price: null, image: 'images/subscriptions/canva.webp', popular: false, maintenance: false, active: true, coverLabel: 'CANVA', coverAlt: 'Canva' },
@@ -39,9 +38,11 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (!Array.isArray(saved)) return structuredClone(DEFAULT_PRODUCTS);
       // Migra el identificador anterior de Minecraft para evitar una tarjeta duplicada.
-      const normalizedSaved = saved.map(product => product.id === 'minecraft'
-        ? { ...product, id: 'minecraft-pc', name: 'Minecraft (PC)', category: 'games' }
-        : product);
+      const normalizedSaved = saved
+        .filter(product => !['discord-nitro', 'discord-basic'].includes(String(product.id || '').toLowerCase()))
+        .map(product => product.id === 'minecraft'
+          ? { ...product, id: 'minecraft-pc', name: 'Minecraft (PC)', category: 'games' }
+          : product);
       const byId = new Map(normalizedSaved.map(product => [product.id, product]));
       return [
         ...DEFAULT_PRODUCTS.map(base => ({ ...base, ...(byId.get(base.id) || {}) })),
@@ -87,7 +88,7 @@
         const open = () => {
           const product = products.find(item => item.id === card.dataset.productId);
           if (!product || product.maintenance) return;
-          const slug=product.id==='free-fire'?'freefire':(['discord-nitro','discord-basic'].includes(String(product.id||'').toLowerCase())?'discord':String(product.id||'').toLowerCase());
+          const slug=product.id==='free-fire'?'freefire':(['discord','discord-nitro','discord-basic'].includes(String(product.id||'').toLowerCase())?'discord':String(product.id||'').toLowerCase());
           window.location.href='productos/'+slug+'/index.html';
         };
         card.addEventListener('click', open);
@@ -132,7 +133,7 @@
   if(searchBox&&searchInput){
     const results=document.createElement('div');results.className='strix-search-results';results.hidden=true;searchBox.appendChild(results);
     const norm=v=>String(v||'').normalize('NFD').split('').filter(ch=>{const n=ch.charCodeAt(0);return n<768||n>879}).join('').toLowerCase();
-    const url=id=>'productos/'+(id==='free-fire'?'freefire':(['discord-nitro','discord-basic'].includes(String(id||'').toLowerCase())?'discord':String(id||'').toLowerCase()))+'/index.html';
+    const url=id=>'productos/'+(id==='free-fire'?'freefire':(['discord','discord-nitro','discord-basic'].includes(String(id||'').toLowerCase())?'discord':String(id||'').toLowerCase()))+'/index.html';
     const show=q=>{
       const term=norm(q.trim());if(!term){results.hidden=true;return}
       const found=products.filter(p=>p.active!==false&&norm(p.name+' '+p.id+' '+p.category).includes(term)).slice(0,8);
