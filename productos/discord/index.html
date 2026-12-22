@@ -645,13 +645,13 @@ footer{text-align:center;color:#687161;font-size:11px;padding:28px 16px;border-t
     <div class="header-actions">
       <label class="search-box" aria-label="Buscar">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input type="search" placeholder="Buscar..." aria-label="Buscar en STRIX">
+        <input type="search" id="store-search" placeholder="Buscar..." aria-label="Buscar en STRIX"><button class="search-clear" type="button" aria-label="Borrar búsqueda" title="Borrar búsqueda"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </label>
       <button class="action-button" type="button" aria-label="Redeem">
         <i class="fa-solid fa-ticket" aria-hidden="true"></i>
         <span>Redeem</span>
       </button>
-      <button class="profile-button" type="button" aria-label="Mi cuenta">
+      <button class="profile-button" type="button" aria-label="Mi cuenta" onclick="window.location.href='../../cuenta/iniciar-sesion/index.html'">
         <i class="fa-solid fa-user" aria-hidden="true"></i>
       </button>
     </div>
