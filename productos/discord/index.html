@@ -1017,7 +1017,7 @@ html.strix-maintenance-check .detail-wrap{visibility:hidden}
   <div>
    <section class="panel delivery-panel" aria-labelledby="delivery-title"><div class="step-heading"><span>1</span><h2 id="delivery-title">Datos de entrega</h2></div><p class="muted">Escribe el correo electrónico donde deseas recibir la entrega digital. Revisa que esté escrito correctamente.</p><div class="field"><label for="delivery-email">Correo electrónico de entrega</label><div class="delivery-email-wrap"><input id="delivery-email" type="email" required autocomplete="email" maxlength="160" placeholder="tucorreo@gmail.com"><span class="delivery-email-check" id="delivery-email-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span></div></div><p class="delivery-email-status" id="delivery-email-status" aria-live="polite">La entrega digital de Discord Nitro o Basic se coordinará mediante el correo que indiques.</p></section>
    <div class="step-heading step-two"><span>2</span><h2>Selecciona tu paquete</h2></div><div class="coupon-under-tabs"><label for="coupon-code">¿Tienes un código de descuento?</label><div class="coupon-entry"><input id="coupon-code" type="text" placeholder="ESCRIBE TU CÓDIGO" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="apply-coupon" type="button">Aplicar</button></div><div class="verify-result coupon-result" id="coupon-result" aria-live="polite"></div></div>
-   <div class="region-notice" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span><strong>Importante:</strong> para procesar tu pedido solo necesitamos tu correo electrónico. Nunca te pediremos la contraseña de tu cuenta de Discord.</span></div>
+   <div class="region-notice" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Te daremos un código de canjeo para que puedas activar el Discord Nitro en tu cuenta. Sólo debes canjearla en el inventario de regalos.</span></div>
    <div class="section-title"><h2 id="products-title">Discord Nitro y Basic</h2><span><b id="package-count">2 productos disponibles</b> · Precios en Bs</span></div>
    <div class="package-grid" id="package-grid"></div>
    <details class="info-details"><summary>Información del producto</summary><div class="info-body"><p><strong>Antes de comprar:</strong> comprueba que el correo electrónico de entrega esté escrito correctamente.</p><p><strong>Entrega:</strong> la entrega de Discord Nitro o Basic se coordinará mediante el correo que indiques.</p><p><strong>Importante:</strong> nunca compartas la contraseña de tu cuenta Discord. STRIX no necesita acceder a tu cuenta.</p><p><strong>Canje:</strong> La activación se realiza siguiendo las instrucciones de entrega que recibirás por correo.</p></div></details>
@@ -1112,7 +1112,7 @@ const PRODUCTS={packages:[
 const $=id=>document.getElementById(id),money=n=>'Bs '+Number(n).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
 let selected=null,discount=0,appliedCouponCode='',quantity=1,mobileBarDismissed=false;
 function totalAmount(){return (selected?.price||0)*quantity*(1-discount/100)}
-function pointsFor(p){return 1}
+function pointsFor(p){return Math.max(0,Math.floor(Number(p?.pointsPerPurchase??1)||0))}
 function updatePackageCount(){const n=PRODUCTS.packages.filter(p=>available(p)).length,l=$('package-count');if(l)l.textContent=n+' opción'+(n===1?'':'es')+' disponible'+(n===1?'':'s')}
 let catalogReady=false,productSoldOut=false,showStock=false;
 function available(p){return catalogReady&&!productSoldOut&&p&&p.active!==false&&!p.maintenance&&!p.soldOut&&(p.stock==null||Number(p.stock)<0||Number(p.stock)>0)}
@@ -1279,7 +1279,7 @@ async function loadRemotePackages(){
   if(remote.length){
    PRODUCTS.packages=remote.map((item,index)=>{
     const old=PRODUCTS.packages.find(p=>p.productId===item.packageId)||PRODUCTS.packages.find(p=>p.name.toLowerCase()===String(item.name||'').toLowerCase())||PRODUCTS.packages[index];
-    return {id:item.packageId||old?.id||'discord-remote-'+index,productId:item.packageId||old?.productId||'',name:item.name||old?.name||'Discord',amount:item.description||old?.amount||item.name,price:Number(item.priceBs),image:old?.image||'../../images/packages/discord/Discord-nitro.webp',tag:old?.tag||'',active:item.active!==false,stock:item.stock??-1,soldOut:!!item.soldOut};
+    return {id:item.packageId||old?.id||'discord-remote-'+index,productId:item.packageId||old?.productId||'',name:item.name||old?.name||'Discord',amount:item.description||old?.amount||item.name,price:Number(item.priceBs),pointsPerPurchase:item.pointsPerPurchase??old?.pointsPerPurchase??1,image:old?.image||'../../images/packages/discord/Discord-nitro.webp',tag:old?.tag||'',active:item.active!==false,stock:item.stock??-1,soldOut:!!item.soldOut};
    });
   }
   productSoldOut=!!product.soldOut||!!product.maintenance||product.active===false;
