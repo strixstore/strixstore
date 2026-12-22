@@ -1121,7 +1121,7 @@ function renderProducts(){
  const items=PRODUCTS.packages;
  $('package-grid').innerHTML=items.filter(p=>p.active!==false).map(p=>{
   const price=discount>0?'<del>'+money(p.price)+'</del><span class="discounted-price">'+money(p.price*(1-discount/100))+'</span>':money(p.price);
-  return '<button type="button" class="package '+(selected?.id===p.id?'selected':'')+(catalogReady&&!available(p)?' is-soldout':'')+'" '+(available(p)?'':'disabled')+' data-id="'+p.id+'">'+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'<img class="package-discord-image" src="'+p.image+'" alt="'+p.name+'" loading="lazy"><strong>'+p.name+'</strong><span class="package-points"><span class="points-coin"><i class="fa-solid fa-star" aria-hidden="true"></i></span><b>+'+pointsFor(p)+'</b><small>STRIX POINTS</small></span><b>'+price+'</b><small '+(!showStock&&available(p)?'hidden':'')+' class="stock-status" style="color:'+(!catalogReady?'#aaa':!available(p)?'#ff6868':'#C6FF00')+';font-weight:600">'+(!catalogReady?'Consultando disponibilidad…':!available(p)?'No disponible':p.stock==null||Number(p.stock)<0?'Disponible':'Disponible · '+p.stock)+'</small></button>';
+  return '<button type="button" class="package '+(selected?.id===p.id?'selected':'')+(catalogReady&&!available(p)?' is-soldout':'')+'" '+(available(p)?'':'disabled')+' data-id="'+p.id+'">'+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'<img class="package-discord-image" src="'+p.image+'" alt="'+p.name+'" loading="lazy"><strong>'+p.name+'</strong><span class="package-points"><span class="points-coin"><i class="fa-solid fa-star" aria-hidden="true"></i></span><b>+'+pointsFor(p)+'</b><small>STRIX POINTS</small></span><b>'+price+'</b><small '+(!showStock&&available(p)?'hidden':'')+' class="stock-status" style="color:'+(!catalogReady?'#aaa':available(p)?'#C6FF00':'#ff6868')+';font-weight:600">'+(!catalogReady?'Consultando stock…':!available(p)?'Agotado':p.stock==null||Number(p.stock)<0?'Disponible · ∞':'Disponible · '+p.stock+' códigos')+'</small></button>';
  }).join('');
  $('package-grid').querySelectorAll('.package').forEach(b=>b.onclick=()=>{
   const p=items.find(p=>p.id===b.dataset.id);if(!available(p))return;
@@ -1273,17 +1273,17 @@ async function loadRemotePackages(){
   const response=await fetch('https://jxseph-backend.onrender.com/api/catalogo',{cache:'no-store',headers:{Accept:'application/json'}});
   if(!response.ok)throw new Error('Catálogo no disponible');
   const data=await response.json(),remoteProducts=Array.isArray(data.products)?data.products:[];
-  let found=0;
-  for(const id of ['discord-nitro','discord-basic']){
-   const product=remoteProducts.find(item=>item.productId===id);if(!product)continue;found++;
-   const pkg=(Array.isArray(product.packages)?product.packages:[]).find(item=>item&&item.active!==false&&Number(item.priceBs)>0);
-   const local=PRODUCTS.packages.find(p=>p.productId===id);if(!local)continue;
-   if(pkg){local.id=pkg.packageId||id;local.name=pkg.name||local.name;local.amount=pkg.description||local.amount;local.price=Number(pkg.priceBs);local.stock=pkg.stock??-1;local.soldOut=!!pkg.soldOut;local.active=pkg.active!==false&&product.active!==false;local.maintenance=!!product.maintenance}
-   else{local.active=false;local.maintenance=!!product.maintenance}
+  const product=remoteProducts.find(item=>item.productId==='discord');
+  if(!product||!Array.isArray(product.packages))throw new Error('Discord no aparece en el catálogo del servidor.');
+  const remote=product.packages.filter(item=>item&&Number.isFinite(Number(item.priceBs))&&Number(item.priceBs)>0);
+  if(remote.length){
+   PRODUCTS.packages=remote.map((item,index)=>{
+    const old=PRODUCTS.packages.find(p=>p.productId===item.packageId)||PRODUCTS.packages.find(p=>p.name.toLowerCase()===String(item.name||'').toLowerCase())||PRODUCTS.packages[index];
+    return {id:item.packageId||old?.id||'discord-remote-'+index,productId:item.packageId||old?.productId||'',name:item.name||old?.name||'Discord',amount:item.description||old?.amount||item.name,price:Number(item.priceBs),image:old?.image||'../../images/packages/discord/Discord-nitro.webp',tag:old?.tag||'',active:item.active!==false,stock:item.stock??-1,soldOut:!!item.soldOut};
+   });
   }
-  if(!found)throw new Error('Discord no aparece en el catálogo del servidor.');
-  productSoldOut=PRODUCTS.packages.every(p=>p.maintenance||p.active===false||p.soldOut);
-  showStock=remoteProducts.some(p=>['discord-nitro','discord-basic'].includes(p.productId)&&p.showStock===true);
+  productSoldOut=!!product.soldOut||!!product.maintenance||product.active===false;
+  showStock=product.showStock===true;
  }catch(error){console.warn('[STRIX Discord] Se mantienen los productos locales:',error)}
  catalogReady=true;
  if(selected){selected=PRODUCTS.packages.find(p=>p.id===selected.id||p.productId===selected.productId)||null;if(!available(selected))selected=null;quantity=Math.max(1,Math.min(quantity,maxQty()||1))}
