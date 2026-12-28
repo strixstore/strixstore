@@ -1927,6 +1927,14 @@ body:has(.creator-panel-page)::before{content:"";position:fixed;inset:66px 0 0;z
  .creator-overview-code{font-size:32px;letter-spacing:3px}
 }
 @media(prefers-reduced-motion:reduce){.creator-nav a{transition:none}}
+
+/* Ajuste fino: topbar limpia e iconos de métricas perfectamente centrados. */
+.creator-topbar{justify-content:flex-end}
+.creator-topbar-right{margin-left:auto}
+.creator-dashboard-wrap .metric{display:flex;flex-direction:column;align-items:flex-start}
+.creator-dashboard-wrap .metric .creator-metric-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-width:30px;margin:0 0 13px;padding:0;line-height:1;box-sizing:border-box}
+.creator-dashboard-wrap .metric .creator-metric-icon i{display:block;width:1em;height:1em;margin:0;padding:0;font-size:12px;line-height:1;text-align:center;vertical-align:middle}
+@media(max-width:760px){.creator-topbar{justify-content:flex-end}.creator-topbar-right{margin-left:auto}}
 </style></head>
 
 <body>
@@ -1987,7 +1995,7 @@ body:has(.creator-panel-page)::before{content:"";position:fixed;inset:66px 0 0;z
 
     <section class="creator-main">
       <div class="creator-topbar">
-        <div class="creator-topbar-left"><span class="creator-topbar-kicker">STRIX STORE</span><strong>Centro de creadores</strong></div>
+        
         <div class="creator-topbar-right"><span class="creator-api-dot"></span><span>Cuenta conectada</span><a href="/cuenta/perfil/" aria-label="Mi perfil"><i class="fa-regular fa-user"></i></a></div>
       </div>
 
