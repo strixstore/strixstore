@@ -684,7 +684,7 @@ async function miniCreators(){
  const d=await load('/api/admin/mini-creadores','miniCreators'),list=arrayFrom(d,'creators');
  const active=list.filter(x=>x.status==='active').length,pending=list.filter(x=>x.status==='pending').length;
  const rows=list.map(c=>{
-  const actionButton=(action,label,danger=false)=>'<button class="btn small '+(danger?'danger':'')+'" onclick="miniCreatorAction('+jsArg(c._id)+','+JSON.stringify(action)+')">'+label+'</button>';
+  const actionButton=(action,label,danger=false)=>"<button class='btn small "+(danger?'danger':'')+"' onclick='miniCreatorAction("+jsArg(c._id)+","+jsArg(action)+")'>"+label+"</button>";
   const actions=c.status==='pending'?actionButton('approve','Aprobar')+actionButton('reject','Rechazar',true):c.status==='active'?actionButton('remove','Retirar',true):c.status==='removed'?actionButton('reactivate','Reactivar'):'';
   return '<tr><td><strong>'+esc(c.nombre||'Usuario')+'</strong><br><span class="muted">'+esc(c.email)+'</span></td><td><strong style="color:var(--green)">'+esc(c.requestedCode||c.code||'—')+'</strong></td><td>'+date(c.createdAt)+'</td><td>'+pill(c.status==='active'?'Activo':c.status==='pending'?'Pendiente':c.status==='removed'?'Retirado':'Rechazado')+'</td><td>'+Number(c.completedOrders||0)+'</td><td>'+Number(c.totalSalesBs||0).toLocaleString('es-VE',{maximumFractionDigits:2})+' Bs</td><td><div class="actions">'+actions+'</div></td></tr>';
  });
