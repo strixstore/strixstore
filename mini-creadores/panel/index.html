@@ -2348,5 +2348,23 @@ body:has(.creator-panel-page)::before{content:"";position:fixed;inset:66px 0 0;z
 </style>
 <div id="strix-connection-status">Sin conexión a Internet. STRIX necesita conexión para funcionar.</div>
 <button id="strix-install-cta" type="button">⇩ Instalar STRIX</button>
+
+<style id="creator-history-mobile-vertical">
+@media(max-width:700px){
+  .creator-table-wrap{overflow:visible;border:0;background:transparent}
+  .creator-orders-table{display:block;width:100%;min-width:0;border-collapse:separate;border-spacing:0}
+  .creator-orders-table thead{display:none}
+  .creator-orders-table tbody{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .creator-orders-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:5px 13px;border:1px solid #293226;border-radius:11px;background:#0d120d}
+  .creator-orders-table tbody td{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;min-width:0;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);font-size:11px;line-height:1.45;text-align:right;overflow-wrap:anywhere}
+  .creator-orders-table tbody td:first-child{border-top:0}
+  .creator-orders-table tbody td:nth-child(1):not([colspan])::before{content:"Pedido";color:#929d8b;font-size:9px;font-weight:800;letter-spacing:.8px;text-align:left;flex:0 0 62px}
+  .creator-orders-table tbody td:nth-child(2)::before{content:"Producto";color:#929d8b;font-size:9px;font-weight:800;letter-spacing:.8px;text-align:left;flex:0 0 62px}
+  .creator-orders-table tbody td:nth-child(3)::before{content:"Total";color:#929d8b;font-size:9px;font-weight:800;letter-spacing:.8px;text-align:left;flex:0 0 62px}
+  .creator-orders-table tbody td:nth-child(4)::before{content:"Fecha";color:#929d8b;font-size:9px;font-weight:800;letter-spacing:.8px;text-align:left;flex:0 0 62px}
+  .creator-orders-table tbody td[colspan]{display:block;text-align:center;padding:16px 4px;border:0}
+}
+</style>
+
 </body>
 </html>
