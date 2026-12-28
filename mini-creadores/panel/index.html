@@ -1630,7 +1630,7 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
  .creator-panel-tag{padding:8px;font-size:8px}
  .creator-dashboard-wrap .card{padding:16px}
  .creator-dashboard-wrap .creator-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
- .creator-dashboard-wrap .creator-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .creator-dashboard-wrap .creator-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.creator-dashboard-wrap .creator-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:420px){.creator-topbar-right>span:not(.creator-api-dot){display:none}.creator-page-heading{flex-direction:column}.creator-panel-tag{align-self:flex-start}.creator-dashboard-wrap .creator-stats,.creator-dashboard-wrap .creator-benefits{grid-template-columns:1fr}}
 </style>
@@ -1939,7 +1939,8 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
    if(!r.ok){if(r.status===401){localStorage.removeItem('strix.auth.token');sessionStorage.removeItem('strix.auth.token');sessionStorage.setItem('strix.auth.redirect','/mini-creadores/panel/');location.assign('/cuenta/iniciar-sesion');return null;}throw new Error(d.error||d.message||'No se pudo cargar la información.');}
    return d;
  }
- function rows(items,empty){return (items||[]).map(o=>'<tr><td>'+String(o.orderId||'—')+'</td><td>'+String(o.productName||o.productId||'—')+'</td><td>'+money(o.amountBs)+'</td><td>'+date(o.createdAt)+'</td></tr>').join('')||'<tr><td colspan="4">'+empty+'</td></tr>';}
+ function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+ function rows(items,empty){return (items||[]).map(o=>'<tr><td>'+escapeHtml(o.orderId||'—')+'</td><td>'+escapeHtml(o.productName||o.productId||'—')+'</td><td>'+escapeHtml(money(o.amountBs))+'</td><td>'+escapeHtml(date(o.createdAt))+'</td></tr>').join('')||'<tr><td colspan="4">'+escapeHtml(empty)+'</td></tr>';}
  async function init(){
    if(!token){sessionStorage.setItem('strix.auth.redirect','/mini-creadores/panel/');location.assign('/cuenta/iniciar-sesion');return;}
    hide('panelError');show('loading');
@@ -1966,8 +1967,17 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
      location.replace('/mini-creadores/');
    }catch(e){hide('loading');$('panelErrorText').textContent=e.message;show('panelError');}
  }
- $('copyCode')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('activeCode').textContent);$('copyCode').innerHTML='<i class="fa-solid fa-check"></i> Copiado';}catch(e){$('panelErrorText').textContent='No se pudo copiar el código.';show('panelError');}});
- $('copyLink')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://strixstore.com/?ref='+encodeURIComponent($('activeCode').textContent));$('copyLink').innerHTML='<i class="fa-solid fa-check"></i> Enlace copiado';}catch(e){$('panelErrorText').textContent='No se pudo copiar el enlace.';show('panelError');}});
+ async function copyText(value){
+   if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);return;}
+   const field=document.createElement('textarea');field.value=value;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
+   const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('El navegador no permitió copiar el texto.');
+ }
+ $('copyCode')?.addEventListener('click',async()=>{try{await copyText($('activeCode').textContent);$('copyCode').innerHTML='<i class="fa-solid fa-check"></i> Copiado';}catch(e){$('panelErrorText').textContent=e.message||'No se pudo copiar el código.';show('panelError');}});
+ $('copyLink')?.addEventListener('click',async()=>{try{await copyText('https://strixstore.com/?ref='+encodeURIComponent($('activeCode').textContent));$('copyLink').innerHTML='<i class="fa-solid fa-check"></i> Enlace copiado';}catch(e){$('panelErrorText').textContent=e.message||'No se pudo copiar el enlace.';show('panelError');}});
+ document.querySelectorAll('.creator-nav a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
+   document.querySelectorAll('.creator-nav a').forEach(item=>item.classList.remove('is-active'));
+   link.classList.add('is-active');
+ }));
  $('retryPanel')?.addEventListener('click',init);
  init();
 })();
