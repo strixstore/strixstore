@@ -185,6 +185,7 @@ tr:last-child td{border-bottom:0}
    <button data-page="redeem"><span>⌁</span> Códigos de canje</button>
    <div class="nav-label">CLIENTES</div>
    <button data-page="users"><span>♙</span> Usuarios</button>
+   <button data-page="mini-creators"><span>✦</span> Mini Creadores</button>
    <button data-page="points"><span>✦</span> Strix Points</button>
    <button data-page="comments"><span>☆</span> Comentarios</button>
    <button data-page="support"><span>◌</span> Soporte</button>
@@ -285,7 +286,7 @@ function toggleSidebar(){
  $('sidebar').classList.toggle('open');$('overlay').classList.toggle('show');
 }
 document.querySelectorAll('.nav button[data-page]').forEach(btn=>btn.addEventListener('click',()=>navigate(btn.dataset.page)));
-const pageNames={dashboard:'Resumen general',orders:'Pedidos',payments:'Pagos',catalog:'Catálogo',games:'Mantenimiento',coupons:'Cupones',redeem:'Códigos de canje',users:'Usuarios',points:'Strix Points',comments:'Comentarios',support:'Soporte',emails:'Correos',verifications:'Verificaciones UID',security:'Seguridad IP',visitors:'Visitantes en vivo'};
+const pageNames={dashboard:'Resumen general',orders:'Pedidos',payments:'Pagos',catalog:'Catálogo',games:'Mantenimiento',coupons:'Cupones',redeem:'Códigos de canje',users:'Usuarios','mini-creators':'Mini Creadores',points:'Strix Points',comments:'Comentarios',support:'Soporte',emails:'Correos',verifications:'Verificaciones UID',security:'Seguridad IP',visitors:'Visitantes en vivo'};
 function navigate(page){
  currentPage=page;
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
@@ -332,7 +333,7 @@ function normalizeProductCategory(value){
 async function renderPage(){
  $('content').innerHTML='<div class="loading">Cargando información...</div>';
  try{
-  const renderers={dashboard:dashboard,orders:orders,payments:payments,catalog:catalog,games:games,coupons:coupons,redeem:redeem,users:users,points:points,comments:comments,support:support,emails:emails,verifications:verifications,security:security,visitors:visitors};
+  const renderers={dashboard:dashboard,orders:orders,payments:payments,catalog:catalog,games:games,coupons:coupons,redeem:redeem,users:users,'mini-creators':miniCreators,points:points,comments:comments,support:support,emails:emails,verifications:verifications,security:security,visitors:visitors};
   await (renderers[currentPage]||dashboard)();
  }catch(e){$('content').innerHTML=`<div class="panel"><h3>No se pudo cargar este apartado</h3><p class="muted">${esc(e.message)}</p><button class="btn" onclick="refreshPage()">Reintentar</button></div>`}
 }
@@ -675,6 +676,22 @@ async function toggleUser(id,active){
 async function changeRole(id,role){
  if(!confirm('¿Cambiar los permisos de esta cuenta?'))return;
  try{await api('/api/admin/usuarios/'+id,'PATCH',{role});toast('Rol actualizado.');cache={};users()}
+ catch(e){toast(e.message,'error')}
+}
+
+/* MINI CREADORES */
+async function miniCreators(){
+ const d=await load('/api/admin/mini-creadores','miniCreators'),list=arrayFrom(d,'creators');
+ const active=list.filter(x=>x.status==='active').length,pending=list.filter(x=>x.status==='pending').length;
+ const rows=list.map(c=>`<tr><td><strong>${esc(c.nombre||'Usuario')}</strong><br><span class="muted">${esc(c.email)}</span></td><td><strong style="color:var(--green)">${esc(c.requestedCode||c.code||'—')}</strong></td><td>${date(c.createdAt)}</td><td>${pill(c.status==='active'?'Activo':c.status==='pending'?'Pendiente':c.status==='removed'?'Retirado':'Rechazado')}</td><td>${Number(c.completedOrders||0)}</td><td>${Number(c.totalSalesBs||0).toLocaleString('es-VE',{maximumFractionDigits:2})} Bs</td><td><div class="actions">${c.status==='pending'?'<button class="btn small" onclick="miniCreatorAction('+jsArg(c._id)+',\'approve\')">Aprobar</button><button class="btn small danger" onclick="miniCreatorAction('+jsArg(c._id)+',\'reject\')">Rechazar</button>':''}${c.status==='active'?'<button class="btn small danger" onclick="miniCreatorAction('+jsArg(c._id)+',\'remove\')">Retirar</button>':''}</div></td></tr>`);
+ $('content').innerHTML=pageHead('Mini Creadores','Revisa solicitudes, administra los 8 cupos y conserva el historial')+
+ '<div class="cards">'+stat('Creadores activos',active,'Máximo 8')+stat('Solicitudes pendientes',pending,'Por revisar')+stat('Cupos disponibles',Math.max(0,8-active),'Se liberan al retirar')+stat('Solicitudes totales',list.length,'Historial del programa')+'</div>'+
+ '<div class="panel"><div class="notice">Aprobar una solicitud ocupa un cupo. Rechazar libera el código para que pueda volver a solicitar. Retirar a un creador desactiva su código, libera el cupo y conserva sus registros históricos.</div>'+table(['Usuario','Código elegido','Solicitud','Estado','Pedidos completados','Ventas atribuidas','Acciones'],rows)+'</div>';
+}
+async function miniCreatorAction(id,action){
+ const labels={approve:'¿Aprobar esta solicitud? Se ocupará uno de los ocho cupos.',reject:'¿Rechazar esta solicitud y liberar el código?',remove:'¿Retirar este creador? Su código dejará de aceptar nuevas compras, pero se conservará su historial.'};
+ if(!confirm(labels[action]||'¿Continuar?'))return;
+ try{const d=await api('/api/admin/mini-creadores/'+encodeURIComponent(id),'PATCH',{action});toast(d.message||'Estado actualizado.');cache={};await miniCreators();}
  catch(e){toast(e.message,'error')}
 }
 
