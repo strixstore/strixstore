@@ -1574,6 +1574,66 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
 @media(max-width:700px){.panel-heading{flex-direction:column}.creator-code-panel{align-items:flex-start;flex-direction:column;padding:17px}.creator-code-actions{width:100%}.creator-code-actions .btn{flex:1}.creator-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}.creator-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.panel-note{display:none}.creator-dashboard-wrap .table table{min-width:520px}}
 @media(max-width:390px){.creator-stats,.creator-benefits{grid-template-columns:1fr}}
 </style>
+<style> 
+/* PANEL MINI CREADOR — distribución tipo dashboard de administración */
+.creator-panel-page{position:relative;z-index:1;width:min(1540px,calc(100% - clamp(24px,5vw,88px)));margin:0 auto;padding:28px 0 46px;min-height:calc(100vh - 66px)}
+.creator-admin-layout{display:grid;grid-template-columns:228px minmax(0,1fr);gap:18px;align-items:start}
+.creator-sidebar{position:sticky;top:84px;min-height:610px;display:flex;flex-direction:column;padding:17px 13px;background:rgba(8,12,8,.96);border:1px solid rgba(198,255,0,.15);border-radius:14px;box-shadow:0 16px 42px rgba(0,0,0,.22)}
+.creator-sidebar-brand{display:flex;align-items:center;gap:11px;padding:4px 7px 19px;border-bottom:1px solid rgba(255,255,255,.08)}
+.creator-sidebar-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:rgba(198,255,0,.12);color:#c6ff00;font-size:16px}
+.creator-sidebar-brand strong{display:block;font-size:14px;letter-spacing:1.5px}.creator-sidebar-brand small{display:block;margin-top:4px;color:#778172;font-size:9px;font-weight:800;letter-spacing:1.5px}
+.creator-sidebar-label{padding:22px 9px 9px;color:#667060;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.creator-nav{display:flex;flex-direction:column;gap:4px}
+.creator-nav a{display:flex;align-items:center;gap:11px;padding:11px 10px;border-radius:9px;color:#aab2a6;text-decoration:none;font-size:11px;font-weight:650;transition:background .18s,color .18s}
+.creator-nav a i{width:17px;text-align:center;font-size:13px;color:#7d8877}
+.creator-nav a:hover,.creator-nav a.is-active{background:rgba(198,255,0,.09);color:#c6ff00}
+.creator-nav a.is-active i,.creator-nav a:hover i{color:#c6ff00}
+.creator-sidebar-bottom{margin-top:auto;padding:18px 7px 3px;border-top:1px solid rgba(255,255,255,.08)}
+.creator-sidebar-bottom a{display:flex;align-items:center;gap:9px;color:#8c9687;text-decoration:none;font-size:10px}.creator-sidebar-bottom a:hover{color:#c6ff00}
+.creator-main{min-width:0}
+.creator-topbar{height:62px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 20px;background:rgba(8,12,8,.94);border:1px solid rgba(255,255,255,.08);border-radius:13px}
+.creator-topbar-kicker{display:block;margin-bottom:4px;color:#788273;font-size:8px;font-weight:900;letter-spacing:1.5px}
+.creator-topbar strong{font-size:13px}
+.creator-topbar-right{display:flex;align-items:center;gap:9px;color:#8d9888;font-size:10px}
+.creator-topbar-right a{display:grid;place-items:center;width:31px;height:31px;margin-left:5px;border:1px solid rgba(198,255,0,.2);border-radius:9px;color:#c6ff00;text-decoration:none}
+.creator-api-dot{width:7px;height:7px;border-radius:50%;background:#c6ff00;box-shadow:0 0 9px #c6ff00}
+.creator-content{padding-top:23px}
+.creator-page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px}
+.creator-page-kicker{color:#c6ff00;font-size:9px;font-weight:900;letter-spacing:1.6px}
+.creator-page-heading h1{margin:6px 0 5px;color:#f5f7f2;font-size:25px;line-height:1.1;letter-spacing:-.7px}
+.creator-page-heading p{margin:0;color:#929b8d;font-size:11px;line-height:1.5}
+.creator-panel-tag{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(198,255,0,.2);border-radius:9px;background:rgba(198,255,0,.06);color:#c6ff00;font-size:9px;font-weight:800;white-space:nowrap}
+.creator-dashboard-wrap{max-width:none;margin:0}
+.creator-dashboard-wrap .card{max-width:none;padding:clamp(17px,2.2vw,26px);background:rgba(8,11,8,.97);border:1px solid rgba(255,255,255,.09);border-radius:13px;box-shadow:0 14px 38px rgba(0,0,0,.2)}
+.creator-dashboard-wrap .panel-heading{padding-bottom:17px}
+.creator-dashboard-wrap .panel-section-heading{scroll-margin-top:100px}
+.creator-dashboard-wrap #creator-code{scroll-margin-top:100px}
+.creator-dashboard-wrap .metric{background:#0d120d;border-color:rgba(255,255,255,.07);border-radius:11px}
+.creator-dashboard-wrap .creator-code-panel{border-radius:11px}
+.creator-dashboard-wrap .table{overflow-x:auto}
+.creator-dashboard-wrap .table table{min-width:550px}
+@media(max-width:900px){.creator-admin-layout{grid-template-columns:190px minmax(0,1fr);gap:12px}.creator-sidebar{padding:14px 9px}.creator-nav a{font-size:10px;padding:10px 8px}.creator-topbar{padding:0 15px}}
+@media(max-width:700px){
+ .creator-panel-page{width:calc(100% - 24px);padding:17px 0 30px}
+ .creator-admin-layout{grid-template-columns:1fr;gap:12px}
+ .creator-sidebar{position:relative;top:auto;min-height:0;padding:11px;border-radius:12px}
+ .creator-sidebar-brand{padding:2px 5px 10px}
+ .creator-sidebar-mark{width:30px;height:30px}
+ .creator-sidebar-label,.creator-sidebar-bottom{display:none}
+ .creator-nav{flex-direction:row;gap:5px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+ .creator-nav::-webkit-scrollbar{display:none}
+ .creator-nav a{flex:0 0 auto;gap:7px;padding:9px 10px;white-space:nowrap;font-size:10px;background:rgba(255,255,255,.035)}
+ .creator-topbar{height:54px}
+ .creator-content{padding-top:18px}
+ .creator-page-heading{align-items:flex-start}
+ .creator-page-heading h1{font-size:22px}
+ .creator-panel-tag{padding:8px;font-size:8px}
+ .creator-dashboard-wrap .card{padding:16px}
+ .creator-dashboard-wrap .creator-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .creator-dashboard-wrap .creator-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){.creator-topbar-right>span:not(.creator-api-dot){display:none}.creator-page-heading{flex-direction:column}.creator-panel-tag{align-self:flex-start}.creator-dashboard-wrap .creator-stats,.creator-dashboard-wrap .creator-benefits{grid-template-columns:1fr}}
+</style>
 </head>
 
 <body>
@@ -1614,61 +1674,79 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
     </div>
   </header>
 
-  <main class="home-content mini-creators-page creator-panel-page" aria-label="Panel personal de Mini Creadores STRIX">
-    <section class="creator-hero" aria-label="Panel Mini Creador">
-      <div class="creator-hero-grid" aria-hidden="true"></div>
-      <div class="creator-hero-copy">
-        <span class="creator-kicker"><span></span> STRIX CREATOR PROGRAM</span>
-        <h1>Tu espacio.<br><em>Tu comunidad.</em></h1>
-        <p>Consulta el rendimiento de tu código, revisa las compras que llegan desde tu comunidad y comparte tu enlace personal.</p>
-        <div class="creator-hero-bottom"><span class="creator-live-dot"></span> PANEL PERSONAL DE MINI CREADOR</div>
+  <main class="creator-panel-page" aria-label="Panel personal de Mini Creadores STRIX">
+  <div class="creator-admin-layout">
+    <aside class="creator-sidebar" aria-label="Navegación del panel">
+      <div class="creator-sidebar-brand">
+        <span class="creator-sidebar-mark"><i class="fa-solid fa-bolt"></i></span>
+        <div><strong>STRIX</strong><small>MINI CREATOR</small></div>
       </div>
-      <div class="creator-visual" aria-hidden="true">
-        <div class="creator-visual-orbit orbit-one"></div><div class="creator-visual-orbit orbit-two"></div>
-        <div class="creator-number">08</div>
-        <img src="/images/avatars/avatar1.png" alt="">
-        <div class="creator-visual-tag"><span>STRIX</span><b>CREATOR PANEL</b></div>
+      <div class="creator-sidebar-label">MI ESPACIO</div>
+      <nav class="creator-nav">
+        <a class="is-active" href="#creator-overview"><i class="fa-solid fa-chart-pie"></i><span>Resumen general</span></a>
+        <a href="#creator-code"><i class="fa-solid fa-ticket"></i><span>Mi código</span></a>
+        <a href="#creator-stats"><i class="fa-solid fa-chart-line"></i><span>Estadísticas</span></a>
+        <a href="#creator-benefits"><i class="fa-solid fa-gift"></i><span>Beneficios</span></a>
+        <a href="#creator-history"><i class="fa-solid fa-clock-rotate-left"></i><span>Historial de compras</span></a>
+      </nav>
+      <div class="creator-sidebar-bottom">
+        <a href="/"><i class="fa-solid fa-arrow-left"></i> Volver a STRIX Store</a>
       </div>
-      <div class="creator-hero-index">STRIX <span>/</span> CREATOR</div>
+    </aside>
+
+    <section class="creator-main">
+      <div class="creator-topbar">
+        <div><span class="creator-topbar-kicker">ÁREA DE CREADORES</span><strong>Mi panel</strong></div>
+        <div class="creator-topbar-right"><span class="creator-api-dot"></span><span>Cuenta STRIX</span><a href="/cuenta/perfil/"><i class="fa-regular fa-user"></i></a></div>
+      </div>
+
+      <div class="creator-content">
+        <div class="creator-page-heading" id="creator-overview">
+          <div><span class="creator-page-kicker">PANEL PERSONAL</span><h1>Resumen general</h1><p>Revisa el rendimiento de tu código y las compras de tu comunidad.</p></div>
+          <span class="creator-panel-tag"><i class="fa-solid fa-circle-check"></i> Mini Creador</span>
+        </div>
+
+        <div class="creator-dashboard-wrap">
+          <section class="card" id="loading">Comprobando tu cuenta y cargando tu panel...</section>
+          <section class="card hidden" id="dashboardCard">
+            <div class="panel-heading">
+              <div><span class="panel-eyebrow">TU CUENTA DE CREADOR</span><h2>Estado de participación</h2><p class="sub">Tu participación está activa. Aquí puedes consultar tus resultados.</p></div>
+              <span class="creator-status"><i></i> ACTIVO</span>
+            </div>
+            <div class="creator-code-panel" id="creator-code">
+              <div><small>TU CÓDIGO PERSONAL</small><div class="code" id="activeCode"></div><p>Comparte este código con tu comunidad para que las compras puedan quedar atribuidas.</p></div>
+              <div class="creator-code-actions"><button class="btn" id="copyCode"><i class="fa-regular fa-copy"></i> Copiar código</button><button class="btn btn-secondary" id="copyLink"><i class="fa-solid fa-link"></i> Copiar enlace</button></div>
+            </div>
+            <div class="panel-section-heading" id="creator-stats"><div><span class="panel-eyebrow">RENDIMIENTO</span><h2>Estadísticas</h2></div><span class="panel-note">Datos registrados por STRIX</span></div>
+            <div class="dashboard creator-stats">
+              <div class="metric"><small>PEDIDOS COMPLETADOS</small><strong id="ordersCount">0</strong><span>Compras atribuidas a tu código</span></div>
+              <div class="metric"><small>VENTAS ATRIBUIDAS</small><strong id="salesAmount">Bs 0</strong><span>Total de ventas registradas</span></div>
+            </div>
+            <div class="panel-section-heading" id="creator-benefits"><div><span class="panel-eyebrow">BENEFICIOS</span><h2>Comisiones y recompensas</h2></div></div>
+            <div class="dashboard creator-benefits">
+              <div class="metric"><small>COMISIÓN ACUMULADA</small><strong>Por configurar</strong></div>
+              <div class="metric"><small>COMISIÓN PENDIENTE</small><strong>Por configurar</strong></div>
+              <div class="metric"><small>COMISIÓN PAGADA</small><strong>Por configurar</strong></div>
+              <div class="metric"><small>RANGO Y RECOMPENSAS</small><strong>Próximamente</strong></div>
+            </div>
+            <div class="notice">Las compras atribuidas se registran en tu historial. Los porcentajes de comisión, pagos y recompensas todavía no están configurados; por eso no mostramos importes estimados.</div>
+            <div class="panel-section-heading history-heading" id="creator-history"><div><span class="panel-eyebrow">MOVIMIENTOS</span><h2>Historial de compras</h2><p class="sub">Pedidos completados asociados a tu código.</p></div></div>
+            <div class="table"><table><thead><tr><th>Pedido</th><th>Producto</th><th>Total</th><th>Fecha</th></tr></thead><tbody id="orderRows"><tr><td colspan="4">Todavía no hay compras atribuidas.</td></tr></tbody></table></div>
+          </section>
+
+          <section class="card hidden" id="removedCard">
+            <div class="panel-heading"><div><span class="panel-eyebrow">ESTADO DE LA CUENTA</span><h2>Participación pausada</h2><p class="sub">Tu código ya no acepta nuevas atribuciones, pero conservas el historial de compras registrado durante tu participación.</p></div><span class="creator-status is-paused">PAUSADO</span></div>
+            <div class="dashboard creator-stats"><div class="metric"><small>PEDIDOS COMPLETADOS HISTÓRICOS</small><strong id="removedOrdersCount">0</strong></div><div class="metric"><small>VENTAS HISTÓRICAS</small><strong id="removedSalesAmount">Bs 0</strong></div></div>
+            <div class="panel-section-heading history-heading"><div><span class="panel-eyebrow">MOVIMIENTOS</span><h2>Historial de compras</h2></div></div>
+            <div class="table"><table><thead><tr><th>Pedido</th><th>Producto</th><th>Total</th><th>Fecha</th></tr></thead><tbody id="removedOrderRows"><tr><td colspan="4">Sin historial.</td></tr></tbody></table></div>
+          </section>
+
+          <section class="card hidden" id="panelError"><h2>No se pudo cargar tu panel</h2><p class="sub" id="panelErrorText">Inténtalo de nuevo.</p><button class="btn" id="retryPanel">Volver a intentar</button></section>
+        </div>
+      </div>
     </section>
-    <div class="creator-intro-label">RESUMEN DE TU ACTIVIDAD</div>
-    <div class="creator-dashboard-wrap">
-      <section class="card" id="loading">Comprobando tu cuenta y cargando tu panel...</section>
-      <section class="card hidden" id="dashboardCard">
-        <div class="panel-heading">
-          <div><span class="panel-eyebrow">TU CUENTA DE CREADOR</span><h2>Panel general</h2><p class="sub">Tu participación está activa. Aquí puedes consultar tus resultados.</p></div>
-          <span class="creator-status"><i></i> ACTIVO</span>
-        </div>
-        <div class="creator-code-panel">
-          <div><small>TU CÓDIGO PERSONAL</small><div class="code" id="activeCode"></div><p>Comparte este código con tu comunidad para que las compras puedan quedar atribuidas.</p></div>
-          <div class="creator-code-actions"><button class="btn" id="copyCode"><i class="fa-regular fa-copy"></i> Copiar código</button><button class="btn btn-secondary" id="copyLink"><i class="fa-solid fa-link"></i> Copiar enlace</button></div>
-        </div>
-        <div class="panel-section-heading"><div><span class="panel-eyebrow">RENDIMIENTO</span><h2>Estadísticas</h2></div><span class="panel-note">Datos registrados por STRIX</span></div>
-        <div class="dashboard creator-stats">
-          <div class="metric"><small>PEDIDOS COMPLETADOS</small><strong id="ordersCount">0</strong><span>Compras atribuidas a tu código</span></div>
-          <div class="metric"><small>VENTAS ATRIBUIDAS</small><strong id="salesAmount">Bs 0</strong><span>Total de ventas registradas</span></div>
-        </div>
-        <div class="panel-section-heading"><div><span class="panel-eyebrow">BENEFICIOS</span><h2>Comisiones y recompensas</h2></div></div>
-        <div class="dashboard creator-benefits">
-          <div class="metric"><small>COMISIÓN ACUMULADA</small><strong>Por configurar</strong></div>
-          <div class="metric"><small>COMISIÓN PENDIENTE</small><strong>Por configurar</strong></div>
-          <div class="metric"><small>COMISIÓN PAGADA</small><strong>Por configurar</strong></div>
-          <div class="metric"><small>RANGO Y RECOMPENSAS</small><strong>Próximamente</strong></div>
-        </div>
-        <div class="notice">Las compras atribuidas se registran en tu historial. Los porcentajes de comisión, pagos y recompensas todavía no están configurados; por eso no mostramos importes estimados.</div>
-        <div class="panel-section-heading history-heading"><div><span class="panel-eyebrow">MOVIMIENTOS</span><h2>Historial de compras</h2><p class="sub">Pedidos completados asociados a tu código.</p></div></div>
-        <div class="table"><table><thead><tr><th>Pedido</th><th>Producto</th><th>Total</th><th>Fecha</th></tr></thead><tbody id="orderRows"><tr><td colspan="4">Todavía no hay compras atribuidas.</td></tr></tbody></table></div>
-      </section>
-      <section class="card hidden" id="removedCard">
-        <div class="panel-heading"><div><span class="panel-eyebrow">ESTADO DE LA CUENTA</span><h2>Participación pausada</h2><p class="sub">Tu código ya no acepta nuevas atribuciones, pero conservas el historial de compras registrado durante tu participación.</p></div><span class="creator-status is-paused">PAUSADO</span></div>
-        <div class="dashboard creator-stats"><div class="metric"><small>PEDIDOS COMPLETADOS HISTÓRICOS</small><strong id="removedOrdersCount">0</strong></div><div class="metric"><small>VENTAS HISTÓRICAS</small><strong id="removedSalesAmount">Bs 0</strong></div></div>
-        <div class="panel-section-heading history-heading"><div><span class="panel-eyebrow">MOVIMIENTOS</span><h2>Historial de compras</h2></div></div>
-        <div class="table"><table><thead><tr><th>Pedido</th><th>Producto</th><th>Total</th><th>Fecha</th></tr></thead><tbody id="removedOrderRows"><tr><td colspan="4">Sin historial.</td></tr></tbody></table></div>
-      </section>
-      <section class="card hidden" id="panelError"><h2>No se pudo cargar tu panel</h2><p class="sub" id="panelErrorText">Inténtalo de nuevo.</p><button class="btn" id="retryPanel">Volver a intentar</button></section>
-      <div class="panel-back-link"><a href="/mini-creadores/"><i class="fa-solid fa-arrow-left"></i> Información del programa Mini Creadores</a></div>
-    </div>
-  </main>PE html>
+  </div>
+</main>PE html>
 <html class="strix-booting" lang="es" data-strix-page="inicio2028">
 <head>
   <meta charset="UTF-8">
