@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a08"><title>Mini Creadores | STRIX</title><link rel="icon" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a08"><title>Mini Creadores | STRIX</title><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#080a08;--panel:#111611;--line:#293329;--green:#c6ff00;--muted:#929c8d;--white:#f5f7f2}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1d2c12,transparent 45%),var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;min-height:100vh}a{color:inherit}.top{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1120px)/2));border-bottom:1px solid #202820;background:#080a08d9;backdrop-filter:blur(15px)}.logo{font-size:25px;font-weight:900;letter-spacing:3px;text-decoration:none}.logo span{color:var(--green)}.back{font-size:12px;color:#b4bdb0;text-decoration:none}.wrap{width:min(940px,calc(100% - 32px));margin:52px auto}.intro{text-align:center;margin-bottom:30px}.eyebrow{color:var(--green);font-size:10px;font-weight:800;letter-spacing:2px}.intro h1{font-size:clamp(28px,5vw,44px);letter-spacing:-1.5px;margin:12px 0}.intro h1 span{color:var(--green)}.intro p{color:var(--muted);font-size:13px;line-height:1.7;max-width:610px;margin:auto}.card{max-width:610px;margin:auto;padding:26px;background:#111611;border:1px solid var(--line);border-radius:18px;box-shadow:0 25px 70px #0005}.card h2{margin:0 0 8px;font-size:18px}.sub{color:var(--muted);font-size:12px;line-height:1.65;margin:0 0 22px}.field{margin:16px 0}.field label{display:block;font-size:11px;font-weight:700;color:#c2cbbd;margin-bottom:8px}.field input{width:100%;background:#090d09;color:white;border:1px solid #364033;border-radius:10px;padding:14px;font:600 15px Inter;outline:none;text-transform:uppercase;letter-spacing:1px}.field input:focus{border-color:var(--green)}.hint{font-size:10px;color:#8b9685;margin-top:8px}.btn{border:0;border-radius:10px;padding:14px 18px;background:var(--green);color:#10150a;font-size:12px;font-weight:900;cursor:pointer}.btn:disabled{opacity:.5;cursor:not-allowed}.full{width:100%}.notice{padding:13px;border-radius:10px;background:#192018;border:1px solid #303b2c;color:#b7c4ae;font-size:11px;line-height:1.65;margin:15px 0}.status{margin-top:16px;font-size:12px;line-height:1.6}.success{color:#c6ff00}.error{color:#ff8888}.dashboard{display:grid;gap:14px}.metric{background:#0b100b;border:1px solid #293329;border-radius:12px;padding:16px}.metric small{color:var(--muted);font-size:10px}.metric strong{display:block;font-size:21px;margin-top:8px}.code{font-size:22px;letter-spacing:2px;color:var(--green);font-weight:900;overflow-wrap:anywhere}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.hidden{display:none!important}.table{overflow:auto}table{width:100%;border-collapse:collapse;min-width:480px}td,th{text-align:left;padding:11px;border-bottom:1px solid #283128;font-size:11px}th{color:var(--muted);font-size:10px;text-transform:uppercase}@media(max-width:600px){.top{height:62px;padding:0 17px}.wrap{margin:32px auto}.card{padding:20px}.intro h1{font-size:31px}.row{align-items:flex-start;flex-direction:column}}
 
@@ -16,17 +16,234 @@
 .creator-hero-avatar img{display:block;max-width:100%;height:205px;object-fit:contain;object-position:center;filter:drop-shadow(0 8px 25px #0008)}
 .creator-intro-label{margin:0 0 14px;color:#c6ff00;font-size:10px;font-weight:800;letter-spacing:1.8px;text-align:center}
 @media(max-width:650px){.wrap{width:calc(100% - 36px);margin:28px auto}.creator-hero{min-height:190px;padding:19px 15px;gap:4px;border-radius:15px}.creator-hero-copy{max-width:72%}.creator-hero h1{font-size:24px;margin:9px 0 7px}.creator-hero p{font-size:11px;line-height:1.5}.creator-hero-note{font-size:9px;margin-top:11px}.creator-hero-avatar{position:absolute;right:8px;top:50%;bottom:auto;transform:translateY(-50%);width:29%;min-width:88px;opacity:.95}.creator-hero-avatar img{height:140px}.creator-intro-label{font-size:9px;margin-bottom:12px}}
+
+/* Fondo, header y footer compartidos con STRIX Store */
+body{background:#050605!important;position:relative;overflow-x:hidden}
+.wallpaper{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;z-index:0;pointer-events:none;background:#050605 url("/images/logo/fondo.png") center center/cover no-repeat}
+.wallpaper:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.12)}
+main.wrap{position:relative;z-index:1;width:min(1120px,calc(100% - clamp(36px,9vw,160px)));margin:34px auto 0;padding:0}
+header{position:sticky;top:0;z-index:20}
+header.is-scrolled{background:rgba(5,6,5,.58);border-bottom-color:rgba(198,255,0,.12);box-shadow:0 8px 24px rgba(0,0,0,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 50px;
+      padding: 52px clamp(24px, 7vw, 100px) 22px;
+      border-top: 1px solid rgba(198,255,0,.2);
+      background: rgba(4,6,4,.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .footer-main {
+      width: min(1360px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 42px;
+      padding-bottom: 38px;
+    }
+
+    .footer-brand img {
+      display: block;
+      width: auto;
+      height: 34px;
+      max-width: 180px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .footer-column h3 {
+      margin: 0 0 19px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .footer-links a {
+      color: #9da397;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color .2s ease, transform .2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--green);
+      transform: translateX(3px);
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .footer-socials a {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      color: #d9ded4;
+      background: rgba(255,255,255,.045);
+      text-decoration: none;
+      font-size: 17px;
+      transition: .2s ease;
+    }
+
+    .footer-socials a:hover {
+      color: #080a05;
+      border-color: var(--green);
+      background: var(--green);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      width: min(1360px, 100%);
+      margin: 0 auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.09);
+      text-align: center;
+    }
+
+    .footer-bottom p {
+      margin: 0;
+      color: #777f72;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* RESPONSIVE */
+
+
+
+@media(max-width:700px){
+  header{height:60px;padding-inline:22px;display:grid;grid-template-columns:1fr auto 1fr;gap:0}
+  .brand{grid-column:2;grid-row:1;justify-self:center;z-index:1}
+  .header-actions{display:contents}
+  .search-box{grid-column:1;grid-row:1;justify-self:start;margin-left:2px;width:40px;height:38px;justify-content:center;padding:0}
+  .search-box input{display:none}
+  .search-box i{font-size:15px}
+  .action-button{display:none}
+  .profile-button{grid-column:3;grid-row:1;justify-self:end;margin-right:2px;width:36px;height:36px}
+  .brand-logo-wrap{height:31px}
+  .brand-logo-wrap img{height:27px;max-width:min(170px,38vw)}
+  .brand{min-width:0}
+  .wallpaper{height:100vh;height:100svh;background-position:center top;background-size:cover;background-attachment:scroll}
+  main{min-height:calc(100vh - 60px)}
+}
+@media(max-width:1100px){.footer-main{grid-template-columns:1.2fr 1fr 1fr}.footer-brand{grid-column:1/-1}}
+@media(max-width:700px){
+ .site-footer{margin-top:35px;padding:38px clamp(24px,7vw,100px) 22px}
+ .footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 22px;padding-bottom:30px}
+ .footer-brand{grid-column:1/-1}
+ .footer-column h3{margin-bottom:15px;font-size:12px}
+ .footer-links{gap:12px}.footer-links a{font-size:12px}
+ .footer-socials{gap:8px}.footer-socials a{width:37px;height:37px}
+}
+@media(max-width:480px){.footer-main{gap:28px 16px}.footer-brand img{height:30px}.footer-socials{flex-wrap:wrap}.footer-bottom p{font-size:11px}}
+
+/* Banner editorial: composición propia del programa, distinta al carrusel de inicio */
+.creator-hero{min-height:300px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);align-items:center;position:relative;isolation:isolate;overflow:hidden;margin:0 0 30px;padding:36px 48px;border:1px solid rgba(198,255,0,.3);border-radius:20px;background:linear-gradient(110deg,#080b08 0%,#10170d 56%,#080b08 100%);box-shadow:0 22px 60px #0008}
+.creator-hero:before{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,transparent,#c6ff00 25%,#c6ff00 75%,transparent);box-shadow:0 0 28px #c6ff0055}
+.creator-hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,transparent 45%,rgba(198,255,0,.055),transparent);pointer-events:none}
+.creator-hero-grid{position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(rgba(198,255,0,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(198,255,0,.12) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(90deg,transparent,black)}
+.creator-hero-copy{max-width:590px;position:relative;z-index:2}
+.creator-kicker{display:inline-flex;align-items:center;gap:9px;color:#c6ff00;font-size:10px;font-weight:900;letter-spacing:2.2px}
+.creator-kicker span,.creator-live-dot{width:7px;height:7px;border-radius:50%;background:#c6ff00;box-shadow:0 0 12px #c6ff00}
+.creator-hero h1{margin:18px 0 12px;font-size:clamp(34px,4.5vw,58px);line-height:.99;letter-spacing:-2.7px;font-weight:900;text-transform:uppercase}
+.creator-hero h1 em{font-style:normal;color:#c6ff00}
+.creator-hero p{max-width:490px;margin:0;color:#aab4a5;font-size:13px;line-height:1.8}
+.creator-hero-bottom{display:flex;align-items:center;gap:9px;margin-top:24px;color:#c4ccb9;font-size:10px;font-weight:750;letter-spacing:.04em}
+.creator-live-dot{width:6px;height:6px;flex:0 0 6px}
+.creator-visual{position:relative;min-height:235px;display:flex;align-items:center;justify-content:center}
+.creator-visual img{position:relative;z-index:2;display:block;height:260px;max-width:85%;object-fit:contain;filter:drop-shadow(0 18px 26px #000b)}
+.creator-visual-orbit{position:absolute;left:50%;top:50%;width:230px;height:230px;border:1px solid rgba(198,255,0,.3);border-radius:50%;transform:translate(-50%,-50%) rotate(-25deg)}
+.orbit-two{width:285px;height:180px;border-color:rgba(198,255,0,.13);transform:translate(-50%,-50%) rotate(38deg)}
+.creator-number{position:absolute;z-index:1;right:0;top:50%;transform:translateY(-54%);font-size:clamp(130px,18vw,230px);font-weight:900;line-height:1;color:rgba(198,255,0,.075);letter-spacing:-.1em}
+.creator-visual-tag{position:absolute;z-index:3;right:2px;bottom:5px;display:flex;flex-direction:column;gap:3px;padding:9px 13px;border-left:2px solid #c6ff00;background:rgba(5,8,5,.82);box-shadow:0 8px 22px #0008}
+.creator-visual-tag span{color:#c6ff00;font-size:8px;font-weight:900;letter-spacing:2px}
+.creator-visual-tag b{color:#fff;font-size:10px;letter-spacing:1px}
+.creator-hero-index{position:absolute;right:20px;top:18px;color:#c6ff00;font-size:10px;font-weight:900;letter-spacing:1px}
+.creator-hero-index span{color:#718064}
+.creator-intro-label{margin:0 0 14px;color:#c6ff00;font-size:10px;font-weight:800;letter-spacing:1.8px;text-align:center}
+@media(max-width:700px){
+ main.wrap{width:calc(100% - 32px);margin:22px auto 0}
+ .creator-hero{min-height:250px;grid-template-columns:minmax(0,1fr) 40%;padding:24px 17px;border-radius:16px;gap:0}
+ .creator-hero-copy{max-width:100%;padding-right:0}
+ .creator-kicker{font-size:8px;letter-spacing:1.3px}
+ .creator-hero h1{font-size:clamp(23px,6.4vw,32px);letter-spacing:-1.2px;margin:13px 0 9px}
+ .creator-hero p{max-width:310px;font-size:10px;line-height:1.55}
+ .creator-hero-bottom{font-size:8px;gap:6px;margin-top:16px;max-width:230px;line-height:1.4}
+ .creator-visual{position:absolute;right:0;top:50%;width:42%;min-height:0;height:205px;transform:translateY(-50%);opacity:.95}
+ .creator-visual img{height:190px;max-width:100%}
+ .creator-visual-orbit{width:145px;height:145px}
+ .orbit-two{width:175px;height:112px}
+ .creator-number{font-size:116px;right:-2px}
+ .creator-visual-tag{right:4px;bottom:-4px;padding:6px 8px}
+ .creator-visual-tag b{font-size:8px}
+ .creator-hero-index{right:12px;top:10px;font-size:8px}
+ .creator-intro-label{font-size:8px;margin-bottom:12px}
+ .card{padding:19px}
+}
+@media(max-width:390px){.creator-hero{grid-template-columns:minmax(0,1fr) 34%;padding-inline:14px}.creator-hero h1{font-size:22px}.creator-visual{width:38%}.creator-visual img{height:165px}.creator-hero p{font-size:9px}}
+
 </style></head><body>
-<header class="top"><a class="logo" href="/">STRI<span>X</span></a><a class="back" href="/">← Volver a STRIX Store</a></header>
+<div class="wallpaper" aria-hidden="true"></div>
+  <header>
+    <div class="header-light-track" aria-hidden="true">
+      <span class="header-light"></span>
+    </div>
+
+    <a class="brand" href="/" aria-label="STRIX inicio">
+      <span class="brand-logo-wrap">
+        <img src="images/logos/strix.png" alt="STRIX">
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <label class="search-box" aria-label="Buscar">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="text" id="store-search" placeholder="Buscar..." aria-label="Buscar en STRIX" autocomplete="off">
+        <button class="search-clear" type="button" aria-label="Borrar búsqueda" title="Borrar búsqueda"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </label>
+
+      <a class="action-button" href="/redeem/" aria-label="Redeem">
+        <i class="fa-solid fa-ticket" aria-hidden="true"></i>
+        <span>Redeem</span>
+      </a>
+
+      <a class="profile-button" href="/cuenta/iniciar-sesion" aria-label="Mi cuenta">
+        <i class="fa-solid fa-user" aria-hidden="true"></i>
+      </a>
+    </div>
+  </header>
 <main class="wrap">
 <section class="creator-hero" aria-label="Programa Mini Creadores STRIX">
+  <div class="creator-hero-grid" aria-hidden="true"></div>
   <div class="creator-hero-copy">
-    <span class="creator-kicker"><span></span> PROGRAMA STRIX</span>
-    <h1>Comparte STRIX.<br><em>Crece con nosotros.</em></h1>
-    <p>Conviértete en Mini Creador, comparte tu código personalizado y empieza a construir tu comunidad.</p>
-    <div class="creator-hero-note">Hasta 8 creadores activos · Solicitud sujeta a aprobación</div>
+    <span class="creator-kicker"><span></span> STRIX CREATOR PROGRAM</span>
+    <h1>Tu comunidad.<br><em>Tu propio código.</em></h1>
+    <p>Comparte STRIX con tus seguidores, consigue que descubran la tienda y construye tu camino como Mini Creador.</p>
+    <div class="creator-hero-bottom"><span class="creator-live-dot"></span> Convocatoria abierta · Máximo 8 creadores activos</div>
   </div>
-  <div class="creator-hero-avatar"><img src="/images/avatars/avatar1.png" alt="Mini Creador STRIX"></div>
+  <div class="creator-visual" aria-hidden="true">
+    <div class="creator-visual-orbit orbit-one"></div><div class="creator-visual-orbit orbit-two"></div>
+    <div class="creator-number">08</div>
+    <img src="/images/avatars/avatar1.png" alt="">
+    <div class="creator-visual-tag"><span>STRIX</span><b>MINI CREATOR</b></div>
+  </div>
+  <div class="creator-hero-index">01 <span>/</span> 08</div>
 </section>
 <div class="creator-intro-label">TU COMUNIDAD EMPIEZA AQUÍ</div>
 <section class="card" id="loading">Comprobando tu sesión...</section>
@@ -36,6 +253,59 @@
 <section class="card hidden" id="dashboardCard"><div class="row"><div><h2>Tu panel de Mini Creador</h2><p class="sub">Tu código está activo. Comparte este código con tu comunidad.</p></div><span class="success">● ACTIVO</span></div><div class="metric"><small>TU CÓDIGO</small><div class="row"><div class="code" id="activeCode"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="copyCode">Copiar código</button><button class="btn" id="copyLink" style="background:#273126;color:#dce7d6">Copiar enlace</button></div></div></div><div class="dashboard" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px"><div class="metric"><small>PEDIDOS COMPLETADOS ATRIBUIDOS</small><strong id="ordersCount">0</strong></div><div class="metric"><small>VENTAS ATRIBUIDAS</small><strong id="salesAmount">Bs 0</strong></div><div class="metric"><small>COMISIÓN ACUMULADA</small><strong>Por configurar</strong></div><div class="metric"><small>COMISIÓN PENDIENTE</small><strong>Por configurar</strong></div><div class="metric"><small>COMISIÓN PAGADA</small><strong>Por configurar</strong></div><div class="metric"><small>RANGO / RECOMPENSAS</small><strong>Próximamente</strong></div></div><div class="notice">Las compras atribuidas quedan registradas. La tasa de comisión, los rangos y las recompensas todavía no están configurados, por eso no mostramos importes estimados.</div><h2 style="margin-top:24px">Historial de compras</h2><div class="table"><table><thead><tr><th>Pedido</th><th>Producto</th><th>Total</th><th>Fecha</th></tr></thead><tbody id="orderRows"><tr><td colspan="4">Todavía no hay compras atribuidas.</td></tr></tbody></table></div></section>
 <section class="card hidden" id="removedCard"><h2>Programa pausado</h2><p class="sub">Tu participación ya no está activa. Tu código dejó de aceptar nuevas atribuciones. Aquí conservas el historial de compras que se registraron mientras participabas.</p><div class="dashboard" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="metric"><small>PEDIDOS COMPLETADOS ATRIBUIDOS</small><strong id="removedOrdersCount">0</strong></div><div class="metric"><small>VENTAS HISTÓRICAS</small><strong id="removedSalesAmount">Bs 0</strong></div></div><div class="table" style="margin-top:18px"><table><thead><tr><th>Pedido</th><th>Producto</th><th>Total</th><th>Fecha</th></tr></thead><tbody id="removedOrderRows"><tr><td colspan="4">Sin historial.</td></tr></tbody></table></div></section>
 </main>
+  <footer class="site-footer">
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a href="/" aria-label="STRIX inicio">
+          <img src="images/logos/strix.png" alt="STRIX Store">
+        </a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Navegación</h3>
+        <nav class="footer-links" aria-label="Navegación del pie de página">
+          <a href="/">Inicio</a>
+          <a href="/cuenta/iniciar-sesion/index.html">Mi cuenta</a>
+          <a href="/redeem/index.html">Redeem</a>
+        </nav>
+      </div>
+
+      <div class="footer-column">
+        <h3>Ayuda</h3>
+        <nav class="footer-links" aria-label="Ayuda">
+          <a href="/soporte/index.html">Soporte</a>
+          <a href="/contacto/index.html">Contacto</a>
+          <a href="/contacto/index.html#preguntas-frecuentes">Preguntas frecuentes</a>
+        </nav>
+      </div>
+
+      <div class="footer-column">
+        <h3>Legal y redes</h3>
+        <nav class="footer-links" aria-label="Información legal">
+          <a href="/terminos-y-condiciones/index.html">Términos y condiciones</a>
+          <a href="/politica-de-privacidad/index.html">Política de privacidad</a>
+        </nav>
+
+        <div class="footer-socials" style="margin-top:20px">
+          <a href="#" data-social="facebook" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="#" data-social="tiktok" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+          <a href="#" data-social="instagram" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 STRIX Store. Todos los derechos reservados.</p>
+    </div>
+  </footer>
 <script>
 (()=>{const API='https://jxseph-backend.onrender.com',token=localStorage.getItem('strix.auth.token')||sessionStorage.getItem('strix.auth.token')||'';const $=id=>document.getElementById(id);const show=id=>$(id).classList.remove('hidden');const hide=id=>$(id).classList.add('hidden');const money=n=>'Bs '+Number(n||0).toLocaleString('es-VE',{maximumFractionDigits:2});let state=null;
 function msg(text,type='error'){$('applyStatus').className='status '+type;$('applyStatus').textContent=text}
@@ -45,4 +315,10 @@ async function init(){if(!token){sessionStorage.setItem('strix.auth.redirect','/
 $('applyBtn').addEventListener('click',async()=>{const code=$('creatorCode').value.trim();if(!/^[A-Za-z0-9]{8,32}$/.test(code)){msg('El código debe tener entre 8 y 32 caracteres y contener solo letras y números.');return}$('applyBtn').disabled=true;$('applyBtn').textContent='Enviando...';try{const d=await request('/api/mini-creadores/apply','POST',{code});msg(d.message||'¡Solicitud enviada! Estamos revisando tu solicitud.',$('applyStatus').className='status success');render(d)}catch(e){msg(e.message)}finally{$('applyBtn').disabled=false;$('applyBtn').textContent='Enviar solicitud'}});
 $('copyCode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('activeCode').textContent);$('copyCode').textContent='Copiado'}catch(e){msg('No se pudo copiar el código.')}});$('copyLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://strixstore.com/?ref='+encodeURIComponent($('activeCode').textContent));$('copyLink').textContent='Enlace copiado'}catch(e){msg('No se pudo copiar el enlace.')}});init();
 })();
-</script></body></html>
+</script>
+<script src="/profile-menu.js" defer></script>
+<script src="/freefire-header-search.js?v=20261222-discord" defer></script>
+<script>
+(()=>{const header=document.querySelector('header'),update=()=>header?.classList.toggle('is-scrolled',window.scrollY>24);update();window.addEventListener('scroll',update,{passive:true});const track=document.querySelector('.header-light-track'),light=document.querySelector('.header-light');if(!track||!light||typeof light.animate!=='function')return;let animation,timer;const start=()=>{if(animation)animation.cancel();const w=track.getBoundingClientRect().width,b=light.getBoundingClientRect().width||320;if(!w)return;animation=light.animate([{transform:'translate3d('+(-b)+'px,0,0)',opacity:0,offset:0},{transform:'translate3d('+(-b*.62)+'px,0,0)',opacity:.95,offset:.075},{transform:'translate3d('+(w-b*.38)+'px,0,0)',opacity:1,offset:.91},{transform:'translate3d('+w+'px,0,0)',opacity:0,offset:1}],{duration:4600,iterations:Infinity,easing:'linear'})};start();window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(start,140)},{passive:true})})();
+</script>
+</body></html>
