@@ -1635,6 +1635,56 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
 }
 @media(max-width:420px){.creator-topbar-right>span:not(.creator-api-dot){display:none}.creator-page-heading{flex-direction:column}.creator-panel-tag{align-self:flex-start}.creator-dashboard-wrap .creator-stats,.creator-dashboard-wrap .creator-benefits{grid-template-columns:1fr}}
 </style>
+<style id="creator-mobile-polish">
+.overview-code{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px 0;padding:20px 22px;border:1px solid rgba(198,255,0,.28);border-radius:13px;background:linear-gradient(110deg,rgba(198,255,0,.09),rgba(12,17,11,.96) 58%)}
+.overview-code>div{display:flex;flex-direction:column;gap:7px;min-width:0}
+.overview-code small{color:#9aa591;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.overview-code strong{color:#c6ff00;font-size:clamp(23px,3vw,32px);letter-spacing:3px;overflow-wrap:anywhere}
+.overview-code span{color:#9ca895;font-size:11px;line-height:1.5}
+.overview-code .btn{flex:0 0 auto;white-space:nowrap}
+@media(max-width:700px){
+ .creator-panel-page{width:calc(100% - 20px);padding:12px 0 24px}
+ .creator-admin-layout{gap:9px}
+ .creator-sidebar{padding:10px;overflow:hidden}
+ .creator-nav{margin:0 -2px;padding:8px 2px 3px;gap:6px}
+ .creator-nav a{flex:0 0 auto;min-height:38px;padding:9px 11px;font-size:10px}
+ .creator-topbar{height:52px;padding:0 12px;border-radius:11px}
+ .creator-topbar strong{font-size:12px}
+ .creator-content{padding-top:15px}
+ .creator-page-heading{margin-bottom:13px}
+ .creator-page-heading h1{font-size:21px}
+ .creator-page-heading p{font-size:11px}
+ .creator-dashboard-wrap .card{padding:14px;border-radius:11px}
+ .panel-heading{gap:10px}
+ .panel-heading h2,.panel-section-heading h2{font-size:18px}
+ .overview-code{align-items:stretch;flex-direction:column;margin:15px 0;padding:15px;gap:13px}
+ .overview-code .btn{width:100%;justify-content:center}
+ .creator-dashboard-wrap .creator-stats,.creator-dashboard-wrap .creator-benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .creator-dashboard-wrap .metric{min-width:0;padding:13px 11px}
+ .creator-dashboard-wrap .metric small{font-size:8px;line-height:1.45}
+ .creator-dashboard-wrap .metric strong{font-size:clamp(18px,5vw,23px);overflow-wrap:anywhere}
+ .creator-dashboard-wrap .metric>span{font-size:9px;line-height:1.4}
+ .creator-code-panel{gap:14px}
+ .creator-code-actions{display:grid;grid-template-columns:1fr}
+ .creator-code-actions .btn{width:100%;justify-content:center}
+ .overview-shortcut{align-items:stretch;flex-direction:column;padding:13px}
+ .overview-shortcut .btn{width:100%;justify-content:center}
+ .creator-dashboard-wrap .table{margin:0 -2px}
+ .creator-dashboard-wrap .table table{min-width:490px}
+}
+@media(max-width:390px){
+ .creator-panel-page{width:calc(100% - 16px)}
+ .creator-nav a{gap:6px;padding:8px 9px;font-size:9px}
+ .creator-topbar-right{gap:6px}
+ .creator-topbar-right a{width:29px;height:29px}
+ .creator-page-heading{gap:9px}
+ .creator-panel-tag{font-size:8px}
+ .creator-dashboard-wrap .creator-stats,.creator-dashboard-wrap .creator-benefits{grid-template-columns:1fr}
+ .creator-dashboard-wrap .metric{padding:14px}
+ .creator-dashboard-wrap .table table{min-width:460px}
+}
+</style>
+
 </head>
 
 <body>
@@ -1715,11 +1765,15 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
                 <div><span class="panel-eyebrow">TU CUENTA DE CREADOR</span><h2>Estado de participación</h2><p class="sub">Tu participación está activa. Aquí puedes consultar tus resultados.</p></div>
                 <span class="creator-status"><i></i> ACTIVO</span>
               </div>
+              <div class="overview-code">
+                <div><small>TU CÓDIGO PERSONAL</small><strong id="overviewCode">—</strong><span>Comparte este código con tu comunidad.</span></div>
+                <button class="btn" id="copyOverviewCode" type="button"><i class="fa-regular fa-copy"></i> Copiar código</button>
+              </div>
               <div class="dashboard creator-stats">
                 <div class="metric"><small>PEDIDOS COMPLETADOS</small><strong id="overviewOrders">0</strong><span>Compras atribuidas a tu código</span></div>
                 <div class="metric"><small>VENTAS ATRIBUIDAS</small><strong id="overviewSales">Bs 0</strong><span>Total de ventas registradas</span></div>
               </div>
-              <div class="overview-shortcut"><span>Tu código de creador está listo para compartir.</span><button class="btn" type="button" data-go-view="code">Ver mi código <i class="fa-solid fa-arrow-right"></i></button></div>
+              <div class="overview-shortcut"><span>Consulta más detalles de tus resultados.</span><button class="btn" type="button" data-go-view="stats">Ver estadísticas <i class="fa-solid fa-arrow-right"></i></button></div>
             </section>
 
             <section class="card creator-view hidden" data-panel-view="code">
@@ -1971,6 +2025,7 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
      if(!c||c.status==='pending'||c.status==='rejected'){location.replace('/mini-creadores/');return;}
      if(c.status==='active'){
        $('activeCode').textContent=c.code||'';
+       $('overviewCode').textContent=c.code||'—';
        $('overviewOrders').textContent=Number(d.metrics?.completedOrders||0);
        $('overviewSales').textContent=money(d.metrics?.totalSalesBs);
        $('ordersCount').textContent=Number(d.metrics?.completedOrders||0);
@@ -1994,7 +2049,9 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
    const field=document.createElement('textarea');field.value=value;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
    const copied=document.execCommand('copy');field.remove();if(!copied)throw new Error('El navegador no permitió copiar el texto.');
  }
- $('copyCode')?.addEventListener('click',async()=>{try{await copyText($('activeCode').textContent);$('copyCode').innerHTML='<i class="fa-solid fa-check"></i> Copiado';}catch(e){$('panelErrorText').textContent=e.message||'No se pudo copiar el código.';show('panelError');}});
+ async function copyCreatorCode(buttonId,sourceId){try{await copyText($(sourceId).textContent.trim());const button=$(buttonId);if(button){const original=button.innerHTML;button.innerHTML='<i class="fa-solid fa-check"></i> Copiado';setTimeout(()=>button.innerHTML=original,1800);}}catch(e){$('panelErrorText').textContent=e.message||'No se pudo copiar el código.';show('panelError');}}
+ $('copyCode')?.addEventListener('click',()=>copyCreatorCode('copyCode','activeCode'));
+ $('copyOverviewCode')?.addEventListener('click',()=>copyCreatorCode('copyOverviewCode','overviewCode'));
  $('copyLink')?.addEventListener('click',async()=>{try{await copyText('https://strixstore.com/?ref='+encodeURIComponent($('activeCode').textContent));$('copyLink').innerHTML='<i class="fa-solid fa-check"></i> Enlace copiado';}catch(e){$('panelErrorText').textContent=e.message||'No se pudo copiar el enlace.';show('panelError');}});
  const viewMeta={
    overview:['Resumen general','Revisa el rendimiento de tu código y las compras de tu comunidad.'],
