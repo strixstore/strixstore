@@ -1685,6 +1685,107 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
 }
 </style>
 
+<style id="creator-professional-refresh">
+/* STRIX Creator Dashboard — refinamiento visual */
+.creator-panel-page{width:min(1500px,calc(100% - 64px));padding:34px 0 56px}
+.creator-admin-layout{grid-template-columns:252px minmax(0,1fr);gap:24px}
+.creator-sidebar{top:84px;min-height:680px;padding:22px 16px;background:linear-gradient(180deg,rgba(12,16,11,.98),rgba(7,9,7,.98));border:1px solid rgba(255,255,255,.09);border-radius:18px;box-shadow:0 22px 60px rgba(0,0,0,.32)}
+.creator-sidebar-brand{gap:13px;padding:5px 8px 23px;border-bottom-color:rgba(255,255,255,.09)}
+.creator-sidebar-mark{width:42px;height:42px;border-radius:13px;background:rgba(198,255,0,.1);border:1px solid rgba(198,255,0,.2);font-size:17px}
+.creator-sidebar-brand strong{font-size:16px;letter-spacing:2px}
+.creator-sidebar-brand small{font-size:10px;letter-spacing:1.7px;color:#8c9686}
+.creator-sidebar-label{padding:27px 10px 12px;font-size:10px;letter-spacing:1.7px;color:#778172}
+.creator-nav{gap:6px}
+.creator-nav a{min-height:46px;padding:0 13px;border:1px solid transparent;border-radius:11px;font-size:12px;font-weight:600;color:#b2b9ae}
+.creator-nav a i{width:19px;font-size:14px;color:#8b9585}
+.creator-nav a:hover{background:rgba(255,255,255,.045);color:#fff}
+.creator-nav a.is-active{background:linear-gradient(100deg,rgba(198,255,0,.13),rgba(198,255,0,.045));border-color:rgba(198,255,0,.17);color:#d3ff52;box-shadow:inset 3px 0 #c6ff00}
+.creator-sidebar-bottom{padding:20px 8px 4px;border-top-color:rgba(255,255,255,.09)}
+.creator-sidebar-bottom a{font-size:11px;color:#a0a99a}
+.creator-topbar{height:70px;padding:0 24px;background:rgba(10,13,10,.96);border:1px solid rgba(255,255,255,.09);border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.18)}
+.creator-topbar-kicker{font-size:9px;letter-spacing:1.7px;color:#929b8c}
+.creator-topbar strong{font-size:15px;font-weight:750;letter-spacing:.1px}
+.creator-topbar-right{font-size:11px;gap:10px}
+.creator-topbar-right a{width:36px;height:36px;border-radius:11px;background:rgba(198,255,0,.06);font-size:13px}
+.creator-api-dot{width:8px;height:8px}
+.creator-content{padding-top:30px}
+.creator-page-heading{margin-bottom:25px}
+.creator-page-kicker{font-size:10px;letter-spacing:1.8px}
+.creator-page-heading h1{font-size:30px;letter-spacing:-.9px;margin:8px 0 7px}
+.creator-page-heading p{font-size:13px;color:#a1aa9b;line-height:1.65}
+.creator-panel-tag{padding:10px 14px;border-radius:10px;font-size:10px;background:rgba(198,255,0,.07)}
+.creator-dashboard-wrap .card{padding:30px;background:linear-gradient(145deg,rgba(13,17,12,.98),rgba(8,11,8,.98));border:1px solid rgba(255,255,255,.085);border-radius:18px;box-shadow:0 20px 55px rgba(0,0,0,.24)}
+.creator-view{min-height:360px}
+.creator-dashboard-wrap .panel-heading{padding-bottom:23px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:22px}
+.creator-dashboard-wrap .panel-heading h2,.creator-dashboard-wrap .panel-section-heading h2{font-size:21px;letter-spacing:-.35px}
+.creator-dashboard-wrap .panel-heading .sub,.creator-dashboard-wrap .panel-section-heading .sub{font-size:12px;line-height:1.65;color:#9ca697}
+.creator-dashboard-wrap .metric{padding:23px 22px;background:linear-gradient(145deg,#111710,#0b100b);border:1px solid rgba(255,255,255,.075);border-radius:14px;min-height:138px}
+.creator-dashboard-wrap .metric small{font-size:10px;letter-spacing:1px;color:#9ba694}
+.creator-dashboard-wrap .metric strong{display:block;margin:12px 0 7px;font-size:30px;letter-spacing:-.7px}
+.creator-dashboard-wrap .metric>span{font-size:11px;line-height:1.55;color:#929c8d}
+.overview-code{margin:25px 0;padding:24px 26px;border-radius:15px;border-color:rgba(198,255,0,.22);background:radial-gradient(ellipse at 100% 0,rgba(198,255,0,.1),transparent 45%),linear-gradient(110deg,#11180e,#0b100b 68%)}
+.overview-code small{font-size:10px;letter-spacing:1.7px}
+.overview-code strong{font-size:34px;letter-spacing:4px}
+.overview-code span{font-size:12px}
+.overview-code .btn{min-height:43px;padding:0 18px;border-radius:10px}
+.overview-shortcut{margin-top:24px;padding:18px 20px;border-radius:13px;font-size:12px}
+.creator-dashboard-wrap .creator-code-panel{padding:25px;border-radius:15px;background:linear-gradient(140deg,#11170f,#0a0e0a);border:1px solid rgba(198,255,0,.16)}
+.creator-dashboard-wrap .creator-code-panel small{font-size:10px;letter-spacing:1.5px}
+.creator-dashboard-wrap .creator-code-panel .code{font-size:34px;letter-spacing:4px}
+.creator-code-actions{gap:10px}
+.creator-code-actions .btn,.creator-code-actions .btn-secondary{min-height:43px;border-radius:10px}
+.creator-dashboard-wrap .notice{padding:17px 19px;border-radius:12px;font-size:11px;line-height:1.7}
+.creator-dashboard-wrap .table{border:1px solid rgba(255,255,255,.08);border-radius:13px}
+.creator-dashboard-wrap .table table{min-width:600px;border-collapse:separate;border-spacing:0}
+.creator-dashboard-wrap .table th{font-size:10px;letter-spacing:.8px;color:#aeb8a7;background:#111710;padding:15px 17px}
+.creator-dashboard-wrap .table td{font-size:12px;padding:15px 17px;border-top:1px solid rgba(255,255,255,.055)}
+@media(max-width:1000px){.creator-panel-page{width:calc(100% - 40px)}.creator-admin-layout{grid-template-columns:220px minmax(0,1fr);gap:16px}.creator-sidebar{padding:18px 12px}.creator-dashboard-wrap .card{padding:23px}}
+@media(max-width:700px){
+ .creator-panel-page{width:calc(100% - 28px);padding:17px 0 32px}
+ .creator-admin-layout{grid-template-columns:minmax(0,1fr);gap:13px}
+ .creator-sidebar{position:relative;top:auto;min-height:0;padding:13px;border-radius:15px}
+ .creator-sidebar-brand{padding:2px 5px 12px}
+ .creator-sidebar-mark{width:36px;height:36px}
+ .creator-sidebar-label,.creator-sidebar-bottom{display:none}
+ .creator-nav{flex-direction:row;gap:7px;overflow-x:auto;padding:12px 1px 2px;scrollbar-width:none}
+ .creator-nav::-webkit-scrollbar{display:none}
+ .creator-nav a{flex:0 0 auto;min-height:40px;padding:0 13px;font-size:11px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.025)}
+ .creator-topbar{height:58px;padding:0 15px;border-radius:13px}
+ .creator-topbar strong{font-size:14px}
+ .creator-content{padding-top:22px}
+ .creator-page-heading{flex-direction:row;align-items:flex-start;gap:10px;margin-bottom:17px}
+ .creator-page-heading h1{font-size:25px}
+ .creator-page-heading p{font-size:12px}
+ .creator-panel-tag{font-size:9px;padding:8px 10px}
+ .creator-dashboard-wrap .card{padding:19px;border-radius:15px}
+ .creator-dashboard-wrap .panel-heading{padding-bottom:17px;margin-bottom:17px}
+ .creator-dashboard-wrap .panel-heading h2,.creator-dashboard-wrap .panel-section-heading h2{font-size:19px}
+ .overview-code{align-items:stretch;flex-direction:column;gap:15px;padding:19px;margin:18px 0}
+ .overview-code strong{font-size:29px}
+ .overview-code .btn{width:100%;min-height:44px;justify-content:center}
+ .creator-dashboard-wrap .creator-stats,.creator-dashboard-wrap .creator-benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .creator-dashboard-wrap .metric{padding:16px 14px;min-height:124px}
+ .creator-dashboard-wrap .metric strong{font-size:24px}
+ .creator-dashboard-wrap .metric small{font-size:9px}
+ .creator-dashboard-wrap .metric>span{font-size:10px}
+ .overview-shortcut{align-items:stretch;flex-direction:column;gap:12px;padding:16px}
+ .overview-shortcut .btn{width:100%;min-height:43px;justify-content:center}
+ .creator-dashboard-wrap .creator-code-panel{padding:19px}
+ .creator-dashboard-wrap .creator-code-panel .code{font-size:29px}
+ .creator-code-actions{display:grid;grid-template-columns:1fr}
+ .creator-code-actions .btn,.creator-code-actions .btn-secondary{width:100%;justify-content:center}
+ .creator-dashboard-wrap .table table{min-width:560px}
+}
+@media(max-width:420px){
+ .creator-panel-page{width:calc(100% - 22px)}
+ .creator-page-heading{flex-direction:column}
+ .creator-page-heading h1{font-size:23px}
+ .creator-dashboard-wrap .creator-stats,.creator-dashboard-wrap .creator-benefits{grid-template-columns:1fr}
+ .creator-dashboard-wrap .metric{min-height:0}
+ .creator-topbar-right>span:not(.creator-api-dot){display:none}
+}
+@media(prefers-reduced-motion:reduce){.creator-nav a{transition:none}}
+</style>
 </head>
 
 <body>
