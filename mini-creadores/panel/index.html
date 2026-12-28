@@ -1605,6 +1605,7 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
 .creator-panel-tag{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(198,255,0,.2);border-radius:9px;background:rgba(198,255,0,.06);color:#c6ff00;font-size:9px;font-weight:800;white-space:nowrap}
 .creator-dashboard-wrap{max-width:none;margin:0}
 .creator-dashboard-wrap .card{max-width:none;padding:clamp(17px,2.2vw,26px);background:rgba(8,11,8,.97);border:1px solid rgba(255,255,255,.09);border-radius:13px;box-shadow:0 14px 38px rgba(0,0,0,.2)}
+.creator-view{min-height:300px}.overview-shortcut{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding:16px;border:1px solid rgba(198,255,0,.14);border-radius:11px;background:rgba(198,255,0,.035);color:#aeb8a7;font-size:11px}.overview-shortcut .btn{white-space:nowrap}
 .creator-dashboard-wrap .panel-heading{padding-bottom:17px}
 .creator-dashboard-wrap .panel-section-heading{scroll-margin-top:100px}
 .creator-dashboard-wrap #creator-code{scroll-margin-top:100px}
@@ -1682,12 +1683,12 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
         <div><strong>STRIX</strong><small>MINI CREATOR</small></div>
       </div>
       <div class="creator-sidebar-label">MI ESPACIO</div>
-      <nav class="creator-nav">
-        <a class="is-active" href="#creator-overview"><i class="fa-solid fa-chart-pie"></i><span>Resumen general</span></a>
-        <a href="#creator-code"><i class="fa-solid fa-ticket"></i><span>Mi código</span></a>
-        <a href="#creator-stats"><i class="fa-solid fa-chart-line"></i><span>Estadísticas</span></a>
-        <a href="#creator-benefits"><i class="fa-solid fa-gift"></i><span>Beneficios</span></a>
-        <a href="#creator-history"><i class="fa-solid fa-clock-rotate-left"></i><span>Historial de compras</span></a>
+      <nav class="creator-nav" aria-label="Secciones del panel">
+        <a class="is-active" href="#resumen" data-view="overview"><i class="fa-solid fa-chart-pie"></i><span>Resumen general</span></a>
+        <a href="#mi-codigo" data-view="code"><i class="fa-solid fa-ticket"></i><span>Mi código</span></a>
+        <a href="#estadisticas" data-view="stats"><i class="fa-solid fa-chart-line"></i><span>Estadísticas</span></a>
+        <a href="#beneficios" data-view="benefits"><i class="fa-solid fa-gift"></i><span>Beneficios</span></a>
+        <a href="#historial" data-view="history"><i class="fa-solid fa-clock-rotate-left"></i><span>Historial de compras</span></a>
       </nav>
       <div class="creator-sidebar-bottom">
         <a href="/"><i class="fa-solid fa-arrow-left"></i> Volver a STRIX Store</a>
@@ -1702,36 +1703,55 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
 
       <div class="creator-content">
         <div class="creator-page-heading" id="creator-overview">
-          <div><span class="creator-page-kicker">PANEL PERSONAL</span><h1>Resumen general</h1><p>Revisa el rendimiento de tu código y las compras de tu comunidad.</p></div>
+          <div><span class="creator-page-kicker">PANEL PERSONAL</span><h1 id="creatorViewTitle">Resumen general</h1><p id="creatorViewDescription">Revisa el rendimiento de tu código y las compras de tu comunidad.</p></div>
           <span class="creator-panel-tag"><i class="fa-solid fa-circle-check"></i> Mini Creador</span>
         </div>
 
         <div class="creator-dashboard-wrap">
           <section class="card" id="loading">Comprobando tu cuenta y cargando tu panel...</section>
-          <section class="card hidden" id="dashboardCard">
-            <div class="panel-heading">
-              <div><span class="panel-eyebrow">TU CUENTA DE CREADOR</span><h2>Estado de participación</h2><p class="sub">Tu participación está activa. Aquí puedes consultar tus resultados.</p></div>
-              <span class="creator-status"><i></i> ACTIVO</span>
-            </div>
-            <div class="creator-code-panel" id="creator-code">
-              <div><small>TU CÓDIGO PERSONAL</small><div class="code" id="activeCode"></div><p>Comparte este código con tu comunidad para que las compras puedan quedar atribuidas.</p></div>
-              <div class="creator-code-actions"><button class="btn" id="copyCode"><i class="fa-regular fa-copy"></i> Copiar código</button><button class="btn btn-secondary" id="copyLink"><i class="fa-solid fa-link"></i> Copiar enlace</button></div>
-            </div>
-            <div class="panel-section-heading" id="creator-stats"><div><span class="panel-eyebrow">RENDIMIENTO</span><h2>Estadísticas</h2></div><span class="panel-note">Datos registrados por STRIX</span></div>
-            <div class="dashboard creator-stats">
-              <div class="metric"><small>PEDIDOS COMPLETADOS</small><strong id="ordersCount">0</strong><span>Compras atribuidas a tu código</span></div>
-              <div class="metric"><small>VENTAS ATRIBUIDAS</small><strong id="salesAmount">Bs 0</strong><span>Total de ventas registradas</span></div>
-            </div>
-            <div class="panel-section-heading" id="creator-benefits"><div><span class="panel-eyebrow">TUS INGRESOS</span><h2>Comisión del programa</h2></div></div>
-            <div class="dashboard creator-benefits">
-              <div class="metric"><small>PORCENTAJE POR VENTA</small><strong>2%</strong><span>Sobre cada pedido atribuido y completado.</span></div>
-              <div class="metric"><small>COMISIÓN GENERADA</small><strong id="commissionAmount">Bs 0,00</strong><span>Acumulado calculado por STRIX.</span></div>
-            </div>
-            <div class="notice">La comisión se calcula como el 2% del importe de los pedidos atribuidos que figuran como completados. Este panel muestra la comisión generada; no representa un comprobante de pago ni un retiro realizado.</div>
-            <div class="panel-section-heading history-heading" id="creator-history"><div><span class="panel-eyebrow">MOVIMIENTOS</span><h2>Historial de compras</h2><p class="sub">Se muestran los últimos 200 pedidos. Las estadísticas y la comisión consideran todo tu historial de pedidos completados.</p></div></div>
-            <div class="table"><table><thead><tr><th>Pedido</th><th>Producto</th><th>Total</th><th>Fecha</th></tr></thead><tbody id="orderRows"><tr><td colspan="4">Todavía no hay compras atribuidas.</td></tr></tbody></table></div>
-          </section>
+          <div id="creatorViews" class="hidden">
+            <section class="card creator-view" data-panel-view="overview">
+              <div class="panel-heading">
+                <div><span class="panel-eyebrow">TU CUENTA DE CREADOR</span><h2>Estado de participación</h2><p class="sub">Tu participación está activa. Aquí puedes consultar tus resultados.</p></div>
+                <span class="creator-status"><i></i> ACTIVO</span>
+              </div>
+              <div class="dashboard creator-stats">
+                <div class="metric"><small>PEDIDOS COMPLETADOS</small><strong id="overviewOrders">0</strong><span>Compras atribuidas a tu código</span></div>
+                <div class="metric"><small>VENTAS ATRIBUIDAS</small><strong id="overviewSales">Bs 0</strong><span>Total de ventas registradas</span></div>
+              </div>
+              <div class="overview-shortcut"><span>Tu código de creador está listo para compartir.</span><button class="btn" type="button" data-go-view="code">Ver mi código <i class="fa-solid fa-arrow-right"></i></button></div>
+            </section>
 
+            <section class="card creator-view hidden" data-panel-view="code">
+              <div class="panel-heading"><div><span class="panel-eyebrow">COMPARTE CON TU COMUNIDAD</span><h2>Mi código personal</h2><p class="sub">Usa este código para que las compras puedan quedar atribuidas a tu cuenta.</p></div></div>
+              <div class="creator-code-panel">
+                <div><small>TU CÓDIGO PERSONAL</small><div class="code" id="activeCode"></div><p>Comparte tu código o enlace con tus seguidores.</p></div>
+                <div class="creator-code-actions"><button class="btn" id="copyCode"><i class="fa-regular fa-copy"></i> Copiar código</button><button class="btn btn-secondary" id="copyLink"><i class="fa-solid fa-link"></i> Copiar enlace</button></div>
+              </div>
+            </section>
+
+            <section class="card creator-view hidden" data-panel-view="stats">
+              <div class="panel-section-heading"><div><span class="panel-eyebrow">RENDIMIENTO</span><h2>Estadísticas</h2><p class="sub">Resultados de las compras registradas con tu código.</p></div><span class="panel-note">Datos registrados por STRIX</span></div>
+              <div class="dashboard creator-stats">
+                <div class="metric"><small>PEDIDOS COMPLETADOS</small><strong id="ordersCount">0</strong><span>Compras atribuidas a tu código</span></div>
+                <div class="metric"><small>VENTAS ATRIBUIDAS</small><strong id="salesAmount">Bs 0</strong><span>Total de ventas registradas</span></div>
+              </div>
+            </section>
+
+            <section class="card creator-view hidden" data-panel-view="benefits">
+              <div class="panel-section-heading"><div><span class="panel-eyebrow">TUS INGRESOS</span><h2>Beneficios y comisiones</h2><p class="sub">Así se calcula la recompensa por las compras atribuidas a tu código.</p></div></div>
+              <div class="dashboard creator-benefits">
+                <div class="metric"><small>PORCENTAJE POR VENTA</small><strong>2%</strong><span>Sobre cada pedido atribuido y completado.</span></div>
+                <div class="metric"><small>COMISIÓN GENERADA</small><strong id="commissionAmount">Bs 0,00</strong><span>Acumulado calculado por STRIX.</span></div>
+              </div>
+              <div class="notice">La comisión se calcula como el 2% del importe de los pedidos atribuidos que figuran como completados. Este panel muestra la comisión generada; no representa un comprobante de pago ni un retiro realizado.</div>
+            </section>
+
+            <section class="card creator-view hidden" data-panel-view="history">
+              <div class="panel-section-heading history-heading"><div><span class="panel-eyebrow">MOVIMIENTOS</span><h2>Historial de compras</h2><p class="sub">Se muestran los últimos 200 pedidos. Las estadísticas y la comisión consideran todo tu historial de pedidos completados.</p></div></div>
+              <div class="table"><table><thead><tr><th>Pedido</th><th>Producto</th><th>Total</th><th>Fecha</th></tr></thead><tbody id="orderRows"><tr><td colspan="4">Todavía no hay compras atribuidas.</td></tr></tbody></table></div>
+            </section>
+          </div>
           <section class="card hidden" id="removedCard">
             <div class="panel-heading"><div><span class="panel-eyebrow">ESTADO DE LA CUENTA</span><h2>Participación pausada</h2><p class="sub">Tu código ya no acepta nuevas atribuciones, pero conservas el historial de compras registrado durante tu participación.</p></div><span class="creator-status is-paused">PAUSADO</span></div>
             <div class="dashboard creator-stats"><div class="metric"><small>PEDIDOS COMPLETADOS HISTÓRICOS</small><strong id="removedOrdersCount">0</strong></div><div class="metric"><small>VENTAS HISTÓRICAS</small><strong id="removedSalesAmount">Bs 0</strong></div><div class="metric"><small>COMISIÓN GENERADA (2%)</small><strong id="removedCommissionAmount">Bs 0,00</strong></div></div>
@@ -1951,11 +1971,13 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
      if(!c||c.status==='pending'||c.status==='rejected'){location.replace('/mini-creadores/');return;}
      if(c.status==='active'){
        $('activeCode').textContent=c.code||'';
+       $('overviewOrders').textContent=Number(d.metrics?.completedOrders||0);
+       $('overviewSales').textContent=money(d.metrics?.totalSalesBs);
        $('ordersCount').textContent=Number(d.metrics?.completedOrders||0);
        $('salesAmount').textContent=money(d.metrics?.totalSalesBs);
        $('commissionAmount').textContent=money(d.metrics?.commissionBs);
        $('orderRows').innerHTML=rows(d.orders,'Todavía no hay compras atribuidas.');
-       show('dashboardCard');return;
+       show('creatorViews');setCreatorView('overview');return;
      }
      if(c.status==='removed'){
        $('removedOrdersCount').textContent=Number(d.metrics?.completedOrders||0);
@@ -1974,10 +1996,25 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
  }
  $('copyCode')?.addEventListener('click',async()=>{try{await copyText($('activeCode').textContent);$('copyCode').innerHTML='<i class="fa-solid fa-check"></i> Copiado';}catch(e){$('panelErrorText').textContent=e.message||'No se pudo copiar el código.';show('panelError');}});
  $('copyLink')?.addEventListener('click',async()=>{try{await copyText('https://strixstore.com/?ref='+encodeURIComponent($('activeCode').textContent));$('copyLink').innerHTML='<i class="fa-solid fa-check"></i> Enlace copiado';}catch(e){$('panelErrorText').textContent=e.message||'No se pudo copiar el enlace.';show('panelError');}});
- document.querySelectorAll('.creator-nav a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{
-   document.querySelectorAll('.creator-nav a').forEach(item=>item.classList.remove('is-active'));
-   link.classList.add('is-active');
+ const viewMeta={
+   overview:['Resumen general','Revisa el rendimiento de tu código y las compras de tu comunidad.'],
+   code:['Mi código','Comparte tu código personal y el enlace de tu tienda.'],
+   stats:['Estadísticas','Consulta los pedidos completados y las ventas atribuidas.'],
+   benefits:['Beneficios','Consulta el porcentaje y la comisión generada por tus ventas.'],
+   history:['Historial de compras','Revisa los pedidos registrados con tu código.']
+ };
+ function setCreatorView(view){
+   if(!viewMeta[view])view='overview';
+   document.querySelectorAll('[data-panel-view]').forEach(panel=>panel.classList.toggle('hidden',panel.dataset.panelView!==view));
+   document.querySelectorAll('.creator-nav a[data-view]').forEach(link=>link.classList.toggle('is-active',link.dataset.view===view));
+   $('creatorViewTitle').textContent=viewMeta[view][0];
+   $('creatorViewDescription').textContent=viewMeta[view][1];
+   if(location.hash!=='#'+view)history.replaceState(null,'','#'+view);
+ }
+ document.querySelectorAll('.creator-nav a[data-view]').forEach(link=>link.addEventListener('click',event=>{
+   event.preventDefault();setCreatorView(link.dataset.view);
  }));
+ document.querySelectorAll('[data-go-view]').forEach(button=>button.addEventListener('click',()=>setCreatorView(button.dataset.goView)));
  $('retryPanel')?.addEventListener('click',init);
  init();
 })();
