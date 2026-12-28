@@ -1722,21 +1722,19 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
               <div class="metric"><small>PEDIDOS COMPLETADOS</small><strong id="ordersCount">0</strong><span>Compras atribuidas a tu código</span></div>
               <div class="metric"><small>VENTAS ATRIBUIDAS</small><strong id="salesAmount">Bs 0</strong><span>Total de ventas registradas</span></div>
             </div>
-            <div class="panel-section-heading" id="creator-benefits"><div><span class="panel-eyebrow">BENEFICIOS</span><h2>Comisiones y recompensas</h2></div></div>
+            <div class="panel-section-heading" id="creator-benefits"><div><span class="panel-eyebrow">TUS INGRESOS</span><h2>Comisión del programa</h2></div></div>
             <div class="dashboard creator-benefits">
-              <div class="metric"><small>COMISIÓN ACUMULADA</small><strong>Por configurar</strong></div>
-              <div class="metric"><small>COMISIÓN PENDIENTE</small><strong>Por configurar</strong></div>
-              <div class="metric"><small>COMISIÓN PAGADA</small><strong>Por configurar</strong></div>
-              <div class="metric"><small>RANGO Y RECOMPENSAS</small><strong>Próximamente</strong></div>
+              <div class="metric"><small>PORCENTAJE POR VENTA</small><strong>2%</strong><span>Sobre cada pedido atribuido y completado.</span></div>
+              <div class="metric"><small>COMISIÓN GENERADA</small><strong id="commissionAmount">Bs 0,00</strong><span>Acumulado calculado por STRIX.</span></div>
             </div>
-            <div class="notice">Las compras atribuidas se registran en tu historial. Los porcentajes de comisión, pagos y recompensas todavía no están configurados; por eso no mostramos importes estimados.</div>
+            <div class="notice">La comisión se calcula como el 2% del importe de los pedidos atribuidos que figuran como completados. Este panel muestra la comisión generada; no representa un comprobante de pago ni un retiro realizado.</div>
             <div class="panel-section-heading history-heading" id="creator-history"><div><span class="panel-eyebrow">MOVIMIENTOS</span><h2>Historial de compras</h2><p class="sub">Pedidos completados asociados a tu código.</p></div></div>
             <div class="table"><table><thead><tr><th>Pedido</th><th>Producto</th><th>Total</th><th>Fecha</th></tr></thead><tbody id="orderRows"><tr><td colspan="4">Todavía no hay compras atribuidas.</td></tr></tbody></table></div>
           </section>
 
           <section class="card hidden" id="removedCard">
             <div class="panel-heading"><div><span class="panel-eyebrow">ESTADO DE LA CUENTA</span><h2>Participación pausada</h2><p class="sub">Tu código ya no acepta nuevas atribuciones, pero conservas el historial de compras registrado durante tu participación.</p></div><span class="creator-status is-paused">PAUSADO</span></div>
-            <div class="dashboard creator-stats"><div class="metric"><small>PEDIDOS COMPLETADOS HISTÓRICOS</small><strong id="removedOrdersCount">0</strong></div><div class="metric"><small>VENTAS HISTÓRICAS</small><strong id="removedSalesAmount">Bs 0</strong></div></div>
+            <div class="dashboard creator-stats"><div class="metric"><small>PEDIDOS COMPLETADOS HISTÓRICOS</small><strong id="removedOrdersCount">0</strong></div><div class="metric"><small>VENTAS HISTÓRICAS</small><strong id="removedSalesAmount">Bs 0</strong></div><div class="metric"><small>COMISIÓN GENERADA (2%)</small><strong id="removedCommissionAmount">Bs 0,00</strong></div></div>
             <div class="panel-section-heading history-heading"><div><span class="panel-eyebrow">MOVIMIENTOS</span><h2>Historial de compras</h2></div></div>
             <div class="table"><table><thead><tr><th>Pedido</th><th>Producto</th><th>Total</th><th>Fecha</th></tr></thead><tbody id="removedOrderRows"><tr><td colspan="4">Sin historial.</td></tr></tbody></table></div>
           </section>
@@ -1954,12 +1952,14 @@ html.strix-booting body > :not(#strix-preloader):not(script):not(style){visibili
        $('activeCode').textContent=c.code||'';
        $('ordersCount').textContent=Number(d.metrics?.completedOrders||0);
        $('salesAmount').textContent=money(d.metrics?.totalSalesBs);
+       $('commissionAmount').textContent=money(d.metrics?.commissionBs);
        $('orderRows').innerHTML=rows(d.orders,'Todavía no hay compras atribuidas.');
        show('dashboardCard');return;
      }
      if(c.status==='removed'){
        $('removedOrdersCount').textContent=Number(d.metrics?.completedOrders||0);
        $('removedSalesAmount').textContent=money(d.metrics?.totalSalesBs);
+       $('removedCommissionAmount').textContent=money(d.metrics?.commissionBs);
        $('removedOrderRows').innerHTML=rows(d.orders,'Sin historial.');
        show('removedCard');return;
      }
