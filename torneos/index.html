@@ -1135,7 +1135,7 @@ function podiumHtml(t){
  let winners=Array.isArray(t.winners)?t.winners:[];
  if(!winners.length&&t.winnerName)winners=[{place:1,name:t.winnerName,uid:t.winnerUid,prize:''}];
  if(!winners.length)return '';
- const slots=[1,2,3].map(place=>{const w=winners.find(x=>Number(x.place)===place);return '<div class="podium-item '+(place===1?'first':'')+'"><span class="podium-place">#'+place+'</span>'+(w?'<strong>'+esc(w.name)+'</strong><small>'+esc(w.prize||'Premio por anunciar')+'</small>'+(w.uid?'<em>UID '+esc(w.uid)+'</em>':''):'<strong>Por definir</strong><small>Próximamente</small>')+'</div>'}).join('');
+ const slots=[1,2,3].map(place=>{const w=winners.find(x=>Number(x.place)===place);return '<div class="podium-item '+(place===1?'first':'')+'"><span class="podium-place">#'+place+'</span>'+(w?'<strong>'+esc(w.name)+'</strong><small>'+esc(w.prize||'Premio por anunciar')+'</small>':'<strong>Por definir</strong><small>Próximamente</small>')+'</div>'}).join('');
  return '<section class="panel"><h2><i class="fa-solid fa-medal" style="color:#c6ff00;margin-right:8px"></i>Podio oficial</h2><div class="podium">'+slots+'</div></section>';
 }
 function render(t){
