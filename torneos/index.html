@@ -1037,7 +1037,7 @@ main{width:min(1280px,calc(100% - 48px));margin:0 auto;padding:34px 0 20px}
       </button>
     </div>
   </header><main>
-<section class="tourney-hero"><div class="hero-copy"><span class="hero-kicker"><i class="fa-solid fa-trophy"></i> STRIX COMUNIDAD</span><h1>TORNEOS <span>STRIX</span></h1><p>Demuestra tu nivel, compite por premios y deja tu nombre en el podio. Consulta aquí los torneos oficiales de nuestra comunidad.</p></div><div class="hero-trophy" aria-hidden="true"><i class="fa-solid fa-trophy"></i><span class="trophy-orbit"></span></div></section>
+<section class="tourney-hero"><div class="hero-copy"><span class="hero-kicker"><i class="fa-solid fa-medal"></i> STRIX COMUNIDAD</span><h1>TORNEOS <span>STRIX</span></h1><p>Demuestra tu nivel, compite por premios y deja tu nombre en el podio. Consulta aquí los torneos oficiales de nuestra comunidad.</p></div><div class="hero-trophy" aria-hidden="true"><i class="fa-solid fa-award"></i><span class="trophy-orbit"></span></div></section>
 <div id="content" class="tourney-content"><section class="panel">Cargando torneo…</section></div>
 </main><footer class="site-footer">
     <div class="footer-main">
@@ -1091,7 +1091,40 @@ main{width:min(1280px,calc(100% - 48px));margin:0 auto;padding:34px 0 20px}
     <div class="footer-bottom">
       <p>© 2026 STRIX Store. Todos los derechos reservados.</p>
     </div>
-  </footer><script src="/profile-menu.js" defer></script><script src="/freefire-header-search.js?v=20261216-search-fix2" defer></script><script>
+  </footer><script src="/profile-menu.js" defer></script><script src="/freefire-header-search.js?v=20261216-search-fix2" defer></script>
+<script>
+/* Reproduce la animación de luz inferior del header de Free Fire. */
+(function initHeaderLight(){
+  const start=()=>{
+    const track=document.querySelector('.header-light-track');
+    const light=document.querySelector('.header-light');
+    if(!track||!light||typeof light.animate!=='function')return;
+    if(light.__strixHeaderAnimation)light.__strixHeaderAnimation.cancel();
+    const run=()=>{
+      const trackWidth=track.getBoundingClientRect().width;
+      const beamWidth=light.getBoundingClientRect().width||320;
+      if(!trackWidth)return;
+      light.__strixHeaderAnimation=light.animate([
+        {transform:'translate3d('+(-beamWidth)+'px,0,0)',opacity:0,offset:0},
+        {transform:'translate3d('+(-beamWidth*.62)+'px,0,0)',opacity:.95,offset:.075},
+        {transform:'translate3d('+(trackWidth-beamWidth*.38)+'px,0,0)',opacity:1,offset:.91},
+        {transform:'translate3d('+trackWidth+'px,0,0)',opacity:0,offset:1}
+      ],{duration:4600,iterations:Infinity,easing:'linear'});
+    };
+    run();
+    let resizeTimer;
+    window.addEventListener('resize',()=>{
+      clearTimeout(resizeTimer);
+      resizeTimer=setTimeout(()=>{
+        if(light.__strixHeaderAnimation)light.__strixHeaderAnimation.cancel();
+        run();
+      },140);
+    },{passive:true});
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
+</script><script>
 const API='https://jxseph-backend.onrender.com',el=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let verified='';
 function statusLabel(s){return ({open:'Inscripciones abiertas',closed:'Inscripciones cerradas',live:'Torneo en curso',finished:'Torneo finalizado',draft:'Próximamente'})[s]||'Próximamente'}
