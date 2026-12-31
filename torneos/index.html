@@ -1119,5 +1119,5 @@ async function verifyUid(){const uid=el('uid').value.trim(),msg=el('msg');if(!/^
 async function join(){if(!verified)return;el('join').disabled=true;el('join').textContent='Registrando…';try{const r=await fetch(API+'/api/torneos/inscripcion',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:verified})}),d=await r.json();if(!r.ok||!d.success)throw Error(d.error||'No se pudo inscribir');alert(d.message||'Inscripción confirmada');verified='';await load()}catch(e){const m=el('msg');if(m){m.className='message show error';m.textContent=e.message}el('join').disabled=false;el('join').textContent='Inscribirme'}}
 el('store-search')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())location.href='/?q='+encodeURIComponent(e.target.value.trim())});
 document.querySelector('.action-button')?.addEventListener('click',()=>location.href='/redeem/');
-load();setInterval(load,30000);
+load();setInterval(()=>{if(!['uid','verify','join'].includes(document.activeElement?.id))load()},30000);
 </script><script src="/mini-creator-attribution.js"></script></body></html>
