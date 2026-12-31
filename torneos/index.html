@@ -981,15 +981,15 @@ html.strix-maintenance-check .detail-wrap{visibility:hidden}
 /* STRIX tournaments page */
 main{width:min(1280px,calc(100% - 48px));margin:0 auto;padding:34px 0 20px}
 .tourney-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:250px;padding:clamp(24px,4vw,54px);overflow:hidden;border:1px solid rgba(198,255,0,.35);border-radius:22px;background:radial-gradient(ellipse at 78% 45%,rgba(198,255,0,.16),transparent 36%),linear-gradient(115deg,rgba(7,10,7,.98),rgba(13,20,10,.92));box-shadow:0 18px 55px #0007;isolation:isolate}
-.tourney-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,rgba(198,255,0,.045) 50%,transparent 75%);transform:translateX(-100%);animation:heroSweep 7s ease-in-out infinite;z-index:-1}
+.tourney-hero:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(120deg,transparent 20%,rgba(198,255,0,.12) 50%,transparent 75%);transform:translateX(-120%);animation:heroSweep 4.8s ease-in-out infinite}
 @keyframes heroSweep{0%,35%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}
 .hero-copy{max-width:720px;position:relative;z-index:2}.hero-kicker{display:inline-flex;gap:9px;align-items:center;color:#c6ff00;font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
 .hero-copy h1{margin:14px 0 10px;color:#fff;font-size:clamp(36px,6vw,66px);line-height:.98;font-weight:950;letter-spacing:-.055em}.hero-copy h1 span{color:#c6ff00;text-shadow:0 0 25px #c6ff0033}
 .hero-copy p{max-width:560px;margin:0;color:#aab3a5;font-size:14px;line-height:1.7}
-.hero-avatar{position:relative;flex:0 0 clamp(150px,22vw,260px);width:clamp(150px,22vw,260px);height:220px;display:flex;align-items:flex-end;justify-content:center}
+.hero-trophy{position:relative;z-index:2;display:grid;place-items:center;flex:0 0 clamp(145px,20vw,230px);width:clamp(145px,20vw,230px);height:210px;color:#c6ff00;font-size:clamp(88px,12vw,142px);filter:drop-shadow(0 0 18px #c6ff0066);animation:trophyFloat 3.4s ease-in-out infinite}.hero-trophy:before{content:"";position:absolute;width:82%;aspect-ratio:1;border-radius:50%;background:#c6ff0020;filter:blur(35px);z-index:-1}.hero-trophy i{animation:trophyGlow 2.8s ease-in-out infinite}.trophy-orbit{position:absolute;width:94%;aspect-ratio:1;border:1px solid #c6ff0030;border-radius:50%;transform:rotate(-24deg) scaleY(.34);box-shadow:0 0 24px #c6ff0020}
 .hero-avatar:before{content:"";position:absolute;width:85%;aspect-ratio:1;bottom:4px;border-radius:50%;background:#c6ff0018;filter:blur(34px)}
 .hero-avatar img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 25px #0009);animation:avatarFloat 4.5s ease-in-out infinite}
-@keyframes avatarFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes avatarFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}@keyframes trophyFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-11px) rotate(4deg)}}@keyframes trophyGlow{0%,100%{filter:drop-shadow(0 0 8px #c6ff0066)}50%{filter:drop-shadow(0 0 28px #c6ff00)}}
 .tourney-content{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:18px;margin-top:22px;align-items:start}
 .panel{min-width:0;padding:22px;border:1px solid rgba(198,255,0,.17);border-radius:17px;background:rgba(7,10,7,.91);box-shadow:0 14px 35px #0005;backdrop-filter:blur(12px)}
 .panel+.panel{margin-top:18px}.panel h2{margin:0 0 16px;color:#f5f7f2;font-size:17px;font-weight:850;letter-spacing:-.02em}.muted{color:#8e9888;font-size:12px;line-height:1.7}
@@ -1011,13 +1011,13 @@ main{width:min(1280px,calc(100% - 48px));margin:0 auto;padding:34px 0 20px}
 .podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.podium-item{position:relative;min-width:0;padding:17px 10px;border:1px solid #ffffff14;border-radius:13px;background:linear-gradient(155deg,#ffffff09,#ffffff03);text-align:center}.podium-item.first{border-color:#c6ff0060;background:linear-gradient(155deg,#c6ff0018,#ffffff04)}.podium-place{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 9px;border-radius:50%;background:#ffffff12;color:#c8d0c2;font-size:13px;font-weight:950}.first .podium-place{background:#c6ff00;color:#111700}.podium-item strong{display:block;overflow-wrap:anywhere;color:#fff;font-size:12px}.podium-item small{display:block;margin-top:7px;color:#c6ff00;font-size:10px;font-weight:800;line-height:1.4}.podium-item em{display:block;margin-top:5px;color:#7e8978;font-size:9px;font-style:normal}
 .empty-state{padding:26px 18px;text-align:center}.empty-state i{display:block;margin-bottom:13px;color:#c6ff00;font-size:27px}.empty-state h2{margin:0 0 8px;font-size:19px}.empty-state p{margin:0;color:#899384;font-size:12px;line-height:1.7}
 @media(max-width:800px){main{width:calc(100% - 32px);padding-top:22px}.tourney-content{grid-template-columns:1fr}.hero-avatar{flex-basis:145px;width:145px;height:170px}.panel{padding:18px}}
-@media(max-width:560px){header{height:62px;padding:0 15px}.header-actions{gap:7px}.search-box{width:40px;padding:0 11px}.search-box input{display:none}.action-button{height:37px;padding:0 10px;font-size:11px}.profile-button{width:35px;height:35px}.tourney-hero{min-height:190px;padding:21px 17px;gap:8px;border-radius:16px}.hero-avatar{flex:0 0 104px;width:104px;height:140px}.hero-copy h1{font-size:clamp(29px,8vw,42px)}.hero-copy p{font-size:11px;line-height:1.55}.hero-kicker{font-size:8px;letter-spacing:.12em}.tourney-content{gap:13px;margin-top:14px}.panel{padding:15px;border-radius:14px}.stats{gap:7px;margin:17px 0 12px}.stat{padding:10px 8px}.stat strong{font-size:13px}.stat small{font-size:8px}.player-list{grid-template-columns:1fr}.podium{gap:6px}.podium-item{padding:13px 6px}.podium-item strong{font-size:10px}.podium-item small{font-size:9px}.room-data{grid-template-columns:1fr 1fr}.form-actions .btn{flex:1;padding:0 8px;font-size:10px}}
-@media(prefers-reduced-motion:reduce){.tourney-hero:before,.hero-avatar img{animation:none!important}}
+@media(max-width:560px){header{height:62px;padding:0 15px}.brand-logo-wrap img{height:27px}.header-actions{gap:7px}.search-box{width:40px;padding:0 11px}.search-box input{display:none}.search-box{justify-content:center}.search-box i{flex:0 0 auto}.action-button{height:37px;padding:0 10px;font-size:11px}.profile-button{width:35px;height:35px}.tourney-hero{min-height:190px;padding:21px 17px;gap:8px;border-radius:16px}.hero-trophy{flex:0 0 92px;width:92px;height:120px;font-size:68px}.hero-copy h1{font-size:clamp(29px,8vw,42px)}.hero-copy p{font-size:11px;line-height:1.55}.hero-kicker{font-size:8px;letter-spacing:.12em}.tourney-content{gap:13px;margin-top:14px}.panel{padding:15px;border-radius:14px}.stats{gap:7px;margin:17px 0 12px}.stat{padding:10px 8px}.stat strong{font-size:13px}.stat small{font-size:8px}.player-list{grid-template-columns:1fr}.podium{gap:6px}.podium-item{padding:13px 6px}.podium-item strong{font-size:10px}.podium-item small{font-size:9px}.room-data{grid-template-columns:1fr 1fr}.form-actions .btn{flex:1;padding:0 8px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.tourney-hero:before,.hero-trophy,.hero-trophy i{animation:none!important}}
 </style></head><body><div class="wallpaper" aria-hidden="true"></div><header>
     <div class="header-light-track" aria-hidden="true"><span class="header-light"></span></div>
     <a class="brand" href="/" aria-label="STRIX inicio">
       <span class="brand-logo-wrap">
-        <img src="/images/logos/strix.png" alt="STRIX" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='inline-flex'">
+        <img src="../../images/logos/strix.png" alt="STRIX" onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='inline-flex'">
       </span>
       <span style="display:none;font-weight:800;letter-spacing:.04em;font-size:25px;color:#fff">STRI<span style="color:#c6ff00">X</span></span>
     </a>
@@ -1028,16 +1028,16 @@ main{width:min(1280px,calc(100% - 48px));margin:0 auto;padding:34px 0 20px}
         <input type="search" id="store-search" placeholder="Buscar..." aria-label="Buscar en STRIX">
         <button class="search-clear" type="button" aria-label="Borrar búsqueda" title="Borrar búsqueda"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </label>
-      <button class="action-button" type="button" aria-label="Redeem">
+      <a class="action-button" href="/redeem/" aria-label="Redeem">
         <i class="fa-solid fa-ticket" aria-hidden="true"></i>
         <span>Redeem</span>
-      </button>
+      </a>
       <button class="profile-button" type="button" aria-label="Mi cuenta" onclick="window.location.href='/cuenta/iniciar-sesion/'">
         <i class="fa-solid fa-user" aria-hidden="true"></i>
       </button>
     </div>
   </header><main>
-<section class="tourney-hero"><div class="hero-copy"><span class="hero-kicker"><i class="fa-solid fa-trophy"></i> STRIX COMMUNITY · FREE FIRE</span><h1>TORNEOS <span>STRIX</span></h1><p>Demuestra tu nivel, compite por premios y deja tu nombre en el podio. Consulta aquí los torneos oficiales de nuestra comunidad.</p></div><div class="hero-avatar"><img src="/images/avatars/avatar3.png" alt="Avatar STRIX"></div></section>
+<section class="tourney-hero"><div class="hero-copy"><span class="hero-kicker"><i class="fa-solid fa-trophy"></i> STRIX COMUNIDAD</span><h1>TORNEOS <span>STRIX</span></h1><p>Demuestra tu nivel, compite por premios y deja tu nombre en el podio. Consulta aquí los torneos oficiales de nuestra comunidad.</p></div><div class="hero-trophy" aria-hidden="true"><i class="fa-solid fa-trophy"></i><span class="trophy-orbit"></span></div></section>
 <div id="content" class="tourney-content"><section class="panel">Cargando torneo…</section></div>
 </main><footer class="site-footer">
     <div class="footer-main">
