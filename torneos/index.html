@@ -151,6 +151,8 @@
       cursor: pointer;
       transition: border-color .2s, background .2s, transform .2s;
     }
+    .action-button,.action-button:link,.action-button:visited,.action-button:hover,.action-button:focus,.action-button:active { text-decoration:none!important; border-bottom:0!important; }
+    .action-button::after,.action-button::before { content:none!important; display:none!important; }
     .action-button:hover {
       background: rgba(255,255,255,.085);
       border-color: rgba(198,255,0,.35);
@@ -1028,7 +1030,7 @@ main{width:min(1280px,calc(100% - 48px));margin:0 auto;padding:34px 0 20px}
         <input type="search" id="store-search" placeholder="Buscar..." aria-label="Buscar en STRIX">
         <button class="search-clear" type="button" aria-label="Borrar búsqueda" title="Borrar búsqueda"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
       </label>
-      <a class="action-button" href="/redeem/" aria-label="Redeem">
+      <a class="action-button" href="/redeem/" aria-label="Redeem" style="text-decoration:none!important;border-bottom:0!important;box-shadow:none!important;">
         <i class="fa-solid fa-ticket" aria-hidden="true"></i>
         <span>Redeem</span>
       </a>
@@ -1037,7 +1039,7 @@ main{width:min(1280px,calc(100% - 48px));margin:0 auto;padding:34px 0 20px}
       </button>
     </div>
   </header><main>
-<section class="tourney-hero"><div class="hero-copy"><span class="hero-kicker"><i class="fa-solid fa-medal"></i> STRIX COMUNIDAD</span><h1>TORNEOS <span>STRIX</span></h1><p>Demuestra tu nivel, compite por premios y deja tu nombre en el podio. Consulta aquí los torneos oficiales de nuestra comunidad.</p></div><div class="hero-trophy" aria-hidden="true"><i class="fa-solid fa-award"></i><span class="trophy-orbit"></span></div></section>
+<section class="tourney-hero"><div class="hero-copy"><span class="hero-kicker"><i class="fa-solid fa-medal"></i> STRIX COMUNIDAD</span><h1>TORNEOS <span>STRIX</span></h1><p>Demuestra tu nivel, compite por premios y deja tu nombre en el podio. Consulta aquí los torneos oficiales de nuestra comunidad.</p></div><div class="hero-trophy" aria-hidden="true"><i class="fa-solid fa-trophy"></i><span class="trophy-orbit"></span></div></section>
 <div id="content" class="tourney-content"><section class="panel">Cargando torneo…</section></div>
 </main><footer class="site-footer">
     <div class="footer-main">
